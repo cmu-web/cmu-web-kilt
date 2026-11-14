@@ -150,6 +150,7 @@
                 <li><a href="#countdown">Countdown</a></li>
                 <li><a href="#icons">Icons</a></li>
                 <li><a href="#faq">FAQ</a></li>
+                <li><a href="#accordion">Accordion</a></li>
                 <li><a href="#more-template">And More</a></li>
               </ul>
             </div>
@@ -1142,6 +1143,74 @@
             <h2 class="collapsed" id="kit-faq-pause">Can I Pause the Queue?</h2>
             <div>
               <p>Yes. Pausing stops new students from joining; everyone already in line keeps their place.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+            <h2 id="accordion" class="rule-top">
+              Accordion
+              <span class="kit-where"
+                ><span
+                  class="kit-where-template"
+                  title="In the template's main stylesheet and script; nothing from the kit"
+                  >Template</span
+                ></span
+              >
+            </h2>
+            <p>
+              The new template's own folded sections: a list of headings, each a button that opens
+              the content under it, with a caret that turns. The template's script opens and closes
+              them; set <code>aria-expanded="true"</code> on a toggle to start it open.
+              <code>Accordion--minimal</code> drops the lines between items, for a short list inside
+              other content.
+            </p>
+            <p>
+              Use it for questions and answers, policies or steps that most people skip. Unlike
+              <a href="#faq">FAQ</a>, it's a block of its own, so it can sit anywhere in a section.
+            </p>
+            <p class="kit-classes">
+              <code>Accordion</code>, <code>Accordion--minimal</code>, <code>Accordion__item</code>,
+              <code>Accordion__heading</code>, <code>Accordion__toggle</code>,
+              <code>Accordion__collapse</code>, <code>Accordion__content</code>
+            </p>
+            <!-- prettier-ignore -->
+            <div class="kit-demo">
+        <div class="Accordion">
+          <div class="Accordion__item">
+            <p class="Accordion__heading">
+              <button class="Accordion__toggle" aria-expanded="true"><span class="link">How Long Can I Keep a Kit?</span></button>
+            </p>
+            <div class="Accordion__collapse">
+              <div class="Accordion__content">
+                <div class="Common flush">
+                  <p>Up to a week. Renew it once online if no one is waiting for it.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="Accordion__item">
+            <p class="Accordion__heading">
+              <button class="Accordion__toggle" aria-expanded="false"><span class="link">What If Something Breaks?</span></button>
+            </p>
+            <div class="Accordion__collapse">
+              <div class="Accordion__content">
+                <div class="Common flush">
+                  <p>Bring it back as it is and tell the desk. Normal wear costs nothing.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="Accordion__item">
+            <p class="Accordion__heading">
+              <button class="Accordion__toggle" aria-expanded="false"><span class="link">Can Someone Else Pick Up My Kit?</span></button>
+            </p>
+            <div class="Accordion__collapse">
+              <div class="Accordion__content">
+                <div class="Common flush">
+                  <p>Yes, with your Andrew ID and a note from you, such as an email to the desk.</p>
+                </div>
+              </div>
             </div>
           </div>
         </div>

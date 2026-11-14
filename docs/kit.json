@@ -27,6 +27,28 @@
   },
   "components": [
     {
+      "id": "accordion",
+      "name": "Accordion",
+      "page": "Content",
+      "url": "https://webkilt.andrew.cmu.edu/1/content.html#accordion",
+      "labels": ["Template"],
+      "description": "The new template's own folded sections: a list of headings, each a button that opens the content under it, with a caret that turns. The template's script opens and closes them; set aria-expanded=\"true\" on a toggle to start it open. Accordion--minimal drops the lines between items, for a short list inside other content.\n\nUse it for questions and answers, policies or steps that most people skip. Unlike FAQ, it's a block of its own, so it can sit anywhere in a section.",
+      "notes": [],
+      "classes": [
+        "Accordion",
+        "Accordion--minimal",
+        "Accordion__item",
+        "Accordion__heading",
+        "Accordion__toggle",
+        "Accordion__collapse",
+        "Accordion__content"
+      ],
+      "examples": [
+        "<div class=\"Accordion\">\n  <div class=\"Accordion__item\">\n    <p class=\"Accordion__heading\">\n      <button class=\"Accordion__toggle\" aria-expanded=\"true\"><span class=\"link\">How Long Can I Keep a Kit?</span></button>\n    </p>\n    <div class=\"Accordion__collapse\">\n      <div class=\"Accordion__content\">\n        <div class=\"Common flush\">\n          <p>Up to a week. Renew it once online if no one is waiting for it.</p>\n        </div>\n      </div>\n    </div>\n  </div>\n  <div class=\"Accordion__item\">\n    <p class=\"Accordion__heading\">\n      <button class=\"Accordion__toggle\" aria-expanded=\"false\"><span class=\"link\">What If Something Breaks?</span></button>\n    </p>\n    <div class=\"Accordion__collapse\">\n      <div class=\"Accordion__content\">\n        <div class=\"Common flush\">\n          <p>Bring it back as it is and tell the desk. Normal wear costs nothing.</p>\n        </div>\n      </div>\n    </div>\n  </div>\n  <div class=\"Accordion__item\">\n    <p class=\"Accordion__heading\">\n      <button class=\"Accordion__toggle\" aria-expanded=\"false\"><span class=\"link\">Can Someone Else Pick Up My Kit?</span></button>\n    </p>\n    <div class=\"Accordion__collapse\">\n      <div class=\"Accordion__content\">\n        <div class=\"Common flush\">\n          <p>Yes, with your Andrew ID and a note from you, such as an email to the desk.</p>\n        </div>\n      </div>\n    </div>\n  </div>\n</div>"
+      ],
+      "frameworks": {}
+    },
+    {
       "id": "account",
       "name": "Account Status",
       "page": "Accounts",
@@ -269,11 +291,11 @@
       "page": "Content",
       "url": "https://webkilt.andrew.cmu.edu/1/content.html#buttons",
       "labels": ["Template"],
-      "description": "A solid button for the main action on a page, ghost buttons for the rest and a call to action (cta) for a link that should stand out from the text. external marks a link to another site.",
+      "description": "The template's Button, an outline that fills on hover, for the actions on a page; cmu-solid fills it for the one main action. The template's Button--alt, with a red arrow, is for a link that leads on to the next step. A call to action (cta) is a link that should stand out from the text, and external marks a link to another site.\n\nThe new template styles only Button: a plain <button> keeps the browser's look, and the previous template's btn keeps only some of its rules. The kit adds what the previous template had: cmu-solid (its btn), cmu-small (btn small) and cmu-wide (btn wide). A plain Button is the previous btn ghost.",
       "notes": [],
-      "classes": ["Button cmu-solid", "ghost", "small", "wide", "cta", "external"],
+      "classes": ["Button", "Button--alt", "cmu-solid", "cmu-small", "cmu-wide", "cta", "external"],
       "examples": [
-        "<p>\n  <a class=\"Button cmu-solid\" href=\"#buttons\">Reserve a Camera</a>\n  <a class=\"Button\" href=\"#buttons\">See Loan Policies</a>\n  <button type=\"button\" class=\"Button cmu-solid cmu-small\">Renew</button>\n  <button type=\"button\" class=\"Button cmu-small\">Return</button>\n</p>\n<p><a class=\"Button cmu-solid cmu-wide\" href=\"#buttons\">Browse Equipment</a></p>\n<p><a class=\"cta\" href=\"#buttons\">See the Checkout Desk Hours</a></p>\n<p><a class=\"external\" href=\"https://www.cmu.edu/\">A link to another site</a></p>",
+        "<p>\n  <a class=\"Button cmu-solid\" href=\"#buttons\">Reserve a Camera</a>\n  <a class=\"Button\" href=\"#buttons\">See Loan Policies</a>\n  <button type=\"button\" class=\"Button cmu-solid cmu-small\">Renew</button>\n  <button type=\"button\" class=\"Button cmu-small\">Return</button>\n</p>\n<p><a class=\"Button cmu-solid cmu-wide\" href=\"#buttons\">Browse Equipment</a></p>\n<p><a class=\"Button Button--alt\" href=\"#buttons\">Start a Reservation</a></p>\n<p><a class=\"cta\" href=\"#buttons\">See the Checkout Desk Hours</a></p>\n<p><a class=\"external\" href=\"https://www.cmu.edu/\">A link to another site</a></p>",
         "<div class=\"content wide red invert\">\n  <div>\n    <p><a class=\"Button cmu-solid\" href=\"#buttons-on-color\">Reserve a Camera</a> <a class=\"Button\" href=\"#buttons-on-color\">See Loan Policies</a></p>\n  </div>\n</div>\n<div class=\"content wide grey\">\n  <div>\n    <p><a class=\"Button cmu-solid\" href=\"#buttons-on-color\">Reserve a Camera</a> <a class=\"Button\" href=\"#buttons-on-color\">See Loan Policies</a></p>\n  </div>\n</div>"
       ],
       "frameworks": {}
@@ -1937,6 +1959,30 @@
       "examples": [
         "<iframe width=\"1280\" height=\"720\" src=\"https://www.youtube-nocookie.com/embed/qq7J92y0wws\" title=\"Carnegie Mellon University and the I'm fine. Project\" allow=\"accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share\" allowfullscreen loading=\"lazy\"></iframe>",
         "<div class=\"grid column2 grey\">\n  <div>\n    <iframe width=\"1280\" height=\"720\" src=\"https://www.youtube-nocookie.com/embed/qq7J92y0wws\" title=\"Carnegie Mellon University and the I'm fine. Project\" allow=\"accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share\" allowfullscreen loading=\"lazy\"></iframe>\n  </div><div>\n    <h2>CMU and the I'm fine. Project</h2>\n    <p>A few sentences about the video: who's in it, and why to watch.</p>\n  </div>\n</div>"
+      ],
+      "frameworks": {}
+    },
+    {
+      "id": "widgets",
+      "name": "Widgets",
+      "page": "Sidebars",
+      "url": "https://webkilt.andrew.cmu.edu/1/sidebars.html#widgets",
+      "labels": ["Template"],
+      "description": "The new template's sidebar boxes: gray boxes (Widget--bg) for a contact, a few related links or a short note with a button. Put them in the sidebar under the Side Navigation. The contact's icons are the template's own; copy them as they are, with the hidden word before each for screen readers.\n\nThey take the place of the previous template's colored sidebar boxes, which still work: use one or the other on a site, not both.",
+      "notes": [],
+      "classes": [
+        "Widget",
+        "Widget--bg",
+        "Common flush",
+        "Widget__list",
+        "Widget__icon",
+        "Widget__links",
+        "Buttons",
+        "Button",
+        "invis"
+      ],
+      "examples": [
+        "<div class=\"content\">\n  <div>\n    <h2>Equipment Checkout</h2>\n    <p>The page's own content goes here, beside the widgets.</p>\n  </div><div class=\"sidebar\">\n    <aside class=\"Widget Widget--bg Common flush\">\n      <h2>Andrew Carnegie<br><span>Checkout Desk Manager</span></h2>\n      <p>Questions about a reservation, a late return or a damaged kit.</p>\n      <ul class=\"Widget__list\">\n        <li>\n          <span class=\"Widget__icon\"><span class=\"invis\">Email</span><svg aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\" fill=\"none\" viewBox=\"0 0 18 13\"> <path d=\"M2.106 0h13.786c.038.006.075.015.113.019.338.036.66.134.96.31.109.065.11.084.013.175l-.035.031C14.477 2.767 12.01 4.997 9.545 7.23c-.353.319-.738.319-1.091 0L2.768 2.085 1.028.512C.92.412.922.396 1.045.324c.183-.107.377-.182.577-.238.16-.045.324-.054.485-.086ZM0 11.119V1.883c.05-.34.157-.652.348-.93C.415.857.461.85.548.928c2.01 1.823 4.024 3.643 6.036 5.463.12.11.12.11 0 .219L.555 12.064c-.116.104-.12.103-.212-.027A2.092 2.092 0 0 1 0 11.119Z\"/> <path d=\"M8.995 13H2.32a2.48 2.48 0 0 1-1.25-.307c-.157-.09-.159-.1-.024-.223l4.97-4.495c.351-.317.703-.631 1.05-.952.08-.073.135-.077.215-.002.238.223.482.437.723.655a1.458 1.458 0 0 0 1.993-.004c.235-.214.474-.423.705-.641.085-.08.145-.083.234-.002.833.759 1.67 1.513 2.505 2.27l3.496 3.162.044.04c.093.088.092.106-.011.167-.3.178-.62.28-.96.311-.17.017-.342.02-.514.02H8.995ZM18 6.495v4.416c0 .42-.115.797-.347 1.131-.085.124-.094.126-.204.025l-3.497-3.161-2.533-2.293c-.124-.112-.124-.113.001-.227L17.422.955c.143-.13.144-.129.252.034.216.325.326.687.325 1.09v4.415Z\"/> </svg></span>\n          <span><a class=\"link-underline\" href=\"mailto:ac00@andrew.cmu.edu\">ac00@andrew.cmu.edu</a></span>\n        </li>\n        <li>\n          <span class=\"Widget__icon\"><span class=\"invis\">Phone</span><svg aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\" fill=\"none\" viewBox=\"0 0 18 18\"> <path d=\"M0 4.251c.049-.337.065-.677.156-1.01C.388 2.396.79 1.642 1.339.963a1.997 1.997 0 0 1 1-.675 7.862 7.862 0 0 1 1.326-.28c.298-.036.536.05.704.318.37.593.682 1.219 1.024 1.828.295.525.595 1.046.931 1.546.373.555.338.832-.116 1.325-.405.44-.906.768-1.352 1.16-.675.592-.708.8-.257 1.575.558.959 1.14 1.898 1.878 2.734.924 1.048 2.006 1.896 3.21 2.591.347.2.679.426 1.05.587.288.124.517.05.73-.146.27-.248.512-.519.731-.81.273-.365.57-.706.91-1.009.363-.323.623-.374 1.025-.109 1.081.712 2.23 1.303 3.355 1.938.25.141.483.3.512.626v.133c-.026.176-.055.35-.077.527-.13 1.038-.61 1.827-1.545 2.35-.7.39-1.418.699-2.21.828h-1.114a11.108 11.108 0 0 1-1.837-.52c-1.007-.38-2.028-.725-2.957-1.285-1.442-.87-2.679-1.987-3.867-3.171-1.938-1.932-3.279-4.209-4.054-6.83C.172 5.63.036 5.065 0 4.475v-.223Z\"/> </svg></span>\n          <span><a class=\"link-underline\" href=\"tel:4122680000\">412-268-0000</a></span>\n        </li>\n      </ul>\n    </aside>\n    <aside class=\"Widget Widget--bg Common flush\">\n      <div class=\"Widget__links flush\">\n        <h2>Related Links</h2>\n        <ul>\n          <li><a class=\"link-underline\" href=\"#widgets\">Loan Policies</a></li>\n          <li><a class=\"link-underline\" href=\"#widgets\">Hours and Location</a></li>\n        </ul>\n      </div>\n    </aside>\n    <aside class=\"Widget Widget--bg Common flush\">\n      <h2>Holiday Hours</h2>\n      <p>The desk closes Dec. 19 and reopens Jan. 12.</p>\n      <div class=\"Buttons\"><a class=\"Button\" href=\"#widgets\">See All Hours</a></div>\n    </aside>\n  </div>\n</div>"
       ],
       "frameworks": {}
     }

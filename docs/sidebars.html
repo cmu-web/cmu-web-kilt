@@ -7,14 +7,14 @@
     <!-- Link previews: written by tools/opengraph.mjs -->
     <meta
       name="description"
-      content="Boxes beside the content: gray and colored boxes, a button box, quick links and On This Page."
+      content="Boxes beside the content: gray and colored boxes, a button box, quick links, widgets and On This Page."
     />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Carnegie Mellon Web Kilt" />
     <meta property="og:title" content="Sidebars - Carnegie Mellon Web Kilt" />
     <meta
       property="og:description"
-      content="Boxes beside the content: gray and colored boxes, a button box, quick links and On This Page."
+      content="Boxes beside the content: gray and colored boxes, a button box, quick links, widgets and On This Page."
     />
     <meta property="og:url" content="https://webkilt.andrew.cmu.edu/1/sidebars.html" />
     <meta property="og:image" content="https://webkilt.andrew.cmu.edu/1/images/preview.jpg" />
@@ -96,8 +96,8 @@
           <div>
             <h1>Sidebars</h1>
             <p class="cmu-lead">
-              Boxes beside the content: gray and colored boxes, a button box, quick links and On
-              This Page.
+              Boxes beside the content: gray and colored boxes, a button box, quick links, widgets
+              and On This Page.
             </p>
 
             <h2 id="sidebar" class="rule-top">
@@ -252,6 +252,74 @@
               <p>The checkout desk answers email within one business&nbsp;day.</p>
               <p><a class="cta" href="#quick-links">Email the Checkout Desk</a></p>
             </div>
+          </div>
+        </div>
+      </div>
+        <div class="content wide">
+          <div>
+            <h2 id="widgets" class="rule-top">
+              Widgets
+              <span class="kit-where"
+                ><span
+                  class="kit-where-template"
+                  title="In the template's main stylesheet and script; nothing from the kit"
+                  >Template</span
+                ></span
+              >
+            </h2>
+            <p>
+              The new template's sidebar boxes: gray boxes (<code>Widget--bg</code>) for a contact,
+              a few related links or a short note with a button. Put them in the sidebar under the
+              <a href="layout.html#subnav">Side Navigation</a>. The contact's icons are the
+              template's own; copy them as they are, with the hidden word before each for screen
+              readers.
+            </p>
+            <p>
+              They take the place of the previous template's colored sidebar boxes, which still
+              work: use one or the other on a site, not both.
+            </p>
+            <p class="kit-classes">
+              <code>Widget</code>, <code>Widget--bg</code>, <code>Common flush</code>,
+              <code>Widget__list</code>, <code>Widget__icon</code>, <code>Widget__links</code>,
+              <code>Buttons</code>, <code>Button</code>, <code>invis</code>
+            </p>
+          </div>
+        </div>
+        <!-- prettier-ignore -->
+        <div class="kit-demo kit-demo--wide">
+        <div class="content">
+          <div>
+            <h2>Equipment Checkout</h2>
+            <p>The page's own content goes here, beside the widgets.</p>
+          </div><div class="sidebar">
+            <aside class="Widget Widget--bg Common flush">
+              <h2>Andrew Carnegie<br><span>Checkout Desk Manager</span></h2>
+              <p>Questions about a reservation, a late return or a damaged kit.</p>
+              <ul class="Widget__list">
+                <li>
+                  <span class="Widget__icon"><span class="invis">Email</span><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 18 13"> <path d="M2.106 0h13.786c.038.006.075.015.113.019.338.036.66.134.96.31.109.065.11.084.013.175l-.035.031C14.477 2.767 12.01 4.997 9.545 7.23c-.353.319-.738.319-1.091 0L2.768 2.085 1.028.512C.92.412.922.396 1.045.324c.183-.107.377-.182.577-.238.16-.045.324-.054.485-.086ZM0 11.119V1.883c.05-.34.157-.652.348-.93C.415.857.461.85.548.928c2.01 1.823 4.024 3.643 6.036 5.463.12.11.12.11 0 .219L.555 12.064c-.116.104-.12.103-.212-.027A2.092 2.092 0 0 1 0 11.119Z"/> <path d="M8.995 13H2.32a2.48 2.48 0 0 1-1.25-.307c-.157-.09-.159-.1-.024-.223l4.97-4.495c.351-.317.703-.631 1.05-.952.08-.073.135-.077.215-.002.238.223.482.437.723.655a1.458 1.458 0 0 0 1.993-.004c.235-.214.474-.423.705-.641.085-.08.145-.083.234-.002.833.759 1.67 1.513 2.505 2.27l3.496 3.162.044.04c.093.088.092.106-.011.167-.3.178-.62.28-.96.311-.17.017-.342.02-.514.02H8.995ZM18 6.495v4.416c0 .42-.115.797-.347 1.131-.085.124-.094.126-.204.025l-3.497-3.161-2.533-2.293c-.124-.112-.124-.113.001-.227L17.422.955c.143-.13.144-.129.252.034.216.325.326.687.325 1.09v4.415Z"/> </svg></span>
+                  <span><a class="link-underline" href="mailto:ac00@andrew.cmu.edu">ac00@andrew.cmu.edu</a></span>
+                </li>
+                <li>
+                  <span class="Widget__icon"><span class="invis">Phone</span><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 18 18"> <path d="M0 4.251c.049-.337.065-.677.156-1.01C.388 2.396.79 1.642 1.339.963a1.997 1.997 0 0 1 1-.675 7.862 7.862 0 0 1 1.326-.28c.298-.036.536.05.704.318.37.593.682 1.219 1.024 1.828.295.525.595 1.046.931 1.546.373.555.338.832-.116 1.325-.405.44-.906.768-1.352 1.16-.675.592-.708.8-.257 1.575.558.959 1.14 1.898 1.878 2.734.924 1.048 2.006 1.896 3.21 2.591.347.2.679.426 1.05.587.288.124.517.05.73-.146.27-.248.512-.519.731-.81.273-.365.57-.706.91-1.009.363-.323.623-.374 1.025-.109 1.081.712 2.23 1.303 3.355 1.938.25.141.483.3.512.626v.133c-.026.176-.055.35-.077.527-.13 1.038-.61 1.827-1.545 2.35-.7.39-1.418.699-2.21.828h-1.114a11.108 11.108 0 0 1-1.837-.52c-1.007-.38-2.028-.725-2.957-1.285-1.442-.87-2.679-1.987-3.867-3.171-1.938-1.932-3.279-4.209-4.054-6.83C.172 5.63.036 5.065 0 4.475v-.223Z"/> </svg></span>
+                  <span><a class="link-underline" href="tel:4122680000">412-268-0000</a></span>
+                </li>
+              </ul>
+            </aside>
+            <aside class="Widget Widget--bg Common flush">
+              <div class="Widget__links flush">
+                <h2>Related Links</h2>
+                <ul>
+                  <li><a class="link-underline" href="#widgets">Loan Policies</a></li>
+                  <li><a class="link-underline" href="#widgets">Hours and Location</a></li>
+                </ul>
+              </div>
+            </aside>
+            <aside class="Widget Widget--bg Common flush">
+              <h2>Holiday Hours</h2>
+              <p>The desk closes Dec. 19 and reopens Jan. 12.</p>
+              <div class="Buttons"><a class="Button" href="#widgets">See All Hours</a></div>
+            </aside>
           </div>
         </div>
       </div>
