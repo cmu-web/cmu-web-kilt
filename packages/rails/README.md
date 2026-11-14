@@ -40,7 +40,7 @@ handlers twice.
 Keep CMU's template first, the kit second and application styles last:
 
 ```erb
-<link href="https://www.cmu.edu/common/standard-v6/css/main.6.7.min.css" rel="stylesheet">
+<link href="https://www.cmu.edu/themes/custom/cmu_base/dist/assets/cascade.css" rel="stylesheet">
 <%= stylesheet_link_tag 'cmu-cms', 'cmu-app', 'application', 'data-turbo-track': 'reload' %>
 ```
 

@@ -124,7 +124,9 @@
             <h2 id="cms" class="rule-top">CMS Sites</h2>
             <p>
               A university-provided CMS site already has CMU's template, so you only have to add the
-              kit's files: <code>cmu-cms.css</code> in the head of every page, after the template's
+              kit's files. This line of the kit is for sites on the new template, whose pages load
+              <code>cascade.css</code>; a site still on <code>main.6.7.min.css</code> uses line 0.
+              Add <code>cmu-cms.css</code> in the head of every page, after the template's
               stylesheet and before the site's own, if it has one, so the site's styles take
               priority. Components labeled Script also use <code>cmu-app.js</code>, loaded just
               before <code>&lt;/body&gt;</code>. Keep the comment above each line, so whoever
@@ -243,9 +245,9 @@
             <p>Load the files in this order:</p>
             <pre class="kit-code"><code>&lt;head&gt;
   &lt;!-- CMU's template --&gt;
-  &lt;link href="https://fonts.googleapis.com/css?family=Open+Sans:300,300italic,400,400italic,600,700,700italic" rel="stylesheet"&gt;
-  &lt;link href="https://www.cmu.edu/common/standard-v6/css/main.6.7.min.css" media="screen" rel="stylesheet"&gt;
-  &lt;link href="https://www.cmu.edu/common/standard-v6/css/print.min.css" media="print" rel="stylesheet"&gt;
+  &lt;link href="https://use.typekit.net/jfh3qah.css" rel="stylesheet"&gt;
+  &lt;link href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300..800;1,300..800&amp;family=Source+Serif+4:ital,opsz,wght@0,8..60,300..700;1,8..60,300..700&amp;display=swap" rel="stylesheet"&gt;
+  &lt;link href="https://www.cmu.edu/themes/custom/cmu_base/dist/assets/cascade.css" rel="stylesheet"&gt;
   &lt;link href="https://www.cmu.edu/favicon.ico" rel="icon"&gt;
   &lt;link href="https://www.cmu.edu/favicon-152.png" rel="apple-touch-icon-precomposed"&gt;
   &lt;meta content="#9f0000" name="msapplication-TileColor"&gt;
@@ -262,11 +264,26 @@
 
   &lt;!-- The template's header, your page, the template's footer --&gt;
 
-  &lt;script src="https://www.cmu.edu/common/standard-v6/js/list.min.js"&gt;&lt;/script&gt;
   &lt;script src="https://www.cmu.edu/common/standard-v6/js/jquery-1.10.1.min.js"&gt;&lt;/script&gt;
+  &lt;script src="https://www.cmu.edu/common/standard-v6/js/list.min.js"&gt;&lt;/script&gt;
   &lt;script src="https://www.cmu.edu/common/standard-v6/js/main.6.7.min.js"&gt;&lt;/script&gt;
+  &lt;script defer src="https://www.cmu.edu/themes/custom/cmu_base/dist/assets/script2.js"&gt;&lt;/script&gt;
   &lt;script src="/vendor/cmu-web-kilt-0.6.8/js/cmu-app.js"&gt;&lt;/script&gt;
 &lt;/body&gt;</code></pre>
+            <p>
+              The new template's stylesheet, <code>cascade.css</code>, takes the place of the
+              previous template's <code>main.6.7.min.css</code> and styles the same page markup. Its
+              script, <code>script2.js</code>, runs the side navigation, accordions, carousel and
+              Back to Top button; load it with <code>defer</code> and without
+              <code>type="module"</code>, since www.cmu.edu doesn't let other sites load it as a
+              module. The previous template's <code>main.6.7.min.js</code>, with jQuery and
+              <code>list.min.js</code>, still runs the menu and the expandable sections.
+            </p>
+            <p>
+              The template names its fonts from CMU's Adobe Fonts account, which serves them only to
+              CMU's own domains. The Google Fonts line loads the same faces for any other host;
+              <code>cmu-cms.css</code> falls back to them.
+            </p>
             <p>
               Use <code>&lt;link&gt;</code> tags, not <code>@import</code>, which loads files one at
               a time. Give <code>&lt;body&gt;</code> the class <code>cmu-app</code>. A page shown
@@ -321,8 +338,9 @@ done</code></pre>
   &lt;meta charset="utf-8"&gt;
   &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
   &lt;title&gt;Your App - Carnegie Mellon University&lt;/title&gt;
-  &lt;link href="https://fonts.googleapis.com/css?family=Open+Sans:300,300italic,400,400italic,600,700,700italic" rel="stylesheet"&gt;
-  &lt;link href="https://www.cmu.edu/common/standard-v6/css/main.6.7.min.css" media="screen" rel="stylesheet"&gt;
+  &lt;link href="https://use.typekit.net/jfh3qah.css" rel="stylesheet"&gt;
+  &lt;link href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300..800;1,300..800&amp;family=Source+Serif+4:ital,opsz,wght@0,8..60,300..700;1,8..60,300..700&amp;display=swap" rel="stylesheet"&gt;
+  &lt;link href="https://www.cmu.edu/themes/custom/cmu_base/dist/assets/cascade.css" rel="stylesheet"&gt;
   &lt;link href="/vendor/cmu-web-kilt-0.6.8/css/cmu-cms.css" rel="stylesheet"&gt;
   &lt;link href="/vendor/cmu-web-kilt-0.6.8/css/cmu-app.css" rel="stylesheet"&gt;
 &lt;/head&gt;
@@ -332,9 +350,10 @@ done</code></pre>
     &lt;main id="content"&gt;&lt;/main&gt;
     &lt;!-- The template's footer --&gt;
   &lt;/div&gt;
-  &lt;script src="https://www.cmu.edu/common/standard-v6/js/list.min.js"&gt;&lt;/script&gt;
   &lt;script src="https://www.cmu.edu/common/standard-v6/js/jquery-1.10.1.min.js"&gt;&lt;/script&gt;
+  &lt;script src="https://www.cmu.edu/common/standard-v6/js/list.min.js"&gt;&lt;/script&gt;
   &lt;script src="https://www.cmu.edu/common/standard-v6/js/main.6.7.min.js"&gt;&lt;/script&gt;
+  &lt;script defer src="https://www.cmu.edu/themes/custom/cmu_base/dist/assets/script2.js"&gt;&lt;/script&gt;
   &lt;script src="/vendor/cmu-web-kilt-0.6.8/js/cmu-app.js"&gt;&lt;/script&gt;
   &lt;script type="module" src="/src/main.jsx"&gt;&lt;/script&gt;
 &lt;/body&gt;
@@ -355,8 +374,9 @@ done</code></pre>
 &lt;head&gt;
   &lt;meta charset="utf-8"&gt;
   &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
-  &lt;link href="https://fonts.googleapis.com/css?family=Open+Sans:300,300italic,400,400italic,600,700,700italic" rel="stylesheet"&gt;
-  &lt;link href="https://www.cmu.edu/common/standard-v6/css/main.6.7.min.css" media="screen" rel="stylesheet"&gt;
+  &lt;link href="https://use.typekit.net/jfh3qah.css" rel="stylesheet"&gt;
+  &lt;link href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300..800;1,300..800&amp;family=Source+Serif+4:ital,opsz,wght@0,8..60,300..700;1,8..60,300..700&amp;display=swap" rel="stylesheet"&gt;
+  &lt;link href="https://www.cmu.edu/themes/custom/cmu_base/dist/assets/cascade.css" rel="stylesheet"&gt;
   &lt;link href="%sveltekit.assets%/vendor/cmu-web-kilt-0.6.8/css/cmu-cms.css" rel="stylesheet"&gt;
   &lt;link href="%sveltekit.assets%/vendor/cmu-web-kilt-0.6.8/css/cmu-app.css" rel="stylesheet"&gt;
   %sveltekit.head%
@@ -367,9 +387,10 @@ done</code></pre>
     &lt;main id="content"&gt;%sveltekit.body%&lt;/main&gt;
     &lt;!-- The template's footer --&gt;
   &lt;/div&gt;
-  &lt;script src="https://www.cmu.edu/common/standard-v6/js/list.min.js"&gt;&lt;/script&gt;
   &lt;script src="https://www.cmu.edu/common/standard-v6/js/jquery-1.10.1.min.js"&gt;&lt;/script&gt;
+  &lt;script src="https://www.cmu.edu/common/standard-v6/js/list.min.js"&gt;&lt;/script&gt;
   &lt;script src="https://www.cmu.edu/common/standard-v6/js/main.6.7.min.js"&gt;&lt;/script&gt;
+  &lt;script defer src="https://www.cmu.edu/themes/custom/cmu_base/dist/assets/script2.js"&gt;&lt;/script&gt;
   &lt;script src="%sveltekit.assets%/vendor/cmu-web-kilt-0.6.8/js/cmu-app.js"&gt;&lt;/script&gt;
 &lt;/body&gt;
 &lt;/html&gt;</code></pre>
@@ -392,8 +413,9 @@ done</code></pre>
   &lt;meta charset="utf-8"&gt;
   &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
   &lt;title&gt;Your App - Carnegie Mellon University&lt;/title&gt;
-  &lt;link href="https://fonts.googleapis.com/css?family=Open+Sans:300,300italic,400,400italic,600,700,700italic" rel="stylesheet"&gt;
-  &lt;link href="https://www.cmu.edu/common/standard-v6/css/main.6.7.min.css" media="screen" rel="stylesheet"&gt;
+  &lt;link href="https://use.typekit.net/jfh3qah.css" rel="stylesheet"&gt;
+  &lt;link href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300..800;1,300..800&amp;family=Source+Serif+4:ital,opsz,wght@0,8..60,300..700;1,8..60,300..700&amp;display=swap" rel="stylesheet"&gt;
+  &lt;link href="https://www.cmu.edu/themes/custom/cmu_base/dist/assets/cascade.css" rel="stylesheet"&gt;
   &lt;link href="/vendor/cmu-web-kilt-0.6.8/css/cmu-cms.css" rel="stylesheet"&gt;
   &lt;link href="/vendor/cmu-web-kilt-0.6.8/css/cmu-app.css" rel="stylesheet"&gt;
 &lt;/head&gt;
@@ -403,9 +425,10 @@ done</code></pre>
     &lt;main id="content"&gt;&lt;/main&gt;
     &lt;!-- The template's footer --&gt;
   &lt;/div&gt;
-  &lt;script src="https://www.cmu.edu/common/standard-v6/js/list.min.js"&gt;&lt;/script&gt;
   &lt;script src="https://www.cmu.edu/common/standard-v6/js/jquery-1.10.1.min.js"&gt;&lt;/script&gt;
+  &lt;script src="https://www.cmu.edu/common/standard-v6/js/list.min.js"&gt;&lt;/script&gt;
   &lt;script src="https://www.cmu.edu/common/standard-v6/js/main.6.7.min.js"&gt;&lt;/script&gt;
+  &lt;script defer src="https://www.cmu.edu/themes/custom/cmu_base/dist/assets/script2.js"&gt;&lt;/script&gt;
   &lt;script src="/vendor/cmu-web-kilt-0.6.8/js/cmu-app.js"&gt;&lt;/script&gt;
   &lt;script type="module" src="/src/main.js"&gt;&lt;/script&gt;
 &lt;/body&gt;
@@ -433,8 +456,9 @@ done</code></pre>
   &lt;title&gt;&lt;%= content_for(:title) || "Your App" %&gt; - Carnegie Mellon University&lt;/title&gt;
   &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
   &lt;%= csrf_meta_tags %&gt;
-  &lt;link href="https://fonts.googleapis.com/css?family=Open+Sans:300,300italic,400,400italic,600,700,700italic" rel="stylesheet"&gt;
-  &lt;link href="https://www.cmu.edu/common/standard-v6/css/main.6.7.min.css" media="screen" rel="stylesheet"&gt;
+  &lt;link href="https://use.typekit.net/jfh3qah.css" rel="stylesheet"&gt;
+  &lt;link href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300..800;1,300..800&amp;family=Source+Serif+4:ital,opsz,wght@0,8..60,300..700;1,8..60,300..700&amp;display=swap" rel="stylesheet"&gt;
+  &lt;link href="https://www.cmu.edu/themes/custom/cmu_base/dist/assets/cascade.css" rel="stylesheet"&gt;
   &lt;link href="/vendor/cmu-web-kilt-0.6.8/css/cmu-cms.css" rel="stylesheet"&gt;
   &lt;link href="/vendor/cmu-web-kilt-0.6.8/css/cmu-app.css" rel="stylesheet"&gt;
   &lt;script src="/vendor/cmu-web-kilt-0.6.8/js/cmu-app.js" defer&gt;&lt;/script&gt;
@@ -447,9 +471,10 @@ done</code></pre>
     &lt;main id="content"&gt;&lt;%= yield %&gt;&lt;/main&gt;
     &lt;!-- The template's footer --&gt;
   &lt;/div&gt;
-  &lt;script src="https://www.cmu.edu/common/standard-v6/js/list.min.js"&gt;&lt;/script&gt;
   &lt;script src="https://www.cmu.edu/common/standard-v6/js/jquery-1.10.1.min.js"&gt;&lt;/script&gt;
+  &lt;script src="https://www.cmu.edu/common/standard-v6/js/list.min.js"&gt;&lt;/script&gt;
   &lt;script src="https://www.cmu.edu/common/standard-v6/js/main.6.7.min.js"&gt;&lt;/script&gt;
+  &lt;script defer src="https://www.cmu.edu/themes/custom/cmu_base/dist/assets/script2.js"&gt;&lt;/script&gt;
 &lt;/body&gt;
 &lt;/html&gt;</code></pre>
               </div>
@@ -504,8 +529,9 @@ app.use("/vendor/cmu-web-kilt-0.6.8/js", express.static(path.join(kit, "js")));<
               <a href="layout.html#skeleton">The Whole Page</a>.
             </p>
             <pre class="kit-code"><code>&lt;head&gt;
-  &lt;link href="https://fonts.googleapis.com/css?family=Open+Sans:300,300italic,400,400italic,600,700,700italic" rel="stylesheet"&gt;
-  &lt;link href="https://www.cmu.edu/common/standard-v6/css/main.6.7.min.css" rel="stylesheet"&gt;
+  &lt;link href="https://use.typekit.net/jfh3qah.css" rel="stylesheet"&gt;
+  &lt;link href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300..800;1,300..800&amp;family=Source+Serif+4:ital,opsz,wght@0,8..60,300..700;1,8..60,300..700&amp;display=swap" rel="stylesheet"&gt;
+  &lt;link href="https://www.cmu.edu/themes/custom/cmu_base/dist/assets/cascade.css" rel="stylesheet"&gt;
   &lt;link href="https://www.cmu.edu/favicon.ico" rel="icon"&gt;
   &lt;link href="https://www.cmu.edu/favicon-152.png" rel="apple-touch-icon-precomposed"&gt;
   &lt;meta content="#9f0000" name="msapplication-TileColor"&gt;
@@ -519,9 +545,10 @@ app.use("/vendor/cmu-web-kilt-0.6.8/js", express.static(path.join(kit, "js")));<
 
   &lt;!-- The template's header, your page, the template's footer --&gt;
 
-  &lt;script src="https://www.cmu.edu/common/standard-v6/js/list.min.js"&gt;&lt;/script&gt;
   &lt;script src="https://www.cmu.edu/common/standard-v6/js/jquery-1.10.1.min.js"&gt;&lt;/script&gt;
+  &lt;script src="https://www.cmu.edu/common/standard-v6/js/list.min.js"&gt;&lt;/script&gt;
   &lt;script src="https://www.cmu.edu/common/standard-v6/js/main.6.7.min.js"&gt;&lt;/script&gt;
+  &lt;script defer src="https://www.cmu.edu/themes/custom/cmu_base/dist/assets/script2.js"&gt;&lt;/script&gt;
   &lt;script src="https://cdn.jsdelivr.net/gh/cmu-web/cmu-web-kilt@0.6.8/js/cmu-app.js" integrity="sha384-10393F76wEQPHaJEEoM9M1QEQsl9mTezDdEM45kArp0j26SWs3gxiGsXKrmwJHio" crossorigin="anonymous"&gt;&lt;/script&gt;
 &lt;/body&gt;</code></pre>
 
@@ -584,8 +611,8 @@ app.use("/vendor/cmu-web-kilt-0.6.8/js", express.static(path.join(kit, "js")));<
               <tbody>
                 <tr>
                   <td>
-                    CMU's template: <code>main.6.7.min.css</code>, <code>main.6.7.min.js</code> and
-                    the rest
+                    CMU's template: <code>cascade.css</code>, <code>script2.js</code>, the previous
+                    template's <code>main.6.7.min.js</code> and the fonts
                   </td>
                   <td>
                     Every page, first. A university-provided CMS site already has it; an app adds it
