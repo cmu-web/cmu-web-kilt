@@ -766,7 +766,7 @@ document.querySelectorAll("[data-kit-filters]").forEach(function (box) {
   var roof = document.querySelector(".roof");
   if (!roof) return;
   var DEFAULTS = {
-    roof: "red",
+    roof: "white",
     search: "off",
     account: "none",
     photo: "off",
