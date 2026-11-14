@@ -81,6 +81,19 @@
   display: block;
   width: 100%;
 }
+/* On a dark band (invert), Buttons are white: the template takes their color
+   from --color, which only its own dark sections set */
+.invert .Button:not(.Button--alt) {
+  --theme: #fff;
+}
+/* :is(#content, body) outranks the template's long .invert link rule */
+:is(#content, body) .invert .Button.cmu-solid {
+  color: var(--cmu-ink);
+}
+:is(#content, body) .invert .Button.cmu-solid:hover {
+  background-color: transparent;
+  color: #fff;
+}
 /* A Button that is a <button> sits like a link Button, without the
    browser's own background */
 button.Button {

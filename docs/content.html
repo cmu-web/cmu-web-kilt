@@ -168,13 +168,24 @@
               >
             </h2>
             <p>
-              A solid button for the main action on a page, ghost buttons for the rest and a call to
-              action (<code>cta</code>) for a link that should stand out from the text.
-              <code>external</code> marks a link to another site.
+              The template's <code>Button</code>, an outline that fills on hover, for the actions on
+              a page; <code>cmu-solid</code> fills it for the one main action. The template's
+              <code>Button--alt</code>, with a red arrow, is for a link that leads on to the next
+              step. A call to action (<code>cta</code>) is a link that should stand out from the
+              text, and <code>external</code> marks a link to another site.
+            </p>
+            <p>
+              The new template styles only <code>Button</code>: a plain
+              <code>&lt;button&gt;</code> keeps the browser's look, and the previous template's
+              <code>btn</code> keeps only some of its rules. The kit adds what the previous template
+              had: <code>cmu-solid</code> (its <code>btn</code>), <code>cmu-small</code> (<code
+                >btn small</code
+              >) and <code>cmu-wide</code> (<code>btn wide</code>). A plain <code>Button</code> is
+              the previous <code>btn ghost</code>.
             </p>
             <p class="kit-classes">
-              <code>Button cmu-solid</code>, <code>ghost</code>, <code>small</code>,
-              <code>wide</code>, <code>cta</code>, <code>external</code>
+              <code>Button</code>, <code>Button--alt</code>, <code>cmu-solid</code>,
+              <code>cmu-small</code>, <code>cmu-wide</code>, <code>cta</code>, <code>external</code>
             </p>
             <!-- prettier-ignore -->
             <div class="kit-demo">
@@ -185,15 +196,16 @@
           <button type="button" class="Button cmu-small">Return</button>
         </p>
         <p><a class="Button cmu-solid cmu-wide" href="#buttons">Browse Equipment</a></p>
+        <p><a class="Button Button--alt" href="#buttons">Start a Reservation</a></p>
         <p><a class="cta" href="#buttons">See the Checkout Desk Hours</a></p>
         <p><a class="external" href="https://www.cmu.edu/">A link to another site</a></p>
       </div>
             <h3 id="buttons-on-color">On a Colored Band</h3>
             <p>
-              The solid button is see-through black, so it takes on the band's color: dark red on
-              red, darker gray on gray. On a red or dark band (<code>invert</code>), a
-              <code>ghost</code> button turns into a white outline. As anywhere else, the solid one
-              is the main action and ghost buttons are the rest.
+              On a red or dark band (<code>invert</code>), a <code>Button</code> turns white: a
+              white outline, and white filled for <code>cmu-solid</code>. On a light band it stays
+              black. As anywhere else, the solid one is the main action and outline buttons are the
+              rest.
             </p>
           </div>
         </div>
