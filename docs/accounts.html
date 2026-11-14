@@ -16,8 +16,8 @@
       property="og:description"
       content="The person using an app: their name in the header, signing in, their preferences, pages they can't open and acting as someone else."
     />
-    <meta property="og:url" content="https://webkilt.andrew.cmu.edu/0/accounts.html" />
-    <meta property="og:image" content="https://webkilt.andrew.cmu.edu/0/images/preview.jpg" />
+    <meta property="og:url" content="https://webkilt.andrew.cmu.edu/1/accounts.html" />
+    <meta property="og:image" content="https://webkilt.andrew.cmu.edu/1/images/preview.jpg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta
@@ -197,11 +197,11 @@
               For a page that's useful signed out, where signing in adds more, such as a search
               anyone can use that shows more once the user signs in. One large outline button at the
               top of the sidebar, beside the page's lead. It's the template's
-              <code>simple</code> sidebar box, with <code>btn ghost wide</code> in an
+              <code>simple</code> sidebar box, with <code>Button cmu-wide</code> in an
               <code>&lt;h1&gt;</code>.
             </p>
             <p class="kit-classes">
-              <code>sidebar</code>, <code>simple</code>, <code>btn ghost wide</code>
+              <code>sidebar</code>, <code>simple</code>, <code>Button cmu-wide</code>
             </p>
           </div>
         </div>
@@ -213,7 +213,7 @@
             <p>Search by course number or title. Sign in to view syllabi and&nbsp;instructors.</p>
           </div><div class="sidebar">
             <div class="simple">
-              <h1><a class="btn ghost wide" href="#sign-in-button">Sign In</a></h1>
+              <h1><a class="Button cmu-wide" href="#sign-in-button">Sign In</a></h1>
             </div>
           </div>
         </div>
@@ -225,10 +225,10 @@
               For a page that does little until the user signs in. A red box says what signing in
               lets them do, with one wide outline Sign In button, and a note under it about who can
               sign in. It's the template's sidebar box with <code>red invert</code>, and
-              <code>btn ghost wide</code> in an <code>&lt;h4&gt;</code>.
+              <code>Button cmu-wide</code> in an <code>&lt;h4&gt;</code>.
             </p>
             <p class="kit-classes">
-              <code>sidebar</code>, <code>red invert</code>, <code>btn ghost wide</code>,
+              <code>sidebar</code>, <code>red invert</code>, <code>Button cmu-wide</code>,
               <code>left-rule</code>
             </p>
           </div>
@@ -243,7 +243,7 @@
             <div class="red invert">
               <h1>Sign In to Watch</h1>
               <p>Sign in with your Andrew ID to watch the safety video and sign the&nbsp;waiver.</p>
-              <h4><a class="btn ghost wide" href="#sign-in-box">Sign In</a></h4>
+              <h4><a class="Button cmu-wide" href="#sign-in-box">Sign In</a></h4>
             </div>
             <div class="left-rule">
               <p>An active @andrew.cmu.edu account is required to sign in.</p>
@@ -255,7 +255,7 @@
           <div>
             <p>
               If signing in has to be a form's button, such as one that posts, use
-              <code>&lt;button class="btn ghost wide"&gt;</code> in the same place. With
+              <code>&lt;button class="Button cmu-wide"&gt;</code> in the same place. With
               <code>cmu-app.css</code>, it matches the link.
             </p>
 
@@ -332,7 +332,7 @@
               </fieldset>
               <label for="kit-p3">Course to Show First</label>
               <select id="kit-p3"><option>15-112 Fundamentals of Programming</option><option>21-127 Concepts of Mathematics</option></select>
-              <p><button type="submit" class="btn">Save Preferences</button></p>
+              <p><button type="submit" class="Button cmu-solid">Save Preferences</button></p>
             </form>
           </div>
         </div>
@@ -374,11 +374,11 @@
             <div class="kit-demo">
         <form class="cmu-acting-bar" method="post" action="/stop-acting">
           <p>You're acting as Andrew Carnegie (ac00)</p>
-          <button type="submit" class="btn ghost small">Stop Acting as Andrew Carnegie</button>
+          <button type="submit" class="Button cmu-small">Stop Acting as Andrew Carnegie</button>
         </form>
       </div>
             <p>
-              <button type="button" class="btn ghost" data-kit-acting>
+              <button type="button" class="Button" data-kit-acting>
                 Show the Frame on This Page
               </button>
               <a class="cta" href="layout.html#try-header">Try It With the Rest of the Header</a>

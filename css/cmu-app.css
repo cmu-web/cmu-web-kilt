@@ -147,7 +147,7 @@ body:is(.cmu-app, .cmu-framed) .cmu-field-button > input {
   max-width: none;
   margin: 0;
 }
-#content .cmu-field-button > .btn {
+#content .cmu-field-button > .Button {
   flex: none;
   margin: 0;
   padding-top: 0;
@@ -821,11 +821,11 @@ ol.cmu-sort > li::before {
   gap: 0.4em;
   margin-left: auto;
 }
-.cmu-sort-moves .btn {
+.cmu-sort-moves .Button {
   margin: 0;
 }
 /* The first item can't go up, and the last can't go down */
-.cmu-sort-moves .btn:disabled {
+.cmu-sort-moves .Button:disabled {
   opacity: 0.35;
   cursor: default;
 }
@@ -901,12 +901,12 @@ body.cmu-acting-as .cmu-acting-bar {
   margin: 0;
   padding: 0;
 }
-.cmu-acting-bar .btn.ghost {
+.cmu-acting-bar .Button:not(.cmu-solid) {
   margin: 0;
   color: #fff;
   border-color: #fff;
 }
-.cmu-acting-bar .btn.ghost:hover {
+.cmu-acting-bar .Button:not(.cmu-solid):hover {
   background: rgba(0, 0, 0, 0.25);
 }
 body.cmu-acting-as .scrolltop {
@@ -942,14 +942,14 @@ body.cmu-acting-as .scrolltop {
   color: var(--cmu-amber);
 }
 
-/* A <button class="btn"> where a form needs one, such as a sign-in that
-   must POST: wide fills its line, as a.btn.wide does, and in a heading
+/* A <button class="Button"> where a form needs one, such as a sign-in that
+   must POST: wide fills its line, as a.Button.wide does, and in a heading
    (<h4> on a red box) it takes the heading's type, as a link would */
-button.btn.wide {
+button.Button.wide {
   display: block;
   width: 100%;
 }
-:is(h1, h2, h3, h4, h5, h6) button.btn {
+:is(h1, h2, h3, h4, h5, h6) button.Button {
   font-weight: inherit;
   letter-spacing: inherit;
   text-transform: inherit;
@@ -1006,7 +1006,7 @@ button.btn.wide {
   padding-top: 1rem;
   border-top: 1px solid var(--cmu-line);
 }
-.cmu-dialog-buttons .btn {
+.cmu-dialog-buttons .Button {
   margin: 0;
 }
 /* A map, as from Leaflet, which takes its size from its box: a fixed
@@ -1265,14 +1265,14 @@ button.btn.wide {
   border-bottom: 1px solid var(--cmu-line);
   border-left: 4px solid transparent;
 }
-:is(#content, body) .cmu-outline > li > a:not(.btn):not(.cta):not(.box):not(.scrolldown),
+:is(#content, body) .cmu-outline > li > a:not(.Button):not(.cta):not(.box):not(.scrolldown),
 .cmu-outline > li > span {
   display: block;
   padding: 1em 3em 1em 1em;
   border: 0;
   color: var(--cmu-ink);
 }
-:is(#content, body) .cmu-outline > li > a:not(.btn):not(.cta):not(.box):not(.scrolldown):hover {
+:is(#content, body) .cmu-outline > li > a:not(.Button):not(.cta):not(.box):not(.scrolldown):hover {
   background: var(--cmu-tint);
 }
 .cmu-outline > li::after {
@@ -1424,7 +1424,7 @@ button.btn.wide {
 }
 
 /* Long results: a count under the list, then either Load More or a pager.
-   Load More is a ghost btn half the width of the page, like the template's
+   Load More is an outline Button half the width of the page, like the template's
    .loadmore; full width on phones. */
 .cmu-results-count {
   text-align: center;
@@ -1435,7 +1435,7 @@ button.btn.wide {
   text-align: center;
   margin: 0.75em 0 0;
 }
-.cmu-load-more .btn {
+.cmu-load-more .Button {
   display: block;
   width: 50%;
   margin: 0 auto;
@@ -1507,7 +1507,7 @@ button.btn.wide {
     min-width: 1.9em;
     padding: 0.3em 0.15em;
   }
-  .cmu-load-more .btn {
+  .cmu-load-more .Button {
     width: 100%;
   }
 }
@@ -1686,7 +1686,7 @@ body:is(.cmu-app, .cmu-framed) .cmu-filter-group input[type="text"] {
   color: var(--cmu-ink);
   font-weight: 600;
 }
-.cmu-bulk-bar .btn {
+.cmu-bulk-bar .Button {
   margin: 0;
 }
 /* The template gives tables a top margin; the bar sits right on the table */
@@ -1709,7 +1709,7 @@ body:is(.cmu-app, .cmu-framed) .cmu-filter-group input[type="text"] {
 .cmu-row-buttons form {
   margin: 0;
 }
-.cmu-row-buttons .btn {
+.cmu-row-buttons .Button {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1722,7 +1722,7 @@ body:is(.cmu-app, .cmu-framed) .cmu-filter-group input[type="text"] {
 }
 /* Line height for wrapped labels (the template's is 1, with an id
    selector); slimmer sides so short labels fit on one line */
-#content .cmu-row-buttons .btn {
+#content .cmu-row-buttons .Button {
   line-height: 1.25;
   padding-left: 0.25em;
   padding-right: 0.25em;
@@ -1737,7 +1737,7 @@ body:is(.cmu-app, .cmu-framed) .cmu-filter-group input[type="text"] {
     grid-auto-flow: row;
     grid-auto-columns: auto;
   }
-  td .cmu-row-buttons .btn {
+  td .cmu-row-buttons .Button {
     white-space: nowrap;
     min-height: 0;
   }
@@ -1755,10 +1755,10 @@ body:is(.cmu-app, .cmu-framed) .cmu-filter-group input[type="text"] {
   grid-template-columns: 8.5em calc(3.2em + 4px);
   grid-auto-columns: unset;
 }
-#content .cmu-row-buttons .cmu-row-menu > .btn {
+#content .cmu-row-buttons .cmu-row-menu > .Button {
   padding: 0;
 }
-.cmu-row-menu > .btn::before {
+.cmu-row-menu > .Button::before {
   content: "";
   width: 16px;
   height: 16px;
@@ -2004,7 +2004,7 @@ body:is(.cmu-app, .cmu-framed) .cmu-tap-search > input {
   box-sizing: border-box;
   margin: 0;
 }
-#content .cmu-tap-search > .btn {
+#content .cmu-tap-search > .Button {
   margin: 0;
 }
 
@@ -2038,7 +2038,7 @@ body:is(.cmu-app, .cmu-framed) .cmu-tap-search > input {
   padding-top: 1rem;
   border-top: 1px solid var(--cmu-line);
 }
-.cmu-panel-footer .btn,
+.cmu-panel-footer .Button,
 .cmu-panel-footer button {
   margin: 0;
 }

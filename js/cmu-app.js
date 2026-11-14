@@ -4,7 +4,7 @@
 (function () {
   "use strict";
 
-  // Copy button: <button class="btn" type="button" data-cmu-copy="#id">.
+  // Copy button: <button class="Button cmu-solid" type="button" data-cmu-copy="#id">.
   // Copies the target's text, says "Copied" on the button for two seconds
   // and tells screen readers. Without the clipboard (an http page, an old
   // browser) it selects the text and asks for the keyboard instead. The icon
@@ -360,7 +360,7 @@
       ].forEach(function (m) {
         var b = document.createElement("button");
         b.type = "button";
-        b.className = "btn ghost small";
+        b.className = "Button cmu-small";
         b.setAttribute("data-cmu-move", m[0]);
         b.setAttribute("aria-label", "Move " + name + " " + m[1]);
         b.title = "Move " + m[1];
@@ -438,8 +438,7 @@
     announce(name + ", " + (to + 1) + " of " + items.length);
   });
 
-  // Row menu: <div class="cmu-row-menu"> holds a <button class="btn small
-  // ghost" data-cmu-menu aria-controls="list-id" aria-expanded="false"
+  // Row menu: <div class="cmu-row-menu"> holds a <button class="Button cmu-small //" data-cmu-menu aria-controls="list-id" aria-expanded="false"
   // aria-label="More actions for ..."> and the list, <div
   // class="cmu-row-menu-list" id="list-id" hidden>, of the row's other
   // actions. The button opens the list under it, one at a time; a click

@@ -2,7 +2,7 @@ name: Check
 
 on:
   push:
-    branches: [0.x]
+    branches: [1.x]
     tags: ["*"]
   pull_request:
   workflow_dispatch:

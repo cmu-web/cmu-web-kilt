@@ -21,6 +21,9 @@ concurrency:
 
 jobs:
   deploy:
+    # Line 0 owns the GitHub Pages copy; line 1's docs aren't published there
+    # until the workflow builds both lines into one site
+    if: github.ref == 'refs/heads/0.x'
     runs-on: ubuntu-latest
     environment:
       name: github-pages

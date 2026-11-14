@@ -16,8 +16,8 @@
       property="og:description"
       content="Forms and the pieces that go in them, from text boxes and choices to matching, sorting and an ID tap."
     />
-    <meta property="og:url" content="https://webkilt.andrew.cmu.edu/0/forms.html" />
-    <meta property="og:image" content="https://webkilt.andrew.cmu.edu/0/images/preview.jpg" />
+    <meta property="og:url" content="https://webkilt.andrew.cmu.edu/1/forms.html" />
+    <meta property="og:image" content="https://webkilt.andrew.cmu.edu/1/images/preview.jpg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta
@@ -182,7 +182,7 @@
                   <li><input type="checkbox" id="kit-c"><label for="kit-c">Silicon Valley</label></li>
                 </ul>
               </fieldset>
-              <p><button type="submit" class="btn">Save</button> <a class="btn ghost" href="#setup">Cancel</a></p>
+              <p><button type="submit" class="Button cmu-solid">Save</button> <a class="Button" href="#setup">Cancel</a></p>
             </form>
           </div>
         </div>
@@ -252,7 +252,7 @@
             <p>
               One text box and the button that acts on it, side by side: adding someone by Andrew
               ID, looking up a code or running a search that waits for a button. Put the box and a
-              <code>btn</code> in <code>cmu-field-button</code>, with the label right before it as
+              <code>Button cmu-solid</code> in <code>cmu-field-button</code>, with the label right before it as
               for any text box. The box takes the spare width and the button matches its height. To
               filter a list as people type, with no button, use a
               <a href="lists.html#search">search bar</a> instead; to show text for people to copy,
@@ -265,7 +265,7 @@
           <label for="kit-add-id">Add by Andrew ID</label>
           <div class="cmu-field-button">
             <input type="text" id="kit-add-id" name="andrewid" value="ac00" autocomplete="off">
-            <button class="btn" type="submit">Add</button>
+            <button class="Button cmu-solid" type="submit">Add</button>
           </div>
         </form>
       </div>
@@ -502,7 +502,7 @@
                   <li><label><input type="radio" name="kit-q3">Say nothing and keep walking</label></li>
                 </ul>
               </fieldset>
-              <p class="cmu-question-buttons"><button type="button" class="btn ghost cmu-question-back" aria-label="Previous question" title="Previous question">&#9664;</button> <button type="button" class="btn ghost" aria-label="Next question" title="Next question">&#9654;</button> <button type="submit" class="btn" hidden>Submit</button></p>
+              <p class="cmu-question-buttons"><button type="button" class="Button cmu-question-back" aria-label="Previous question" title="Previous question">&#9664;</button> <button type="button" class="Button" aria-label="Next question" title="Next question">&#9654;</button> <button type="submit" class="Button cmu-solid" hidden>Submit</button></p>
             </form>
           </div>
         </div>
@@ -607,9 +607,9 @@ export function Steps() {
           {step}
           &lt;input type="hidden" name="order" value={step} /&gt;
           &lt;span className="cmu-sort-moves"&gt;
-            &lt;button type="button" className="btn ghost small" data-cmu-move="-1"
+            &lt;button type="button" className="Button cmu-small" data-cmu-move="-1"
               aria-label={`Move ${step} up`} disabled={i === 0}&gt;▲&lt;/button&gt;
-            &lt;button type="button" className="btn ghost small" data-cmu-move="1"
+            &lt;button type="button" className="Button cmu-small" data-cmu-move="1"
               aria-label={`Move ${step} down`} disabled={i === steps.length - 1}&gt;▼&lt;/button&gt;
           &lt;/span&gt;
         &lt;/li&gt;
@@ -646,9 +646,9 @@ export function Steps() {
       {step}
       &lt;input type="hidden" name="order" value={step} /&gt;
       &lt;span class="cmu-sort-moves"&gt;
-        &lt;button type="button" class="btn ghost small" data-cmu-move="-1"
+        &lt;button type="button" class="Button cmu-small" data-cmu-move="-1"
           aria-label="Move {step} up" disabled={i === 0}&gt;▲&lt;/button&gt;
-        &lt;button type="button" class="btn ghost small" data-cmu-move="1"
+        &lt;button type="button" class="Button cmu-small" data-cmu-move="1"
           aria-label="Move {step} down" disabled={i === steps.length - 1}&gt;▼&lt;/button&gt;
       &lt;/span&gt;
     &lt;/li&gt;
@@ -678,9 +678,9 @@ function move(e) {
       {{ step }}
       &lt;input type="hidden" name="order" :value="step"&gt;
       &lt;span class="cmu-sort-moves"&gt;
-        &lt;button type="button" class="btn ghost small" data-cmu-move="-1"
+        &lt;button type="button" class="Button cmu-small" data-cmu-move="-1"
           :aria-label="`Move ${step} up`" :disabled="i === 0"&gt;▲&lt;/button&gt;
-        &lt;button type="button" class="btn ghost small" data-cmu-move="1"
+        &lt;button type="button" class="Button cmu-small" data-cmu-move="1"
           :aria-label="`Move ${step} down`" :disabled="i === steps.length - 1"&gt;▼&lt;/button&gt;
       &lt;/span&gt;
     &lt;/li&gt;
@@ -796,7 +796,7 @@ function move(e) {
             <span class="cmu-drop-file"></span>
           </label>
           <p class="cmu-hint">Any document up to 20&nbsp;MB.</p>
-          <p><button class="btn" type="submit">Upload File</button></p>
+          <p><button class="Button cmu-solid" type="submit">Upload File</button></p>
         </form>
       </div>
             <div class="kit-framework" data-framework="React Svelte Vue">
@@ -837,7 +837,7 @@ function move(e) {
             </p>
             <!-- prettier-ignore -->
             <div class="kit-demo">
-        <p data-demo-skip><button type="button" class="btn small" data-open-dialog="kit-drop-dialog">Open the Dialog</button></p>
+        <p data-demo-skip><button type="button" class="Button cmu-solid cmu-small" data-open-dialog="kit-drop-dialog">Open the Dialog</button></p>
         <dialog class="cmu-dialog" id="kit-drop-dialog" aria-labelledby="kit-drop-dialog-title" data-preview>
           <form method="dialog">
             <h2 id="kit-drop-dialog-title">Upload Syllabus</h2>
@@ -849,8 +849,8 @@ function move(e) {
           </label>
             <p class="cmu-hint">Any document up to 20&nbsp;MB.</p>
             <div class="cmu-dialog-buttons">
-              <button class="btn" type="submit">Upload File</button>
-              <button class="btn ghost" type="submit" value="cancel" formnovalidate>Cancel</button>
+              <button class="Button cmu-solid" type="submit">Upload File</button>
+              <button class="Button" type="submit" value="cancel" formnovalidate>Cancel</button>
             </div>
           </form>
         </dialog>
@@ -942,7 +942,7 @@ function move(e) {
             <label for="kit-tap-find">Andrew ID, Name or Email</label>
             <div class="cmu-field-button">
               <input type="search" id="kit-tap-find" name="q">
-              <button class="btn" type="submit" name="find" value="1">Find</button>
+              <button class="Button cmu-solid" type="submit" name="find" value="1">Find</button>
             </div>
           </details>
         </form>
@@ -961,7 +961,7 @@ function move(e) {
             </p>
             <!-- prettier-ignore -->
             <div class="kit-demo">
-        <p data-demo-skip><button type="button" class="btn small" data-open-dialog="kit-tap-dialog">Open the Dialog</button></p>
+        <p data-demo-skip><button type="button" class="Button cmu-solid cmu-small" data-open-dialog="kit-tap-dialog">Open the Dialog</button></p>
         <dialog class="cmu-dialog" id="kit-tap-dialog" aria-labelledby="kit-tap-dialog-title" data-preview>
           <h2 id="kit-tap-dialog-title">Check In</h2>
           <form class="cmu-tap" method="post" data-kit-tap>
@@ -978,12 +978,12 @@ function move(e) {
               <label for="kit-tap-dialog-find">Andrew ID, Name or Email</label>
               <div class="cmu-field-button">
                 <input type="search" id="kit-tap-dialog-find" name="q">
-                <button class="btn" type="submit" name="find" value="1">Find</button>
+                <button class="Button cmu-solid" type="submit" name="find" value="1">Find</button>
               </div>
             </details>
           </form>
           <form method="dialog" class="cmu-dialog-buttons">
-            <button class="btn ghost" type="submit">Done</button>
+            <button class="Button" type="submit">Done</button>
           </form>
         </dialog>
       </div>

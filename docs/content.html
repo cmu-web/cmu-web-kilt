@@ -16,8 +16,8 @@
       property="og:description"
       content="What goes inside a section: buttons and links, steps and lists, callouts, pills, screenshots, videos, code, countdowns and icons."
     />
-    <meta property="og:url" content="https://webkilt.andrew.cmu.edu/0/content.html" />
-    <meta property="og:image" content="https://webkilt.andrew.cmu.edu/0/images/preview.jpg" />
+    <meta property="og:url" content="https://webkilt.andrew.cmu.edu/1/content.html" />
+    <meta property="og:image" content="https://webkilt.andrew.cmu.edu/1/images/preview.jpg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta
@@ -156,18 +156,18 @@
               <code>external</code> marks a link to another site.
             </p>
             <p class="kit-classes">
-              <code>btn</code>, <code>ghost</code>, <code>small</code>, <code>wide</code>,
+              <code>Button cmu-solid</code>, <code>ghost</code>, <code>small</code>, <code>wide</code>,
               <code>cta</code>, <code>external</code>
             </p>
             <!-- prettier-ignore -->
             <div class="kit-demo">
         <p>
-          <a class="btn" href="#buttons">Reserve a Camera</a>
-          <a class="btn ghost" href="#buttons">See Loan Policies</a>
-          <button type="button" class="btn small">Renew</button>
-          <button type="button" class="btn small ghost">Return</button>
+          <a class="Button cmu-solid" href="#buttons">Reserve a Camera</a>
+          <a class="Button" href="#buttons">See Loan Policies</a>
+          <button type="button" class="Button cmu-solid cmu-small">Renew</button>
+          <button type="button" class="Button cmu-small">Return</button>
         </p>
-        <p><a class="btn wide" href="#buttons">Browse Equipment</a></p>
+        <p><a class="Button cmu-solid cmu-wide" href="#buttons">Browse Equipment</a></p>
         <p><a class="cta" href="#buttons">See the Checkout Desk Hours</a></p>
         <p><a class="external" href="https://www.cmu.edu/">A link to another site</a></p>
       </div>
@@ -184,20 +184,20 @@
         <div class="kit-demo kit-demo--wide">
         <div class="content wide red invert">
           <div>
-            <p><a class="btn" href="#buttons-on-color">Reserve a Camera</a> <a class="btn ghost" href="#buttons-on-color">See Loan Policies</a></p>
+            <p><a class="Button cmu-solid" href="#buttons-on-color">Reserve a Camera</a> <a class="Button" href="#buttons-on-color">See Loan Policies</a></p>
           </div>
         </div>
         <div class="content wide grey">
           <div>
-            <p><a class="btn" href="#buttons-on-color">Reserve a Camera</a> <a class="btn ghost" href="#buttons-on-color">See Loan Policies</a></p>
+            <p><a class="Button cmu-solid" href="#buttons-on-color">Reserve a Camera</a> <a class="Button" href="#buttons-on-color">See Loan Policies</a></p>
           </div>
         </div>
       </div>
         <div class="content wide">
           <div>
             <p>
-              Use <code>&lt;button class="btn"&gt;</code> for things that happen on the page and
-              <code>&lt;a class="btn"&gt;</code> for things that go somewhere.
+              Use <code>&lt;button class="Button cmu-solid"&gt;</code> for things that happen on the page and
+              <code>&lt;a class="Button cmu-solid"&gt;</code> for things that go somewhere.
             </p>
             <p>
               A button is the page's main action and can go wherever that action happens, such as an
@@ -284,7 +284,7 @@
             <!-- prettier-ignore -->
             <div class="kit-demo">
         <div class="cmu-button-note">
-          <button type="button" class="btn ghost">Show Another Photo</button>
+          <button type="button" class="Button">Show Another Photo</button>
           <p class="cmu-hint">A random address picks a new photo each time it loads.</p>
         </div>
       </div>
@@ -309,7 +309,7 @@
             <!-- prettier-ignore -->
             <div class="kit-demo">
         <div class="cmu-cta-row">
-          <a class="btn" href="#cta-row">Reserve a Camera</a>
+          <a class="Button cmu-solid" href="#cta-row">Reserve a Camera</a>
           <a class="cta" href="#cta-row">See What's Available</a>
           <p class="cmu-cta-note">Loans last three days.</p>
         </div>
@@ -847,7 +847,7 @@
             </div>
             <p class="kit-classes">
               <code>data-cmu-copy</code>, <code>cmu-copyable</code>, <code>cmu-copy</code>,
-              <code>cmu-snippet</code>, <code>cmu-copy-row</code>, <code>btn</code>
+              <code>cmu-snippet</code>, <code>cmu-copy-row</code>, <code>Button cmu-solid</code>
             </p>
             <!-- prettier-ignore -->
             <div class="kit-demo">
@@ -860,7 +860,7 @@
             <div class="kit-demo">
         <div class="cmu-copy-row">
           <pre class="cmu-snippet" id="kit-copy-link"><code>https://www.cmu.edu/teaching/</code></pre>
-          <button class="btn" type="button" data-cmu-copy="#kit-copy-link">Copy Link</button>
+          <button class="Button cmu-solid" type="button" data-cmu-copy="#kit-copy-link">Copy Link</button>
         </div>
       </div>
 
@@ -1139,7 +1139,7 @@
               </li>
               <li>
                 <strong>Load More:</strong> news and bio indexes show 12 items, then a
-                <code>btn ghost wide</code> Load More button that shows 12 more each time. Cascade
+                <code>Button cmu-wide</code> Load More button that shows 12 more each time. Cascade
                 writes the markup; you don't. In an app, the kit's
                 <a href="lists.html#load-more">Load More</a> matches it.
               </li>

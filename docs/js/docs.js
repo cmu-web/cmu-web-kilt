@@ -787,7 +787,7 @@ document.querySelectorAll("[data-kit-filters]").forEach(function (box) {
   }
   var actingBar =
     '<form class="cmu-acting-bar kit-try-added"><p>You\u2019re acting as Andrew Carnegie (ac00)</p>' +
-    '<button type="submit" class="btn ghost small">Stop Acting as Andrew Carnegie</button></form>';
+    '<button type="submit" class="Button cmu-small">Stop Acting as Andrew Carnegie</button></form>';
   var searchForm =
     '<form action="https://search.cmu.edu" class="search search-form kit-try-added" method="get">' +
     '<label><span>Search</span> <input aria-label="Search" name="q" placeholder="Search"></label>' +

@@ -7,7 +7,7 @@ import { readFileSync, writeFileSync, readdirSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import * as prettier from "prettier";
 
-const BASE = "https://webkilt.andrew.cmu.edu/0/";
+const BASE = "https://webkilt.andrew.cmu.edu/1/";
 const SITE = "Carnegie Mellon Web Kilt";
 const IMAGE = {
   src: "images/preview.jpg",

@@ -2,9 +2,23 @@
 // template update can't silently collide with ours. Run: npm run check
 import { readFileSync } from "node:fs";
 
-const TEMPLATE = [
-  "https://www.cmu.edu/common/standard-v6/css/main.6.7.min.css",
-  "https://www.cmu.edu/common/standard-v6/css/print.min.css",
+// Line 1: the new template's stylesheet for Cascade markup (cmu_base). It
+// has no version in its name, so this also catches changes over time.
+const TEMPLATE = ["https://www.cmu.edu/themes/custom/cmu_base/dist/assets/cascade.css"];
+// Template classes the kit's line 1 builds on; the check fails if one goes
+const RELIED_ON = [
+  "Button",
+  "Button--alt",
+  "Buttons",
+  "Subnav",
+  "Widget",
+  "Accordion",
+  "Router",
+  "cta",
+  "alternate",
+  "rule-top",
+  "sidebar",
+  "breadcrumbs",
 ];
 const ours = new Set();
 for (const f of ["css/cmu-cms.css", "css/cmu-app.css"])
@@ -26,8 +40,17 @@ async function get(url) {
   }
 }
 const theirs = new Set();
-for (const url of TEMPLATE)
-  for (const m of (await get(url)).matchAll(/\.(cmu-[\w-]+)/g)) theirs.add(m[1]);
+const all = new Set();
+for (const url of TEMPLATE) {
+  const css = await get(url);
+  for (const m of css.matchAll(/\.(cmu-[\w-]+)/g)) theirs.add(m[1]);
+  for (const m of css.matchAll(/\.(-?[_a-zA-Z][\w-]*)/g)) all.add(m[1]);
+}
+const gone = RELIED_ON.filter((c) => !all.has(c));
+if (gone.length) {
+  console.error("The template no longer defines:", gone.join(" "));
+  process.exit(1);
+}
 const clash = [...ours].filter((c) => theirs.has(c));
 if (clash.length) {
   console.error("The template now defines:", clash.join(" "));
