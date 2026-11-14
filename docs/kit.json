@@ -1054,6 +1054,20 @@
       "frameworks": {}
     },
     {
+      "id": "router",
+      "name": "Link List",
+      "page": "Page Sections",
+      "url": "https://webkilt.andrew.cmu.edu/1/sections.html#router",
+      "labels": ["Template"],
+      "description": "The new template's list of links that each lead somewhere bigger: a line between each, with an arrow that moves on hover. Use it in a column of a grid, under a small heading, for three to six places people go from this page.",
+      "notes": [],
+      "classes": ["Router"],
+      "examples": [
+        "<div class=\"grid column3\">\n  <div>\n    <h2 class=\"h5\">For Students</h2>\n    <ul class=\"Router\">\n      <li><a href=\"#router\">Browse Equipment</a></li>\n      <li><a href=\"#router\">My Reservations</a></li>\n      <li><a href=\"#router\">Loan Policies</a></li>\n    </ul>\n  </div>\n  <div>\n    <h2 class=\"h5\">For Instructors</h2>\n    <ul class=\"Router\">\n      <li><a href=\"#router\">Reserve for a Class</a></li>\n      <li><a href=\"#router\">Recording Rooms</a></li>\n    </ul>\n  </div>\n  <div>\n    <h2 class=\"h5\">Help</h2>\n    <ul class=\"Router\">\n      <li><a href=\"#router\">Hours and Location</a></li>\n      <li><a href=\"#router\">Contact the Desk</a></li>\n    </ul>\n  </div>\n</div>"
+      ],
+      "frameworks": {}
+    },
+    {
       "id": "load-more",
       "name": "Load More",
       "page": "Lists and Tables",
@@ -1122,6 +1136,28 @@
       ],
       "examples": [
         "<div class=\"section-id\" data-filter-id=\"kit-news\" id=\"kit-news\">\n  <div class=\"grid column3 news grey plaid\">\n    <div class=\"filterable\">\n      <a href=\"#news\">\n        <div class=\"img\" role=\"img\" aria-label=\"\" style=\"background-image:url(https://placemellon.andrew.cmu.edu/900/600?category=campus)\"></div>\n        <small>Monday, Oct. 19, 2026</small>\n        <h2 class=\"name\">Spring Syllabi Are Due Jan. 11</h2>\n        <span>Upload yours from the web or from Canvas.</span>\n      </a>\n    </div>\n    <div class=\"filterable\">\n      <a href=\"#news\">\n        <div class=\"img\" role=\"img\" aria-label=\"\" style=\"background-image:url(https://placemellon.andrew.cmu.edu/900/600?category=classrooms)\"></div>\n        <small>Monday, Oct. 5, 2026</small>\n        <h2 class=\"name\">Office Hours Queue Now Shows Wait Times</h2>\n        <span>See about how long you'll wait before you join.</span>\n      </a>\n    </div>\n    <div class=\"filterable\">\n      <a href=\"#news\">\n        <div class=\"img\" role=\"img\" aria-label=\"\" style=\"background-image:url(https://placemellon.andrew.cmu.edu/900/600?category=labs)\"></div>\n        <small>Friday, Sept. 18, 2026</small>\n        <h2 class=\"name\">Equipment Checkout Adds Camera Kits</h2>\n        <span>Everything for a class video, in one bag.</span>\n      </a>\n    </div>\n    <div class=\"hide filterable\" data-img=\"https://placemellon.andrew.cmu.edu/900/600?category=life\">\n      <a href=\"#news\">\n        <div class=\"img\" role=\"img\" aria-label=\"\">Fall Syllabi at a Glance</div>\n        <small>Tuesday, Aug. 25, 2026</small>\n        <h2 class=\"name\">Fall Syllabi at a Glance</h2>\n        <span>Nine in ten sections have a syllabus.</span>\n      </a>\n    </div>\n    <div class=\"hide filterable\" data-img=\"https://placemellon.andrew.cmu.edu/900/600?category=campus\">\n      <a href=\"#news\">\n        <div class=\"img\" role=\"img\" aria-label=\"\">Course Staff Can Now Pause the Queue</div>\n        <small>Monday, Aug. 10, 2026</small>\n        <h2 class=\"name\">Course Staff Can Now Pause the Queue</h2>\n        <span>Take a break without losing anyone's place.</span>\n      </a>\n    </div>\n    <div class=\"hide filterable\" data-img=\"https://placemellon.andrew.cmu.edu/900/600?category=labs\">\n      <a href=\"#news\">\n        <div class=\"img\" role=\"img\" aria-label=\"\">Equipment Checkout Opens in Hunt Library</div>\n        <small>Wednesday, July 1, 2026</small>\n        <h2 class=\"name\">Equipment Checkout Opens in Hunt Library</h2>\n        <span>A second desk, open evenings and weekends.</span>\n      </a>\n    </div>\n    <span class=\"loadmore\"><a class=\"Button cmu-wide\" href=\"javascript:void(0);\">Load More Stories</a></span>\n  </div>\n</div>"
+      ],
+      "frameworks": {}
+    },
+    {
+      "id": "news-posts",
+      "name": "News Posts",
+      "page": "News and Events",
+      "url": "https://webkilt.andrew.cmu.edu/1/news.html#news-posts",
+      "labels": ["Template"],
+      "description": "The new template's own story list: a picture, a date and a title for each, two to a row in a Panel. The whole box is the link (link-cover), so keep one link in each. Use Panel__grid--3 or Panel__grid--4 for more to a row.",
+      "notes": [],
+      "classes": [
+        "Panel",
+        "Panel__grid--2",
+        "Posts__item",
+        "Image",
+        "meta meta--alt",
+        "Posts__title",
+        "link-cover"
+      ],
+      "examples": [
+        "<div class=\"content wide\">\n<div>\n<div class=\"Panel\">\n<div class=\"Panel__grid Panel__grid--2\">\n  <div class=\"Posts__item\">\n    <figure class=\"Image\">\n      <img src=\"https://placemellon.andrew.cmu.edu/1600/900?category=labs\" width=\"1600\" height=\"900\" alt=\"Placeholder photo of a Carnegie Mellon lab.\">\n    </figure>\n    <div class=\"flush\">\n      <p class=\"meta meta--alt\">Nov. 10, 2026</p>\n      <h3 class=\"Posts__title\"><a class=\"link-underline-show link-cover\" href=\"#news-posts\">Camera Kits Now Come With a Second Battery</a></h3>\n    </div>\n  </div>\n  <div class=\"Posts__item\">\n    <figure class=\"Image\">\n      <img src=\"https://placemellon.andrew.cmu.edu/1600/900?category=campus\" width=\"1600\" height=\"900\" alt=\"Placeholder photo of the Carnegie Mellon campus.\">\n    </figure>\n    <div class=\"flush\">\n      <p class=\"meta meta--alt\">Nov. 3, 2026</p>\n      <h3 class=\"Posts__title\"><a class=\"link-underline-show link-cover\" href=\"#news-posts\">The Checkout Desk Moves to the First Floor</a></h3>\n    </div>\n  </div>\n  <div class=\"Posts__item\">\n    <figure class=\"Image\">\n      <img src=\"https://placemellon.andrew.cmu.edu/1600/900?category=life\" width=\"1600\" height=\"900\" alt=\"Placeholder photo of Carnegie Mellon student life.\">\n    </figure>\n    <div class=\"flush\">\n      <p class=\"meta meta--alt\">Oct. 27, 2026</p>\n      <h3 class=\"Posts__title\"><a class=\"link-underline-show link-cover\" href=\"#news-posts\">Students Can Now Renew Loans Online</a></h3>\n    </div>\n  </div>\n  <div class=\"Posts__item\">\n    <figure class=\"Image\">\n      <img src=\"https://placemellon.andrew.cmu.edu/1600/900?category=classrooms\" width=\"1600\" height=\"900\" alt=\"Placeholder photo of a Carnegie Mellon classroom.\">\n    </figure>\n    <div class=\"flush\">\n      <p class=\"meta meta--alt\">Oct. 20, 2026</p>\n      <h3 class=\"Posts__title\"><a class=\"link-underline-show link-cover\" href=\"#news-posts\">New Lighting Kits for Classroom Recording</a></h3>\n    </div>\n  </div>\n</div>\n</div>\n</div>\n</div>"
       ],
       "frameworks": {}
     },

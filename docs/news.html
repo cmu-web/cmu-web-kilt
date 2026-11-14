@@ -9,14 +9,14 @@
     <!-- Link previews: written by tools/opengraph.mjs -->
     <meta
       name="description"
-      content="News stories and events: the news grid, event lists, events from events.cmu.edu, and date blocks and event cards."
+      content="News stories and events: the news grid, news posts, event lists, events from events.cmu.edu, and date blocks and event cards."
     />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Carnegie Mellon Web Kilt" />
     <meta property="og:title" content="News and Events - Carnegie Mellon Web Kilt" />
     <meta
       property="og:description"
-      content="News stories and events: the news grid, event lists, events from events.cmu.edu, and date blocks and event cards."
+      content="News stories and events: the news grid, news posts, event lists, events from events.cmu.edu, and date blocks and event cards."
     />
     <meta property="og:url" content="https://webkilt.andrew.cmu.edu/1/news.html" />
     <meta property="og:image" content="https://webkilt.andrew.cmu.edu/1/images/preview.jpg" />
@@ -98,8 +98,8 @@
           <div>
             <h1>News and Events</h1>
             <p class="cmu-lead">
-              News stories and events: the news grid, event lists, events from events.cmu.edu, and
-              date blocks and event cards.
+              News stories and events: the news grid, news posts, event lists, events from
+              events.cmu.edu, and date blocks and event cards.
             </p>
 
             <h2 id="news" class="rule-top">
@@ -229,6 +229,78 @@
                 </li>
               </ol>
             </div>
+            <h2 id="news-posts" class="rule-top">
+              News Posts
+              <span class="kit-where"
+                ><span
+                  class="kit-where-template"
+                  title="In the template's main stylesheet and script; nothing from the kit"
+                  >Template</span
+                ></span
+              >
+            </h2>
+            <p>
+              The new template's own story list: a picture, a date and a title for each, two to a
+              row in a <code>Panel</code>. The whole box is the link (<code>link-cover</code>), so
+              keep one link in each. Use <code>Panel__grid--3</code> or <code>Panel__grid--4</code>
+              for more to a row.
+            </p>
+            <p class="kit-classes">
+              <code>Panel</code>, <code>Panel__grid--2</code>, <code>Posts__item</code>,
+              <code>Image</code>, <code>meta meta--alt</code>, <code>Posts__title</code>,
+              <code>link-cover</code>
+            </p>
+          </div>
+        </div>
+        <!-- prettier-ignore -->
+        <div class="kit-demo kit-demo--wide">
+        <div class="content wide">
+        <div>
+        <div class="Panel">
+        <div class="Panel__grid Panel__grid--2">
+          <div class="Posts__item">
+            <figure class="Image">
+              <img src="https://placemellon.andrew.cmu.edu/1600/900?category=labs" width="1600" height="900" alt="Placeholder photo of a Carnegie Mellon lab.">
+            </figure>
+            <div class="flush">
+              <p class="meta meta--alt">Nov. 10, 2026</p>
+              <h3 class="Posts__title"><a class="link-underline-show link-cover" href="#news-posts">Camera Kits Now Come With a Second Battery</a></h3>
+            </div>
+          </div>
+          <div class="Posts__item">
+            <figure class="Image">
+              <img src="https://placemellon.andrew.cmu.edu/1600/900?category=campus" width="1600" height="900" alt="Placeholder photo of the Carnegie Mellon campus.">
+            </figure>
+            <div class="flush">
+              <p class="meta meta--alt">Nov. 3, 2026</p>
+              <h3 class="Posts__title"><a class="link-underline-show link-cover" href="#news-posts">The Checkout Desk Moves to the First Floor</a></h3>
+            </div>
+          </div>
+          <div class="Posts__item">
+            <figure class="Image">
+              <img src="https://placemellon.andrew.cmu.edu/1600/900?category=life" width="1600" height="900" alt="Placeholder photo of Carnegie Mellon student life.">
+            </figure>
+            <div class="flush">
+              <p class="meta meta--alt">Oct. 27, 2026</p>
+              <h3 class="Posts__title"><a class="link-underline-show link-cover" href="#news-posts">Students Can Now Renew Loans Online</a></h3>
+            </div>
+          </div>
+          <div class="Posts__item">
+            <figure class="Image">
+              <img src="https://placemellon.andrew.cmu.edu/1600/900?category=classrooms" width="1600" height="900" alt="Placeholder photo of a Carnegie Mellon classroom.">
+            </figure>
+            <div class="flush">
+              <p class="meta meta--alt">Oct. 20, 2026</p>
+              <h3 class="Posts__title"><a class="link-underline-show link-cover" href="#news-posts">New Lighting Kits for Classroom Recording</a></h3>
+            </div>
+          </div>
+        </div>
+        </div>
+        </div>
+        </div>
+      </div>
+        <div class="content wide">
+          <div>
             <h2 id="event-list" class="rule-top">
               Event List
               <span class="kit-where"
