@@ -261,10 +261,16 @@
       "labels": ["Template"],
       "description": "One wide button at the top of the sidebar, for the one thing to do or take away from the page. Two ways:\n\nSay what the button does and, for a file, what kind it is.",
       "notes": [
-        "In a colored box, with a ghost button, which offers the guidelines as a PDF.",
+        "In a colored box, with an outline Button, which offers the guidelines as a PDF.",
         "On its own, a solid button in a simple box (no background), where each section's sidebar has a Request button for that service."
       ],
-      "classes": ["sidebar", "red invert", "simple", "Button cmu-solid cmu-wide", "ghost"],
+      "classes": [
+        "sidebar",
+        "red invert",
+        "simple",
+        "Button cmu-solid cmu-wide",
+        "Button cmu-wide"
+      ],
       "examples": [
         "<div class=\"content\">\n  <div>\n    <h2>Loan Policies</h2>\n    <p>The page's own content goes here, beside the button.</p>\n  </div><div class=\"sidebar\">\n    <div class=\"red invert\">\n      <a class=\"Button cmu-wide\" href=\"#button-box\">Download the Loan Policies [PDF]</a>\n    </div>\n  </div>\n</div>",
         "<div class=\"content\">\n  <div>\n    <h2>Camera Kits</h2>\n    <p>The page's own content goes here, beside the button.</p>\n  </div><div class=\"sidebar\">\n    <div class=\"simple\">\n      <a class=\"Button cmu-solid cmu-wide\" href=\"#button-box\">Reserve a Camera Kit</a>\n    </div>\n  </div>\n</div>"
@@ -571,7 +577,7 @@
       "description": "A question that needs an answer before anything else, such as confirming something that can't be undone, in a box over the page. Use the native <dialog> element with showModal(); the browser handles focus, Escape and the backdrop. Put the buttons in a method=\"dialog\" form, so either one closes it and the app can read which.",
       "notes": [
         "Say what will happen in the heading and on the main button: Remove the Syllabus?, then Remove Syllabus, not Yes.",
-        "Cancel is a ghost button after the main one. In a form that checks its fields, give it formnovalidate, so it closes even with a required field empty.",
+        "Cancel is an outline Button after the main one. In a form that checks its fields, give it formnovalidate, so it closes even with a required field empty.",
         "A form in a dialog works the same way; see the file drop zone and the ID tap. Inside a dialog, the hidden attribute works on anything, including buttons."
       ],
       "classes": ["cmu-dialog", "cmu-dialog-buttons"],
@@ -1073,7 +1079,7 @@
       "page": "Lists and Tables",
       "url": "https://webkilt.andrew.cmu.edu/1/lists.html#load-more",
       "labels": ["App"],
-      "description": "A button under a long list that adds the next batch to it, after a count of what's showing. It suits browsing and search results, where people scan down. For a list people need to come back to a place in, use Pagination instead.\n\nThe app loads the results and updates the count; it doesn't depend on the template's script. Load More is a ghost button half the page wide, and the full width on phones. Hide its paragraph (hidden) once everything is showing.\n\nName what the button loads, with the same noun as the count: “Load More Sections.”",
+      "description": "A button under a long list that adds the next batch to it, after a count of what's showing. It suits browsing and search results, where people scan down. For a list people need to come back to a place in, use Pagination instead.\n\nThe app loads the results and updates the count; it doesn't depend on the template's script. Load More is an outline Button half the page wide, and the full width on phones. Hide its paragraph (hidden) once everything is showing.\n\nName what the button loads, with the same noun as the count: “Load More Sections.”",
       "notes": [],
       "classes": ["cmu-results-count", "cmu-load-more"],
       "examples": [
@@ -2070,7 +2076,7 @@
     {
       "id": "classes",
       "heading": "Classes",
-      "text": "- The template comes first. See what it already has on the Components page (the ones labeled Template), and use its classes as they are: Button cmu-solid, Button cmu-solid cmu-small, ghost, cta, table.alternate, sidebar, sr-only. The kit never copies the template's rules or values, and adds a class only for what the template doesn't already do.\n- Everything in the kit starts with cmu-: classes, custom properties (--cmu-red) and JavaScript hooks (data-cmu-copy). Variations use a double hyphen (cmu-pill--green). Give your own classes your own prefix, never cmu-."
+      "text": "- The template comes first. See what it already has on the Components page (the ones labeled Template), and use its classes as they are: Button, Button--alt, cta, table.alternate, sidebar, Subnav, Widget, Accordion. The new template names its own blocks in BEM style (Block__part--variant); keep them as they are. The kit never copies the template's rules or values, and adds a class only for what the template doesn't already do, such as cmu-solid on a Button.\n- Everything in the kit starts with cmu-: classes, custom properties (--cmu-red) and JavaScript hooks (data-cmu-copy). Variations use a double hyphen (cmu-pill--green). Give your own classes your own prefix, never cmu-."
     },
     {
       "id": "ap",
