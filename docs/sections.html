@@ -472,121 +472,83 @@
               >
             </h2>
             <p>
-              Feature sections that slide, with arrows at the sides and a dot for each slide. Put
-              two or more <code>grid column2</code> slides in a <code>js-flickityCustom</code>, and
-              load the template's carousel script after its main one (Cascade adds it for you):
-            </p>
-            <pre
-              class="kit-code"
-            ><code>&lt;script src="https://www.cmu.edu/common/standard-v6/js/flickity.pkgd.min.js"&gt;&lt;/script&gt;</code></pre>
-            <p>
-              It never moves by itself. Turn off the dots or arrows with
-              <code>data-navDotsVisible="false"</code> or
-              <code>data-navArrowsVisible="false"</code>, and stop it going round from the last
-              slide to the first with <code>data-wrapAround="false"</code>. On phones the arrows sit
-              over the slides' headings; turn them off there if your headings are long, since people
-              can swipe instead.
+              Photos that slide, each with a short caption box, arrows at the sides and a count (1 /
+              4) under them. Put an <code>Image</code> figure in each
+              <code>ImageCarousel__slide</code>, inside <code>slider</code>, with an empty
+              <code>flickity-status</code> after it for the count. The template's script
+              (<code>script2.js</code>) runs it; nothing else to load.
             </p>
             <p>
-              Use these sparingly. People rarely look past the first slide, so put the most
-              important one first, and don't put anything people need in a later slide.
+              It never moves by itself, and people can swipe on phones. Use it sparingly. People
+              rarely look past the first slide, so put the most important one first, and don't put
+              anything people need in a later slide.
             </p>
-            <p class="kit-classes"><code>js-flickityCustom</code>, <code>grid column2</code></p>
-
-            <h3 id="carousel-default">Default Carousel</h3>
             <p>
-              Straight on the page, or in a light section without <code>invert</code>, with the
-              template's dark slate dots.
+              The previous template's carousel (<code>js-flickityCustom</code> with
+              <code>grid column2</code> slides) isn't part of the new template; move its slides into
+              this one.
+            </p>
+            <p class="kit-classes">
+              <code>ImageCarousel</code>, <code>ImageCarousel__slider</code>, <code>slider</code>,
+              <code>ImageCarousel__slide</code>, <code>Image</code>, <code>Common flush</code>,
+              <code>flickity-status</code>
             </p>
           </div>
         </div>
         <!-- prettier-ignore -->
         <div class="kit-demo kit-demo--wide">
-        <div class="js-flickityCustom">
-          <div class="grid column2">
-            <div>
-              <img src="https://placemellon.andrew.cmu.edu/900/600?category=classrooms" alt="Placeholder photo of a Carnegie Mellon classroom." width="900" height="600">
-            </div><div>
-              <h2>Find a Syllabus Before You Register</h2>
-              <p>Every course section and its syllabus, from this semester back to 2015.</p>
-              <p><a class="Button cmu-solid" href="#carousel">Browse Syllabi</a></p>
-            </div>
+        <div class="ImageCarousel">
+        <div class="ImageCarousel__slider" role="region" aria-label="Carousel">
+        <div class="slider">
+          <div class="ImageCarousel__slide">
+            <figure class="Image">
+              <img src="https://placemellon.andrew.cmu.edu/1600/900?category=classrooms" width="1600" height="900" alt="Placeholder photo of a Carnegie Mellon classroom.">
+              <figcaption class="Common flush">
+                <h3 class="h4">Find a Syllabus Before You Register</h3>
+                <p>Every course section and its syllabus, from this semester back to 2015. <a href="#carousel">Browse syllabi</a>.</p>
+              </figcaption>
+            </figure>
           </div>
-          <div class="grid column2">
-            <div>
-              <img src="https://placemellon.andrew.cmu.edu/900/600?category=life" alt="Placeholder photo of Carnegie Mellon student life." width="900" height="600">
-            </div><div>
-              <h2>Office Hours Without the Line</h2>
-              <p>Join the queue from anywhere and see how many are ahead of you.</p>
-              <p><a class="cta" href="#carousel">Join a Queue</a></p>
-            </div>
+          <div class="ImageCarousel__slide">
+            <figure class="Image">
+              <img src="https://placemellon.andrew.cmu.edu/1600/900?category=life" width="1600" height="900" alt="Placeholder photo of Carnegie Mellon student life.">
+              <figcaption class="Common flush">
+                <h3 class="h4">Office Hours Without the Line</h3>
+                <p>Join the queue from anywhere and see how many are ahead of you. <a href="#carousel">Join a queue</a>.</p>
+              </figcaption>
+            </figure>
           </div>
-          <div class="grid column2">
-            <div>
-              <img src="https://placemellon.andrew.cmu.edu/900/600?category=labs" alt="Placeholder photo of a Carnegie Mellon lab." width="900" height="600">
-            </div><div>
-              <h2>Borrow What Your Project Needs</h2>
-              <p>Cameras, laptops and lights, free for CMU courses.</p>
-            </div>
+          <div class="ImageCarousel__slide">
+            <figure class="Image">
+              <img src="https://placemellon.andrew.cmu.edu/1600/900?category=labs" width="1600" height="900" alt="Placeholder photo of a Carnegie Mellon lab.">
+              <figcaption class="Common flush">
+                <h3 class="h4">Borrow What Your Project Needs</h3>
+                <p>Cameras, laptops and lights, free for CMU courses.</p>
+              </figcaption>
+            </figure>
+          </div>
+          <div class="ImageCarousel__slide">
+            <figure class="Image">
+              <img src="https://placemellon.andrew.cmu.edu/1600/900?category=campus" width="1600" height="900" alt="Placeholder photo of the Carnegie Mellon campus.">
+              <figcaption class="Common flush">
+                <h3 class="h4">Find Your Way Around</h3>
+                <p>Maps of every building, with the way in for each entrance.</p>
+              </figcaption>
+            </figure>
           </div>
         </div>
-      </div>
+        <span class="flickity-status"></span>
+        </div>
+        </div>
+        </div>
         <div class="content wide">
           <div>
             <div class="kit-cms" data-cms="Cascade">
               <p class="cmu-label kit-cms-label">In Cascade</p>
               <p>
-                In the page's content, add a section with the green <strong>+</strong> on any
-                section, then set its <strong>Type</strong> to Slideshow and its
-                <strong>Style</strong> to White. Add a Slide for each, with an Image (700 wide, all
-                the same size), Alt Text and Content.
+                Not confirmed yet: the new template's Cascade setup for this carousel. Until it's
+                known, paste the HTML into a section's content.
               </p>
-            </div>
-            <h3 id="carousel-inverted">Inverted Carousel</h3>
-            <p>
-              In a section with a dark background color and <code>invert</code>, such as
-              <code>darkgrey invert</code>: every slide takes the color, and the dots turn white.
-            </p>
-          </div>
-        </div>
-        <!-- prettier-ignore -->
-        <div class="kit-demo kit-demo--wide">
-        <div class="darkgrey invert">
-        <div class="js-flickityCustom">
-          <div class="grid column2">
-            <div>
-              <img src="https://placemellon.andrew.cmu.edu/900/600?category=campus" alt="Placeholder photo of the Carnegie Mellon campus." width="900" height="600">
-            </div><div>
-              <h2>Find a Syllabus Before You Register</h2>
-              <p>Every course section and its syllabus, from this semester back to 2015.</p>
-              <p><a class="Button cmu-solid" href="#carousel">Browse Syllabi</a></p>
-            </div>
-          </div>
-          <div class="grid column2">
-            <div>
-              <img src="https://placemellon.andrew.cmu.edu/900/600?category=life" alt="Placeholder photo of Carnegie Mellon student life." width="900" height="600">
-            </div><div>
-              <h2>Office Hours Without the Line</h2>
-              <p>Join the queue from anywhere and see how many are ahead of you.</p>
-              <p><a class="cta" href="#carousel">Join a Queue</a></p>
-            </div>
-          </div>
-          <div class="grid column2">
-            <div>
-              <img src="https://placemellon.andrew.cmu.edu/900/600?category=classrooms" alt="Placeholder photo of a Carnegie Mellon classroom." width="900" height="600">
-            </div><div>
-              <h2>Borrow What Your Project Needs</h2>
-              <p>Cameras, laptops and lights, free for CMU courses.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-      </div>
-        <div class="content wide">
-          <div>
-            <div class="kit-cms" data-cms="Cascade">
-              <p class="cmu-label kit-cms-label">In Cascade</p>
-              <p>The same Slideshow, with its <strong>Style</strong> set to Dark Grey.</p>
             </div>
             <h2 id="scroll-gallery" class="rule-top">
               Scroll Gallery
@@ -1541,7 +1503,6 @@
     <script src="https://www.cmu.edu/common/standard-v6/js/list.min.js"></script>
     <script src="https://www.cmu.edu/common/standard-v6/js/main.6.7.min.js"></script>
     <script defer src="https://www.cmu.edu/themes/custom/cmu_base/dist/assets/script2.js"></script>
-    <script src="https://www.cmu.edu/common/standard-v6/js/flickity.pkgd.min.js"></script>
     <script src="js/cmu-app.js"></script>
     <script src="js/docs.js"></script>
   </body>
