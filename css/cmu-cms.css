@@ -330,38 +330,62 @@ p:has(> .Button + :is(.cta, .cmu-cta)) > .Button {
   font-size: 0.95rem;
 }
 
-/* Hero card: copy on the left, a screenshot in a browser frame on the right */
+/* Split hero (line 1): words in a plain box, the art on a big solid block
+   of color, in the new template's way of drawing its feature panels: no
+   gradients, no rule. The block is the art's own background; side by side,
+   it reaches in under the words' box. Words and art wrap to one column when
+   the hero itself is narrow (under about 44rem), wherever it sits. The block
+   is CMU red unless a modifier picks another of the template's colors. */
 .cmu-hero {
-  /* The rule along the top and the tint of the gradient; red unless a
-     modifier below picks a tartan thread color */
-  --cmu-hero-accent: var(--cmu-red);
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
-  gap: 2.5rem;
+  --cmu-hero-block: var(--carnegie-red, #c41230);
+  --cmu-hero-box: var(--gray-light, #f2f2f2);
+  container-type: inline-size;
+  display: flex;
+  flex-wrap: wrap;
   align-items: center;
   margin: 0 0 3.5rem;
-  padding: 3rem 2.5rem;
-  background:
-    linear-gradient(
-      135deg,
-      color-mix(in srgb, var(--cmu-hero-accent) 6%, transparent) 0%,
-      rgba(23, 44, 75, 0.06) 100%
-    ),
-    var(--cmu-tint);
-  border-top: 6px solid var(--cmu-hero-accent);
+  background: none;
+  border: 0;
 }
-/* Accents from the CMU tartan's threads, so each site's hero can differ */
-.cmu-hero--blue {
-  --cmu-hero-accent: #043673;
+.cmu-hero > :first-child {
+  position: relative;
+  z-index: 1;
+  flex: 1 1 20rem;
+  padding: 2rem 1.5rem;
+  background-color: var(--cmu-hero-box);
 }
-.cmu-hero--teal {
-  --cmu-hero-accent: #008f91;
+.cmu-hero > .cmu-hero-art {
+  flex: 1.1 1 24rem;
+  align-self: stretch;
+  align-content: center;
+  padding: 2rem 1.5rem;
+  background-color: var(--cmu-hero-block);
 }
-.cmu-hero--green {
-  --cmu-hero-accent: #009647;
+@container (min-width: 44rem) {
+  .cmu-hero > :first-child {
+    padding: 2.5rem;
+  }
+  .cmu-hero > .cmu-hero-art {
+    margin-left: -3rem;
+    padding: 3.5rem 2.5rem 3.5rem 5.5rem;
+  }
 }
-.cmu-hero--gold {
-  --cmu-hero-accent: #fdb515;
+/* The template's other colors: black, or its light gray (then the words'
+   box turns white). The previous template's tartan accents (blue, teal,
+   green, gold) have no match in the new one and stay red. */
+.cmu-hero--black {
+  --cmu-hero-block: var(--black, #000);
+}
+.cmu-hero--gray {
+  --cmu-hero-block: var(--gray-light, #f2f2f2);
+  --cmu-hero-box: var(--white, #fff);
+}
+/* On a dark section, a black block disappears: keep it red there */
+.Section--black .cmu-hero--black {
+  --cmu-hero-block: var(--carnegie-red, #c41230);
+}
+.Section--black .cmu-hero > :first-child {
+  color: var(--black, #000);
 }
 .cmu-hero h1 {
   font-size: clamp(2.2rem, 4.6vw, 3.3rem);
@@ -466,12 +490,6 @@ p:has(> .Button + :is(.cta, .cmu-cta)) > .Button {
   border: 0;
   box-shadow: none;
   width: 100%;
-}
-@media (max-width: 820px) {
-  .cmu-hero {
-    grid-template-columns: 1fr;
-    padding: 2rem 1.25rem;
-  }
 }
 
 /* Card links: one per audience or option */

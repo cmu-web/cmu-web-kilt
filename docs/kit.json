@@ -2087,7 +2087,7 @@
       "page": "Page Tops",
       "url": "https://webkilt.andrew.cmu.edu/1/tops.html#hero",
       "labels": ["CMS", "Script"],
-      "description": "The top of a home page: copy on the left, art on the right. It becomes one column below 820px. Use it at the top of a service description's home page. Lead with a tagline that says what the app does, then a button for the main action and a \"Get Started\" call to action that jumps to the first section below, headed Get Started. The tagline is the page's <h1>, and so is each section's heading after it (see Stacking Sections). Under the buttons, an optional note (cmu-cta-note) can answer the one question the button raises, such as what to sign in with. Keep it to a short line, and leave it out when the page answers it further down. The art can be:\n\nThe rule along the top and the tint behind the copy are CMU red. To set one site's hero apart from another's, add an accent from the CMU tartan's threads: cmu-hero--blue, cmu-hero--teal, cmu-hero--green or cmu-hero--gold. Use one accent across a site.",
+      "description": "The top of a home page: copy on the left, art on the right. It becomes one column below 820px. Use it at the top of a service description's home page. Lead with a tagline that says what the app does, then a button for the main action and a \"Get Started\" call to action that jumps to the first section below, headed Get Started. The tagline is the page's <h1>, and so is each section's heading after it (see Stacking Sections). Under the buttons, an optional note (cmu-cta-note) can answer the one question the button raises, such as what to sign in with. Keep it to a short line, and leave it out when the page answers it further down. The art can be:\n\nIn the new template's way of drawing a feature, there are no gradients: the words sit in a plain light gray box, and the art sits on a big solid block of color behind the right side, as the template's feature panels do. The block is CMU red. For another of the template's colors, add cmu-hero--black or cmu-hero--gray (which turns the words' box white); use one across a site. The previous template's tartan accents (blue, teal, green and gold) aren't colors of the new one, so they stay red here.\n\nOn a dark section (Section--black), a black block disappears, so the kit keeps it red there. At the top of a page, leave room for the header's logo, which hangs below the header on wide screens.",
       "notes": [
         "One screenshot, drawn in a browser frame.",
         "Two or three screenshots, overlapping, with cmu-hero-art--stack. They're cropped to the same shape from the top, and the last one is in front, so put the main one last. To let people see one up close, link it to its full-size image with data-cmu-zoom (see Enlarge on Click).",
@@ -2095,10 +2095,8 @@
       ],
       "classes": [
         "cmu-hero",
-        "cmu-hero--blue",
-        "cmu-hero--teal",
-        "cmu-hero--green",
-        "cmu-hero--gold",
+        "cmu-hero--black",
+        "cmu-hero--gray",
         "cmu-hero-art",
         "cmu-hero-art--stack",
         "cmu-hero-art--plain",

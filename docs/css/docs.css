@@ -343,3 +343,11 @@ td > .kit-where {
 .kit-demo > :is(.Section--black, .Section--gray) {
   padding: var(--gutter, 2rem);
 }
+
+/* Line 1: a split hero first on the page clears the template's logo, which
+   hangs below the header on wide screens */
+@media (min-width: 64em) {
+  main > .kit-text:first-child .Common > .cmu-hero:first-child {
+    margin-top: 7rem;
+  }
+}
