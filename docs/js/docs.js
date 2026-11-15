@@ -1289,32 +1289,47 @@ if (kitTryForm && window.IntersectionObserver)
     'main.6.7.min.js"></script>' +
     '<script defer src="https://www.cmu.edu/themes/custom/cmu_base/dist/assets/script2.js"></script>' +
     '<script src="js/cmu-app.js"></script>';
+  // A frame on one markup's stylesheet: Cascade examples always, and Drupal
+  // examples marked data-frame (whole-page blocks such as a hero)
+  function frameDemo(demo, cascade) {
+    var frame = document.createElement("iframe");
+    frame.className = "kit-frame";
+    frame.title = "Example in the " + (cascade ? "Cascade" : "Drupal") + " markup";
+    frame.srcdoc =
+      '<!doctype html><html lang="en"><head>' +
+      (cascade ? head : head.replace("dist/assets/cascade.css", "dist/assets/all.css")) +
+      '</head><body class="cmu-app"><a class="Button invis skip-link" href="#content">Skip to Main Content</a>' +
+      (cascade
+        ? '<div id="container"><main id="content">'
+        : '<div class="kit-frame-box"><main id="main-content">') +
+      demo.innerHTML +
+      "</main></div>" +
+      (cascade
+        ? tail
+        : tail.replace(/<script src="https:\/\/www\.cmu\.edu\/common[^>]*><\/script>/g, "")) +
+      "</body></html>";
+    demo.classList.add("kit-demo--framed");
+    demo.replaceChildren(frame);
+    frame.addEventListener("load", function () {
+      var doc = frame.contentDocument;
+      if (!doc) return;
+      var box = doc.body.querySelector("#container, .kit-frame-box");
+      var fit = function () {
+        frame.style.height = Math.ceil(box.getBoundingClientRect().height) + "px";
+      };
+      fit();
+      if (window.ResizeObserver) new ResizeObserver(fit).observe(box);
+    });
+  }
   document
     .querySelectorAll('.kit-variant[data-markup="cascade"] > .kit-demo')
     .forEach(function (demo) {
-      var frame = document.createElement("iframe");
-      frame.className = "kit-frame";
-      frame.title = "Example in the Cascade markup";
-      frame.srcdoc =
-        '<!doctype html><html lang="en"><head>' +
-        head +
-        '</head><body class="cmu-app"><a class="Button invis skip-link" href="#content">Skip to Main Content</a><div id="container"><main id="content">' +
-        demo.innerHTML +
-        "</main></div>" +
-        tail +
-        "</body></html>";
-      demo.classList.add("kit-demo--framed");
-      demo.replaceChildren(frame);
-      frame.addEventListener("load", function () {
-        var doc = frame.contentDocument;
-        if (!doc) return;
-        var box = doc.getElementById("container");
-        var fit = function () {
-          frame.style.height = Math.ceil(box.getBoundingClientRect().height) + "px";
-        };
-        fit();
-        if (window.ResizeObserver) new ResizeObserver(fit).observe(box);
-      });
+      frameDemo(demo, true);
+    });
+  document
+    .querySelectorAll('.kit-variant[data-markup="drupal"] > .kit-demo[data-frame]')
+    .forEach(function (demo) {
+      frameDemo(demo, false);
     });
 
   var LABELS = { drupal: "Drupal", cascade: "Cascade" };
