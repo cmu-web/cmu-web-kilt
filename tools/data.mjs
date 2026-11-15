@@ -232,9 +232,15 @@ const data = {
   // template (cmu_base), through its stylesheet for Cascade's markup
   template: {
     line: 1,
-    name: "cmu_base (Cascade)",
-    css: "https://www.cmu.edu/themes/custom/cmu_base/dist/assets/cascade.css",
+    name: "cmu_base",
+    // The Drupal markup first: what unit sites on the new template use
+    css: "https://www.cmu.edu/themes/custom/cmu_base/dist/assets/all.css",
     js: "https://www.cmu.edu/themes/custom/cmu_base/dist/assets/script2.js",
+    // The secondary path: the previous template's page markup, restyled
+    cascade: {
+      css: "https://www.cmu.edu/themes/custom/cmu_base/dist/assets/cascade.css",
+      js: "https://www.cmu.edu/themes/custom/cmu_base/dist/assets/script2.js",
+    },
   },
   docs: "https://webkilt.andrew.cmu.edu/1/",
   files: {
@@ -246,7 +252,8 @@ const data = {
   // integrity attribute on a CDN link
   integrity,
   labels: {
-    Template: "Part of CMU's template stylesheet and scripts; nothing from the kit.",
+    Template:
+      "Part of the new CMU template's own stylesheet (all.css, or cascade.css for the Cascade markup) and scripts; nothing from the kit.",
     CMS: "Requires cmu-cms.css.",
     App: "Requires cmu-cms.css, cmu-app.css and the cmu-app class on <body> (or cmu-framed on a page inside another tool).",
     Script: "Requires cmu-app.js, at the end of <body>.",

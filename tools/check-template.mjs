@@ -2,9 +2,13 @@
 // template update can't silently collide with ours. Run: npm run check
 import { readFileSync } from "node:fs";
 
-// Line 1: the new template's stylesheet for Cascade markup (cmu_base). It
-// has no version in its name, so this also catches changes over time.
-const TEMPLATE = ["https://www.cmu.edu/themes/custom/cmu_base/dist/assets/cascade.css"];
+// Line 1: the new template's stylesheets (cmu_base): all.css for its Drupal
+// markup, then cascade.css for the Cascade markup. Neither has a version in
+// its name, so this also catches changes over time.
+const TEMPLATE = [
+  "https://www.cmu.edu/themes/custom/cmu_base/dist/assets/all.css",
+  "https://www.cmu.edu/themes/custom/cmu_base/dist/assets/cascade.css",
+];
 // Template classes the kit's line 1 builds on; the check fails if one goes
 const RELIED_ON = [
   "Button",

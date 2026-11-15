@@ -3,9 +3,13 @@
   "version": "1.0.0",
   "template": {
     "line": 1,
-    "name": "cmu_base (Cascade)",
-    "css": "https://www.cmu.edu/themes/custom/cmu_base/dist/assets/cascade.css",
-    "js": "https://www.cmu.edu/themes/custom/cmu_base/dist/assets/script2.js"
+    "name": "cmu_base",
+    "css": "https://www.cmu.edu/themes/custom/cmu_base/dist/assets/all.css",
+    "js": "https://www.cmu.edu/themes/custom/cmu_base/dist/assets/script2.js",
+    "cascade": {
+      "css": "https://www.cmu.edu/themes/custom/cmu_base/dist/assets/cascade.css",
+      "js": "https://www.cmu.edu/themes/custom/cmu_base/dist/assets/script2.js"
+    }
   },
   "docs": "https://webkilt.andrew.cmu.edu/1/",
   "files": {
@@ -19,7 +23,7 @@
     "js/cmu-app.js": "sha384-giY6nOYJbQwnf9/6+EarABjxykpXa6MS4YEKk2xZWeOeBkUhCNL4KRr/NFMRrZ9R"
   },
   "labels": {
-    "Template": "Part of CMU's template stylesheet and scripts; nothing from the kit.",
+    "Template": "Part of the new CMU template's own stylesheet (all.css, or cascade.css for the Cascade markup) and scripts; nothing from the kit.",
     "CMS": "Requires cmu-cms.css.",
     "App": "Requires cmu-cms.css, cmu-app.css and the cmu-app class on <body> (or cmu-framed on a page inside another tool).",
     "Script": "Requires cmu-app.js, at the end of <body>.",
