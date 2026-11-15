@@ -1401,3 +1401,19 @@ if (kitTryForm && window.IntersectionObserver)
   });
   showMarkup(markupChoice());
 })();
+
+// The Split Hero's color swap: radio buttons under the example recolor its
+// hero and change the modifier in its code, ready to copy. Nothing is saved.
+document.querySelectorAll("[data-kit-hero-colors]").forEach(function (set) {
+  var demo = set.closest(".kit-demo"),
+    hero = demo && demo.querySelector(".cmu-hero");
+  if (!hero) return;
+  var current = 'class="' + hero.className + '"';
+  set.addEventListener("change", function (e) {
+    var value = e.target.value;
+    hero.className = hero.className.replace(/\s*cmu-hero--\w+/g, "") + (value ? " " + value : "");
+    var next = 'class="' + hero.className + '"';
+    if (demo.kitCode) kitCodeReplace(demo.kitCode, current, next);
+    current = next;
+  });
+});

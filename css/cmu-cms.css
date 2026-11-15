@@ -371,14 +371,28 @@ p:has(> .Button + :is(.cta, .cmu-cta)) > .Button {
   }
 }
 /* The template's other colors: black, or its light gray (then the words'
-   box turns white). The previous template's tartan accents (blue, teal,
-   green, gold) have no match in the new one and stay red. */
+   box turns white) */
 .cmu-hero--black {
   --cmu-hero-block: var(--black, #000);
 }
 .cmu-hero--gray {
   --cmu-hero-block: var(--gray-light, #f2f2f2);
   --cmu-hero-box: var(--white, #fff);
+}
+/* The CMU tartan's threads, the same colors as line 0's accents, for the CMU
+   Web tools and sites that want a signature color. The block only holds the
+   art, so every one of them reads, gold included. */
+.cmu-hero--blue {
+  --cmu-hero-block: #043673;
+}
+.cmu-hero--teal {
+  --cmu-hero-block: #008f91;
+}
+.cmu-hero--green {
+  --cmu-hero-block: #009647;
+}
+.cmu-hero--gold {
+  --cmu-hero-block: #fdb515;
 }
 /* On a dark section, a black block disappears: keep it red there */
 .Section--black .cmu-hero--black {

@@ -351,3 +351,24 @@ td > .kit-where {
     margin-top: 7rem;
   }
 }
+
+/* The Split Hero's color swap, under its example */
+.kit-swap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1.25rem;
+  margin: 1.25rem 0 0;
+  padding: 0;
+  border: 0;
+}
+.kit-swap legend {
+  float: left;
+  margin-right: 0.5rem;
+}
+.kit-swap label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-weight: 600;
+}
