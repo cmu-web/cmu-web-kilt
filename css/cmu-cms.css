@@ -112,12 +112,15 @@ body:not(:has(#container)) table.alternate tbody tr:nth-child(2n) {
    styles nothing else (a plain <button> is the browser's own). The kit adds:
    cmu-solid, filled, for a page's main action (the Button's hover look,
    held); cmu-small, for row and toolbar actions; cmu-wide, filling its line. */
+/* In the template's colors: --theme is the Button's color, --background the
+   band's (white unless a dark section sets it), so a solid Button reads on
+   any band */
 .Button.cmu-solid {
   background-color: var(--theme, #000);
-  color: #fff;
+  color: var(--background, #fff);
 }
 .Button.cmu-solid:hover {
-  background-color: #fff;
+  background-color: var(--background, #fff);
   color: var(--theme, #000);
 }
 .Button.cmu-solid:hover::before {

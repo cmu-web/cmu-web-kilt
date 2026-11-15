@@ -337,3 +337,9 @@ td > .kit-where {
 .kit-split > .kit-aside {
   margin-top: 1.5rem;
 }
+
+/* A colored section in an example: the template takes the padding off
+   sections inside a ContentSidebar, so give the band room to show */
+.kit-demo > :is(.Section--black, .Section--gray) {
+  padding: var(--gutter, 2rem);
+}
