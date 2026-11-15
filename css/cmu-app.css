@@ -147,7 +147,7 @@ body:is(.cmu-app, .cmu-framed) .cmu-field-button > input {
   max-width: none;
   margin: 0;
 }
-#content .cmu-field-button > .Button {
+:is(#content, #main-content) .cmu-field-button > .Button {
   flex: none;
   margin: 0;
   padding-top: 0;
@@ -183,7 +183,7 @@ body:is(.cmu-app, .cmu-framed) .cmu-field-button > .cmu-suggest {
   min-width: 0;
   margin: 0;
 }
-:is(#content, body) .cmu-suggest-list {
+:is(#content, #main-content, body) .cmu-suggest-list {
   position: absolute;
   z-index: 20;
   top: 100%;
@@ -199,17 +199,17 @@ body:is(.cmu-app, .cmu-framed) .cmu-field-button > .cmu-suggest {
   border-top: 0;
   box-shadow: 0 6px 18px rgba(23, 44, 75, 0.12);
 }
-:is(#content, body) .cmu-suggest-list[hidden] {
+:is(#content, #main-content, body) .cmu-suggest-list[hidden] {
   display: none;
 }
-:is(#content, body) .cmu-suggest-list > li {
+:is(#content, #main-content, body) .cmu-suggest-list > li {
   margin: 0;
   padding: 0.5em 0.75em;
   border-left: 3px solid transparent;
   line-height: 1.4;
   cursor: pointer;
 }
-:is(#content, body) .cmu-suggest-list > li:is(:hover, [aria-selected="true"]) {
+:is(#content, #main-content, body) .cmu-suggest-list > li:is(:hover, [aria-selected="true"]) {
   background: var(--cmu-tint);
   border-left-color: var(--cmu-red);
 }
@@ -370,8 +370,8 @@ nav li.cmu-account-menu .cmu-avatar {
   margin: 0 0 1.75em;
   border-bottom: 1px solid var(--cmu-line);
 }
-#content .cmu-tabs a,
-#content .cmu-tabs a:hover {
+:is(#content, #main-content) .cmu-tabs a,
+:is(#content, #main-content) .cmu-tabs a:hover {
   margin-bottom: -1px;
   padding-top: 0.2em; /* the template fixes padding-bottom at 1px */
   line-height: 2.2;
@@ -379,16 +379,16 @@ nav li.cmu-account-menu .cmu-avatar {
   color: var(--cmu-ink);
   font-weight: 600;
 }
-#content .cmu-tabs a:hover {
+:is(#content, #main-content) .cmu-tabs a:hover {
   color: var(--cmu-red);
 }
-#content .cmu-tabs a[aria-current="page"] {
+:is(#content, #main-content) .cmu-tabs a[aria-current="page"] {
   color: var(--cmu-red);
   border-bottom-color: var(--cmu-red);
 }
 /* Tab panels: button tabs (role="tab") that switch content in place, in the
    link tabs' look; the template's button styles come off */
-#content .cmu-tabs [role="tab"] {
+:is(#content, #main-content) .cmu-tabs [role="tab"] {
   margin: 0 0 -1px;
   padding: 0.2em 0 0;
   background: none;
@@ -404,11 +404,11 @@ nav li.cmu-account-menu .cmu-avatar {
   text-transform: none;
   cursor: pointer;
 }
-#content .cmu-tabs [role="tab"]:hover {
+:is(#content, #main-content) .cmu-tabs [role="tab"]:hover {
   background: none;
   color: var(--cmu-red);
 }
-#content .cmu-tabs [role="tab"][aria-selected="true"] {
+:is(#content, #main-content) .cmu-tabs [role="tab"][aria-selected="true"] {
   color: var(--cmu-red);
   border-bottom-color: var(--cmu-red);
 }
@@ -925,7 +925,7 @@ body.cmu-acting-as .scrolltop {
   border-left: 4px solid;
 }
 /* Equal padding even on a p (see .cmu-note in cmu-cms.css) */
-:is(#content, body) .cmu-flash {
+:is(#content, #main-content, body) .cmu-flash {
   padding: 0.75em 1em;
 }
 .cmu-flash--error {
@@ -1265,14 +1265,20 @@ button.Button.wide {
   border-bottom: 1px solid var(--cmu-line);
   border-left: 4px solid transparent;
 }
-:is(#content, body) .cmu-outline > li > a:not(.Button):not(.cta):not(.box):not(.scrolldown),
+:is(#content, #main-content, body)
+  .cmu-outline
+  > li
+  > a:not(.Button):not(.cta, .cmu-cta):not(.box):not(.scrolldown),
 .cmu-outline > li > span {
   display: block;
   padding: 1em 3em 1em 1em;
   border: 0;
   color: var(--cmu-ink);
 }
-:is(#content, body) .cmu-outline > li > a:not(.Button):not(.cta):not(.box):not(.scrolldown):hover {
+:is(#content, #main-content, body)
+  .cmu-outline
+  > li
+  > a:not(.Button):not(.cta, .cmu-cta):not(.box):not(.scrolldown):hover {
   background: var(--cmu-tint);
 }
 .cmu-outline > li::after {
@@ -1375,12 +1381,12 @@ button.Button.wide {
 /* The template paints a pressed or focused summary like a focused link (red
    background, white text). A click gets none of that; the keyboard gets a
    plain red ring. */
-#content .cmu-more > summary:is(:active, :focus) {
+:is(#content, #main-content) .cmu-more > summary:is(:active, :focus) {
   background: none !important;
   color: var(--cmu-muted) !important;
   outline: none !important;
 }
-#content .cmu-more > summary:focus-visible {
+:is(#content, #main-content) .cmu-more > summary:focus-visible {
   outline: 2px solid var(--cmu-red) !important;
   outline-offset: 2px;
 }
@@ -1458,12 +1464,12 @@ button.Button.wide {
   padding: 0;
   gap: 0.25em;
 }
-/* (#content: the template indents an ol's 10th item on, for two-digit numbers) */
-#content .cmu-pager li {
+/* (:is(#content, #main-content): the template indents an ol's 10th item on, for two-digit numbers) */
+:is(#content, #main-content) .cmu-pager li {
   margin: 0;
   padding: 0;
 }
-#content .cmu-pager a,
+:is(#content, #main-content) .cmu-pager a,
 .cmu-pager span {
   display: block;
   box-sizing: border-box;
@@ -1475,16 +1481,16 @@ button.Button.wide {
   border-radius: 2px;
   text-decoration: none;
 }
-#content .cmu-pager a[href]:hover {
+:is(#content, #main-content) .cmu-pager a[href]:hover {
   border-color: var(--cmu-line);
 }
-#content .cmu-pager a[aria-current="page"] {
+:is(#content, #main-content) .cmu-pager a[aria-current="page"] {
   background: var(--cmu-red);
   border-color: var(--cmu-red);
   color: #fff;
   font-weight: 700;
 }
-#content .cmu-pager a[aria-disabled="true"] {
+:is(#content, #main-content) .cmu-pager a[aria-disabled="true"] {
   color: var(--cmu-muted);
   opacity: 0.45;
   cursor: default;
@@ -1502,7 +1508,7 @@ button.Button.wide {
   .cmu-pager ol {
     gap: 0.1em;
   }
-  #content .cmu-pager a,
+  :is(#content, #main-content) .cmu-pager a,
   .cmu-pager span {
     min-width: 1.9em;
     padding: 0.3em 0.15em;
@@ -1574,7 +1580,7 @@ table .cmu-select-cell {
 table .cmu-select-cell label input[type="checkbox"] {
   margin: 0;
 }
-#content table.alternate td.cmu-select-cell label {
+:is(#content, #main-content) table.alternate td.cmu-select-cell label {
   padding-top: 0;
   align-items: center;
 }
@@ -1596,13 +1602,13 @@ body:is(.cmu-app, .cmu-framed) .cmu-search-bar input[type="text"] {
 
 /* People list: a small round headshot beside each name and title, as on
    CMU's experts page. Pair it with filters for a long list. */
-#content .cmu-people,
+:is(#content, #main-content) .cmu-people,
 .cmu-people {
   list-style: none;
   margin: 0 0 1.5em;
   padding: 0;
 }
-#content .cmu-people > li {
+:is(#content, #main-content) .cmu-people > li {
   display: flex;
   align-items: center;
   gap: 1em;
@@ -1690,8 +1696,8 @@ body:is(.cmu-app, .cmu-framed) .cmu-filter-group input[type="text"] {
   margin: 0;
 }
 /* The template gives tables a top margin; the bar sits right on the table */
-#content .cmu-bulk-bar + table,
-#content .cmu-bulk-bar + * table:first-child {
+:is(#content, #main-content) .cmu-bulk-bar + table,
+:is(#content, #main-content) .cmu-bulk-bar + * table:first-child {
   margin-top: 0;
 }
 
@@ -1722,7 +1728,7 @@ body:is(.cmu-app, .cmu-framed) .cmu-filter-group input[type="text"] {
 }
 /* Line height for wrapped labels (the template's is 1, with an id
    selector); slimmer sides so short labels fit on one line */
-#content .cmu-row-buttons .Button {
+:is(#content, #main-content) .cmu-row-buttons .Button {
   line-height: 1.25;
   padding-left: 0.25em;
   padding-right: 0.25em;
@@ -1755,7 +1761,7 @@ body:is(.cmu-app, .cmu-framed) .cmu-filter-group input[type="text"] {
   grid-template-columns: 8.5em calc(3.2em + 4px);
   grid-auto-columns: unset;
 }
-#content .cmu-row-buttons .cmu-row-menu > .Button {
+:is(#content, #main-content) .cmu-row-buttons .cmu-row-menu > .Button {
   padding: 0;
 }
 .cmu-row-menu > .Button::before {
@@ -1780,7 +1786,7 @@ body:is(.cmu-app, .cmu-framed) .cmu-filter-group input[type="text"] {
 .cmu-row-menu-list form {
   margin: 0;
 }
-#content .cmu-row-menu-list :is(button, a) {
+:is(#content, #main-content) .cmu-row-menu-list :is(button, a) {
   display: block;
   width: 100%;
   box-sizing: border-box;
@@ -1799,7 +1805,7 @@ body:is(.cmu-app, .cmu-framed) .cmu-filter-group input[type="text"] {
   text-transform: none;
   cursor: pointer;
 }
-#content .cmu-row-menu-list :is(button, a):is(:hover, :focus-visible) {
+:is(#content, #main-content) .cmu-row-menu-list :is(button, a):is(:hover, :focus-visible) {
   background: var(--cmu-tint);
 }
 
@@ -2004,7 +2010,7 @@ body:is(.cmu-app, .cmu-framed) .cmu-tap-search > input {
   box-sizing: border-box;
   margin: 0;
 }
-#content .cmu-tap-search > .Button {
+:is(#content, #main-content) .cmu-tap-search > .Button {
   margin: 0;
 }
 

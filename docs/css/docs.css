@@ -9,12 +9,12 @@
 }
 /* The template zeroes padding on a section's first and last element; code
    samples keep theirs */
-#content .kit-code {
+:is(#content, #main-content) .kit-code {
   padding: 1rem 1.25rem;
 }
 /* A wide example with a background is a band too (the kit drops the line
    after real bands) */
-#content > .kit-demo--banded + .content > div > h2.rule-top:first-child {
+:is(#content, #main-content) > .kit-demo--banded + .content > div > h2.rule-top:first-child {
   border-top: 0;
   padding-top: 0;
 }
@@ -117,7 +117,7 @@
 }
 /* Try the Header's "Try It" eyebrow takes the section's rule (the kit gives
    it room under the line); room above it, as for a heading */
-#content .cmu-eyebrow.rule-top {
+:is(#content, #main-content) .cmu-eyebrow.rule-top {
   margin-top: 2rem;
 }
 /* Try the Header: a form of radio buttons and checkboxes in three groups
@@ -140,7 +140,7 @@
   line-height: 2.4;
 }
 /* Inline here; the template makes labels blocks */
-#content .kit-try-date label {
+:is(#content, #main-content) .kit-try-date label {
   display: inline;
   margin-right: 0.5rem;
   font-weight: 700;
@@ -149,15 +149,15 @@
 /* Example code: each line wraps, its continuation hanging four characters in
    from where the line starts (docs.js sets the padding from its indent) */
 /* The newlines between lines are for copying; the lines are blocks */
-#content .kit-code code:has(> .kit-line) {
+:is(#content, #main-content) .kit-code code:has(> .kit-line) {
   white-space: normal;
 }
-#content .kit-code .kit-line {
+:is(#content, #main-content) .kit-code .kit-line {
   display: block;
   white-space: pre-wrap;
   overflow-wrap: anywhere; /* docs.js sets the padding and the matching text-indent */
 }
-#content .kit-code .kit-line:empty::before {
+:is(#content, #main-content) .kit-code .kit-line:empty::before {
   content: " ";
 }
 
@@ -254,7 +254,7 @@ td > .kit-where {
 .kit-pick {
   margin: 0.5rem 0 1.25rem;
 }
-#content .kit-pick select {
+:is(#content, #main-content) .kit-pick select {
   width: 20rem;
   max-width: 100%;
   margin: 0;
@@ -272,7 +272,7 @@ td > .kit-where {
 
 /* A CMS tab for a component a CMS can't use: in the code's place, a box the
    size of a short code block, so the tab reads as answered, not empty */
-#content p.kit-unavailable {
+:is(#content, #main-content) p.kit-unavailable {
   margin: 0;
   padding: 1.5rem 1.25rem;
   border: 1px solid var(--cmu-line);
@@ -300,4 +300,40 @@ td > .kit-where {
     z-index: 20;
     background: #fff;
   }
+}
+
+/* Line 1: an example in the Cascade markup, in a frame on cascade.css */
+.kit-demo--framed {
+  padding: 0;
+}
+.kit-frame {
+  display: block;
+  width: 100%;
+  height: 20rem;
+  border: 0;
+}
+.kit-markup-pick,
+.kit-markup-note {
+  margin: 1rem 0 0;
+  font-size: 0.875rem;
+}
+.kit-markup-pick .cmu-label,
+.kit-markup-note .cmu-label {
+  display: inline;
+  margin-right: 0.5rem;
+}
+.kit-markup-pick .Button[aria-pressed="true"] {
+  background-color: #000;
+  color: #fff;
+}
+
+/* Line 1: the docs' own text, as sections of a tertiary page */
+.ContentSidebar__content > .kit-text {
+  margin-block: 2rem 0;
+}
+.ContentSidebar__content > .kit-text:first-child {
+  margin-top: 0;
+}
+.kit-split > .kit-aside {
+  margin-top: 1.5rem;
 }

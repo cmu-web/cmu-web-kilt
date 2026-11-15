@@ -1251,3 +1251,117 @@ if (kitTryForm && window.IntersectionObserver)
   new IntersectionObserver(function (entries) {
     document.body.classList.toggle("kit-pin-header", entries[0].isIntersecting);
   }).observe(kitTryForm);
+
+// Two markups (line 1). These pages are in the new template's Drupal markup,
+// styled by all.css. Its Cascade markup (cascade.css, which restyles the
+// previous template's page markup) is the secondary path: an example in it is
+// a .kit-variant with data-markup="cascade", shown in a frame that loads
+// cascade.css, the previous template's scripts and the kit, so the two
+// stylesheets never meet. Where a component has both, a .kit-variants block
+// holds a Drupal and a Cascade variant, and a switch over them shows one; the
+// choice carries to every page, like the CMS choice. A Cascade example with
+// no Drupal one says so.
+(function () {
+  var V6 = "https://www.cmu.edu/common/standard-v6/js/";
+  var head =
+    '<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">' +
+    '<base href="' +
+    document.baseURI.replace(/"/g, "&quot;") +
+    '" target="_top">' +
+    '<link href="https://use.typekit.net/jfh3qah.css" rel="stylesheet">' +
+    '<link href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300..800;1,300..800&amp;family=Source+Serif+4:ital,opsz,wght@0,8..60,300..700;1,8..60,300..700&amp;display=swap" rel="stylesheet">' +
+    '<link href="https://www.cmu.edu/themes/custom/cmu_base/dist/assets/cascade.css" rel="stylesheet">' +
+    '<link href="css/cmu-cms.css" rel="stylesheet"><link href="css/cmu-app.css" rel="stylesheet">' +
+    '<link href="css/docs.css" rel="stylesheet">' +
+    (document.querySelector('link[href*="bootstrap-icons"]')
+      ? '<link href="' +
+        document.querySelector('link[href*="bootstrap-icons"]').href +
+        '" rel="stylesheet">'
+      : "") +
+    "<style>body{margin:0;background:#fff}#content{padding:0}</style>";
+  var tail =
+    '<script src="' +
+    V6 +
+    'jquery-1.10.1.min.js"></script><script src="' +
+    V6 +
+    'list.min.js"></script><script src="' +
+    V6 +
+    'main.6.7.min.js"></script>' +
+    '<script defer src="https://www.cmu.edu/themes/custom/cmu_base/dist/assets/script2.js"></script>' +
+    '<script src="js/cmu-app.js"></script>';
+  document
+    .querySelectorAll('.kit-variant[data-markup="cascade"] > .kit-demo')
+    .forEach(function (demo) {
+      var frame = document.createElement("iframe");
+      frame.className = "kit-frame";
+      frame.title = "Example in the Cascade markup";
+      frame.srcdoc =
+        '<!doctype html><html lang="en"><head>' +
+        head +
+        '</head><body class="cmu-app"><a class="Button invis skip-link" href="#content">Skip to Main Content</a><div id="container"><main id="content">' +
+        demo.innerHTML +
+        "</main></div>" +
+        tail +
+        "</body></html>";
+      demo.classList.add("kit-demo--framed");
+      demo.replaceChildren(frame);
+      frame.addEventListener("load", function () {
+        var doc = frame.contentDocument;
+        if (!doc) return;
+        var box = doc.getElementById("container");
+        var fit = function () {
+          frame.style.height = Math.ceil(box.getBoundingClientRect().height) + "px";
+        };
+        fit();
+        if (window.ResizeObserver) new ResizeObserver(fit).observe(box);
+      });
+    });
+
+  var LABELS = { drupal: "Drupal", cascade: "Cascade" };
+  function markupChoice() {
+    return savedChoice("kit-markup") === "cascade" ? "cascade" : "drupal";
+  }
+  function showMarkup(name) {
+    document.querySelectorAll(".kit-variants").forEach(function (set) {
+      set.querySelectorAll(":scope > .kit-variant").forEach(function (v) {
+        v.hidden = v.dataset.markup !== name;
+      });
+      set.querySelectorAll(".kit-markup-pick button").forEach(function (b) {
+        b.setAttribute("aria-pressed", b.dataset.markup === name ? "true" : "false");
+      });
+    });
+  }
+  document.querySelectorAll(".kit-variants").forEach(function (set) {
+    var pick = document.createElement("p");
+    pick.className = "kit-markup-pick";
+    pick.innerHTML =
+      '<span class="cmu-label">Markup</span> ' +
+      Array.prototype.map
+        .call(set.querySelectorAll(":scope > .kit-variant"), function (v) {
+          return (
+            '<button type="button" class="Button cmu-small" data-markup="' +
+            v.dataset.markup +
+            '">' +
+            LABELS[v.dataset.markup] +
+            "</button>"
+          );
+        })
+        .join(" ");
+    set.prepend(pick);
+    pick.addEventListener("click", function (e) {
+      var b = e.target.closest("button[data-markup]");
+      if (!b) return;
+      saveChoice("kit-markup", b.dataset.markup);
+      showMarkup(b.dataset.markup);
+    });
+  });
+  document.querySelectorAll('.kit-variant[data-markup="cascade"]').forEach(function (v) {
+    if (v.parentElement.classList.contains("kit-variants")) return;
+    var note = document.createElement("p");
+    note.className = "kit-markup-note";
+    note.innerHTML =
+      '<span class="cmu-label">Cascade Markup</span> Shown on <code>cascade.css</code>; the Drupal markup has no equivalent yet.';
+    v.prepend(note);
+  });
+  showMarkup(markupChoice());
+})();

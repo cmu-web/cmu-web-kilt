@@ -867,4 +867,65 @@
     attributes: true,
     attributeFilter: ["data-cmu-countdown"],
   });
+
+  // The new template's header (Drupal markup: Header__menu-toggle,
+  // Header__search-toggle, Header__mega-toggle) is run by the template's own
+  // script.js, a module that loads only on the template's own sites: other
+  // hosts can't load it (no CORS). Where it isn't on the page, do what it
+  // does: each toggle opens and closes its part (aria-expanded), with
+  // menu-open or search-open on <body> as the template's CSS expects; Escape
+  // or leaving the header closes them; past 50px the header is sticky.
+  var header = document.querySelector(".Header");
+  if (header && !document.querySelector('script[type="module"][src*="cmu_base"]')) {
+    var menuToggle = header.querySelector(".Header__menu-toggle"),
+      searchToggle = header.querySelector(".Header__search-toggle"),
+      megaToggles = Array.prototype.slice.call(header.querySelectorAll(".Header__mega-toggle"));
+    var setOpen = function (toggle, open, bodyClass) {
+      if (!toggle) return;
+      toggle.setAttribute("aria-expanded", open ? "true" : "false");
+      if (bodyClass) document.body.classList.toggle(bodyClass, open);
+    };
+    var closeAll = function () {
+      setOpen(menuToggle, false);
+      setOpen(searchToggle, false, "search-open");
+      megaToggles.forEach(function (t) {
+        setOpen(t, false);
+      });
+      document.body.classList.remove("menu-open");
+    };
+    if (menuToggle)
+      menuToggle.addEventListener("click", function () {
+        var open = menuToggle.getAttribute("aria-expanded") !== "true";
+        setOpen(searchToggle, false, "search-open");
+        setOpen(menuToggle, open);
+      });
+    if (searchToggle)
+      searchToggle.addEventListener("click", function () {
+        var open = searchToggle.getAttribute("aria-expanded") !== "true";
+        closeAll();
+        setOpen(searchToggle, open, "search-open");
+      });
+    megaToggles.forEach(function (toggle) {
+      toggle.addEventListener("click", function () {
+        var open = toggle.getAttribute("aria-expanded") !== "true";
+        megaToggles.forEach(function (t) {
+          setOpen(t, false);
+        });
+        setOpen(searchToggle, false, "search-open");
+        setOpen(toggle, open, "menu-open");
+      });
+    });
+    header.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") closeAll();
+    });
+    header.addEventListener("focusout", function (e) {
+      if (!header.contains(e.relatedTarget)) closeAll();
+    });
+    var sticky = function () {
+      if (window.scrollY >= 50) header.setAttribute("data-sticky", "true");
+      else header.removeAttribute("data-sticky");
+    };
+    window.addEventListener("scroll", sticky, { passive: true });
+    sticky();
+  }
 })();

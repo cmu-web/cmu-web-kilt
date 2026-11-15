@@ -4,7 +4,7 @@
    and apps alike; apps add cmu-app.css on top.
 
    Rules: link the template's own CSS and use its classes as they are
-   (Button, Button--alt, a.cta, table.alternate, Subnav, Widget, Accordion).
+   (Button, Button--alt, table.alternate, Subnav, Widget, Accordion).
    Never copy its rules or values. Add a cmu-* class only where the template
    has nothing. */
 
@@ -47,6 +47,56 @@
   --open-sans: open-sans, "Open Sans", sans-serif;
 }
 
+/* Template fixes: bugs in the template's own stylesheets, reported to
+   University Communications & Marketing. Remove each once the template's
+   file is fixed. Both are in cascade.css only, so they're scoped to pages in
+   the Cascade markup (#container); all.css has neither bug. */
+
+/* cascade.css: the side navigation's caret points at
+   assets/assets/caret-down.svg, which doesn't exist (it should be
+   ../assets/caret-down.svg). Remove when cascade.css is fixed. */
+#container .Subnav__subtoggle:before {
+  -webkit-mask-image: url("https://www.cmu.edu/themes/custom/cmu_base/dist/assets/caret-down.svg");
+  mask-image: url("https://www.cmu.edu/themes/custom/cmu_base/dist/assets/caret-down.svg");
+}
+/* cascade.css: .Router is defined twice. The older block's :after asks for
+   assets/arrow.svg, which doesn't exist, and would draw a second arrow; the
+   newer :before is right. Make :after the plain spacer all.css has. Remove
+   when cascade.css is fixed. */
+#container .Router a:after {
+  content: "";
+  flex-grow: 1;
+  -webkit-mask: none;
+  mask: none;
+  background: none;
+  width: auto;
+  height: auto;
+}
+
+/* Call to action (cmu-cta): a link that should stand out from the text, with
+   an arrow after it. The previous template's cta; the new template's Drupal
+   stylesheet (all.css) has none, so the kit's works on both markups. */
+.cmu-cta {
+  border-bottom: 0;
+  color: inherit;
+  font-weight: 700;
+  text-decoration: none;
+}
+.cmu-cta::after {
+  content: "\00a0\25B8";
+}
+.cmu-cta:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.25rem;
+}
+
+/* Striped tables (table.alternate): the previous template's, kept in
+   cascade.css; the new template's Drupal stylesheet has none, so the kit
+   stripes them there. */
+body:not(:has(#container)) table.alternate tbody tr:nth-child(2n) {
+  background-color: var(--cmu-tint);
+}
+
 /* Text for screen readers only. The previous template had sr-only and many
    pages use it; the new one calls it screen-reader-text. Keep both working. */
 .sr-only:not(:focus, :focus-within) {
@@ -86,11 +136,11 @@
 .invert .Button:not(.Button--alt) {
   --theme: #fff;
 }
-/* :is(#content, body) outranks the template's long .invert link rule */
-:is(#content, body) .invert .Button.cmu-solid {
+/* :is(#content, #main-content, body) outranks the template's long .invert link rule */
+:is(#content, #main-content, body) .invert .Button.cmu-solid {
   color: var(--cmu-ink);
 }
-:is(#content, body) .invert .Button.cmu-solid:hover {
+:is(#content, #main-content, body) .invert .Button.cmu-solid:hover {
   background-color: transparent;
   color: #fff;
 }
@@ -181,7 +231,7 @@ button.Button {
    that holds a button and then a call to action. (Not any div: a card's div
    holds its heading and text too.) */
 .cmu-cta-row,
-p:has(> .Button + .cta) {
+p:has(> .Button + :is(.cta, .cmu-cta)) {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -191,7 +241,7 @@ p:has(> .Button + .cta) {
   margin: 0 0 2.5rem;
 }
 .cmu-cta-row .Button,
-p:has(> .Button + .cta) > .Button {
+p:has(> .Button + :is(.cta, .cmu-cta)) > .Button {
   margin: 0;
 }
 .cmu-cta-note {
@@ -240,10 +290,10 @@ p:has(> .Button + .cta) > .Button {
 /* A heading right after a hero, in the same block, starts a new section:
    leave what two sections' padding would (as when the hero is its own
    section), not the hero's margin plus the template's heading padding */
-:is(#content, body) .cmu-hero:has(+ :is(h1, h2)) {
+:is(#content, #main-content, body) .cmu-hero:has(+ :is(h1, h2)) {
   margin-bottom: 4rem;
 }
-:is(#content, body) .cmu-hero + :is(h1, h2) {
+:is(#content, #main-content, body) .cmu-hero + :is(h1, h2) {
   padding-top: 0;
 }
 .cmu-hero .cmu-cta-row {
@@ -293,7 +343,9 @@ p:has(> .Button + .cta) > .Button {
   grid-area: 1 / 1;
   width: 66%;
 }
-:is(#content, body) .cmu-hero-art--stack > a:not(.Button):not(.cta):not(.box):not(.scrolldown) {
+:is(#content, #main-content, body)
+  .cmu-hero-art--stack
+  > a:not(.Button):not(.cta, .cmu-cta):not(.box):not(.scrolldown) {
   display: block;
   padding: 0;
   border: 0;
@@ -359,7 +411,7 @@ a.cmu-path:visited {
   display: flex;
   flex-direction: column;
   gap: 0.55rem;
-  padding: 1.6rem 1.5rem 1.9rem !important; /* beats #content a { padding-bottom: 1px } */
+  padding: 1.6rem 1.5rem 1.9rem !important; /* beats :is(#content, #main-content) a { padding-bottom: 1px } */
   background: #fff;
   border: 1px solid var(--cmu-line) !important;
   color: var(--cmu-ink) !important;
@@ -378,7 +430,7 @@ a.cmu-path .cmu-eyebrow {
   margin: 0;
   color: var(--cmu-muted);
 }
-a.cmu-path .cta {
+a.cmu-path :is(.cta, .cmu-cta) {
   margin-top: auto;
 }
 a.cmu-path:hover,
@@ -521,8 +573,8 @@ img.cmu-transparent,
 /* Equal padding even on a p: the template zeroes a p's top padding when
    it's first (p:first-child) and its bottom padding when it's last in a
    grid (.grid p:last-child). The id in :is() only adds weight; body keeps
-   it working on pages without #content. */
-:is(#content, body) .cmu-note {
+   it working on pages without :is(#content, #main-content). */
+:is(#content, #main-content, body) .cmu-note {
   padding: 0.85em 1.1em;
 }
 .cmu-note p {
@@ -534,7 +586,7 @@ img.cmu-transparent,
    an answer as an !important margin, which its slide animation can't touch,
    so the space pops in before the answer slides open. As padding, it opens
    and closes with the answer. */
-#content h2.collapsed + div {
+:is(#content, #main-content) h2.collapsed + div {
   margin-top: 0 !important;
   padding-top: 1em;
 }
@@ -725,10 +777,12 @@ img.cmu-transparent,
   border-top: 0;
 }
 /* A linked screenshot: the link wraps the image exactly, with no underline.
-   The template pads and underlines every link in #content with
-   #content a:not(.Button):not(.cta):not(.box):not(.scrolldown), so this
+   The template pads and underlines every link in :is(#content, #main-content) with
+   :is(#content, #main-content) a:not(.Button):not(.cta, .cmu-cta):not(.box):not(.scrolldown), so this
    matches its weight. */
-:is(#content, body) .cmu-shot a:not(.Button):not(.cta):not(.box):not(.scrolldown) {
+:is(#content, #main-content, body)
+  .cmu-shot
+  a:not(.Button):not(.cta, .cmu-cta):not(.box):not(.scrolldown) {
   display: block;
   padding: 0;
   border: 0;
@@ -795,39 +849,39 @@ a[data-cmu-zoom] {
 /* The link hugs its image, without the template's link underline and
    padding, so a focus ring (as when the enlarged image closes and focus
    comes back) goes around the picture, not a strip across it */
-:is(#content, body) a[data-cmu-zoom],
-:is(#content, body) a[data-cmu-zoom]:hover {
+:is(#content, #main-content, body) a[data-cmu-zoom],
+:is(#content, #main-content, body) a[data-cmu-zoom]:hover {
   display: inline-block;
   max-width: 100%;
   padding: 0;
   border: 0;
   vertical-align: top;
 }
-:is(#content, body) a[data-cmu-zoom] img {
+:is(#content, #main-content, body) a[data-cmu-zoom] img {
   display: block;
 }
 /* The template marks a focused or pressed link with a red background and
    an important 3px outline. On a zoom link: no box while it's pressed (the
    click opens the image), and the ring covers a screenshot's 1px border
    instead of leaving it as a light gap inside the ring */
-:is(#content, body) a[data-cmu-zoom]:active:not(:focus-visible) {
+:is(#content, #main-content, body) a[data-cmu-zoom]:active:not(:focus-visible) {
   outline: none !important;
   background: none !important;
 }
-:is(#content, body) .cmu-shot > a[data-cmu-zoom]:focus-visible {
+:is(#content, #main-content, body) .cmu-shot > a[data-cmu-zoom]:focus-visible {
   outline-offset: -1px;
 }
 /* In a browser-window screenshot, the ring goes around the whole window: the
    link's overlay reaches up over the bar, the figure's ::before (1.6rem plus
    its 1px top border) */
-:is(#content, body) .cmu-shot--browser > a[data-cmu-zoom] {
+:is(#content, #main-content, body) .cmu-shot--browser > a[data-cmu-zoom] {
   position: relative;
   overflow: visible !important;
 }
-:is(#content, body) .cmu-shot--browser > a[data-cmu-zoom]:focus-visible {
+:is(#content, #main-content, body) .cmu-shot--browser > a[data-cmu-zoom]:focus-visible {
   outline: none !important;
 }
-:is(#content, body) .cmu-shot--browser > a[data-cmu-zoom]:focus-visible::after {
+:is(#content, #main-content, body) .cmu-shot--browser > a[data-cmu-zoom]:focus-visible::after {
   content: "";
   position: absolute;
   inset: calc(-1.6rem - 1px) 0 0;
@@ -968,19 +1022,19 @@ a[data-cmu-zoom] {
 
 /* A kit block that ends its content section (as each does in Cascade, one
    block per section) leaves the space below to the section's own padding */
-#content .content > div > [class^="cmu-"]:last-child,
-#content .content > div > [class*=" cmu-"]:last-child {
+:is(#content, #main-content) .content > div > [class^="cmu-"]:last-child,
+:is(#content, #main-content) .content > div > [class*=" cmu-"]:last-child {
   margin-bottom: 0;
 }
 
 /* Table cells centered vertically, so one-line cells sit level with wrapped
    ones and with images (the template sets top or baseline) */
-#content table.alternate td {
+:is(#content, #main-content) table.alternate td {
   vertical-align: middle;
 }
 /* In a gray or gold section, a striped table keeps its white rows: the
    template leaves them clear, so they'd take on the section's color */
-#content :is(.grey, .cmu-lightgrey, .gold) table.alternate {
+:is(#content, #main-content) :is(.grey, .cmu-lightgrey, .gold) table.alternate {
   background-color: #fff;
 }
 
@@ -1028,7 +1082,7 @@ a[data-cmu-zoom] {
 /* The template's blockquote is 2.35em and light; here the quote is set at
    about lead size, semibold, with a thin rule beside it at 30% black (the
    template's 15% fades on gray) */
-#content .cmu-testimonial blockquote {
+:is(#content, #main-content) .cmu-testimonial blockquote {
   margin: 1.75rem 0 0;
   padding: 0 0 0 2rem;
   border-left: 1px solid rgba(0, 0, 0, 0.3);
@@ -1037,7 +1091,7 @@ a[data-cmu-zoom] {
   line-height: 1.5;
   color: var(--cmu-ink);
 }
-#content .cmu-testimonial blockquote p {
+:is(#content, #main-content) .cmu-testimonial blockquote p {
   margin: 0;
   padding: 0;
 }
@@ -1064,7 +1118,7 @@ a[data-cmu-zoom] {
   .cmu-testimonial > figure {
     grid-row: 2;
   }
-  #content .cmu-testimonial blockquote {
+  :is(#content, #main-content) .cmu-testimonial blockquote {
     font-size: 1.3rem;
   }
 }
@@ -1097,7 +1151,7 @@ p:not(.cmu-label):has(+ :is(.cmu-snippet, .cmu-copyable)) {
   overflow-wrap: anywhere;
 }
 /* Keep the inset when the template zeroes a pre's first/last-child padding. */
-:is(#content, body) .cmu-snippet {
+:is(#content, #main-content, body) .cmu-snippet {
   padding: 1rem 1.25rem;
 }
 .cmu-snippet code {
@@ -1145,7 +1199,7 @@ p:not(.cmu-label):has(+ :is(.cmu-snippet, .cmu-copyable)) {
   margin: 0 0 1em;
 }
 /* The template zeroes a first and last child's padding; keep the block's */
-:is(#content, body) .cmu-copyable > .cmu-snippet {
+:is(#content, #main-content, body) .cmu-copyable > .cmu-snippet {
   margin: 0;
   padding: 1rem 3.25rem 1rem 1.25rem;
 }
@@ -1388,7 +1442,7 @@ ul.cmu-plain {
 }
 /* Replace the template's list indent, including its extra indent from the
    tenth ordered item onward. Nested ordinary lists keep their own indent. */
-:is(#content, body) :is(.cmu-flow, .cmu-steps, .cmu-checks) > li {
+:is(#content, #main-content, body) :is(.cmu-flow, .cmu-steps, .cmu-checks) > li {
   margin-left: 0;
 }
 .cmu-checks {
@@ -1522,7 +1576,7 @@ table.cmu-compare {
   background: var(--cmu-red);
 }
 /* Event cards: a photo with the date over its corner and a red rule under it */
-#content .cmu-event-cards,
+:is(#content, #main-content) .cmu-event-cards,
 .cmu-event-cards {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 13rem), 1fr));
@@ -1531,7 +1585,7 @@ table.cmu-compare {
   margin: 0 0 1.5em;
   padding: 0;
 }
-#content .cmu-event-cards > li {
+:is(#content, #main-content) .cmu-event-cards > li {
   position: relative;
   margin: 0;
   padding: 0;
