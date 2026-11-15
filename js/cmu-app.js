@@ -928,4 +928,36 @@
     window.addEventListener("scroll", sticky, { passive: true });
     sticky();
   }
+  // The template's timely update (Update) closes with its X, also through
+  // script.js. Where that isn't on the page, close it the same way (it isn't
+  // remembered: it shows again on the next page) and move focus to the
+  // page's main content, so it isn't lost with the button.
+  if (!document.querySelector('script[type="module"][src*="cmu_base"]')) {
+    document.addEventListener("click", function (e) {
+      var close = e.target.closest && e.target.closest(".Update__close");
+      if (!close) return;
+      var update = close.closest(".Update");
+      if (update) update.remove();
+      var main = document.querySelector("#main-content, main");
+      if (main) {
+        if (!main.hasAttribute("tabindex")) main.setAttribute("tabindex", "-1");
+        main.focus();
+      }
+    });
+  }
+
+  // Accordion deep links: a link to a question (#its-id on the Accordion__item
+  // or anywhere in it) opens it, on load and when the address changes. The
+  // template's script only opens and closes on click.
+  function openFromHash() {
+    var id = decodeURIComponent(location.hash.slice(1));
+    var target = id && document.getElementById(id);
+    var item = target && target.closest(".Accordion__item");
+    var toggle = item && item.querySelector(".Accordion__toggle");
+    if (!toggle) return;
+    toggle.setAttribute("aria-expanded", "true");
+    item.scrollIntoView();
+  }
+  openFromHash();
+  window.addEventListener("hashchange", openFromHash);
 })();

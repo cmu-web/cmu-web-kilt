@@ -97,6 +97,50 @@ body:not(:has(#container)) table.alternate tbody tr:nth-child(2n) {
   background-color: var(--cmu-tint);
 }
 
+/* Language Switcher: the page's languages, each named in itself, the
+   current one marked with aria-current="page". cmu-language is the kit's
+   markup (<nav class="cmu-language" aria-label="Language"> with a list of
+   links); Drupal core's Language switcher block (.block-language, a ul.links
+   of a.language-link) gets the same look as it comes, so a unit site that
+   places the block needs nothing else. */
+:is(.cmu-language, .block-language) ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+:is(.cmu-language, .block-language) li {
+  margin: 0;
+  padding: 0;
+}
+:is(.cmu-language, .block-language) a {
+  border-bottom: 0;
+  color: inherit;
+  text-decoration: none;
+}
+:is(.cmu-language, .block-language) a:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.3rem;
+}
+:is(.cmu-language, .block-language) a[aria-current="page"] {
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.3rem;
+}
+/* In the header's utility bar: white on its black, the size of the
+   audience links beside it */
+.Header__utility :is(.cmu-language, .block-language) {
+  color: #fff;
+  font-size: 0.875rem;
+}
+/* In the menu on phones: centered, like the rest of the utility links */
+.Header__utility--mobile :is(.cmu-language, .block-language) ul {
+  justify-content: center;
+}
+
 /* Text for screen readers only. The previous template had sr-only and many
    pages use it; the new one calls it screen-reader-text. Keep both working. */
 .sr-only:not(:focus, :focus-within) {

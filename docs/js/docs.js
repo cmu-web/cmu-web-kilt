@@ -1317,13 +1317,27 @@ if (kitTryForm && window.IntersectionObserver)
       "</body></html>";
     demo.classList.add("kit-demo--framed");
     demo.replaceChildren(frame);
+    // data-frame-width: lay the example out at that width (a desktop header,
+    // say) and scale it down to fit
+    var wide = Number(demo.dataset.frameWidth) || 0;
+    if (wide) {
+      frame.style.width = wide + "px";
+      frame.style.transformOrigin = "0 0";
+    }
     frame.addEventListener("load", function () {
       var doc = frame.contentDocument;
       if (!doc) return;
       var box = doc.body.querySelector("#container, .kit-frame-box");
       var fit = function () {
-        frame.style.height = Math.ceil(box.getBoundingClientRect().height) + "px";
+        var h = Math.ceil(box.getBoundingClientRect().height);
+        frame.style.height = h + "px";
+        if (wide) {
+          var scale = Math.min(1, demo.clientWidth / wide);
+          frame.style.transform = "scale(" + scale + ")";
+          demo.style.height = Math.ceil(h * scale) + "px";
+        }
       };
+      window.addEventListener("resize", fit);
       fit();
       if (window.ResizeObserver) new ResizeObserver(fit).observe(box);
     });
