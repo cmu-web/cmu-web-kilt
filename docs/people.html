@@ -336,14 +336,58 @@
                   Word the link the same way on every card, such as &ldquo;Read Full Bio.&rdquo;
                 </p>
               </div>
+              <p>
+                In the new template's Drupal markup, a team is a <code>BioList</code> of
+                <code>BioCard</code>s. The template hides each card until it has <code>show</code>,
+                which Drupal's own paging script adds; in your own markup, add <code>show</code> to
+                every card.
+              </p>
               <p class="kit-classes">
                 <code>grid column4 boxes</code>, a color, <code>cmu-cta</code>
               </p>
             </div>
           </div>
-          <div class="kit-variant" data-markup="cascade">
-            <!-- prettier-ignore -->
-            <div class="kit-demo">
+          <div class="kit-variants">
+            <div class="kit-variant" data-markup="drupal">
+              <!-- prettier-ignore -->
+              <div class="kit-demo">
+<div class="BioList">
+  <div class="BioCard show">
+    <div class="BioCard__image"><a class="BioCard__image-link" href="#team" aria-hidden="true" tabindex="-1"><img src="https://placemellon.andrew.cmu.edu/400.svg?scotty" width="400" height="400" alt=""></a></div>
+    <div class="BioCard__details">
+      <span class="BioCard__name"><a class="BioCard__link link-underline-swipe" href="#team">Andrew Carnegie</a></span>
+      <span class="BioCard__title">Director, Equipment Checkout</span>
+      <div class="BioCard__contact">
+        <span class="BioCard__email"><a class="link-underline-swipe" href="mailto:ac00@andrew.cmu.edu">ac00@andrew.cmu.edu</a></span>
+      </div>
+    </div>
+  </div>
+  <div class="BioCard show">
+    <div class="BioCard__image"><a class="BioCard__image-link" href="#team" aria-hidden="true" tabindex="-1"><img src="https://placemellon.andrew.cmu.edu/400.svg?scotty" width="400" height="400" alt=""></a></div>
+    <div class="BioCard__details">
+      <span class="BioCard__name"><a class="BioCard__link link-underline-swipe" href="#team">Margaret Morrison</a></span>
+      <span class="BioCard__title">Office Coordinator</span>
+      <div class="BioCard__contact">
+        <span class="BioCard__email"><a class="link-underline-swipe" href="mailto:mm00@andrew.cmu.edu">mm00@andrew.cmu.edu</a></span>
+      </div>
+    </div>
+  </div>
+  <div class="BioCard show">
+    <div class="BioCard__image"><a class="BioCard__image-link" href="#team" aria-hidden="true" tabindex="-1"><img src="https://placemellon.andrew.cmu.edu/400.svg?scotty" width="400" height="400" alt=""></a></div>
+    <div class="BioCard__details">
+      <span class="BioCard__name"><a class="BioCard__link link-underline-swipe" href="#team">Andrew Mellon</a></span>
+      <span class="BioCard__title">Media Specialist</span>
+      <div class="BioCard__contact">
+        <span class="BioCard__email"><a class="link-underline-swipe" href="mailto:am00@andrew.cmu.edu">am00@andrew.cmu.edu</a></span>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+            </div>
+            <div class="kit-variant" data-markup="cascade">
+              <!-- prettier-ignore -->
+              <div class="kit-demo">
         <div class="grid column4 blue boxes">
           <h1>Our Team</h1>
           <div>
@@ -372,6 +416,7 @@
           </div>
         </div>
       </div>
+            </div>
           </div>
           <div class="Section kit-text">
             <div class="Common flush">
@@ -429,9 +474,47 @@
               </p>
             </div>
           </div>
-          <div class="kit-variant" data-markup="cascade">
-            <!-- prettier-ignore -->
-            <div class="kit-demo">
+          <div class="kit-variants">
+            <div class="kit-variant" data-markup="drupal">
+              <!-- prettier-ignore -->
+              <div class="kit-demo">
+<div class="BioList BioList--compact">
+  <div class="BioCard show">
+    <div class="BioCard__image"><a class="BioCard__image-link" href="#team" aria-hidden="true" tabindex="-1"><img src="https://placemellon.andrew.cmu.edu/400.svg?scotty" width="400" height="400" alt=""></a></div>
+    <div class="BioCard__details">
+      <span class="BioCard__name"><a class="BioCard__link link-underline-swipe" href="#team">Andrew Carnegie</a></span>
+      <span class="BioCard__title">Director, Equipment Checkout</span>
+      <div class="BioCard__contact">
+        <span class="BioCard__email"><a class="link-underline-swipe" href="mailto:ac00@andrew.cmu.edu">ac00@andrew.cmu.edu</a></span>
+      </div>
+    </div>
+  </div>
+  <div class="BioCard show">
+    <div class="BioCard__image"><a class="BioCard__image-link" href="#team" aria-hidden="true" tabindex="-1"><img src="https://placemellon.andrew.cmu.edu/400.svg?scotty" width="400" height="400" alt=""></a></div>
+    <div class="BioCard__details">
+      <span class="BioCard__name"><a class="BioCard__link link-underline-swipe" href="#team">Margaret Morrison</a></span>
+      <span class="BioCard__title">Office Coordinator</span>
+      <div class="BioCard__contact">
+        <span class="BioCard__email"><a class="link-underline-swipe" href="mailto:mm00@andrew.cmu.edu">mm00@andrew.cmu.edu</a></span>
+      </div>
+    </div>
+  </div>
+  <div class="BioCard show">
+    <div class="BioCard__image"><a class="BioCard__image-link" href="#team" aria-hidden="true" tabindex="-1"><img src="https://placemellon.andrew.cmu.edu/400.svg?scotty" width="400" height="400" alt=""></a></div>
+    <div class="BioCard__details">
+      <span class="BioCard__name"><a class="BioCard__link link-underline-swipe" href="#team">Andrew Mellon</a></span>
+      <span class="BioCard__title">Media Specialist</span>
+      <div class="BioCard__contact">
+        <span class="BioCard__email"><a class="link-underline-swipe" href="mailto:am00@andrew.cmu.edu">am00@andrew.cmu.edu</a></span>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+            </div>
+            <div class="kit-variant" data-markup="cascade">
+              <!-- prettier-ignore -->
+              <div class="kit-demo">
         <div class="grid column3 grey boxes">
           <h1>Leadership</h1>
           <div class="aligncenter">
@@ -451,6 +534,7 @@
           </div>
         </div>
       </div>
+            </div>
           </div>
           <div class="Section kit-text">
             <div class="Common flush">
@@ -491,9 +575,39 @@
               </p>
             </div>
           </div>
-          <div class="kit-variant" data-markup="cascade">
-            <!-- prettier-ignore -->
-            <div class="kit-demo">
+          <div class="kit-variants">
+            <div class="kit-variant" data-markup="drupal">
+              <!-- prettier-ignore -->
+              <div class="kit-demo">
+<div class="BioList BioList--horizontal">
+  <div class="BioCard show">
+    <div class="BioCard__image"><a class="BioCard__image-link" href="#team" aria-hidden="true" tabindex="-1"><img src="https://placemellon.andrew.cmu.edu/400.svg?scotty" width="400" height="400" alt=""></a></div>
+    <div class="BioCard__details">
+      <span class="BioCard__name"><a class="BioCard__link link-underline-swipe" href="#team">Andrew Carnegie</a></span>
+      <span class="BioCard__title">Director, Equipment Checkout</span>
+      <div class="BioCard__contact">
+        <span class="BioCard__email"><a class="link-underline-swipe" href="mailto:ac00@andrew.cmu.edu">ac00@andrew.cmu.edu</a></span>
+        <span class="BioCard__tel"><a class="link-underline-swipe" href="tel:4122680000">412-268-0000</a></span>
+      </div>
+    </div>
+  </div>
+  <div class="BioCard show">
+    <div class="BioCard__image"><a class="BioCard__image-link" href="#team" aria-hidden="true" tabindex="-1"><img src="https://placemellon.andrew.cmu.edu/400.svg?scotty" width="400" height="400" alt=""></a></div>
+    <div class="BioCard__details">
+      <span class="BioCard__name"><a class="BioCard__link link-underline-swipe" href="#team">Margaret Morrison</a></span>
+      <span class="BioCard__title">Office Coordinator</span>
+      <div class="BioCard__contact">
+        <span class="BioCard__email"><a class="link-underline-swipe" href="mailto:mm00@andrew.cmu.edu">mm00@andrew.cmu.edu</a></span>
+        <span class="BioCard__tel"><a class="link-underline-swipe" href="tel:4122680000">412-268-0000</a></span>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+            </div>
+            <div class="kit-variant" data-markup="cascade">
+              <!-- prettier-ignore -->
+              <div class="kit-demo">
         <div class="grid column3 grey boxes" id="kit-team">
           <h1>Management Team</h1>
           <div>
@@ -516,6 +630,7 @@
           </div>
         </div>
       </div>
+            </div>
           </div>
           <div class="Section kit-text">
             <div class="Common flush">
@@ -541,9 +656,37 @@
               </p>
             </div>
           </div>
-          <div class="kit-variant" data-markup="cascade">
-            <!-- prettier-ignore -->
-            <div class="kit-demo">
+          <div class="kit-variants">
+            <div class="kit-variant" data-markup="drupal">
+              <!-- prettier-ignore -->
+              <div class="kit-demo">
+<div class="BioList BioList--horizontal">
+  <div class="BioCard show">
+    <div class="BioCard__image"><a class="BioCard__image-link" href="#team" aria-hidden="true" tabindex="-1"><img src="https://placemellon.andrew.cmu.edu/400.svg?scotty" width="400" height="400" alt=""></a></div>
+    <div class="BioCard__details">
+      <span class="BioCard__name"><a class="BioCard__link link-underline-swipe" href="#team">Andrew Carnegie</a></span>
+      <span class="BioCard__title">Director, Equipment Checkout</span>
+      <div class="BioCard__contact">
+        <span class="BioCard__email"><a class="link-underline-swipe" href="mailto:ac00@andrew.cmu.edu">ac00@andrew.cmu.edu</a></span>
+      </div>
+    </div>
+  </div>
+  <div class="BioCard show">
+    <div class="BioCard__image"><a class="BioCard__image-link" href="#team" aria-hidden="true" tabindex="-1"><img src="https://placemellon.andrew.cmu.edu/400.svg?scotty" width="400" height="400" alt=""></a></div>
+    <div class="BioCard__details">
+      <span class="BioCard__name"><a class="BioCard__link link-underline-swipe" href="#team">Margaret Morrison</a></span>
+      <span class="BioCard__title">Office Coordinator</span>
+      <div class="BioCard__contact">
+        <span class="BioCard__email"><a class="link-underline-swipe" href="mailto:mm00@andrew.cmu.edu">mm00@andrew.cmu.edu</a></span>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+            </div>
+            <div class="kit-variant" data-markup="cascade">
+              <!-- prettier-ignore -->
+              <div class="kit-demo">
         <div class="content">
           <div>
             <p class="floatleft caption thumb"><img src="https://placemellon.andrew.cmu.edu/400.svg?scotty" alt="Scotty, standing in for a portrait." width="400" height="400"></p>
@@ -586,6 +729,7 @@
           </div>
         </div>
       </div>
+            </div>
           </div>
           <div class="Section kit-text">
             <div class="Common flush">
@@ -621,9 +765,25 @@
               </p>
             </div>
           </div>
-          <div class="kit-variant" data-markup="cascade">
-            <!-- prettier-ignore -->
-            <div class="kit-demo">
+          <div class="kit-variants">
+            <div class="kit-variant" data-markup="drupal">
+              <!-- prettier-ignore -->
+              <div class="kit-demo">
+  <div class="BioCard show">
+    <div class="BioCard__image"><a class="BioCard__image-link" href="#team" aria-hidden="true" tabindex="-1"><img src="https://placemellon.andrew.cmu.edu/400.svg?scotty" width="400" height="400" alt=""></a></div>
+    <div class="BioCard__details">
+      <span class="BioCard__name"><a class="BioCard__link link-underline-swipe" href="#team">Andrew Carnegie</a></span>
+      <span class="BioCard__title">Director, Equipment Checkout</span>
+      <div class="BioCard__contact">
+        <span class="BioCard__email"><a class="link-underline-swipe" href="mailto:ac00@andrew.cmu.edu">ac00@andrew.cmu.edu</a></span>
+      </div>
+    </div>
+  </div>
+</div>
+            </div>
+            <div class="kit-variant" data-markup="cascade">
+              <!-- prettier-ignore -->
+              <div class="kit-demo">
         <div class="content grey">
           <div>
             <h2>Andrew Carnegie <span class="indicia">(E 1990)</span></h2>
@@ -678,6 +838,7 @@
           </div>
         </div>
       </div>
+            </div>
           </div>
           <div class="Section kit-text">
             <div class="Common flush">
@@ -740,9 +901,30 @@
               </p>
             </div>
           </div>
-          <div class="kit-variant" data-markup="cascade">
-            <!-- prettier-ignore -->
-            <div class="kit-demo">
+          <div class="kit-variants">
+            <div class="kit-variant" data-markup="drupal">
+              <!-- prettier-ignore -->
+              <div class="kit-demo">
+  <div class="BioCard show">
+    <div class="BioCard__image"><a class="BioCard__image-link" href="#team" aria-hidden="true" tabindex="-1"><img src="https://placemellon.andrew.cmu.edu/400.svg?scotty" width="400" height="400" alt=""></a></div>
+    <div class="BioCard__details">
+      <span class="BioCard__name"><a class="BioCard__link link-underline-swipe" href="#team">Andrew Carnegie</a></span>
+      <span class="BioCard__title">Director, Equipment Checkout</span>
+      <div class="BioCard__contact">
+        <span class="BioCard__email"><a class="link-underline-swipe" href="mailto:ac00@andrew.cmu.edu">ac00@andrew.cmu.edu</a></span>
+        <span class="BioCard__tel"><a class="link-underline-swipe" href="tel:4122680000">412-268-0000</a></span>
+      </div>
+    </div>
+  </div>
+<div class="Common flush">
+  <h2>Bio</h2>
+  <p>Andrew Carnegie leads Equipment Checkout, which lends cameras, lights and microphones to any CMU course.</p>
+</div>
+</div>
+            </div>
+            <div class="kit-variant" data-markup="cascade">
+              <!-- prettier-ignore -->
+              <div class="kit-demo">
         <div class="content">
           <div>
             <p class="floatleft caption thumb"><img src="https://placemellon.andrew.cmu.edu/400.svg?scotty" alt="Scotty, standing in for a portrait." width="400" height="400"></p>
@@ -781,6 +963,7 @@
           </div>
         </div>
       </div>
+            </div>
           </div>
           <div class="Section kit-text">
             <div class="Common flush">

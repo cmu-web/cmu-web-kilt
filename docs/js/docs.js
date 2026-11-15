@@ -1278,7 +1278,7 @@ if (kitTryForm && window.IntersectionObserver)
         document.querySelector('link[href*="bootstrap-icons"]').href +
         '" rel="stylesheet">'
       : "") +
-    "<style>body{margin:0;background:#fff}#content{padding:0}</style>";
+    "<style>body{margin:0;background:#fff}#content{padding:0}#scrollToTopButton{display:none}</style>";
   var tail =
     '<script src="' +
     V6 +
@@ -1303,7 +1303,8 @@ if (kitTryForm && window.IntersectionObserver)
         ? '<div id="container"><main id="content">'
         : '<div class="kit-frame-box"><main id="main-content">') +
       demo.innerHTML +
-      "</main></div>" +
+      // The previous template's script hangs its Back to Top button on #nav
+      (cascade ? '</main><nav id="nav" hidden><ul></ul></nav></div>' : "</main></div>") +
       (cascade
         ? tail
         : tail.replace(/<script src="https:\/\/www\.cmu\.edu\/common[^>]*><\/script>/g, "")) +

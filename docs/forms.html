@@ -347,9 +347,35 @@
                 </li>
               </ul>
               <p class="kit-classes"><code>body.cmu-app</code>, <code>body.cmu-framed</code></p>
-              <div class="kit-variant" data-markup="cascade">
-                <!-- prettier-ignore -->
-                <div class="kit-demo">
+              <div class="kit-variants">
+                <div class="kit-variant" data-markup="drupal">
+                  <!-- prettier-ignore -->
+                  <div class="kit-demo">
+<section class="Section">
+  <div class="Common flush">
+            <form>
+              <label for="kit-sem">Semester</label>
+              <select id="kit-sem"><option>Spring 2027</option><option>Fall 2026</option></select>
+              <label for="kit-course">Course Number</label>
+              <input type="text" id="kit-course" placeholder="Such as 15-112" aria-describedby="kit-course-hint">
+              <p class="cmu-hint" id="kit-course-hint">The department and course number, with a hyphen.</p>
+              <fieldset>
+                <legend>Campus</legend>
+                <ul>
+                  <li><input type="checkbox" id="kit-a" checked><label for="kit-a">Pittsburgh</label></li>
+                  <li><input type="checkbox" id="kit-b"><label for="kit-b">Qatar</label></li>
+                  <li><input type="checkbox" id="kit-c"><label for="kit-c">Silicon Valley</label></li>
+                </ul>
+              </fieldset>
+              <p><button type="submit" class="Button cmu-solid">Save</button> <a class="Button" href="#setup">Cancel</a></p>
+            </form>
+          </div>
+</section>
+</div>
+                </div>
+                <div class="kit-variant" data-markup="cascade">
+                  <!-- prettier-ignore -->
+                  <div class="kit-demo">
         <div class="content">
           <div>
             <form>
@@ -371,6 +397,7 @@
           </div>
         </div>
       </div>
+                </div>
               </div>
 
               <h2 id="field-row" class="rule-top">
@@ -662,9 +689,46 @@
               </p>
             </div>
           </div>
-          <div class="kit-variant" data-markup="cascade">
-            <!-- prettier-ignore -->
-            <div class="kit-demo">
+          <div class="kit-variants">
+            <div class="kit-variant" data-markup="drupal">
+              <!-- prettier-ignore -->
+              <div class="kit-demo">
+<section class="Section Section--black">
+  <div class="Common flush">
+            <form class="cmu-question" data-kit-steps>
+              <fieldset class="cmu-choices" hidden>
+                <legend><strong>Scenario:</strong> An email asks you to confirm your Andrew password at a link, or lose your account by Friday. What should you&nbsp;do?</legend>
+                <ul>
+                  <li><label><input type="radio" name="kit-q1">Sign in at the link to check</label></li>
+                  <li><label><input type="radio" name="kit-q1">Reply and ask whether it's real</label></li>
+                  <li><label><input type="radio" name="kit-q1">Report it as phishing and delete it</label></li>
+                </ul>
+              </fieldset>
+              <fieldset class="cmu-choices">
+                <legend><strong>Scenario:</strong> A text says a package can't be delivered and asks you to tap a link to reschedule. What is it most likely to&nbsp;be?</legend>
+                <ul>
+                  <li><label><input type="radio" name="kit-q2">A real delivery notice</label></li>
+                  <li><label><input type="radio" name="kit-q2">Smishing: phishing by text</label></li>
+                  <li><label><input type="radio" name="kit-q2">A wrong number</label></li>
+                </ul>
+              </fieldset>
+              <fieldset class="cmu-choices" hidden>
+                <legend><strong>Scenario:</strong> Someone you don't know follows you through a door that needs your ID card. What should you&nbsp;do?</legend>
+                <ul>
+                  <li><label><input type="radio" name="kit-q3">Hold the door; it's polite</label></li>
+                  <li><label><input type="radio" name="kit-q3">Ask them to use their own card</label></li>
+                  <li><label><input type="radio" name="kit-q3">Say nothing and keep walking</label></li>
+                </ul>
+              </fieldset>
+              <p class="cmu-question-buttons"><button type="button" class="Button cmu-question-back" aria-label="Previous question" title="Previous question">&#9664;</button> <button type="button" class="Button" aria-label="Next question" title="Next question">&#9654;</button> <button type="submit" class="Button cmu-solid" hidden>Submit</button></p>
+            </form>
+          </div>
+</section>
+</div>
+            </div>
+            <div class="kit-variant" data-markup="cascade">
+              <!-- prettier-ignore -->
+              <div class="kit-demo">
         <div class="content wide red">
           <div>
             <form class="cmu-question" data-kit-steps>
@@ -697,6 +761,7 @@
           </div>
         </div>
       </div>
+            </div>
           </div>
           <div class="Section kit-text">
             <div class="Common flush">
@@ -917,9 +982,42 @@ function move(e) {
               <p class="kit-classes"><code>cmu-card-sort</code></p>
             </div>
           </div>
-          <div class="kit-variant" data-markup="cascade">
-            <!-- prettier-ignore -->
-            <div class="kit-demo">
+          <div class="kit-variants">
+            <div class="kit-variant" data-markup="drupal">
+              <!-- prettier-ignore -->
+              <div class="kit-demo">
+<section class="Section Section--black">
+  <div class="Common flush">
+            <form class="cmu-card-sort">
+              <fieldset>
+                <legend>Pasting unpublished research code into a free coding assistant on the&nbsp;web</legend>
+                <ul>
+                  <li><label><input type="radio" name="kit-c1" value="public" checked>Public AI</label></li>
+                  <li><label><input type="radio" name="kit-c1" value="protected">Protected AI</label></li>
+                </ul>
+              </fieldset>
+              <fieldset>
+                <legend>Drafting a public event announcement with a chatbot</legend>
+                <ul>
+                  <li><label><input type="radio" name="kit-c3" value="public">Public AI</label></li>
+                  <li><label><input type="radio" name="kit-c3" value="protected">Protected AI</label></li>
+                </ul>
+              </fieldset>
+              <fieldset>
+                <legend>Summarizing a student's records with a tool CMU has approved for that&nbsp;data</legend>
+                <ul>
+                  <li><label><input type="radio" name="kit-c2" value="public">Public AI</label></li>
+                  <li><label><input type="radio" name="kit-c2" value="protected">Protected AI</label></li>
+                </ul>
+              </fieldset>
+            </form>
+          </div>
+</section>
+</div>
+            </div>
+            <div class="kit-variant" data-markup="cascade">
+              <!-- prettier-ignore -->
+              <div class="kit-demo">
         <div class="content wide red">
           <div>
             <form class="cmu-card-sort">
@@ -948,6 +1046,7 @@ function move(e) {
           </div>
         </div>
       </div>
+            </div>
           </div>
           <div class="Section kit-text">
             <div class="Common flush">

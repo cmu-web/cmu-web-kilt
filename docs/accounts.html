@@ -537,9 +537,32 @@
                 <a href="messages.html#flash">flash message</a> ("Preferences saved."). Don't put
                 account settings such as passwords here; Computing Services manages Andrew accounts.
               </p>
-              <div class="kit-variant" data-markup="cascade">
-                <!-- prettier-ignore -->
-                <div class="kit-demo">
+              <div class="kit-variants">
+                <div class="kit-variant" data-markup="drupal">
+                  <!-- prettier-ignore -->
+                  <div class="kit-demo">
+<section class="Section">
+  <div class="Common flush">
+            <h1>Preferences</h1>
+            <form>
+              <fieldset>
+                <legend>Email Me When</legend>
+                <ul>
+                  <li><input type="checkbox" id="kit-p1" checked><label for="kit-p1">My turn is next</label></li>
+                  <li><input type="checkbox" id="kit-p2"><label for="kit-p2">Office hours open for one of my courses</label></li>
+                </ul>
+              </fieldset>
+              <label for="kit-p3">Course to Show First</label>
+              <select id="kit-p3"><option>15-112 Fundamentals of Programming</option><option>21-127 Concepts of Mathematics</option></select>
+              <p><button type="submit" class="Button cmu-solid">Save Preferences</button></p>
+            </form>
+          </div>
+</section>
+</div>
+                </div>
+                <div class="kit-variant" data-markup="cascade">
+                  <!-- prettier-ignore -->
+                  <div class="kit-demo">
         <div class="content">
           <div>
             <h1>Preferences</h1>
@@ -558,6 +581,7 @@
           </div>
         </div>
       </div>
+                </div>
               </div>
 
               <h2 id="acting-as" class="rule-top">
