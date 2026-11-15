@@ -1343,6 +1343,215 @@
           </div>
           <div class="Section kit-text">
             <div class="Common flush">
+              <h2 id="stats" class="rule-top">
+                Stats
+                <span class="kit-where"
+                  ><span
+                    class="kit-where-template"
+                    title="In the template's main stylesheet and script; nothing from the kit"
+                    >Template</span
+                  ></span
+                >
+              </h2>
+              <p>
+                Three or four numbers that say what a unit does, each with a short heading and a
+                sentence: <code>StatPanel</code>. Use real, current numbers, with the units in the
+                number ("1 Week") so they read on their own. On the template's own sites its script
+                counts up to them (<code>data-count</code>); write the number itself, which works
+                everywhere.
+              </p>
+              <p class="kit-classes">
+                <code>StatPanel</code>, <code>StatPanel__item</code>, <code>text-stat</code>,
+                <code>text-stat--lg</code>
+              </p>
+              <p class="kit-markup-note">
+                <span class="cmu-label">Drupal Markup</span> In the Drupal stylesheet only;
+                <code>cascade.css</code> has no equivalent.
+              </p>
+            </div>
+          </div>
+          <div class="kit-variant" data-markup="drupal">
+            <!-- prettier-ignore -->
+            <div class="kit-demo">
+<div class="StatPanel">
+  <div class="StatPanel__item">
+    <div class="Common flush">
+      <h3 class="text-stat text-stat--lg">1,200</h3>
+      <h4 class="h3">Loans a Year</h4>
+      <p>Cameras, lights and microphones lent for CMU courses.</p>
+    </div>
+  </div>
+  <div class="StatPanel__item">
+    <div class="Common flush">
+      <h3 class="text-stat text-stat--lg">85</h3>
+      <h4 class="h3">Kits on the Shelf</h4>
+      <p>Ready to reserve any day the desk is open.</p>
+    </div>
+  </div>
+  <div class="StatPanel__item">
+    <div class="Common flush">
+      <h3 class="text-stat text-stat--lg">1 Week</h3>
+      <h4 class="h3">Longest Loan</h4>
+      <p>Renew once online if no one is waiting.</p>
+    </div>
+  </div>
+</div>
+</div>
+            <div class="kit-cms" data-cms="Drupal">
+              <p class="cmu-label kit-cms-label">In Drupal</p>
+              <p>Unit sites build it with the <code>stats-panel</code> paragraph type.</p>
+            </div>
+          </div>
+          <div class="Section kit-text">
+            <div class="Common flush">
+              <h2 id="cta-panel" class="rule-top">
+                Call-to-Action Panel
+                <span class="kit-where"
+                  ><span
+                    class="kit-where-template"
+                    title="In the template's main stylesheet and script; nothing from the kit"
+                    >Template</span
+                  ></span
+                >
+              </h2>
+              <p>
+                A big photo with a text box over it: a heading, a sentence and a button. Use one on
+                a page, for its main next step. <code>CTAPanel--alt</code> moves the box to the
+                other side.
+              </p>
+              <p class="kit-classes">
+                <code>CTAPanel</code>, <code>CTAPanel--alt</code>, <code>theme-dark</code>
+              </p>
+              <p class="kit-markup-note">
+                <span class="cmu-label">Drupal Markup</span> In the Drupal stylesheet only;
+                <code>cascade.css</code> has no equivalent.
+              </p>
+            </div>
+          </div>
+          <div class="kit-variant" data-markup="drupal">
+            <!-- prettier-ignore -->
+            <div class="kit-demo">
+<section class="CTAPanel theme-dark">
+  <figure class="Image"><img src="https://placemellon.andrew.cmu.edu/1600/900?category=labs" width="1600" height="900" alt="Placeholder photo of a Carnegie Mellon lab."></figure>
+  <div class="Common flush">
+    <h2>Record Your Lecture</h2>
+    <p>We set up the camera and microphones and send you a link to the captioned video.</p>
+    <div class="Buttons"><a class="Button" href="#cta-panel">Request a Recording</a></div>
+  </div>
+</section>
+</div>
+            <div class="kit-cms" data-cms="Drupal">
+              <p class="cmu-label kit-cms-label">In Drupal</p>
+              <p>
+                Unit sites build it with the <code>cta-panel</code> or
+                <code>text-call-out</code> paragraph type.
+              </p>
+            </div>
+          </div>
+          <div class="Section kit-text">
+            <div class="Common flush">
+              <h2 id="research-panels" class="rule-top">
+                Research Panels
+                <span class="kit-where"
+                  ><span
+                    class="kit-where-template"
+                    title="In the template's main stylesheet and script; nothing from the kit"
+                    >Template</span
+                  ></span
+                >
+              </h2>
+              <p>
+                Text beside a photo with one big number on it (<code>ResearchPanel</code>), stacked
+                in a <code>ResearchGrid</code>; <code>ResearchPanel--flip</code> swaps the sides.
+                For a unit with a few figures worth showing with a story.
+              </p>
+              <p class="kit-classes">
+                <code>ResearchGrid</code>, <code>ResearchPanel</code>,
+                <code>ResearchPanel--flip</code>, <code>ResearchPanel__stat</code>,
+                <code>text-eyebrow</code>
+              </p>
+              <p class="kit-markup-note">
+                <span class="cmu-label">Drupal Markup</span> In the Drupal stylesheet only;
+                <code>cascade.css</code> has no equivalent.
+              </p>
+            </div>
+          </div>
+          <div class="kit-variant" data-markup="drupal">
+            <!-- prettier-ignore -->
+            <div class="kit-demo">
+<div class="ResearchGrid">
+  <div class="ResearchPanel">
+    <div class="ResearchPanel__content"><div class="Common flush">
+      <h2>Equipment for Every Course</h2>
+      <p>The desk lends what students use for class projects, from phones on tripods to studio lights.</p>
+      <div class="Buttons"><a class="Button" href="#research-panels">Browse Equipment</a></div>
+    </div></div>
+    <div class="ResearchPanel__fact">
+      <figure class="Image"><img src="https://placemellon.andrew.cmu.edu/900/600?category=classrooms" width="900" height="600" alt="Placeholder photo of a Carnegie Mellon classroom."></figure>
+      <div class="ResearchPanel__stat">
+        <p class="text-eyebrow">Camera Kits</p>
+        <p class="text-stat text-stat--lg">40</p>
+        <p>Camera kits, each with two batteries and a tripod.</p>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+            <div class="kit-cms" data-cms="Drupal">
+              <p class="cmu-label kit-cms-label">In Drupal</p>
+              <p>Unit sites build it with the <code>stats-stories-panels</code> paragraph type.</p>
+            </div>
+          </div>
+          <div class="Section kit-text">
+            <div class="Common flush">
+              <h2 id="testimonial-stats" class="rule-top">
+                Testimonial With Stats
+                <span class="kit-where"
+                  ><span
+                    class="kit-where-template"
+                    title="In the template's main stylesheet and script; nothing from the kit"
+                    >Template</span
+                  ></span
+                >
+              </h2>
+              <p>
+                A quote on a tall photo beside three numbers: <code>TestimonialStats</code>. Use a
+                real person's words, with their permission.
+              </p>
+              <p class="kit-classes">
+                <code>TestimonialStats</code>, <code>TestimonialStats__card</code>,
+                <code>TestimonialStats__list</code>
+              </p>
+              <p class="kit-markup-note">
+                <span class="cmu-label">Drupal Markup</span> In the Drupal stylesheet only;
+                <code>cascade.css</code> has no equivalent.
+              </p>
+            </div>
+          </div>
+          <div class="kit-variant" data-markup="drupal">
+            <!-- prettier-ignore -->
+            <div class="kit-demo">
+<div class="TestimonialStats">
+  <div class="TestimonialStats__card">
+    <figure class="Image"><img src="https://placemellon.andrew.cmu.edu/900/1600.svg?scotty" width="900" height="1600" alt=""></figure>
+    <div class="TestimonialStats__card-content">
+      <h2>Equipment That Shows Up</h2>
+      <blockquote>
+        <p>The kit was ready the same afternoon, and the guide got our team filming in an hour.</p>
+        <cite><strong>Margaret Morrison</strong><br>Student, College of Fine Arts</cite>
+      </blockquote>
+    </div>
+  </div>
+  <div class="TestimonialStats__list">
+    <div class="Posts__item"><div class="flush"><p class="h3"><span class="text-stat">98%</span> <span>On Time</span></p><p>Kits ready at the time reserved.</p></div></div>
+    <div class="Posts__item"><div class="flush"><p class="h3"><span class="text-stat">4.8</span> <span>Rating</span></p><p>Out of 5, from students last year.</p></div></div>
+    <div class="Posts__item"><div class="flush"><p class="h3"><span class="text-stat">12</span> <span>Courses a Week</span></p><p>Recorded in the desk's rooms.</p></div></div>
+  </div>
+</div>
+</div>
+          </div>
+          <div class="Section kit-text">
+            <div class="Common flush">
               <h2 id="split" class="rule-top">
                 Text With a Screenshot
                 <span class="kit-where"
@@ -2208,6 +2417,12 @@
                 <li><a class="link-underline" href="#timeline">Timeline Cards</a></li>
                 <li><a class="link-underline" href="#photos">Photo Grid</a></li>
                 <li><a class="link-underline" href="#testimonial">Testimonial</a></li>
+                <li><a class="link-underline" href="#stats">Stats</a></li>
+                <li><a class="link-underline" href="#cta-panel">Call-to-Action Panel</a></li>
+                <li><a class="link-underline" href="#research-panels">Research Panels</a></li>
+                <li>
+                  <a class="link-underline" href="#testimonial-stats">Testimonial With Stats</a>
+                </li>
                 <li><a class="link-underline" href="#split">Text With a Screenshot</a></li>
                 <li><a class="link-underline" href="#annotated">Annotated Image</a></li>
                 <li><a class="link-underline" href="#qa">FAQ Teaser</a></li>

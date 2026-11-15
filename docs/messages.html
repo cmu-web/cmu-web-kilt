@@ -442,6 +442,174 @@
               <p class="kit-classes">
                 <code>cmu-lead</code>, <code>cmu-cta-row</code>, <code>cmu-muted</code>
               </p>
+            </div>
+          </div>
+          <div class="Section kit-text">
+            <div class="Common flush">
+              <h3 id="not-found">The Template's Not Found Page</h3>
+              <p>
+                The new template's own 404 is a secondary page: the heading "Page Not Found" with
+                breadcrumbs, then Scotty beside a heading in two columns (<code>columns</code>):
+                "404: That's a ruff one. We couldn't fetch the page." Keep the pun short and put the
+                help under it: a search box, the site's main pages and a way to report the link that
+                brought someone there.
+              </p>
+              <ul class="cmu-checks">
+                <li>
+                  <strong>The picture is decorative:</strong> the heading says what happened, so
+                  give it <code>alt=""</code>. If it carries meaning, describe it ("Scotty
+                  stretching in a downward dog pose"), not "CMU Scotty mascot."
+                </li>
+                <li>
+                  <strong>Use your own copy of the art.</strong> The template's Scotty is a file on
+                  www.cmu.edu's own site, not part of the template, so it can move. Download a
+                  Scotty illustration from brand.cmu.edu's downloads and keep it with your site;
+                  PlaceMellon's Scotty works in mockups.
+                </li>
+                <li>
+                  <strong>Send the real status</strong> (404, 403, 500) with the page; see the CMS
+                  and Framework tabs. With nginx, <code>error_page 404 /404.html;</code>.
+                </li>
+              </ul>
+              <p>The same voice for the others, each with the same help under it:</p>
+              <ul>
+                <li>
+                  <strong>403:</strong> "403: Sit. Stay. This page is for the checkout desk staff."
+                  Then who to ask for access.
+                </li>
+                <li>
+                  <strong>500:</strong> "500: We're chasing our tail. Something broke on our end."
+                  Then try again, and who to tell.
+                </li>
+                <li>
+                  <strong>Sign In Required</strong> (apps): "Sign in to fetch this page," with the
+                  <a href="accounts.html#sign-in">Sign In</a> box.
+                </li>
+              </ul>
+              <p class="kit-classes">
+                <code>Section--no-hero</code>, <code>ContentSidebar__header</code>,
+                <code>Section--centered-left</code>, <code>columns</code>,
+                <code>Search__form</code>, <code>RouterList</code>
+              </p>
+            </div>
+          </div>
+          <div class="kit-variant" data-markup="drupal">
+            <!-- prettier-ignore -->
+            <div class="kit-demo" data-frame data-frame-width="1280">
+<section class="Section Section--no-hero">
+  <div class="ContentSidebar__header flush">
+    <h1>Page Not Found</h1>
+    <nav class="Breadcrumbs" aria-label="Breadcrumbs"><a href="/">Equipment Checkout</a> / <a aria-current="page">Page Not Found</a></nav>
+  </div>
+</section>
+<div class="Section Section--centered-left">
+  <div class="columns">
+    <div class="flush"><img src="https://placemellon.andrew.cmu.edu/600/434.svg?scotty" width="600" height="434" alt=""></div>
+    <div class="flush">
+      <h2>404: That's a ruff one. We couldn't fetch the page.</h2>
+      <p>The page may have moved, or the address may have a typo. Try one of these, or search.</p>
+    </div>
+  </div>
+</div>
+<div class="Section Section--centered-left">
+  <div class="Search__form-wrapper">
+    <form class="Search__form" action="/search" method="get" role="search">
+      <label class="Search__label" aria-label="Search this site"><input class="Search__input" name="q" type="search" placeholder="Search Equipment Checkout"></label>
+      <button class="Search__submit" type="submit" aria-label="Search"></button>
+    </form>
+  </div>
+  <div class="RouterList">
+    <ul class="Router">
+      <li><a href="/">Equipment Checkout Home</a></li>
+      <li><a href="/equipment">Browse Equipment</a></li>
+      <li><a href="/reservations">My Reservations</a></li>
+    </ul>
+  </div>
+  <p>Followed a link here? <a href="mailto:ac00@andrew.cmu.edu?subject=Broken%20link">Tell us where it was</a>, and we'll fix it.</p>
+</div>
+</div>
+            <div class="kit-cms" data-cms="Drupal">
+              <p class="cmu-label kit-cms-label">In Drupal</p>
+              <ol>
+                <li>
+                  Make a page titled Page Not Found, with the picture and heading in two columns and
+                  the search and links under them.
+                </li>
+                <li>
+                  Under Configuration, System, Basic Site Settings, set Default 404 (Not Found) Page
+                  to that page's path. Drupal sends it with a 404 status.
+                </li>
+                <li>Do the same for Default 403 (Access Denied) Page.</li>
+              </ol>
+            </div>
+            <div class="kit-cms" data-cms="Cascade">
+              <p class="cmu-label kit-cms-label">In Cascade</p>
+              <p>
+                Publish a page named 404 and ask the web team to point the site's not-found address
+                at it, so it's sent with a 404 status.
+              </p>
+            </div>
+            <div class="kit-framework" data-framework="Rails">
+              <p>In Rails, send the real status with the page:</p>
+              <pre class="kit-code"><code># config/application.rb: use your own pages for errors
+config.exceptions_app = routes
+
+# config/routes.rb
+match "/404", to: "errors#not_found", via: :all
+match "/500", to: "errors#server_error", via: :all
+
+# app/controllers/errors_controller.rb
+def not_found = render(status: :not_found)
+def server_error = render(status: :internal_server_error)</code></pre>
+            </div>
+            <div class="kit-framework" data-framework="Django">
+              <p>In Django, send the real status with the page:</p>
+              <pre
+                class="kit-code"
+              ><code># urls.py: Django renders templates/404.html and 500.html when DEBUG is off
+handler404 = "pages.views.not_found"
+
+# pages/views.py
+from django.shortcuts import render
+def not_found(request, exception):
+    return render(request, "404.html", status=404)</code></pre>
+            </div>
+            <div class="kit-framework" data-framework="Svelte">
+              <p>In SvelteKit, send the real status with the page:</p>
+              <pre
+                class="kit-code"
+              ><code>&lt;!-- src/routes/+error.svelte: SvelteKit sends the status from error(404) --&gt;
+&lt;script&gt;
+  import { page } from "$app/state";
+&lt;/script&gt;
+{#if page.status === 404}
+  &lt;h2&gt;404: That's a ruff one. We couldn't fetch the page.&lt;/h2&gt;
+{/if}</code></pre>
+            </div>
+            <div class="kit-framework" data-framework="React">
+              <p>In Express, send the real status with the page:</p>
+              <pre
+                class="kit-code"
+              ><code>// Express, serving a React app: unknown addresses get the page with a 404
+app.use((req, res) =&gt; {
+  res.status(404).sendFile(path.join(__dirname, "404.html"));
+});</code></pre>
+            </div>
+            <div class="kit-framework" data-framework="Vue">
+              <p>In Nuxt, send the real status with the page:</p>
+              <pre
+                class="kit-code"
+              ><code>&lt;!-- error.vue in a Nuxt app: Nuxt sets the status from createError --&gt;
+&lt;script setup&gt;
+const props = defineProps({ error: Object });
+&lt;/script&gt;
+&lt;template&gt;
+  &lt;h2 v-if="props.error.statusCode === 404"&gt;404: That's a ruff one. We couldn't fetch the page.&lt;/h2&gt;
+&lt;/template&gt;</code></pre>
+            </div>
+          </div>
+          <div class="Section kit-text">
+            <div class="Common flush">
               <div class="kit-variants">
                 <div class="kit-variant" data-markup="drupal">
                   <!-- prettier-ignore -->

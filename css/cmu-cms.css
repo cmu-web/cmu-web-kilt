@@ -82,8 +82,19 @@
   font-weight: 700;
   text-decoration: none;
 }
+/* The template's own arrow (dist/assets/arrow.svg), as on its links */
 .cmu-cta::after {
-  content: "\00a0\25B8";
+  content: "";
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  margin-inline-start: 0.35em;
+  vertical-align: -0.15em;
+  background-color: currentColor;
+  -webkit-mask: url("https://www.cmu.edu/themes/custom/cmu_base/dist/assets/arrow.svg") center / 90%
+    no-repeat;
+  mask: url("https://www.cmu.edu/themes/custom/cmu_base/dist/assets/arrow.svg") center / 90%
+    no-repeat;
 }
 .cmu-cta:hover {
   text-decoration: underline;
@@ -139,6 +150,20 @@ body:not(:has(#container)) table.alternate tbody tr:nth-child(2n) {
 /* In the menu on phones: centered, like the rest of the utility links */
 .Header__utility--mobile :is(.cmu-language, .block-language) ul {
   justify-content: center;
+}
+
+/* Pagination: the template's (.Pagination) draws every link and span as a
+   box. The kit adds a gap between ranges (cmu-pagination-gap, an ellipsis)
+   and an arrow that goes nowhere (aria-disabled="true", no href). */
+.Pagination .cmu-pagination-gap,
+.Pagination .cmu-pagination-gap:hover {
+  border-color: transparent;
+  background: transparent;
+  color: inherit;
+}
+.Pagination a[aria-disabled="true"] {
+  opacity: 0.35;
+  pointer-events: none;
 }
 
 /* Text for screen readers only. The previous template had sr-only and many
@@ -1502,16 +1527,19 @@ ul.cmu-plain {
   padding: 0 0 0.7rem 1.7rem;
   line-height: 1.5;
 }
+/* The template's own check (dist/assets/check.svg), in CMU red */
 .cmu-checks > li::before {
   content: "";
   position: absolute;
-  left: 0.25rem;
-  top: 0.15em;
-  width: 0.5rem;
-  height: 0.85rem;
-  border: solid var(--cmu-red);
-  border-width: 0 3px 3px 0;
-  transform: rotate(45deg);
+  left: 0;
+  top: 0.2em;
+  width: 1.1rem;
+  height: 1.1rem;
+  background-color: var(--cmu-red);
+  -webkit-mask: url("https://www.cmu.edu/themes/custom/cmu_base/dist/assets/check.svg") center /
+    contain no-repeat;
+  mask: url("https://www.cmu.edu/themes/custom/cmu_base/dist/assets/check.svg") center / contain
+    no-repeat;
 }
 
 ol.cmu-steps {

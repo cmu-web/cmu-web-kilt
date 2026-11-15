@@ -401,7 +401,63 @@
       </div>
                 </div>
               </div>
-
+            </div>
+          </div>
+          <div class="Section kit-text">
+            <div class="Common flush">
+              <h2 id="form-panel" class="rule-top">
+                Form Panel
+                <span class="kit-where"
+                  ><span
+                    class="kit-where-template"
+                    title="In the template's main stylesheet and script; nothing from the kit"
+                    >Template</span
+                  ></span
+                >
+              </h2>
+              <p>
+                A short form beside a few sentences about it: <code>RFIPanel</code>, the template's
+                request-for-information panel. Unit sites put a form service's embed in
+                <code>RFIPanel__form</code>, or inside the template's <code>Form</code> wrapper on a
+                page of its own; any form works there.
+              </p>
+              <p class="kit-classes">
+                <code>RFIPanel</code>, <code>RFIPanel__content</code>, <code>RFIPanel__form</code>,
+                <code>Form</code>
+              </p>
+              <p class="kit-markup-note">
+                <span class="cmu-label">Drupal Markup</span> In the Drupal stylesheet only;
+                <code>cascade.css</code> has no equivalent.
+              </p>
+            </div>
+          </div>
+          <div class="kit-variant" data-markup="drupal">
+            <!-- prettier-ignore -->
+            <div class="kit-demo">
+<div class="RFIPanel">
+  <div class="RFIPanel__content Common flush">
+    <h2>Ask About a Group Loan</h2>
+    <p>Borrowing for a whole class? Tell us what you need and when, and the desk will write back within a day.</p>
+  </div>
+  <div class="RFIPanel__form">
+    <form class="cmu-form">
+      <p><label for="kit-rfi-name">Name</label><input id="kit-rfi-name" type="text" autocomplete="name"></p>
+      <p><label for="kit-rfi-email">Email</label><input id="kit-rfi-email" type="email" autocomplete="email"></p>
+      <p><button class="Button cmu-solid" type="submit">Send</button></p>
+    </form>
+  </div>
+</div>
+</div>
+            <div class="kit-cms" data-cms="Drupal">
+              <p class="cmu-label kit-cms-label">In Drupal</p>
+              <p>
+                Unit sites build it with the <code>rfi-form</code> paragraph type, or
+                <code>embed-form</code> for a form alone.
+              </p>
+            </div>
+          </div>
+          <div class="Section kit-text">
+            <div class="Common flush">
               <h2 id="field-row" class="rule-top">
                 Fields in a Row
                 <span class="kit-where"
@@ -1301,6 +1357,7 @@ function move(e) {
               <h2>On This Page</h2>
               <ul>
                 <li><a class="link-underline" href="#setup">Page Setup and Forms</a></li>
+                <li><a class="link-underline" href="#form-panel">Form Panel</a></li>
                 <li><a class="link-underline" href="#field-row">Fields in a Row</a></li>
                 <li><a class="link-underline" href="#field-button">Field With a Button</a></li>
                 <li><a class="link-underline" href="#suggest">Search Suggestions</a></li>

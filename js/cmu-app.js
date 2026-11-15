@@ -928,15 +928,26 @@
     window.addEventListener("scroll", sticky, { passive: true });
     sticky();
   }
-  // The template's timely update (Update) closes with its X, also through
-  // script.js. Where that isn't on the page, close it the same way (it isn't
-  // remembered: it shows again on the next page) and move focus to the
-  // page's main content, so it isn't lost with the button.
+  // The template's timely update (Update) and alert (Alert) close with their
+  // X, and its checklist (CheckList) opens one item at a time, all through
+  // script.js. Where that isn't on the page, do the same: a closed update
+  // isn't remembered (it shows again on the next page), and focus moves to
+  // the page's main content, so it isn't lost with the button.
   if (!document.querySelector('script[type="module"][src*="cmu_base"]')) {
     document.addEventListener("click", function (e) {
-      var close = e.target.closest && e.target.closest(".Update__close");
+      // A checklist (CheckList) opens one item at a time
+      var item = e.target.closest && e.target.closest(".CheckList__toggle");
+      if (item) {
+        var open = item.getAttribute("aria-expanded") !== "true";
+        document.querySelectorAll(".CheckList__toggle").forEach(function (t) {
+          t.setAttribute("aria-expanded", "false");
+        });
+        item.setAttribute("aria-expanded", open ? "true" : "false");
+        return;
+      }
+      var close = e.target.closest && e.target.closest(".Update__close, .Alert__close");
       if (!close) return;
-      var update = close.closest(".Update");
+      var update = close.closest(".Update, .Alert");
       if (update) update.remove();
       var main = document.querySelector("#main-content, main");
       if (main) {

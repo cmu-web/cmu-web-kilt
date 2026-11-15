@@ -330,6 +330,20 @@
       "frameworks": {}
     },
     {
+      "id": "cta-panel",
+      "name": "Call-to-Action Panel",
+      "page": "Page Sections",
+      "url": "https://webkilt.andrew.cmu.edu/1/sections.html#cta-panel",
+      "labels": ["Template"],
+      "description": "A big photo with a text box over it: a heading, a sentence and a button. Use one on a page, for its main next step. CTAPanel--alt moves the box to the other side.",
+      "notes": [],
+      "classes": ["CTAPanel", "CTAPanel--alt", "theme-dark"],
+      "examples": [
+        "<section class=\"CTAPanel theme-dark\">\n  <figure class=\"Image\"><img src=\"https://placemellon.andrew.cmu.edu/1600/900?category=labs\" width=\"1600\" height=\"900\" alt=\"Placeholder photo of a Carnegie Mellon lab.\"></figure>\n  <div class=\"Common flush\">\n    <h2>Record Your Lecture</h2>\n    <p>We set up the camera and microphones and send you a link to the captioned video.</p>\n    <div class=\"Buttons\"><a class=\"Button\" href=\"#cta-panel\">Request a Recording</a></div>\n  </div>\n</section>"
+      ],
+      "frameworks": {}
+    },
+    {
       "id": "cta-row",
       "name": "Call-to-Action Row",
       "page": "Content",
@@ -428,6 +442,26 @@
       ],
       "examples": [
         "<div class=\"ImageCarousel\">\n<div class=\"ImageCarousel__slider\" role=\"region\" aria-label=\"Carousel\">\n<div class=\"slider\">\n  <div class=\"ImageCarousel__slide\">\n    <figure class=\"Image\">\n      <img src=\"https://placemellon.andrew.cmu.edu/1600/900?category=classrooms\" width=\"1600\" height=\"900\" alt=\"Placeholder photo of a Carnegie Mellon classroom.\">\n      <figcaption class=\"Common flush\">\n        <h3 class=\"h4\">Find a Syllabus Before You Register</h3>\n        <p>Every course section and its syllabus, from this semester back to 2015. <a href=\"#carousel\">Browse syllabi</a>.</p>\n      </figcaption>\n    </figure>\n  </div>\n  <div class=\"ImageCarousel__slide\">\n    <figure class=\"Image\">\n      <img src=\"https://placemellon.andrew.cmu.edu/1600/900?category=life\" width=\"1600\" height=\"900\" alt=\"Placeholder photo of Carnegie Mellon student life.\">\n      <figcaption class=\"Common flush\">\n        <h3 class=\"h4\">Office Hours Without the Line</h3>\n        <p>Join the queue from anywhere and see how many are ahead of you. <a href=\"#carousel\">Join a queue</a>.</p>\n      </figcaption>\n    </figure>\n  </div>\n  <div class=\"ImageCarousel__slide\">\n    <figure class=\"Image\">\n      <img src=\"https://placemellon.andrew.cmu.edu/1600/900?category=labs\" width=\"1600\" height=\"900\" alt=\"Placeholder photo of a Carnegie Mellon lab.\">\n      <figcaption class=\"Common flush\">\n        <h3 class=\"h4\">Borrow What Your Project Needs</h3>\n        <p>Cameras, laptops and lights, free for CMU courses.</p>\n      </figcaption>\n    </figure>\n  </div>\n  <div class=\"ImageCarousel__slide\">\n    <figure class=\"Image\">\n      <img src=\"https://placemellon.andrew.cmu.edu/1600/900?category=campus\" width=\"1600\" height=\"900\" alt=\"Placeholder photo of the Carnegie Mellon campus.\">\n      <figcaption class=\"Common flush\">\n        <h3 class=\"h4\">Find Your Way Around</h3>\n        <p>Maps of every building, with the way in for each entrance.</p>\n      </figcaption>\n    </figure>\n  </div>\n</div>\n<span class=\"flickity-status\"></span>\n</div>\n</div>"
+      ],
+      "frameworks": {}
+    },
+    {
+      "id": "checklist",
+      "name": "Checklist",
+      "page": "Content",
+      "url": "https://webkilt.andrew.cmu.edu/1/content.html#checklist",
+      "labels": ["Template"],
+      "description": "Steps people take once, in order, each opening to say how: CheckList. One step is open at a time. The template's script opens them on its own sites; elsewhere the kit's cmu-app.js does.",
+      "notes": [],
+      "classes": [
+        "CheckList",
+        "CheckList__header",
+        "CheckList__grid",
+        "CheckList__toggle",
+        "CheckList__content"
+      ],
+      "examples": [
+        "<div class=\"CheckList\">\n  <div class=\"CheckList__header Common\">\n    <div class=\"flush\"><h2>Before You Borrow</h2></div>\n    <div class=\"flush\"><p>Three steps, once, before your first loan.</p></div>\n  </div>\n  <div class=\"CheckList__grid\">\n  <h3 class=\"CheckList__heading\"><button class=\"CheckList__toggle\" aria-expanded=\"true\"><span>Finish the Safety Quiz</span></button></h3>\n  <div class=\"CheckList__content\">\n    <div class=\"CheckList__wrapper\">\n      <div class=\"CheckList__interior Common flush\">\n        <p>Ten questions on handling the kits, online, about 15 minutes.</p>\n      </div>\n    </div>\n  </div>\n  <h3 class=\"CheckList__heading\"><button class=\"CheckList__toggle\" aria-expanded=\"false\"><span>Sign the Loan Agreement</span></button></h3>\n  <div class=\"CheckList__content\">\n    <div class=\"CheckList__wrapper\">\n      <div class=\"CheckList__interior Common flush\">\n        <p>Sign it once with your Andrew ID; it covers every later loan.</p>\n      </div>\n    </div>\n  </div>\n  <h3 class=\"CheckList__heading\"><button class=\"CheckList__toggle\" aria-expanded=\"false\"><span>Make Your First Reservation</span></button></h3>\n  <div class=\"CheckList__content\">\n    <div class=\"CheckList__wrapper\">\n      <div class=\"CheckList__interior Common flush\">\n        <p>Pick a kit and a pickup time.</p>\n        <div class=\"Buttons\"><a class=\"Button\" href=\"#checklist\">Reserve a Kit</a></div>\n      </div>\n    </div>\n  </div>\n  </div>\n</div>"
       ],
       "frameworks": {}
     },
@@ -673,16 +707,33 @@
       "page": "Messages and Progress",
       "url": "https://webkilt.andrew.cmu.edu/1/messages.html#errors",
       "labels": ["CMS"],
-      "description": "When a page can't be shown, say what happened in plain words and give people a way forward, inside the usual header, navigation and footer. Send the real HTTP status with the page, so browsers, search engines and monitoring see the error too.",
+      "description": "When a page can't be shown, say what happened in plain words and give people a way forward, inside the usual header, navigation and footer. Send the real HTTP status with the page, so browsers, search engines and monitoring see the error too.\n\nThe new template's own 404 is a secondary page: the heading \"Page Not Found\" with breadcrumbs, then Scotty beside a heading in two columns (columns): \"404: That's a ruff one. We couldn't fetch the page.\" Keep the pun short and put the help under it: a search box, the site's main pages and a way to report the link that brought someone there.\n\nThe same voice for the others, each with the same help under it:",
       "notes": [
         "404, Not Found: The address is wrong or the page moved. Offer the home page and the site's search, or its main list.",
         "500, Something Went Wrong: The problem is on your end, so say so. Offer to try again, and say who to contact if it keeps happening. Serve it as a plain file the web server can send even when the app is down.",
         "503, Down for Maintenance: Say when it will be back, in AP style: \"until 6 p.m. Eastern.\" The web server sends this one too.",
         "403, No Access: The user is signed in, but the page isn't for them. Say who it's for, not what's on it, how to get access if they should have it and where to go instead. Someone who isn't signed in yet should get the Sign In box instead.",
-        "Keep codes and details out of the heading. The number can go in small text at the bottom, for anyone reporting it; stack traces and server messages belong in the logs."
+        "Keep codes and details out of the heading. The number can go in small text at the bottom, for anyone reporting it; stack traces and server messages belong in the logs.",
+        "The picture is decorative: the heading says what happened, so give it alt=\"\". If it carries meaning, describe it (\"Scotty stretching in a downward dog pose\"), not \"CMU Scotty mascot.\"",
+        "Use your own copy of the art. The template's Scotty is a file on www.cmu.edu's own site, not part of the template, so it can move. Download a Scotty illustration from brand.cmu.edu's downloads and keep it with your site; PlaceMellon's Scotty works in mockups.",
+        "Send the real status (404, 403, 500) with the page; see the CMS and Framework tabs. With nginx, error_page 404 /404.html;.",
+        "403: \"403: Sit. Stay. This page is for the checkout desk staff.\" Then who to ask for access.",
+        "500: \"500: We're chasing our tail. Something broke on our end.\" Then try again, and who to tell.",
+        "Sign In Required (apps): \"Sign in to fetch this page,\" with the Sign In box."
       ],
-      "classes": ["cmu-lead", "cmu-cta-row", "cmu-muted"],
+      "classes": [
+        "cmu-lead",
+        "cmu-cta-row",
+        "cmu-muted",
+        "Section--no-hero",
+        "ContentSidebar__header",
+        "Section--centered-left",
+        "columns",
+        "Search__form",
+        "RouterList"
+      ],
       "examples": [
+        "<section class=\"Section Section--no-hero\">\n  <div class=\"ContentSidebar__header flush\">\n    <h1>Page Not Found</h1>\n    <nav class=\"Breadcrumbs\" aria-label=\"Breadcrumbs\"><a href=\"/\">Equipment Checkout</a> / <a aria-current=\"page\">Page Not Found</a></nav>\n  </div>\n</section>\n<div class=\"Section Section--centered-left\">\n  <div class=\"columns\">\n    <div class=\"flush\"><img src=\"https://placemellon.andrew.cmu.edu/600/434.svg?scotty\" width=\"600\" height=\"434\" alt=\"\"></div>\n    <div class=\"flush\">\n      <h2>404: That's a ruff one. We couldn't fetch the page.</h2>\n      <p>The page may have moved, or the address may have a typo. Try one of these, or search.</p>\n    </div>\n  </div>\n</div>\n<div class=\"Section Section--centered-left\">\n  <div class=\"Search__form-wrapper\">\n    <form class=\"Search__form\" action=\"/search\" method=\"get\" role=\"search\">\n      <label class=\"Search__label\" aria-label=\"Search this site\"><input class=\"Search__input\" name=\"q\" type=\"search\" placeholder=\"Search Equipment Checkout\"></label>\n      <button class=\"Search__submit\" type=\"submit\" aria-label=\"Search\"></button>\n    </form>\n  </div>\n  <div class=\"RouterList\">\n    <ul class=\"Router\">\n      <li><a href=\"/\">Equipment Checkout Home</a></li>\n      <li><a href=\"/equipment\">Browse Equipment</a></li>\n      <li><a href=\"/reservations\">My Reservations</a></li>\n    </ul>\n  </div>\n  <p>Followed a link here? <a href=\"mailto:ac00@andrew.cmu.edu?subject=Broken%20link\">Tell us where it was</a>, and we'll fix it.</p>\n</div>",
         "<section class=\"Section\">\n  <div class=\"Common flush\">\n            <h1>We Can't Find That Page</h1>\n            <p class=\"cmu-lead\">The page may have moved, or the address may have a&nbsp;typo.</p>\n            <p>Check the address, or start again from the home page.</p>\n            <div class=\"cmu-cta-row\">\n              <a class=\"Button cmu-solid\" href=\"#errors\">Go to the Home Page</a>\n              <a class=\"cmu-cta\" href=\"#errors\">Search Syllabi</a>\n            </div>\n            <p class=\"cmu-muted\">Error 404</p>\n          </div>\n</section>",
         "<div class=\"content\">\n  <div>\n    <h1>We Can't Find That Page</h1>\n    <p class=\"cmu-lead\">The page may have moved, or the address may have a&nbsp;typo.</p>\n    <p>Check the address, or start again from the home page.</p>\n    <div class=\"cmu-cta-row\">\n      <a class=\"Button cmu-solid\" href=\"#errors\">Go to the Home Page</a>\n      <a class=\"cmu-cta\" href=\"#errors\">Search Syllabi</a>\n    </div>\n    <p class=\"cmu-muted\">Error 404</p>\n  </div>\n</div>",
         "<section class=\"Section\">\n  <div class=\"Common flush\">\n            <h1>Something Went Wrong</h1>\n            <p class=\"cmu-lead\">This page didn't load because of a problem on our end, not anything you&nbsp;did.</p>\n            <p>Try again in a few minutes. If it keeps happening, email <a href=\"#errors\">the team</a> with the page's address and what you were doing.</p>\n            <div class=\"cmu-cta-row\">\n              <a class=\"Button cmu-solid\" href=\"#errors\">Try Again</a>\n              <a class=\"cmu-cta\" href=\"#errors\">Go to the Home Page</a>\n            </div>\n            <p class=\"cmu-muted\">Error 500</p>\n          </div>\n</section>",
@@ -690,7 +741,28 @@
         "<section class=\"Section\">\n  <div class=\"Common flush\">\n            <h1>You Don't Have Access to This Page</h1>\n            <p class=\"cmu-lead\">This page is for department administrators.</p>\n            <p>If you should have access, email <a href=\"#no-access\">the registry team</a> with your Andrew ID and your department, and we'll add you.</p>\n            <div class=\"cmu-cta-row\">\n              <a class=\"Button cmu-solid\" href=\"#no-access\">Browse Syllabi</a>\n              <a class=\"cmu-cta\" href=\"#no-access\">Go to My Courses</a>\n            </div>\n            <p class=\"cmu-muted\">Error 403</p>\n          </div>\n</section>",
         "<div class=\"content\">\n  <div>\n    <h1>You Don't Have Access to This Page</h1>\n    <p class=\"cmu-lead\">This page is for department administrators.</p>\n    <p>If you should have access, email <a href=\"#no-access\">the registry team</a> with your Andrew ID and your department, and we'll add you.</p>\n    <div class=\"cmu-cta-row\">\n      <a class=\"Button cmu-solid\" href=\"#no-access\">Browse Syllabi</a>\n      <a class=\"cmu-cta\" href=\"#no-access\">Go to My Courses</a>\n    </div>\n    <p class=\"cmu-muted\">Error 403</p>\n  </div>\n</div>"
       ],
-      "frameworks": {}
+      "frameworks": {
+        "Rails": {
+          "text": "In Rails, send the real status with the page:",
+          "code": "# config/application.rb: use your own pages for errors\nconfig.exceptions_app = routes\n\n# config/routes.rb\nmatch \"/404\", to: \"errors#not_found\", via: :all\nmatch \"/500\", to: \"errors#server_error\", via: :all\n\n# app/controllers/errors_controller.rb\ndef not_found = render(status: :not_found)\ndef server_error = render(status: :internal_server_error)"
+        },
+        "Django": {
+          "text": "In Django, send the real status with the page:",
+          "code": "# urls.py: Django renders templates/404.html and 500.html when DEBUG is off\nhandler404 = \"pages.views.not_found\"\n\n# pages/views.py\nfrom django.shortcuts import render\ndef not_found(request, exception):\n    return render(request, \"404.html\", status=404)"
+        },
+        "Svelte": {
+          "text": "In SvelteKit, send the real status with the page:",
+          "code": "<!-- src/routes/+error.svelte: SvelteKit sends the status from error(404) -->\n<script>\n  import { page } from \"$app/state\";\n</script>\n{#if page.status === 404}\n  <h2>404: That's a ruff one. We couldn't fetch the page.</h2>\n{/if}"
+        },
+        "React": {
+          "text": "In Express, send the real status with the page:",
+          "code": "// Express, serving a React app: unknown addresses get the page with a 404\napp.use((req, res) => {\n  res.status(404).sendFile(path.join(__dirname, \"404.html\"));\n});"
+        },
+        "Vue": {
+          "text": "In Nuxt, send the real status with the page:",
+          "code": "<!-- error.vue in a Nuxt app: Nuxt sets the status from createError -->\n<script setup>\nconst props = defineProps({ error: Object });\n</script>\n<template>\n  <h2 v-if=\"props.error.statusCode === 404\">404: That's a ruff one. We couldn't fetch the page.</h2>\n</template>"
+        }
+      }
     },
     {
       "id": "event-list",
@@ -823,6 +895,20 @@
       "examples": [
         "<section class=\"FeaturePanel\">\n  <figure class=\"Image\"><img src=\"https://placemellon.andrew.cmu.edu/800/600?category=classrooms\" width=\"800\" height=\"600\" alt=\"Placeholder photo of a Carnegie Mellon classroom.\"></figure>\n  <div class=\"FeaturePanel__content\">\n    <div class=\"Common flush\">\n      <h2>Record Your Lecture</h2>\n      <p>We set up the camera and microphones and send you a link to the captioned video.</p>\n      <div class=\"Buttons\"><a class=\"Button\" href=\"#feature\">Request a Recording</a></div>\n    </div>\n  </div>\n</section>",
         "<div class=\"grid column2 red invert\">\n  <h1>New This Semester</h1>\n  <div>\n    <img src=\"images/gallery-syllabus-registry.jpg\" alt=\"A home page with a search box over a table of course sections, each with a syllabus status, and a Sign In button.\">\n  </div>\n  <div>\n    <h2>Find a Syllabus Before You Register</h2>\n    <p>Every course section and its syllabus, from this semester back to 2015, in one place.</p>\n    <p><a class=\"Button\" href=\"#feature\">Browse Syllabi</a></p>\n  </div>\n</div>"
+      ],
+      "frameworks": {}
+    },
+    {
+      "id": "featured",
+      "name": "Featured Story",
+      "page": "News and Events",
+      "url": "https://webkilt.andrew.cmu.edu/1/news.html#featured",
+      "labels": ["Template"],
+      "description": "One story large on the left and two or three under a smaller heading on the right: FeaturedPosts. For a news section's top, where one story matters most.",
+      "notes": [],
+      "classes": ["FeaturedPosts", "FeaturedPosts__card", "FeaturedPosts__list", "Posts__item"],
+      "examples": [
+        "<div class=\"FeaturedPosts\">\n  <div class=\"FeaturedPosts__card theme-dark flush\">\n    <figure class=\"Image\"><img src=\"https://placemellon.andrew.cmu.edu/1000/1000?category=labs\" width=\"1000\" height=\"1000\" alt=\"Placeholder photo of a Carnegie Mellon lab.\"></figure>\n    <div class=\"FeaturedPosts__content\">\n      <p class=\"meta meta--alt\">Equipment</p>\n      <h3 class=\"Posts__title\"><a class=\"link-underline link-cover\" href=\"#featured\">Camera Kits Now Come With a Second Battery</a></h3>\n    </div>\n  </div>\n  <div class=\"FeaturedPosts__list flush\">\n    <div class=\"Posts__item\"><figure class=\"Image\"><img src=\"https://placemellon.andrew.cmu.edu/900/600?category=campus\" width=\"900\" height=\"600\" alt=\"Placeholder photo of the Carnegie Mellon campus.\"></figure><div class=\"flush\"><p class=\"meta meta--alt\">Hours</p><h3 class=\"Posts__title\"><a class=\"link-underline link-cover\" href=\"#featured\">The Checkout Desk Moves to the First Floor</a></h3></div></div>\n    <div class=\"Posts__item\"><figure class=\"Image\"><img src=\"https://placemellon.andrew.cmu.edu/900/600?category=life\" width=\"900\" height=\"600\" alt=\"Placeholder photo of Carnegie Mellon student life.\"></figure><div class=\"flush\"><p class=\"meta meta--alt\">Reservations</p><h3 class=\"Posts__title\"><a class=\"link-underline link-cover\" href=\"#featured\">Students Can Now Renew Loans Online</a></h3></div></div>\n  </div>\n</div>"
       ],
       "frameworks": {}
     },
@@ -971,6 +1057,20 @@
       "examples": [
         "<section class=\"Section Section--full Section--gray\">\n  <div class=\"Section__main flush\">\n    <div class=\"PreFooter theme-dark\">\n      <div class=\"Common flush\">\n        <h2 class=\"h3\">Equipment Checkout</h2>\n        <p><a class=\"link-underline\" href=\"/contact\">Contact the Desk</a></p>\n        <div>Hunt Library, Room 300<br>4909 Frew Street<br>Pittsburgh, PA 15213</div>\n      </div>\n      <ul class=\"Router\">\n        <li><a href=\"/equipment\">Browse Equipment</a></li>\n        <li><a href=\"/reservations\">My Reservations</a></li>\n        <li><a href=\"/policies\">Loan Policies</a></li>\n      </ul>\n    </div>\n  </div>\n</section>\n<footer class=\"Footer\">\n  <div class=\"Footer__main\">\n      <div class=\"Footer__brand\">\n        <div class=\"Footer__brand-main\">\n          <a href=\"https://www.cmu.edu/\" class=\"Footer__logo\" aria-label=\"Carnegie Mellon University\">\n            <svg><!-- as published --></svg>\n          </a>\n            <div class=\"region region-footer-blocks\">\n    \n  \n    \n      \n            <div class=\"clearfix text-formatted field field--name-body field--type-text-with-summary field--label-hidden field__item\"><p>5000 Forbes Avenue <br>Pittsburgh, PA 15213  <br><a href=\"tel:4122682000\">(412) 268-2000</a></p></div>\n      \n      \n\n  </div>\n\n        </div>\n          <button class=\"Button Button--alt Footer__back-to-top\">Back to Top</button>\n\n      </div>\n      \n    </div>\n    <div class=\"Footer__legal\">\n      <div class=\"Footer__copyright\"><p>Copyright © 2026 Carnegie Mellon University</p></div>\n      \n      \n  <ul>\n          <li class=\"menu-item\">\n      <a href=\"https://www.cmu.edu/directory-contact/a-z-index\" target=\"_self\" class=\"menu-item link-underline\">Site A-Z</a>\n    </li>\n          <li class=\"menu-item\">\n      <a href=\"https://www.cmu.edu/title-ix/\" class=\"menu-item link-underline\">Title IX</a>\n    </li>\n          <li class=\"menu-item\">\n      <a href=\"https://www.cmu.edu/legal/privacy-notice\" target=\"_self\" class=\"menu-item link-underline\">Privacy</a>\n    </li>\n          <li class=\"menu-item\">\n      <a href=\"https://www.cmu.edu/legal\" target=\"_self\" class=\"menu-item link-underline\">Legal</a>\n    </li>\n\n  </ul>\n\n    </div></footer>",
         "<footer class=\"Footer\">\n  <div class=\"Footer__main\">\n      <div class=\"Footer__brand\">\n        <div class=\"Footer__brand-main\">\n          <a href=\"https://www.cmu.edu/\" class=\"Footer__logo\" aria-label=\"Carnegie Mellon University\">\n            <svg><!-- as published --></svg>\n          </a>\n            <div class=\"region region-footer-blocks\">\n    \n  \n    \n      \n            <div class=\"clearfix text-formatted field field--name-body field--type-text-with-summary field--label-hidden field__item\"><p>5000 Forbes Avenue <br>Pittsburgh, PA 15213  <br><a href=\"tel:4122682000\">(412) 268-2000</a></p></div>\n      \n      \n\n  </div>\n\n        </div>\n          <div class=\"region region-footer-social\">\n    <div id=\"block-cmu-base-sociallinks\" class=\"block block-block-content block-block-contentcf9779e5-02e4-4fce-9623-d56be5406967\">\n  \n    \n      \n\n<ul class=\"Footer__social inline horizontal\">\n      <li>\n              <a href=\"https://www.facebook.com/carnegiemellonu\" aria-label=\"facebook\" target=\"_self\" class=\"Footer__social-link\">\n          <svg><!-- as published --></svg>\n        </a>\n          </li>\n      <li>\n              <a href=\"https://www.instagram.com/carnegiemellon/\" aria-label=\"instagram\" target=\"_self\" class=\"Footer__social-link\">\n          <svg><!-- as published --></svg>\n        </a>\n          </li>\n      <li>\n              <a href=\"https://x.com/carnegiemellon\" aria-label=\"twitter\" target=\"_self\" class=\"Footer__social-link\">\n          <svg><!-- as published --></svg>\n        </a>\n          </li>\n      <li>\n              <a href=\"https://www.linkedin.com/company/carnegie-mellon-university\" aria-label=\"linkedin\" target=\"_self\" class=\"Footer__social-link\">\n          <svg><!-- as published --></svg>\n        </a>\n          </li>\n      <li>\n              <a href=\"https://www.youtube.com/carnegiemellonu\" aria-label=\"youtube\" target=\"_self\" class=\"Footer__social-link\">\n          <svg><!-- as published --></svg>\n        </a>\n          </li>\n      <li>\n              <a href=\"https://bsky.app/profile/cmu.edu\" aria-label=\"bluesky\" target=\"_self\" class=\"Footer__social-link\">\n          <svg><!-- as published --></svg>\n        </a>\n          </li>\n      <li>\n              <a href=\"https://www.threads.net/@carnegiemellon\" aria-label=\"threads\" target=\"_self\" class=\"Footer__social-link\">\n          <svg><!-- as published --></svg>\n        </a>\n          </li>\n      <li>\n              <a href=\"https://www.cmu.edu/social-media\" aria-label=\"more\" target=\"_self\" class=\"Footer__social-link\">\n          <svg><!-- as published --></svg>\n        </a>\n          </li>\n  </ul>\n\n  </div>\n\n  </div>\n\n      </div>\n      <div class=\"Footer__nav\">\n        <div>\n          \n\n                                                      <p><a href=\"https://www.cmu.edu/about\" target=\"_self\">About CMU</a></p>\n                                                                                                                                                                                <ul>\n                                                                    <li>\n              <a href=\"https://athletics.cmu.edu/landing/index\">Athletics</a>\n            </li>\n                                                      <li>\n              <a href=\"https://events.cmu.edu/\">Events Calendar</a>\n            </li>\n                                                      <li>\n              <a href=\"https://www.cmu.edu/jobs/\">Careers at CMU</a>\n            </li>\n                                                      <li>\n              <a href=\"https://www.cmu.edu/visit/visitor-information\">Maps, Parking &amp; Transportation</a>\n            </li>\n                                                      <li>\n              <a href=\"https://www.cmu.edu/health-safety\" target=\"_self\">Health &amp; Safety</a>\n            </li>\n                                                      <li>\n              <a href=\"https://www.cmu.edu/news/\">News</a>\n            </li>\n                            </ul>\n  \n\n\n        </div>\n        <div>\n          \n\n                                                      <p><a href=\"https://www.cmu.edu/academics\" target=\"_self\">Academics</a></p>\n                                                                                                                                                                                <ul>\n                                                                    <li>\n              <a href=\"https://www.cmu.edu/admission/majors-programs\">Majors</a>\n            </li>\n                                                      <li>\n              <a href=\"https://www.cmu.edu/graduate/\">Graduate</a>\n            </li>\n                                                      <li>\n              <a href=\"https://www.cmu.edu/admission/\" target=\"_self\">Undergraduate Admission</a>\n            </li>\n                                                      <li>\n              <a href=\"https://www.cmu.edu/graduate/prospective/\" target=\"_self\">Graduate Admission</a>\n            </li>\n                                                      <li>\n              <a href=\"https://www.cmu.edu/oie/\">International Students</a>\n            </li>\n                                                      <li>\n              <a href=\"https://www.cmu.edu/sfs/\">Scholarship &amp; Financial Aid</a>\n            </li>\n                            </ul>\n  \n\n\n        </div>\n        <div>\n          \n\n                                                      <p><a href=\"https://research.cmu.edu\" target=\"_self\">Our Impact</a></p>\n                                                                                                                                                                                <ul>\n                                                                    <li>\n              <a href=\"https://www.cmu.edu/research-and-creativity/centers-and-institutes\" target=\"_self\">Centers &amp; Institutes</a>\n            </li>\n                                                      <li>\n              <a href=\"https://www.cmu.edu/business-engagement/\">Business Engagement</a>\n            </li>\n                                                      <li>\n              <a href=\"https://www.cmu.edu/global\" target=\"_self\">Global Locations</a>\n            </li>\n                                                      <li>\n              <a href=\"https://www.cmu.edu/work-that-matters\" target=\"_self\">Work That Matters</a>\n            </li>\n                                                      <li>\n              <a href=\"https://www.cmu.edu/regional-impact\" target=\"_self\">Regional Impact</a>\n            </li>\n                                                      <li>\n              <a href=\"https://www.library.cmu.edu/\">Libraries</a>\n            </li>\n                            </ul>\n  \n\n\n        </div>\n        <div>\n          \n                                                      <p>Top Tools</p>\n                                                                                                                                                                                <ul>\n                                                                    <li>\n              <a href=\"https://rainier.accessiblelearning.com/s-CMU/Feedback.aspx?TID=2OZKVmkBkGikuPoGBST1ciVMcWKHwaTjhawfBSDPJQA\" target=\"_self\">Report Digital Accessibility Barrier</a>\n            </li>\n                                                      <li>\n              <a href=\"https://www.cmu.edu/hub/calendar/\">Academic Calendar</a>\n            </li>\n                                                      <li>\n              <a href=\"https://bookstore.web.cmu.edu/home\">Bookstore</a>\n            </li>\n                                                      <li>\n              <a href=\"https://www.cmu.edu/canvas/\">Canvas</a>\n            </li>\n                                                      <li>\n              <a href=\"https://www.cmu.edu/hub/\" target=\"_self\">The HUB</a>\n            </li>\n                                                      <li>\n              <a href=\"https://www.cmu.edu/hr/resources/workday.html\">Workday</a>\n            </li>\n                            </ul>\n  \n\n\n          <button class=\"Button Button--alt Footer__back-to-top\">Back to top</button>\n        </div>\n      </div>\n    </div>\n    <div class=\"Footer__legal\">\n      <div class=\"Footer__copyright\"><p>Copyright © 2026 Carnegie Mellon University</p></div>\n      \n      \n  <ul>\n          <li class=\"menu-item\">\n      <a href=\"https://www.cmu.edu/directory-contact/a-z-index\" target=\"_self\" class=\"menu-item link-underline\">Site A-Z</a>\n    </li>\n          <li class=\"menu-item\">\n      <a href=\"https://www.cmu.edu/title-ix/\" class=\"menu-item link-underline\">Title IX</a>\n    </li>\n          <li class=\"menu-item\">\n      <a href=\"https://www.cmu.edu/legal/privacy-notice\" target=\"_self\" class=\"menu-item link-underline\">Privacy</a>\n    </li>\n          <li class=\"menu-item\">\n      <a href=\"https://www.cmu.edu/legal\" target=\"_self\" class=\"menu-item link-underline\">Legal</a>\n    </li>\n\n  </ul>\n\n    </div></footer>"
+      ],
+      "frameworks": {}
+    },
+    {
+      "id": "form-panel",
+      "name": "Form Panel",
+      "page": "Forms",
+      "url": "https://webkilt.andrew.cmu.edu/1/forms.html#form-panel",
+      "labels": ["Template"],
+      "description": "A short form beside a few sentences about it: RFIPanel, the template's request-for-information panel. Unit sites put a form service's embed in RFIPanel__form, or inside the template's Form wrapper on a page of its own; any form works there.",
+      "notes": [],
+      "classes": ["RFIPanel", "RFIPanel__content", "RFIPanel__form", "Form"],
+      "examples": [
+        "<div class=\"RFIPanel\">\n  <div class=\"RFIPanel__content Common flush\">\n    <h2>Ask About a Group Loan</h2>\n    <p>Borrowing for a whole class? Tell us what you need and when, and the desk will write back within a day.</p>\n  </div>\n  <div class=\"RFIPanel__form\">\n    <form class=\"cmu-form\">\n      <p><label for=\"kit-rfi-name\">Name</label><input id=\"kit-rfi-name\" type=\"text\" autocomplete=\"name\"></p>\n      <p><label for=\"kit-rfi-email\">Email</label><input id=\"kit-rfi-email\" type=\"email\" autocomplete=\"email\"></p>\n      <p><button class=\"Button cmu-solid\" type=\"submit\">Send</button></p>\n    </form>\n  </div>\n</div>"
       ],
       "frameworks": {}
     },
@@ -1414,10 +1514,11 @@
       "page": "Lists and Tables",
       "url": "https://webkilt.andrew.cmu.edu/1/lists.html#pagination",
       "labels": ["App"],
-      "description": "One batch of results at a time, each with its own address, under a count of what's showing. It's for a list people come back to a place in, or one that's too long to keep adding to with Load More.\n\nA pager is one list: first («), previous (‹), the page numbers, next (›) and last (»). Mark the current page with aria-current=\"page\", and give each arrow an aria-label (\"First page\" and so on) for screen readers. An arrow that goes nowhere, such as previous on the first page, keeps its place but loses its href and gets aria-disabled=\"true\", which grays it out. Keep the numbers to seven slots, so the pager stays the same width as people move through: the first page, the last and the pages around the current one, with an ellipsis for each gap (1 2 3 4 5 … 16 near the start, 1 … 7 8 9 … 16 in the middle, 1 … 12 13 14 15 16 near the end). With seven pages or fewer, show them all. Use the same batch size as Load More, such as 20. On phones, « and » give way to the numbers.",
+      "description": "One batch of results at a time, each with its own address, under a count of what's showing. It's for a list people come back to a place in, or one that's too long to keep adding to with Load More.\n\nA pager is one list: first («), previous (‹), the page numbers, next (›) and last (»). Mark the current page with aria-current=\"page\", and give each arrow an aria-label (\"First page\" and so on) for screen readers. An arrow that goes nowhere, such as previous on the first page, keeps its place but loses its href and gets aria-disabled=\"true\", which grays it out. Keep the numbers to seven slots, so the pager stays the same width as people move through: the first page, the last and the pages around the current one, with an ellipsis for each gap (1 2 3 4 5 … 16 near the start, 1 … 7 8 9 … 16 in the middle, 1 … 12 13 14 15 16 near the end). With seven pages or fewer, show them all. Use the same batch size as Load More, such as 20. On phones, « and » give way to the numbers.\n\nIn the new template's Drupal markup, use the template's own Pagination: a <nav> of square links, the current page filled black. Name the nav (\"Pages\") and label the arrows. The kit adds the two things it lacks: cmu-pagination-gap for an ellipsis between ranges, and a dimmed arrow that goes nowhere (no href, aria-disabled=\"true\"). The kit's own pager, below the template's, is for the Cascade markup, whose stylesheet has no pagination.",
       "notes": [],
-      "classes": ["cmu-results-count", "cmu-pager"],
+      "classes": ["Pagination", "cmu-pagination-gap", "cmu-results-count", "cmu-pager"],
       "examples": [
+        "<nav class=\"Pagination\" aria-label=\"Pages\">\n  <a href=\"?page=1\" rel=\"prev\" aria-label=\"Previous page\">&lt;</a>\n  <a href=\"?page=1\">1</a>\n  <a href=\"?page=2\" aria-current=\"page\">2</a>\n  <a href=\"?page=3\">3</a>\n  <a href=\"?page=4\">4</a>\n  <span class=\"cmu-pagination-gap\">&hellip;</span>\n  <a href=\"?page=16\">16</a>\n  <a href=\"?page=3\" rel=\"next\" aria-label=\"Next page\">&gt;</a>\n</nav>\n<nav class=\"Pagination\" aria-label=\"Pages\">\n  <a aria-disabled=\"true\" aria-label=\"Previous page\">&lt;</a>\n  <a href=\"?page=1\" aria-current=\"page\">1</a>\n  <a href=\"?page=2\">2</a>\n  <a href=\"?page=3\">3</a>\n  <a href=\"?page=2\" rel=\"next\" aria-label=\"Next page\">&gt;</a>\n</nav>",
         "<p class=\"cmu-results-count\">Showing 21-40 of 312 sections</p>\n<div class=\"cmu-pager\" role=\"navigation\" aria-label=\"Pages\">\n  <ol>\n    <li class=\"cmu-pager-end\"><a class=\"cmu-pager-arrow\" href=\"?page=1\" aria-label=\"First page\">&laquo;</a></li>\n    <li><a class=\"cmu-pager-arrow\" href=\"?page=1\" rel=\"prev\" aria-label=\"Previous page\">&lsaquo;</a></li>\n    <li><a href=\"?page=1\">1</a></li>\n    <li><a href=\"?page=2\" aria-current=\"page\">2</a></li>\n    <li><a href=\"?page=3\">3</a></li>\n    <li><a href=\"?page=4\">4</a></li>\n    <li><a href=\"?page=5\">5</a></li>\n    <li><span>&hellip;</span></li>\n    <li><a href=\"?page=16\">16</a></li>\n    <li><a class=\"cmu-pager-arrow\" href=\"?page=3\" rel=\"next\" aria-label=\"Next page\">&rsaquo;</a></li>\n    <li class=\"cmu-pager-end\"><a class=\"cmu-pager-arrow\" href=\"?page=16\" aria-label=\"Last page\">&raquo;</a></li>\n  </ol>\n</div>",
         "<div class=\"cmu-pager\" role=\"navigation\" aria-label=\"Pages\">\n  <ol>\n    <li class=\"cmu-pager-end\"><a class=\"cmu-pager-arrow\" href=\"?page=1\" aria-label=\"First page\">&laquo;</a></li>\n    <li><a class=\"cmu-pager-arrow\" href=\"?page=7\" rel=\"prev\" aria-label=\"Previous page\">&lsaquo;</a></li>\n    <li><a href=\"?page=1\">1</a></li>\n    <li><span>&hellip;</span></li>\n    <li><a href=\"?page=7\">7</a></li>\n    <li><a href=\"?page=8\" aria-current=\"page\">8</a></li>\n    <li><a href=\"?page=9\">9</a></li>\n    <li><span>&hellip;</span></li>\n    <li><a href=\"?page=16\">16</a></li>\n    <li><a class=\"cmu-pager-arrow\" href=\"?page=9\" rel=\"next\" aria-label=\"Next page\">&rsaquo;</a></li>\n    <li class=\"cmu-pager-end\"><a class=\"cmu-pager-arrow\" href=\"?page=16\" aria-label=\"Last page\">&raquo;</a></li>\n  </ol>\n</div>",
         "<div class=\"cmu-pager\" role=\"navigation\" aria-label=\"Pages\">\n  <ol>\n    <li class=\"cmu-pager-end\"><a class=\"cmu-pager-arrow\" href=\"?page=1\" aria-label=\"First page\">&laquo;</a></li>\n    <li><a class=\"cmu-pager-arrow\" href=\"?page=15\" rel=\"prev\" aria-label=\"Previous page\">&lsaquo;</a></li>\n    <li><a href=\"?page=1\">1</a></li>\n    <li><span>&hellip;</span></li>\n    <li><a href=\"?page=12\">12</a></li>\n    <li><a href=\"?page=13\">13</a></li>\n    <li><a href=\"?page=14\">14</a></li>\n    <li><a href=\"?page=15\">15</a></li>\n    <li><a href=\"?page=16\" aria-current=\"page\">16</a></li>\n    <li><a class=\"cmu-pager-arrow\" aria-disabled=\"true\" aria-label=\"Next page\">&rsaquo;</a></li>\n    <li class=\"cmu-pager-end\"><a class=\"cmu-pager-arrow\" aria-disabled=\"true\" aria-label=\"Last page\">&raquo;</a></li>\n  </ol>\n</div>"
@@ -1555,6 +1656,20 @@
       "frameworks": {}
     },
     {
+      "id": "program-hero",
+      "name": "Program Hero",
+      "page": "Page Tops",
+      "url": "https://webkilt.andrew.cmu.edu/1/tops.html#program-hero",
+      "labels": ["Template"],
+      "description": "A dark top for a program's page: its name, a sentence and a button, with the key facts in short lists beside them (Hero--program). For degree, certificate or training programs.",
+      "notes": [],
+      "classes": ["Hero--program", "Hero__program-list"],
+      "examples": [
+        "<section class=\"Hero Hero--program theme-dark\">\n  <div class=\"Hero__wrapper\">\n    <div class=\"Hero__background\"></div>\n    <div class=\"Common\">\n      <div class=\"columns\">\n        <div class=\"Hero__main-content flush\">\n          <h1>Video Production Certificate</h1>\n          <p>Four courses in shooting, lighting and editing, open to any CMU student.</p>\n          <div class=\"Buttons\"><a class=\"Button\" href=\"#program-hero\">How to Apply</a></div>\n        </div>\n        <div>\n          <div class=\"columns\">\n            <div class=\"Hero__program-list\"><h2 class=\"h5\">Application Deadline</h2><ul><li>Feb. 1, 2027</li></ul></div>\n            <div class=\"Hero__program-list\"><h2 class=\"h5\">Offered By</h2><ul><li><a href=\"#program-hero\">Equipment Checkout</a></li></ul></div>\n            <div class=\"Hero__program-list\"><h2 class=\"h5\">Length</h2><ul><li>Two semesters</li></ul></div>\n          </div>\n        </div>\n      </div>\n    </div>\n  </div>\n</section>"
+      ],
+      "frameworks": {}
+    },
+    {
       "id": "progress",
       "name": "Progress Bars",
       "page": "Messages and Progress",
@@ -1623,6 +1738,26 @@
       "examples": [
         "<aside class=\"Widget Widget--bg Common flush\">\n  <div class=\"Widget__links flush\">\n    <h2>Quick Links</h2>\n    <ul>\n      <li><a class=\"link-underline\" href=\"#quick-links\">Browse Equipment</a></li>\n      <li><a class=\"link-underline\" href=\"#quick-links\">My Reservations</a></li>\n      <li><a class=\"link-underline\" href=\"#quick-links\">Loan Policies</a></li>\n    </ul>\n  </div>\n</aside>",
         "<div class=\"content\">\n  <div>\n    <h2>Equipment Checkout</h2>\n    <p>The page's own content goes here, beside the links.</p>\n  </div><div class=\"sidebar\">\n    <div class=\"list left-rule\">\n      <h1>Quick Links</h1>\n      <ul>\n        <li><a href=\"#quick-links\">Browse Equipment</a></li>\n        <li><a href=\"#quick-links\">My Reservations</a></li>\n        <li><a href=\"#quick-links\">Loan Policies</a></li>\n      </ul>\n    </div>\n    <div class=\"darkgrey invert\">\n      <h2 class=\"rule-bottom\">Questions?</h2>\n      <p>The checkout desk answers email within one business&nbsp;day.</p>\n      <p><a class=\"cmu-cta\" href=\"#quick-links\">Email the Checkout Desk</a></p>\n    </div>\n  </div>\n</div>"
+      ],
+      "frameworks": {}
+    },
+    {
+      "id": "research-panels",
+      "name": "Research Panels",
+      "page": "Page Sections",
+      "url": "https://webkilt.andrew.cmu.edu/1/sections.html#research-panels",
+      "labels": ["Template"],
+      "description": "Text beside a photo with one big number on it (ResearchPanel), stacked in a ResearchGrid; ResearchPanel--flip swaps the sides. For a unit with a few figures worth showing with a story.",
+      "notes": [],
+      "classes": [
+        "ResearchGrid",
+        "ResearchPanel",
+        "ResearchPanel--flip",
+        "ResearchPanel__stat",
+        "text-eyebrow"
+      ],
+      "examples": [
+        "<div class=\"ResearchGrid\">\n  <div class=\"ResearchPanel\">\n    <div class=\"ResearchPanel__content\"><div class=\"Common flush\">\n      <h2>Equipment for Every Course</h2>\n      <p>The desk lends what students use for class projects, from phones on tripods to studio lights.</p>\n      <div class=\"Buttons\"><a class=\"Button\" href=\"#research-panels\">Browse Equipment</a></div>\n    </div></div>\n    <div class=\"ResearchPanel__fact\">\n      <figure class=\"Image\"><img src=\"https://placemellon.andrew.cmu.edu/900/600?category=classrooms\" width=\"900\" height=\"600\" alt=\"Placeholder photo of a Carnegie Mellon classroom.\"></figure>\n      <div class=\"ResearchPanel__stat\">\n        <p class=\"text-eyebrow\">Camera Kits</p>\n        <p class=\"text-stat text-stat--lg\">40</p>\n        <p>Camera kits, each with two batteries and a tripod.</p>\n      </div>\n    </div>\n  </div>\n</div>"
       ],
       "frameworks": {}
     },
@@ -1987,6 +2122,20 @@
       "frameworks": {}
     },
     {
+      "id": "stats",
+      "name": "Stats",
+      "page": "Page Sections",
+      "url": "https://webkilt.andrew.cmu.edu/1/sections.html#stats",
+      "labels": ["Template"],
+      "description": "Three or four numbers that say what a unit does, each with a short heading and a sentence: StatPanel. Use real, current numbers, with the units in the number (\"1 Week\") so they read on their own. On the template's own sites its script counts up to them (data-count); write the number itself, which works everywhere.",
+      "notes": [],
+      "classes": ["StatPanel", "StatPanel__item", "text-stat", "text-stat--lg"],
+      "examples": [
+        "<div class=\"StatPanel\">\n  <div class=\"StatPanel__item\">\n    <div class=\"Common flush\">\n      <h3 class=\"text-stat text-stat--lg\">1,200</h3>\n      <h4 class=\"h3\">Loans a Year</h4>\n      <p>Cameras, lights and microphones lent for CMU courses.</p>\n    </div>\n  </div>\n  <div class=\"StatPanel__item\">\n    <div class=\"Common flush\">\n      <h3 class=\"text-stat text-stat--lg\">85</h3>\n      <h4 class=\"h3\">Kits on the Shelf</h4>\n      <p>Ready to reserve any day the desk is open.</p>\n    </div>\n  </div>\n  <div class=\"StatPanel__item\">\n    <div class=\"Common flush\">\n      <h3 class=\"text-stat text-stat--lg\">1 Week</h3>\n      <h4 class=\"h3\">Longest Loan</h4>\n      <p>Renew once online if no one is waiting.</p>\n    </div>\n  </div>\n</div>"
+      ],
+      "frameworks": {}
+    },
+    {
       "id": "tables",
       "name": "Tables",
       "page": "Lists and Tables",
@@ -1996,7 +2145,8 @@
       "notes": [],
       "classes": ["table.cmu-full", "table.cmu-compare"],
       "examples": [
-        "<table class=\"alternate cmu-full cmu-compare\">\n  <thead><tr><th scope=\"col\">Before</th><th scope=\"col\">Now</th></tr></thead>\n  <tbody>\n    <tr><td>One file per section</td><td>One file can cover many sections</td></tr>\n    <tr><td>Count modules to see where you stand</td><td>A completion bar and status filters</td></tr>\n  </tbody>\n</table>"
+        "<table class=\"alternate cmu-full cmu-compare\">\n  <thead><tr><th scope=\"col\">Before</th><th scope=\"col\">Now</th></tr></thead>\n  <tbody>\n    <tr><td>One file per section</td><td>One file can cover many sections</td></tr>\n    <tr><td>Count modules to see where you stand</td><td>A completion bar and status filters</td></tr>\n  </tbody>\n</table>",
+        "<div class=\"Table__stack\">\n  <table>\n    <thead><tr><th>Kit</th><th>Includes</th><th>Loan</th></tr></thead>\n    <tbody>\n      <tr><td data-label=\"Kit\">Camera Kit</td><td data-label=\"Includes\">Camera, two batteries, tripod</td><td data-label=\"Loan\">1 week</td></tr>\n      <tr><td data-label=\"Kit\">Audio Kit</td><td data-label=\"Includes\">Recorder, two microphones</td><td data-label=\"Loan\">1 week</td></tr>\n      <tr><td data-label=\"Kit\">Lighting Kit</td><td data-label=\"Includes\">Three lights, stands</td><td data-label=\"Loan\">3 days</td></tr>\n    </tbody>\n  </table>\n</div>"
       ],
       "frameworks": {}
     },
@@ -2082,6 +2232,20 @@
       "examples": [
         "<div class=\"Testimonial theme-dark\">\n  <figure class=\"Image\"><img src=\"https://placemellon.andrew.cmu.edu/900/900.svg?scotty\" width=\"900\" height=\"900\" alt=\"\"></figure>\n  <div class=\"Testimonial__content\">\n    <blockquote class=\"Testimonial__text flush\">\n      <div>\n        <p>The checkout desk had a camera kit ready the same afternoon, and the recording guide got our whole team filming in an hour.</p>\n        <cite><strong>Margaret Morrison</strong><br>Student, College of Fine Arts</cite>\n      </div>\n    </blockquote>\n  </div>\n</div>",
         "<div class=\"content wide cmu-lightgrey\">\n  <div>\n    <div class=\"cmu-testimonial\">\n      <figure>\n        <blockquote><p>Reserving a camera took a minute, and the kit had everything our film needed.</p></blockquote>\n        <figcaption><cite><strong>Margaret Morrison</strong><br>Senior, School of Drama</cite></figcaption>\n      </figure>\n      <img src=\"https://placemellon.andrew.cmu.edu/500?category=life\" alt=\"Placeholder photo of Carnegie Mellon student life.\" width=\"500\" height=\"500\">\n    </div>\n  </div>\n</div>"
+      ],
+      "frameworks": {}
+    },
+    {
+      "id": "testimonial-stats",
+      "name": "Testimonial With Stats",
+      "page": "Page Sections",
+      "url": "https://webkilt.andrew.cmu.edu/1/sections.html#testimonial-stats",
+      "labels": ["Template"],
+      "description": "A quote on a tall photo beside three numbers: TestimonialStats. Use a real person's words, with their permission.",
+      "notes": [],
+      "classes": ["TestimonialStats", "TestimonialStats__card", "TestimonialStats__list"],
+      "examples": [
+        "<div class=\"TestimonialStats\">\n  <div class=\"TestimonialStats__card\">\n    <figure class=\"Image\"><img src=\"https://placemellon.andrew.cmu.edu/900/1600.svg?scotty\" width=\"900\" height=\"1600\" alt=\"\"></figure>\n    <div class=\"TestimonialStats__card-content\">\n      <h2>Equipment That Shows Up</h2>\n      <blockquote>\n        <p>The kit was ready the same afternoon, and the guide got our team filming in an hour.</p>\n        <cite><strong>Margaret Morrison</strong><br>Student, College of Fine Arts</cite>\n      </blockquote>\n    </div>\n  </div>\n  <div class=\"TestimonialStats__list\">\n    <div class=\"Posts__item\"><div class=\"flush\"><p class=\"h3\"><span class=\"text-stat\">98%</span> <span>On Time</span></p><p>Kits ready at the time reserved.</p></div></div>\n    <div class=\"Posts__item\"><div class=\"flush\"><p class=\"h3\"><span class=\"text-stat\">4.8</span> <span>Rating</span></p><p>Out of 5, from students last year.</p></div></div>\n    <div class=\"Posts__item\"><div class=\"flush\"><p class=\"h3\"><span class=\"text-stat\">12</span> <span>Courses a Week</span></p><p>Recorded in the desk's rooms.</p></div></div>\n  </div>\n</div>"
       ],
       "frameworks": {}
     },

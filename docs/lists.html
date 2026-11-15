@@ -500,7 +500,44 @@
           </tbody>
         </table>
       </div>
-
+            </div>
+          </div>
+          <div class="Section kit-text">
+            <div class="Common flush">
+              <h3 id="table-stack">Stacking Table</h3>
+              <p>
+                The new template's own table: wrap it in <code>Table__stack</code> and give each
+                cell a <code>data-label</code> with its column's name. On phones each row becomes a
+                card, with the labels beside the values.
+              </p>
+              <p class="kit-classes"><code>Table__stack</code>, <code>data-label</code></p>
+              <p class="kit-markup-note">
+                <span class="cmu-label">Drupal Markup</span> In the Drupal stylesheet only;
+                <code>cascade.css</code> has no equivalent.
+              </p>
+            </div>
+          </div>
+          <div class="kit-variant" data-markup="drupal">
+            <!-- prettier-ignore -->
+            <div class="kit-demo">
+<div class="Table__stack">
+  <table>
+    <thead><tr><th>Kit</th><th>Includes</th><th>Loan</th></tr></thead>
+    <tbody>
+      <tr><td data-label="Kit">Camera Kit</td><td data-label="Includes">Camera, two batteries, tripod</td><td data-label="Loan">1 week</td></tr>
+      <tr><td data-label="Kit">Audio Kit</td><td data-label="Includes">Recorder, two microphones</td><td data-label="Loan">1 week</td></tr>
+      <tr><td data-label="Kit">Lighting Kit</td><td data-label="Includes">Three lights, stands</td><td data-label="Loan">3 days</td></tr>
+    </tbody>
+  </table>
+</div>
+</div>
+            <div class="kit-cms" data-cms="Drupal">
+              <p class="cmu-label kit-cms-label">In Drupal</p>
+              <p>Unit sites build it with the <code>table</code> paragraph type.</p>
+            </div>
+          </div>
+          <div class="Section kit-text">
+            <div class="Common flush">
               <h2 id="table-actions" class="rule-top">
                 Tables With Actions
                 <span class="kit-where"
@@ -732,7 +769,50 @@
                 or fewer, show them all. Use the same batch size as Load More, such as 20. On
                 phones, &laquo; and &raquo; give way to the numbers.
               </p>
+              <p>
+                In the new template's Drupal markup, use the template's own
+                <code>Pagination</code>: a <code>&lt;nav&gt;</code> of square links, the current
+                page filled black. Name the nav ("Pages") and label the arrows. The kit adds the two
+                things it lacks: <code>cmu-pagination-gap</code> for an ellipsis between ranges, and
+                a dimmed arrow that goes nowhere (no <code>href</code>,
+                <code>aria-disabled="true"</code>). The kit's own pager, below the template's, is
+                for the Cascade markup, whose stylesheet has no pagination.
+              </p>
+              <p class="kit-classes"><code>Pagination</code>, <code>cmu-pagination-gap</code></p>
               <p class="kit-classes"><code>cmu-results-count</code>, <code>cmu-pager</code></p>
+            </div>
+          </div>
+          <div class="kit-variant" data-markup="drupal">
+            <!-- prettier-ignore -->
+            <div class="kit-demo">
+<nav class="Pagination" aria-label="Pages">
+  <a href="?page=1" rel="prev" aria-label="Previous page">&lt;</a>
+  <a href="?page=1">1</a>
+  <a href="?page=2" aria-current="page">2</a>
+  <a href="?page=3">3</a>
+  <a href="?page=4">4</a>
+  <span class="cmu-pagination-gap">&hellip;</span>
+  <a href="?page=16">16</a>
+  <a href="?page=3" rel="next" aria-label="Next page">&gt;</a>
+</nav>
+<nav class="Pagination" aria-label="Pages">
+  <a aria-disabled="true" aria-label="Previous page">&lt;</a>
+  <a href="?page=1" aria-current="page">1</a>
+  <a href="?page=2">2</a>
+  <a href="?page=3">3</a>
+  <a href="?page=2" rel="next" aria-label="Next page">&gt;</a>
+</nav>
+</div>
+            <div class="kit-cms" data-cms="Drupal">
+              <p class="cmu-label kit-cms-label">In Drupal</p>
+              <p>
+                Drupal's own pager, from a view, prints <code>ul.pager</code>; theme it with the
+                template's <code>Pagination</code> markup, or style it the same way.
+              </p>
+            </div>
+          </div>
+          <div class="Section kit-text">
+            <div class="Common flush">
               <!-- prettier-ignore -->
               <div class="kit-demo">
         <p class="cmu-results-count">Showing 21-40 of 312 sections</p>
