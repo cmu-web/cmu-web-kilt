@@ -33,8 +33,8 @@
     "prettier": "^3.9.10"
   },
   "integrity": {
-    "css/cmu-cms.css": "sha384-TyZ53GSgSlLAkB0WQuUcI+GBzb/B3INbiTuo5+CUnRfozytILpTmZjZbB+ur7ewl",
-    "css/cmu-app.css": "sha384-kh/y4QbKIw4cxkslPl0prGaNsZN9m95pcBxk02T0SwkRAubV6TgmmuuBJma625nk",
-    "js/cmu-app.js": "sha384-G7NEDoQ0KAwVH+QxdB1UCxjTQkZbaJhqytULfwVaa8+dahifDiSlMshugcvC2xrZ"
+    "css/cmu-cms.css": "sha384-qi5t9Ub1bJISr+YD3TObq1BpmBi6wtu47sVCsG8UZs40QcQ3dIl/UKHrAS7l9UoK",
+    "css/cmu-app.css": "sha384-Gp872Zvm4VouK4QH+RRoilDn9KIOZBDhn5mruByIxHtwJNkMbUfEqevPC3iry6Za",
+    "js/cmu-app.js": "sha384-giY6nOYJbQwnf9/6+EarABjxykpXa6MS4YEKk2xZWeOeBkUhCNL4KRr/NFMRrZ9R"
   }
 }

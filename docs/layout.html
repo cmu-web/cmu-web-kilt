@@ -7,14 +7,14 @@
     <!-- Link previews: written by tools/opengraph.mjs -->
     <meta
       name="description"
-      content="The CMU template's own header, navigation, breadcrumbs and footer, as on this page. A content management system (CMS) such as Cascade builds them from your site's settings, so you only need their names; an app writes them itself, using this markup."
+      content="The template's own header, navigation, breadcrumbs, page layouts and footer, as on this page, in the new template's Drupal markup. A unit's Drupal site builds them from its settings; an app writes them itself, using this markup."
     />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Carnegie Mellon Web Kilt" />
     <meta property="og:title" content="Page Layout - Carnegie Mellon Web Kilt" />
     <meta
       property="og:description"
-      content="The CMU template's own header, navigation, breadcrumbs and footer, as on this page. A content management system (CMS) such as Cascade builds them from your site's settings, so you only need their names; an app writes them itself, using this markup."
+      content="The template's own header, navigation, breadcrumbs, page layouts and footer, as on this page, in the new template's Drupal markup. A unit's Drupal site builds them from its settings; an app writes them itself, using this markup."
     />
     <meta property="og:url" content="https://webkilt.andrew.cmu.edu/1/layout.html" />
     <meta property="og:image" content="https://webkilt.andrew.cmu.edu/1/images/preview.jpg" />
@@ -298,170 +298,108 @@
           <div class="Section kit-text">
             <div class="Common flush">
               <p class="cmu-lead">
-                The CMU template's own header, navigation, breadcrumbs and footer, as on this page.
-                A content management system (CMS) such as Cascade builds them from your site's
-                settings, so you only need their names; an app writes them itself, using this
-                markup.
+                The template's own header, navigation, breadcrumbs, page layouts and footer, as on
+                this page, in the new template's Drupal markup. A unit's Drupal site builds them
+                from its settings; an app writes them itself, using this markup.
               </p>
             </div>
           </div>
-          <!-- On This Page: the sections, in a link bank under the intro -->
-
           <div class="Section kit-text">
             <div class="Common flush">
-              <p class="cmu-eyebrow rule-top">Try It</p>
-              <h2 id="try-header">The Header</h2>
+              <h2 id="header" class="rule-top">
+                The Header
+                <span class="kit-where"
+                  ><span
+                    class="kit-where-template"
+                    title="In the template's main stylesheet and script; nothing from the kit"
+                    >Template</span
+                  ></span
+                >
+              </h2>
               <p>
-                Change this site's own header to see the options, then open the menu to see what
-                moves there. Your choices stay as you browse the rest of these pages, until you
-                reset them or close the tab.
+                Every unit site on the new template has the same header,
+                <code>Header Header--college</code>: the black utility bar across the top, CMU's
+                logo in a red square that hangs below it, the site's name and its main navigation on
+                the right, and a search button at the end. The parts are below; this is the whole
+                header, with a mega menu under Equipment.
+              </p>
+              <p class="kit-classes">
+                <code>Header</code>, <code>Header--college</code>, <code>Header__primary</code>,
+                <code>Header__logo</code>
               </p>
             </div>
           </div>
-          <!-- prettier-ignore -->
-          <div class="Section kit-text kit-split">
-          <div class="Common flush">
-            <form class="kit-try">
-              <fieldset>
-                <legend>Roof</legend>
-                <ul>
-                  <li>
-                    <input
-                      type="radio"
-                      name="kit-try-roof"
-                      id="kit-try-roof-white"
-                      value="white"
-                      data-kit-key="roof"
-                    /><label for="kit-try-roof-white">White</label>
-                  </li>
-                  <li>
-                    <input
-                      type="radio"
-                      name="kit-try-roof"
-                      id="kit-try-roof-red"
-                      value="red"
-                      data-kit-key="roof"
-                    /><label for="kit-try-roof-red">Red</label>
-                  </li>
-                  <li>
-                    <input
-                      type="radio"
-                      name="kit-try-roof"
-                      id="kit-try-roof-gray"
-                      value="gray"
-                      data-kit-key="roof"
-                    /><label for="kit-try-roof-gray">Gray</label>
-                  </li>
-                </ul>
-              </fieldset>
-              <fieldset>
-                <legend>Account Status</legend>
-                <ul>
-                  <li>
-                    <input
-                      type="radio"
-                      name="kit-try-account"
-                      id="kit-try-acc-none"
-                      value="none"
-                      data-kit-key="account"
-                    /><label for="kit-try-acc-none">None</label>
-                  </li>
-                  <li>
-                    <input
-                      type="radio"
-                      name="kit-try-account"
-                      id="kit-try-acc-out"
-                      value="out"
-                      data-kit-key="account"
-                    /><label for="kit-try-acc-out">Signed Out</label>
-                  </li>
-                  <li>
-                    <input
-                      type="radio"
-                      name="kit-try-account"
-                      id="kit-try-acc-in"
-                      value="in"
-                      data-kit-key="account"
-                    /><label for="kit-try-acc-in">Signed In</label>
-                    <div class="cmu-sub-options">
-                      <ul>
-                        <li>
-                          <input type="checkbox" id="kit-try-photo" data-kit-key="photo" /><label
-                            for="kit-try-photo"
-                            >Photo</label
-                          >
-                        </li>
-                        <li>
-                          <input type="checkbox" id="kit-try-prefs" data-kit-key="prefs" /><label
-                            for="kit-try-prefs"
-                            >Preferences</label
-                          >
-                        </li>
-                      </ul>
-                    </div>
-                  </li>
-                </ul>
-              </fieldset>
-              <fieldset>
-                <legend>Extras</legend>
-                <ul>
-                  <li>
-                    <input type="checkbox" id="kit-try-logo" data-kit-key="logo" /><label
-                      for="kit-try-logo"
-                      >Logo Placeholder</label
-                    >
-                  </li>
-                  <li>
-                    <input type="checkbox" id="kit-try-search" data-kit-key="search" /><label
-                      for="kit-try-search"
-                      >Search</label
-                    >
-                  </li>
-                  <li>
-                    <input type="checkbox" id="kit-try-acting" data-kit-key="acting" /><label
-                      for="kit-try-acting"
-                      >Acting as Another User</label
-                    >
-                  </li>
-                </ul>
-              </fieldset>
-              <p><button type="button" class="Button" data-kit-reset>Reset</button></p>
-            </form>
-          </div><div class="Common flush kit-aside">
-            <div class="left-rule">
-              <h2>The Parts</h2>
-              <ul>
-                <li>
-                  <strong>Utility bar:</strong> the black strip at the very top, the same on every
-                  CMU site. See <a href="#utility-bar">Utility Bar</a>.
-                </li>
-                <li>
-                  <strong>Roof:</strong> CMU's wordmark strip, white in the new template. The
-                  previous template's <code>red invert</code> and <code>darkgrey invert</code> still
-                  work.
-                </li>
-                <li>
-                  <strong>Logo:</strong> beside the site's name; below it on phones. See
-                  <a href="#site-name">Site Name</a>.
-                </li>
-                <li>
-                  <strong>Search:</strong> left of the menu button. See
-                  <a href="#search">Site Search</a>.
-                </li>
-                <li>
-                  <strong>Account:</strong> Sign In or the user's name in the roof; in the menu only
-                  on phones. See <a href="accounts.html#account">Account Status</a>.
-                </li>
-                <li>
-                  <strong>Acting as another user:</strong> frames the window. See
-                  <a href="accounts.html#acting-as">Acting as Another User</a>.
-                </li>
-              </ul>
+          <div class="kit-variant" data-markup="drupal">
+            <!-- prettier-ignore -->
+            <div class="kit-demo" data-frame>
+<header class="Header Header--college">
+  <div class="Header__utility">
+    <ul class="Header__audience">
+      <li><a class="link-underline-swipe" href="https://www.cmu.edu/current-students">Current Students</a></li>
+      <li><a class="link-underline-swipe" href="https://www.cmu.edu/faculty-staff">Faculty &amp; Staff</a></li>
+      <li><a class="link-underline-swipe" href="https://www.cmu.edu/engage/alumni/">Alumni</a></li>
+      <li><a class="link-underline-swipe" href="https://www.cmu.edu/directory-contact">Office Directory</a></li>
+    </ul>
+    <ul class="Header__actions">
+      <li><a class="Button" href="https://www.cmu.edu/visit/">Visit</a></li>
+      <li><a class="Button" href="https://givenow.cmu.edu/">Give</a></li>
+    </ul>
+  </div>
+  <div class="Header__primary">
+    <div class="Header__logo-wrapper">
+      <a class="Header__logo" href="https://www.cmu.edu/" aria-label="Carnegie Mellon University"><svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 144.68 12.81"> <path d="M42.43 3.72v5.33h.89v.35h-3.56v-.35h.89V4.09h-.69v-.37h2.47zM7.34.27h-.32c-.01.27-.16.39-.43.39-.55 0-1.35-.67-2.29-.67C1.62 0 0 2.64 0 4.96s1.54 4.65 4.13 4.65c1.57 0 2.15-.74 2.57-.74.27 0 .32.24.32.54h.35v-3.2h-.35l-.08.44c-.18 1.06-1 2.62-2.69 2.62-1.49 0-2.06-1.29-2.06-4.46 0-3.33.79-4.45 2.11-4.45 1.49 0 2.51 1.67 2.72 3h.32V.27Zm4.58 7.6c-.03.68-.41 1.24-1.02 1.24-.88 0-.91-.74-.91-1.3 0-.68.08-1.13.91-1.22l1.02-.1v1.39Zm2.35.43c0 .33-.22.72-.37.72-.23 0-.28-.24-.28-.64V5.42c0-1.47-1.38-1.83-2.7-1.83s-2.23.63-2.23 1.35c0 .45.26.84.84.84.49 0 .79-.32.79-.77 0-.66-.68-.66-.68-.68 0-.29.76-.39 1.2-.39.97 0 1.09.36 1.09 1.13v1.08l-1.26.1c-1.17.09-2.45.4-2.45 1.74 0 1.12 1 1.57 2 1.57.5 0 1.39-.19 1.73-.81.23.54.71.81 1.29.81.84 0 1.38-.5 1.38-1.26h-.33Zm119.76-4.6v5.33h.89v.35h-3.56v-.35h.89V4.07h-.89V3.7h2.67zM56.82 6.45 58.95.34h2.94V.7h-.85v8.35h.84v.36h-3.54v-.36h.86V.8h-.03l-3 8.6h-.35L52.76.64h-.03v7.31c0 1.04.27 1.1.97 1.1h.04v.36h-2.23v-.36c.74 0 .87-.43.87-.98V.71h-.87V.34h3.23l2.08 6.11Zm7.13-.51v-.87c0-.86.37-1.13.81-1.13.62 0 .81.42.81 1.13v.87h-1.62Zm0 .35h3.55c-.01-1.39-1.3-2.73-2.65-2.7-1.52 0-2.83 1.31-2.83 3.05s1.22 2.92 2.87 2.92 2.37-.98 2.65-2.25h-.35c-.28 1.2-.91 1.88-1.92 1.88-1.2 0-1.33-.94-1.33-1.81V6.3Zm53.5-.37v-.87c0-.86.37-1.13.81-1.13.62 0 .81.42.81 1.13v.87h-1.62Zm0 .35H121c-.01-1.39-1.3-2.73-2.65-2.7-1.52 0-2.83 1.31-2.83 3.05s1.22 2.92 2.87 2.92 2.37-.98 2.65-2.25h-.35c-.28 1.2-.91 1.88-1.92 1.88-1.2 0-1.33-.94-1.33-1.81V6.28Z"></path> <path d="M67.52.36v.32h.89v8.36h-.89v.36h3.56v-.36h-.89V.36h-2.67zm3.81 0v.32h.89v8.36h-.89v.36h3.55v-.36h-.89V.36h-2.66zm7.64 7.48c0 .97-.4 1.37-1.06 1.37s-1.06-.4-1.06-1.37V5.31c0-.97.4-1.37 1.06-1.37s1.06.4 1.06 1.37v2.53Zm2.01-1.27c0-1.76-1.36-2.99-3.06-2.99s-3.06 1.22-3.06 2.99 1.37 2.99 3.06 2.99 3.06-1.22 3.06-2.99M90.22.65h.9v5.72c0 2 1.38 3.21 3.48 3.21 2.37 0 3.4-1.25 3.4-3.14V1.55c0-.75.21-.89.67-.89h.26V.31h-2.26v.34h.16c.66 0 .75.2.75.95v4.97c0 1.75-1.09 2.55-2.19 2.55-1.88 0-2.25-1.26-2.37-2.91V.65h.84V.31h-3.64v.34Zm22.31 8.88h.35l1.91-4.51c.39-.84.59-.95.89-.96h.12v-.35h-2.01v.36h.24c.37 0 .54-.02.54.31 0 .21-.07.41-.22.78l-.88 2.06-1.4-3.15h.71v-.36h-3.23v.36h.61l2.37 5.46Zm14.35 0h.31c.06-.21.2-.31.45-.31.33 0 .73.31 1.46.31 1.22 0 2.06-1.06 2.06-2.11 0-1.57-1.08-1.69-2.46-1.88-.72-.1-1.13-.21-1.13-.77 0-.61.53-.86 1.22-.86.97 0 1.34.64 1.66 1.48h.3V3.56h-.29c0 .15-.13.28-.38.28-.41 0-.75-.28-1.34-.28-1.29 0-1.92 1.09-1.92 1.92 0 1.66 1.26 1.8 2.24 1.92.93.12 1.26.18 1.26.77 0 .68-.57.99-1.26.99-.98 0-1.65-.85-1.88-1.79h-.31v2.16Zm-17.8-5.83v5.33h.89v.35h-3.55v-.35h.89V4.07h-.89V3.7h2.66zm-1.77-1.78c0 .49.39.89.89.89s.89-.39.89-.89-.39-.89-.89-.89-.89.39-.89.89m24.94 0c0 .49.39.89.89.89s.89-.39.89-.89-.39-.89-.89-.89-.89.39-.89.89M29.76 5.93v-.87c0-.86.37-1.13.81-1.13.62 0 .81.42.81 1.13v.87h-1.62Zm0 .35h3.55c-.01-1.39-1.3-2.73-2.65-2.7-1.52 0-2.83 1.31-2.83 3.05s1.22 2.92 2.87 2.92 2.37-.98 2.65-2.25H33c-.28 1.2-.91 1.88-1.92 1.88-1.2 0-1.33-.94-1.33-1.81V6.29Zm15.55-.35v-.87c0-.86.37-1.13.81-1.13.46 0 .81.27.81 1.13v.87h-1.62Zm0 .35h3.55c-.01-1.39-1.3-2.73-2.65-2.7-1.52 0-2.83 1.31-2.83 3.05s1.22 2.92 2.87 2.92 2.37-.98 2.65-2.25h-.35c-.28 1.2-.91 1.88-1.92 1.88-1.2 0-1.33-.94-1.33-1.81V6.29Zm59.97 2.75V5.55c0-1.39-.59-2.04-1.82-2.04-.86 0-1.74.5-2.09 1.24V3.71H98.7v.35h.89v4.97h-.89v.35h3.43v-.35h-.76v-3.4c.11-.48.72-1.58 1.42-1.58.47 0 .7.16.7 1.03v3.95h-.73v.35h3.4v-.35h-.89Z"></path> <path d="M83.64 3.74v1.04c.35-.75 1.22-1.24 2.09-1.24 1.22 0 1.82.65 1.82 2.04v3.48h.89v.35h-3.4v-.35h.73V5.11c0-.86-.24-1.03-.7-1.03-.7 0-1.31 1.1-1.42 1.58v3.4h.76v.35h-3.43v-.35h.89V4.08h-.89v-.35h2.67ZM26.93 9.05V5.57c0-1.39-.59-2.04-1.82-2.04-.86 0-1.74.5-2.09 1.24V3.73h-2.67v.35h.89v4.97h-.89v.35h3.43v-.35h-.76v-3.4c.11-.48.72-1.58 1.42-1.58.47 0 .7.16.7 1.03v3.95h-.73v.35h3.4v-.35h-.89Zm13.73-7.09c0 .49.39.89.89.89s.89-.39.89-.89-.39-.89-.89-.89-.89.39-.89.89M142.67 3.7v.37c.55 0 .79.05.79.3 0 .21-.07.41-.22.78l-.88 2.06-1.4-3.14h.73V3.7h-4.44V.94h-.23c0 1.36-.93 2.77-2.23 2.77v.37h.68v3.98c0 1.22 1.06 1.47 1.42 1.47.79 0 1.31-.32 1.71-.99l-.28-.15c-.15.23-.36.54-.68.54-.26 0-.39-.18-.39-.61V4.07h1.8l2.35 5.43-.81 1.92s-.05.06-.1.06-.08-.03-.1-.07a.873.873 0 0 0-.85-.64c-.49 0-.89.39-.89.89 0 .35.2.64.48.79 0 0 .02 0 .03.01.02 0 .03.02.05.02.1.04.21.07.32.07.75.06 1.13-.49 1.39-1.05.06-.13.11-.26.16-.38.11-.27.31-.74.54-1.29s.22-.52.22-.52l1.81-4.28c.39-.84.54-.95 1-.95v-.37h-2.01ZM19.06 3.52c-.82 0-1.46.57-1.7 1.21h-.03v-.98h-2.64v.36h.89v4.95h-.89v.35h3.85v-.35h-1.18V6.29c0-.83.22-1.68.76-2.14.03-.02.07-.03.11-.01.04.02.06.07.06.11-.04.1-.06.22-.07.37-.02.47.37.84.88.84.62 0 .98-.45.98-.94 0-.62-.41-.99-1.02-.99Zm19.39.42s.06-.02.08 0 .02.04 0 .07a.545.545 0 0 0 .34.82c.37.08.69-.19.69-.54 0-.23-.14-.4-.3-.5s-.36-.15-.57-.15c-.34 0-.69.18-.95.4l-.18-.12c-.35-.21-.82-.34-1.43-.34-1.08 0-2.24.71-2.24 1.88 0 .71.39 1.26 1.07 1.57v.03c-.5.06-1.29.41-1.29 1.48 0 .64.3 1.13.84 1.29v.03c-.52.14-1.11.66-1.11 1.28 0 .95 1.12 1.69 2.55 1.69 1.79 0 2.96-1.21 2.96-2.78 0-1.25-.62-1.82-1.88-1.79h-2.14c-.32 0-.54-.01-.54-.36 0-.32.49-.67.98-.67.09 0 .23.07.26.08.16.05.32.08.53.08 1.11 0 2.29-.63 2.29-1.85 0-.38-.16-.9-.47-1.22a.048.048 0 0 1 0-.07c.12-.1.27-.18.34-.22.06-.03.1-.05.15-.07Zm-1.71 5.92c1.29 0 1.63.05 1.63.84 0 .94-1.15 1.8-2.45 1.8-1.16 0-1.72-.71-1.74-1.33 0-.57.28-.94.63-1.31h1.93Zm.22-4.4c0 1.5-.35 1.55-.81 1.55-.52 0-.79-.1-.79-1.59 0-1.04.12-1.49.79-1.49.61 0 .8.04.81 1.52Zm88.55-1.99c-.82 0-1.46.57-1.7 1.21h-.03V3.7h-2.64v.36h.89v4.95h-.89v.35h3.85v-.35h-1.18V6.24c0-.83.22-1.67.76-2.14.03-.02.07-.03.11-.01.04.02.06.07.06.11-.03.1-.06.22-.07.37-.02.47.37.84.88.84.62 0 .98-.45.98-.94 0-.62-.41-.99-1.02-.99Z"></path> </svg><svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 139 48"> <g> <path d="M36.64 1.35h-1.62c-.08 1.39-.77 1.96-2.16 1.96C30.14 3.31 26.14 0 21.44 0 8.08-.04 0 13.13 0 24.75s7.7 23.21 20.59 23.21c7.81 0 10.78-3.73 12.86-3.73 1.39 0 1.62 1.19 1.62 2.66h1.77V30.92h-1.77l-.38 2.23c-.92 5.27-5 13.09-13.43 13.09-7.43 0-10.32-6.43-10.32-22.29.04-16.63 3.93-22.21 10.51-22.21 7.43 0 12.55 8.35 13.59 14.97h1.62V1.35Z"></path> <path d="M36.64 1.35h-1.62c-.08 1.39-.77 1.96-2.16 1.96C30.14 3.31 26.14 0 21.44 0 8.08-.04 0 13.13 0 24.75s7.7 23.21 20.59 23.21c7.81 0 10.78-3.73 12.86-3.73 1.39 0 1.62 1.19 1.62 2.66h1.77V30.92h-1.77l-.38 2.23c-.92 5.27-5 13.09-13.43 13.09-7.43 0-10.32-6.43-10.32-22.29.04-16.63 3.93-22.21 10.51-22.21 7.43 0 12.55 8.35 13.59 14.97h1.62V1.35ZM92.3 3.5V1.69H77.63L66.97 32.18 56.62 1.66H40.49v1.85h4.35v36.76c0 2.77-.69 4.93-4.35 4.93v1.77h11.12V45.2h-.19c-3.46 0-4.81-.27-4.81-5.5V3.19h.12l15.36 43.73h1.73L78.79 3.96h.12v41.19h-4.27v1.77h17.67v-1.77h-4.2V3.5h4.2ZM95.38 3.43h4.5v28.56c0 9.97 6.89 16.01 17.36 16.01 11.86 0 16.98-6.24 16.98-15.7V7.89c0-3.73 1.04-4.47 3.35-4.47h1.31V1.69h-11.32v1.73h.81c3.27 0 3.73 1 3.73 4.73v24.83c0 8.74-5.43 12.74-10.93 12.74-9.39 0-11.24-6.31-11.82-14.55V3.43h4.23V1.7H95.37v1.73Z"></path> </g> </svg><svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 71.98 45.87"> <path d="M56.07 11.96V4.91h-3.26v.5h.92v6.55h-1.18v.46h4.7v-.46h-1.18zM9.7.36h-.42c-.02.36-.21.52-.57.52C7.98.88 6.93 0 5.68 0 2.14 0 0 3.49 0 6.56s2.04 6.14 5.45 6.14c2.07 0 2.85-.98 3.4-.98.36 0 .43.32.43.71h.47V8.2h-.47l-.1.59c-.24 1.4-1.33 3.46-3.55 3.46-1.97 0-2.73-1.7-2.73-5.9C2.9 1.95 3.93.47 5.68.47 7.65.47 9 2.68 9.28 4.43h.42V.36ZM15.75 10.4c-.03.9-.54 1.64-1.34 1.64-1.16 0-1.21-.98-1.21-1.72 0-.9.1-1.5 1.21-1.62l1.34-.14v1.83Zm3.11.56c0 .44-.29.95-.48.95-.31 0-.38-.32-.38-.85V7.15c0-1.94-1.82-2.42-3.57-2.42s-2.95.83-2.95 1.79c0 .6.34 1.11 1.11 1.11.65 0 1.04-.43 1.04-1.02 0-.87-.9-.88-.9-.9 0-.39 1-.51 1.58-.51 1.28 0 1.45.47 1.45 1.49v1.43l-1.67.14c-1.55.12-3.23.53-3.23 2.3 0 1.48 1.33 2.08 2.64 2.08.66 0 1.84-.25 2.28-1.07.31.71.94 1.07 1.7 1.07 1.11 0 1.82-.66 1.82-1.67h-.43ZM57.9 41.22v-7.05h-3.52v.5h1.17v6.55h-1.17v.46h4.69v-.46H57.9zM13.71 15.73v-.48H9.83l-2.82 8.07-2.74-8.08H0v.49h1.15v9.72c0 .73-.18 1.3-1.15 1.3v.47h2.94v-.47h-.05c-.92 0-1.28-.07-1.28-1.45v-9.66h.03l4.07 11.57h.46l3.97-11.37h.03v10.9H9.03v.47h4.67v-.47h-1.11V15.73h1.11ZM16.43 22.64V21.5c0-1.14.49-1.5 1.07-1.5.82 0 1.07.56 1.07 1.5v1.14h-2.14Zm0 .46h4.7c-.02-1.84-1.72-3.61-3.51-3.57-2.01 0-3.74 1.74-3.74 4.03s1.62 3.86 3.8 3.86 3.13-1.29 3.51-2.98h-.46c-.37 1.58-1.2 2.48-2.53 2.48-1.58 0-1.75-1.24-1.75-2.4v-1.43ZM35.99 37.1v-1.14c0-1.14.49-1.5 1.07-1.5.82 0 1.07.56 1.07 1.5v1.14h-2.14Zm0 .46h4.7c-.02-1.84-1.72-3.61-3.51-3.57-2.01 0-3.74 1.74-3.74 4.03s1.62 3.86 3.8 3.86 3.13-1.29 3.51-2.98h-.46c-.37 1.58-1.2 2.48-2.53 2.48-1.58 0-1.75-1.24-1.75-2.4v-1.43Z"></path> <path d="M21.16 15.26v.43h1.18v11.04h-1.18v.49h4.7v-.49h-1.18V15.26h-3.52zM26.19 15.26v.43h1.17v11.04h-1.17v.49h4.69v-.49h-1.17V15.26h-3.52zM36.28 25.15c0 1.28-.53 1.8-1.4 1.8s-1.4-.53-1.4-1.8V21.8c0-1.28.53-1.8 1.4-1.8s1.4.53 1.4 1.8v3.35Zm2.65-1.68c0-2.33-1.8-3.95-4.05-3.95s-4.05 1.62-4.05 3.95 1.8 3.95 4.05 3.95 4.05-1.62 4.05-3.95M0 30.14h1.19v7.56c0 2.64 1.82 4.24 4.6 4.24 3.13 0 4.49-1.65 4.49-4.15v-6.46c0-.99.27-1.18.89-1.18h.34v-.46H8.52v.46h.21c.87 0 .99.26.99 1.25v6.57c0 2.32-1.44 3.37-2.89 3.37-2.48 0-2.98-1.67-3.13-3.85v-7.34h1.12v-.46H0v.46ZM29.49 41.87h.46l2.52-5.96c.51-1.11.78-1.25 1.17-1.27h.15v-.47h-2.66v.47h.32c.49 0 .72-.03.72.41 0 .27-.09.54-.29 1.03l-1.16 2.72-1.85-4.17h.94v-.47h-4.27v.47h.8l3.13 7.22ZM48.45 41.87h.4c.08-.27.26-.41.6-.41.44 0 .97.41 1.92.41 1.62 0 2.72-1.4 2.72-2.79 0-2.08-1.43-2.23-3.25-2.49-.95-.14-1.49-.27-1.49-1.02 0-.8.7-1.14 1.62-1.14 1.28 0 1.77.85 2.2 1.95h.4v-2.42h-.39c0 .2-.18.37-.5.37-.55 0-.99-.37-1.77-.37-1.7 0-2.54 1.45-2.54 2.54 0 2.2 1.67 2.38 2.96 2.54 1.23.15 1.67.23 1.67 1.01 0 .9-.75 1.31-1.67 1.31-1.29 0-2.18-1.12-2.49-2.36h-.4v2.86ZM24.93 41.22v-7.05h-3.52v.5h1.18v6.55h-1.18v.46h4.7v-.46h-1.18zM22.59 31.82c0 .65.52 1.17 1.17 1.17s1.17-.52 1.17-1.17-.52-1.17-1.17-1.17-1.17.52-1.17 1.17M55.55 31.82c0 .65.52 1.17 1.17 1.17s1.17-.52 1.17-1.17-.52-1.17-1.17-1.17-1.17.52-1.17 1.17M39.33 7.84V6.7c0-1.14.49-1.5 1.07-1.5.82 0 1.07.56 1.07 1.5v1.14h-2.14Zm0 .46h4.7c-.02-1.84-1.72-3.61-3.51-3.57-2.01 0-3.74 1.74-3.74 4.03s1.62 3.86 3.8 3.86 3.13-1.29 3.51-2.98h-.46c-.37 1.58-1.2 2.48-2.53 2.48-1.58 0-1.75-1.24-1.75-2.4V8.29ZM59.88 7.84V6.7c0-1.14.49-1.5 1.07-1.5.61 0 1.07.35 1.07 1.5v1.14h-2.14Zm0 .46h4.7c-.02-1.84-1.72-3.61-3.51-3.57-2.01 0-3.74 1.74-3.74 4.03s1.62 3.86 3.8 3.86 3.13-1.29 3.51-2.98h-.46c-.37 1.58-1.2 2.48-2.53 2.48-1.58 0-1.75-1.24-1.75-2.4V8.29ZM19.9 41.22v-4.6c0-1.84-.78-2.7-2.4-2.7-1.14 0-2.3.65-2.76 1.64v-1.38h-3.52v.46h1.17v6.57h-1.17v.46h4.53v-.46h-1v-4.49c.15-.63.95-2.09 1.88-2.09.62 0 .93.21.93 1.36v5.23h-.97v.46h4.49v-.46h-1.17ZM47.61 26.76v-4.6c0-1.84-.78-2.7-2.4-2.7-1.14 0-2.3.65-2.76 1.64v-1.38h-3.52v.46h1.17v6.57h-1.17v.46h4.53v-.46h-1v-4.49c.15-.63.95-2.09 1.88-2.09.62 0 .93.21.93 1.36v5.23h-.97v.46h4.49v-.46h-1.17ZM35.59 11.96V7.37c0-1.84-.78-2.7-2.4-2.7-1.14 0-2.3.65-2.76 1.64V4.93h-3.52v.46h1.17v6.57h-1.17v.46h4.53v-.46h-1V7.47c.15-.63.95-2.09 1.88-2.09.62 0 .93.21.93 1.36v5.23h-.97v.46h4.49v-.46H35.6ZM53.73 2.59c0 .65.52 1.17 1.17 1.17s1.17-.52 1.17-1.17-.52-1.17-1.17-1.17-1.17.52-1.17 1.17M69.32 34.17v.49c.73 0 1.04.07 1.04.39 0 .27-.09.54-.29 1.03l-1.16 2.72-1.85-4.15h.97v-.49h-5.87v-3.65h-.31c0 1.8-1.23 3.66-2.94 3.66v.49h.9v5.27c0 1.62 1.39 1.94 1.87 1.94 1.04 0 1.74-.42 2.26-1.31l-.36-.2c-.2.31-.48.71-.9.71-.34 0-.52-.24-.52-.8v-5.61h2.37l3.11 7.17-1.08 2.54s-.07.08-.13.08-.11-.04-.13-.1a1.16 1.16 0 0 0-1.12-.85c-.65 0-1.17.52-1.17 1.17 0 .46.26.85.64 1.04.01 0 .02.01.04.02s.05.02.07.03c.13.05.27.09.43.09.99.08 1.49-.65 1.84-1.39.08-.17.15-.34.22-.5.15-.36.41-.98.72-1.7s.3-.69.3-.69l2.39-5.66c.51-1.11.71-1.25 1.33-1.25v-.49h-2.66ZM25.19 4.65c-1.09 0-1.92.75-2.25 1.6h-.03v-1.3h-3.49v.48h1.17v6.55h-1.17v.47h5.09v-.47h-1.57V8.31c0-1.09.29-2.22 1.01-2.83.04-.03.1-.04.15-.01.06.03.08.09.08.14-.05.13-.08.29-.09.49-.02.62.49 1.11 1.16 1.11.82 0 1.29-.6 1.29-1.24 0-.82-.54-1.31-1.34-1.31ZM50.81 5.21s.08-.03.1 0 .03.06 0 .09c-.1.18-.14.39-.06.63s.28.41.51.46c.49.11.91-.25.91-.71 0-.3-.19-.53-.4-.66s-.47-.2-.75-.2c-.45 0-.92.24-1.25.53-.08-.06-.16-.11-.24-.16-.47-.27-1.08-.45-1.89-.45-1.43 0-2.96.94-2.96 2.48 0 .94.51 1.67 1.41 2.08v.03c-.66.08-1.7.54-1.7 1.96 0 .85.39 1.5 1.11 1.7v.03c-.68.19-1.46.87-1.46 1.69 0 1.26 1.48 2.23 3.37 2.23 2.37 0 3.91-1.6 3.91-3.68 0-1.65-.82-2.4-2.48-2.37h-2.83c-.43 0-.71-.02-.71-.48 0-.42.65-.88 1.3-.88.11 0 .3.09.35.1.21.07.43.1.7.1 1.46 0 3.03-.83 3.03-2.45 0-.5-.22-1.18-.62-1.61-.02-.03-.02-.07 0-.09.16-.13.35-.24.44-.29.07-.04.13-.07.2-.09Zm-2.26 7.83c1.7 0 2.15.07 2.15 1.11 0 1.24-1.52 2.38-3.24 2.38-1.53 0-2.27-.94-2.3-1.76 0-.75.37-1.24.83-1.74h2.56Zm.29-5.81c0 1.98-.46 2.04-1.07 2.04-.68 0-1.04-.13-1.04-2.1 0-1.38.15-1.97 1.04-1.97.8 0 1.06.05 1.07 2.01ZM46.65 33.87c-1.09 0-1.92.75-2.25 1.6h-.03v-1.3h-3.49v.48h1.17v6.55h-1.17v.47h5.09v-.47H44.4v-3.67c0-1.09.29-2.21 1-2.83.04-.03.1-.04.15-.01.06.03.08.09.08.14-.05.14-.08.29-.09.49-.02.62.49 1.11 1.16 1.11.82 0 1.29-.6 1.29-1.24 0-.82-.54-1.31-1.34-1.31Z"></path> </svg></a>
+    </div>
+    <div class="Header__college-title"><a href="/">Equipment Checkout</a></div>
+    <div id="main-menu-nav" class="contents">
+      <button class="Header__menu-toggle" aria-label="Toggle menu" aria-expanded="false"></button>
+      <nav class="Header__menu" aria-label="Main navigation">
+        <ul class="Header__nav">
+          <li>
+            <button class="Header__mega-toggle" aria-expanded="false" aria-controls="kit-mega-equipment"><span>Equipment</span></button>
+            <div id="kit-mega-equipment" class="Header__mega">
+              <div class="Header__collapse">
+                <div class="Header__grid">
+                  <div class="Header__group">
+                    <p class="Header__heading">Equipment</p>
+                    <ul>
+                      <li><a href="#navigation">Browse Equipment</a></li>
+                      <li><a href="#navigation">Cameras</a></li>
+                      <li><a href="#navigation">Lights</a></li>
+                      <li><a href="#navigation">Microphones</a></li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
             </div>
-          </div>
+          </li>
+          <li><a class="Header__mega-link" href="#navigation"><span class="menu-no-wrap">Reservations</span></a></li>
+          <li><a class="Header__mega-link" href="#navigation"><span class="menu-no-wrap">Policies</span></a></li>
+        </ul>
+      </nav>
+    </div>
+    <div id="main-search-nav" class="contents">
+      <button class="Header__search-toggle" aria-label="Toggle search" aria-expanded="false"></button>
+      <div class="Header__search">
+        <div class="Header__form-wrapper">
+          <p class="Header__heading">What can we help you find?</p>
+          <form class="Header__form" action="https://search.cmu.edu" method="get">
+            <label class="Header__label" aria-label="Search"><input class="Header__input" type="search" name="q" placeholder="Search"></label>
+            <button class="Header__submit" type="submit" aria-label="Submit"></button>
+          </form>
         </div>
+      </div>
+    </div>
+  </div>
+</header>
+</div>
+          </div>
           <div class="Section kit-text">
             <div class="Common flush">
+              <p class="kit-markup-note">
+                <span class="cmu-label">Cascade Markup</span> The previous template's header,
+                restyled by <code>cascade.css</code>: the same utility bar over the old roof and
+                <code>#sitename</code>. See The Whole Page for its markup in line 0.
+              </p>
               <h2 id="utility-bar" class="rule-top">
                 Utility Bar
                 <span class="kit-where"
@@ -473,30 +411,28 @@
                 >
               </h2>
               <p>
-                The black strip above the roof, new in this template: links for the university's
-                audiences on the left and Visit and Give buttons on the right. It's the same on
-                every CMU site, so copy it as it is, before the roof inside
-                <code>&lt;header&gt;</code>. On phones it hides; the same links go at the end of the
-                menu with <code>secondary mobile-only</code> (see
-                <a href="#skeleton">The Whole Page</a>).
+                The black strip at the top: links for the university's audiences on the left and
+                Visit and Give buttons on the right. It's the same on every CMU site, so copy it as
+                it is, first inside the header. On phones it moves into the menu: repeat it as
+                <code>Header__utility Header__utility--mobile</code> at the end of
+                <code>Header__menu</code>.
               </p>
               <p class="kit-classes">
                 <code>Header__utility</code>, <code>Header__audience</code>,
-                <code>Header__actions</code>, <code>Button</code>, <code>link-underline-swipe</code>
+                <code>Header__actions</code>, <code>Header__utility--mobile</code>
               </p>
               <pre class="kit-code"><code>&lt;div class="Header__utility"&gt;
-  &lt;ul class="Header__audience"&gt;
-    &lt;li&gt;&lt;a class="link-underline-swipe" href="https://www.cmu.edu/current-students"&gt;Current Students&lt;/a&gt;&lt;/li&gt;
-    &lt;li&gt;&lt;a class="link-underline-swipe" href="https://www.cmu.edu/faculty-staff"&gt;Faculty &amp;amp; Staff&lt;/a&gt;&lt;/li&gt;
-    &lt;li&gt;&lt;a class="link-underline-swipe" href="https://www.cmu.edu/engage/alumni/"&gt;Alumni&lt;/a&gt;&lt;/li&gt;
-    &lt;li&gt;&lt;a class="link-underline-swipe" href="https://www.cmu.edu/directory-contact"&gt;Office Directory&lt;/a&gt;&lt;/li&gt;
-  &lt;/ul&gt;
-  &lt;ul class="Header__actions"&gt;
-    &lt;li&gt;&lt;a class="Button" href="https://www.cmu.edu/visit/"&gt;Visit&lt;/a&gt;&lt;/li&gt;
-    &lt;li&gt;&lt;a class="Button" href="https://givenow.cmu.edu/"&gt;Give&lt;/a&gt;&lt;/li&gt;
-  &lt;/ul&gt;
-&lt;/div&gt;</code></pre>
-
+    &lt;ul class="Header__audience"&gt;
+      &lt;li&gt;&lt;a class="link-underline-swipe" href="https://www.cmu.edu/current-students"&gt;Current Students&lt;/a&gt;&lt;/li&gt;
+      &lt;li&gt;&lt;a class="link-underline-swipe" href="https://www.cmu.edu/faculty-staff"&gt;Faculty &amp;amp; Staff&lt;/a&gt;&lt;/li&gt;
+      &lt;li&gt;&lt;a class="link-underline-swipe" href="https://www.cmu.edu/engage/alumni/"&gt;Alumni&lt;/a&gt;&lt;/li&gt;
+      &lt;li&gt;&lt;a class="link-underline-swipe" href="https://www.cmu.edu/directory-contact"&gt;Office Directory&lt;/a&gt;&lt;/li&gt;
+    &lt;/ul&gt;
+    &lt;ul class="Header__actions"&gt;
+      &lt;li&gt;&lt;a class="Button" href="https://www.cmu.edu/visit/"&gt;Visit&lt;/a&gt;&lt;/li&gt;
+      &lt;li&gt;&lt;a class="Button" href="https://givenow.cmu.edu/"&gt;Give&lt;/a&gt;&lt;/li&gt;
+    &lt;/ul&gt;
+  &lt;/div&gt;</code></pre>
               <h2 id="site-name" class="rule-top">
                 Site Name
                 <span class="kit-where"
@@ -508,40 +444,21 @@
                 >
               </h2>
               <p>
-                The site's name links to its home page. Under it, an optional
-                <code>siteorganization</code> line names who runs it, such as a department, as a
-                link to their site or as plain text. It can also be a slogan, as on these docs. The
-                previous template used an <code>&lt;h2&gt;</code> for that line; the new one styles
-                only <code>siteorganization</code>.
+                The site's name, <code>Header__college-title</code>, beside the logo, linking to the
+                site's home page. There's no subtitle line and no unit logo: CMU's logo is the only
+                one in the header, and the name carries the unit. Keep it short enough for one line.
               </p>
               <p class="kit-classes">
-                <code>#sitename</code>, <code>sitetitle</code>, <code>siteorganization</code>
+                <code>Header__college-title</code>, <code>Header__logo</code>
               </p>
-              <pre class="kit-code"><code>&lt;div id="sitename"&gt;
-  &lt;div class="sitetitle"&gt;&lt;a href="/"&gt;Equipment Checkout&lt;/a&gt;&lt;/div&gt;
-  &lt;div class="siteorganization"&gt;&lt;a href="https://www.cmu.edu/"&gt;Your Department&lt;/a&gt;&lt;/div&gt;
-&lt;/div&gt;</code></pre>
-
-              <p>
-                For a logo, wrap the name and the <code>siteorganization</code> line in a
-                <code>&lt;div&gt;</code> and put the logo, as a linked image, after it (<a
-                  href="#try-header"
-                  >try it on this page</a
-                >, with a placeholder from PlaceMellon). The template puts the logo on the right, up
-                to 150px tall, and below the name on phones. Use only an official logo for your unit
-                from University Communications &amp; Marketing. Leave no space between the
-                <code>&lt;/div&gt;</code> and the <code>&lt;a&gt;</code>: the two share the width
-                exactly, so a space pushes the logo onto its own line. On phones the template moves
-                the logo below the name and subtitle, at up to half the screen's width, so keep the
-                image no larger than you want it shown there.
+              <pre
+                class="kit-code"
+              ><code>&lt;div class="Header__college-title"&gt;&lt;a href="/"&gt;Equipment Checkout&lt;/a&gt;&lt;/div&gt;</code></pre>
+              <p class="kit-markup-note">
+                <span class="cmu-label">Cascade Markup</span> <code>#sitename</code> with
+                <code>sitetitle</code> and <code>siteorganization</code>, which can hold a unit's
+                logo.
               </p>
-              <pre class="kit-code"><code>&lt;div id="sitename"&gt;
-  &lt;div&gt;
-    &lt;div class="sitetitle"&gt;&lt;a href="/"&gt;Equipment Checkout&lt;/a&gt;&lt;/div&gt;
-    &lt;div class="siteorganization"&gt;&lt;a href="https://www.cmu.edu/"&gt;Your Department&lt;/a&gt;&lt;/div&gt;
-  &lt;/div&gt;&lt;a href="/"&gt;&lt;img src="/images/your-logo.png" alt="Your Department Logo"&gt;&lt;/a&gt;
-&lt;/div&gt;</code></pre>
-
               <h2 id="search" class="rule-top">
                 Site Search
                 <span class="kit-where"
@@ -553,53 +470,26 @@
                 >
               </h2>
               <p>
-                The template's search box goes in the roof, before the menu button. It searches
-                cmu.edu, with a "Search this site only" box that appears when someone clicks in it;
-                set that box's <code>value</code> to your site's ID (in Cascade, its Cascade site
-                ID). The template also puts a copy at the top of the menu, and on phones shows it as
-                a row under the wordmark.
+                A button at the end of the header opens a search panel with a heading, a field and
+                an optional list of popular searches. Unit sites use Google's site search there; a
+                plain form that sends <code>q</code> to search.cmu.edu works anywhere.
               </p>
               <p class="kit-classes">
-                <code>search</code>, <code>search-form</code>, <code>searchSite</code>
+                <code>Header__search-toggle</code>, <code>Header__search</code>,
+                <code>Header__form</code>, <code>Header__input</code>, <code>Header__submit</code>
               </p>
-              <figure class="cmu-shot cmu-shot--browser">
-                <img
-                  src="images/layout-search.png"
-                  alt="This site's header with search on: a dark red search box in the roof, left of the menu button."
-                  width="1300"
-                  height="160"
-                />
-                <figcaption>Search in the roof, on these docs with search turned on.</figcaption>
-              </figure>
-              <pre
-                class="kit-code"
-              ><code>&lt;form action="https://search.cmu.edu" class="search search-form" method="get" name="customForm"&gt;
-  &lt;input name="form_id" type="hidden" value="basic-form"&gt;
-  &lt;input name="site" type="hidden" value=""&gt;
-  &lt;input name="ie" type="hidden" value="UTF-8"&gt;
-  &lt;label&gt;&lt;span&gt;Search&lt;/span&gt; &lt;input aria-label="Search" name="q" placeholder="Search"&gt;&lt;/label&gt;
-  &lt;button title="Submit" type="submit"&gt;Search&lt;/button&gt;
-  &lt;label class="searchSite"&gt;&lt;span&gt;Search this site only&lt;/span&gt; &lt;input checked name="site" type="checkbox" value="your-site-id"&gt;&lt;/label&gt;
-&lt;/form&gt;</code></pre>
-              <ul class="cmu-checks">
-                <li>
-                  <strong>A CMS site</strong> gets it from the site's settings, as in Cascade; you
-                  don't write it.
-                </li>
-                <li>
-                  <strong>Apps usually leave it out.</strong> It searches cmu.edu, not your app, so
-                  it competes with the app's own search. Put the app's search on the page where its
-                  results appear.
-                </li>
-                <li>
-                  <strong
-                    >Put the <a href="accounts.html#account">account link</a> after the search
-                    form</strong
-                  >, whether it's Sign In or the signed-in person's name. The kit lines them up as
-                  search, the account link, then the menu button.
-                </li>
-              </ul>
-
+              <pre class="kit-code"><code>&lt;div id="main-search-nav" class="contents"&gt;
+      &lt;button class="Header__search-toggle" aria-label="Toggle search" aria-expanded="false"&gt;&lt;/button&gt;
+      &lt;div class="Header__search"&gt;
+        &lt;div class="Header__form-wrapper"&gt;
+          &lt;p class="Header__heading"&gt;What can we help you find?&lt;/p&gt;
+          &lt;form class="Header__form" action="https://search.cmu.edu" method="get"&gt;
+            &lt;label class="Header__label" aria-label="Search"&gt;&lt;input class="Header__input" type="search" name="q" placeholder="Search"&gt;&lt;/label&gt;
+            &lt;button class="Header__submit" type="submit" aria-label="Submit"&gt;&lt;/button&gt;
+          &lt;/form&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;</code></pre>
               <h2 id="navigation" class="rule-top">
                 Navigation
                 <span class="kit-where"
@@ -611,119 +501,47 @@
                 >
               </h2>
               <p>
-                One list, <code>nav#nav</code>, in the footer's third column. The template's script
-                turns it into two things:
+                The site's main pages, <code>Header__nav</code>, right of its name. A top item is a
+                link (<code>Header__mega-link</code>) or a button that opens a mega menu (<code
+                  >Header__mega-toggle</code
+                >
+                with a <code>Header__mega</code> after it) listing that section's pages. Keep to
+                four or five top items. On phones the menu button (<code>Header__menu-toggle</code>)
+                opens the whole list.
               </p>
-              <ul>
-                <li>
-                  <strong>Header tabs</strong> under the site name, from 768px up: the first ten
-                  top-level items, without their sub-lists. The current page's tab is red and
-                  underlined.
-                </li>
-                <li>
-                  <strong>The menu</strong> that slides out from the menu button, with every item
-                  and sub-list. Phones use only the menu.
-                </li>
-              </ul>
+              <p>
+                The template's own script runs the toggles on its own sites. Elsewhere, the kit's
+                <code>cmu-app.js</code> does the same: each toggle opens and closes its part, Escape
+                or leaving the header closes them, and the header sticks to the top after the first
+                50px.
+              </p>
               <p class="kit-classes">
-                <code>nav#nav</code>, <code>active</code>, <code>secondary</code>,
-                <code>external</code>
+                <code>Header__menu-toggle</code>, <code>Header__menu</code>,
+                <code>Header__nav</code>, <code>Header__mega-link</code>,
+                <code>Header__mega-toggle</code>, <code>Header__mega</code>
               </p>
-              <figure class="cmu-shot cmu-shot--browser">
-                <img
-                  src="images/layout-navigation.png"
-                  alt="A page of these docs with the header tabs under the site name, Components in red and the menu open on the right with the Components section expanded."
-                  width="1300"
-                  height="560"
-                />
-                <figcaption>
-                  The header tabs, and the menu open with the current section expanded.
-                </figcaption>
-              </figure>
-              <p>
-                Nest pages the way the site is organized: the top level holds a few sections, and
-                each section's pages go in a sub-list under it, as deep as the site needs. The tabs
-                then stay short, and the menu shows the whole site with the current section open.
-                The home page isn't in the list: the site name links to it.
+              <pre class="kit-code"><code>&lt;li&gt;
+            &lt;button class="Header__mega-toggle" aria-expanded="false" aria-controls="kit-mega-equipment"&gt;&lt;span&gt;Equipment&lt;/span&gt;&lt;/button&gt;
+            &lt;div id="kit-mega-equipment" class="Header__mega"&gt;
+              &lt;div class="Header__collapse"&gt;
+                &lt;div class="Header__grid"&gt;
+                  &lt;div class="Header__group"&gt;
+                    &lt;p class="Header__heading"&gt;Equipment&lt;/p&gt;
+                    &lt;ul&gt;
+                      &lt;li&gt;&lt;a href="#navigation"&gt;Browse Equipment&lt;/a&gt;&lt;/li&gt;
+                      &lt;li&gt;&lt;a href="#navigation"&gt;Cameras&lt;/a&gt;&lt;/li&gt;
+                      &lt;li&gt;&lt;a href="#navigation"&gt;Lights&lt;/a&gt;&lt;/li&gt;
+                      &lt;li&gt;&lt;a href="#navigation"&gt;Microphones&lt;/a&gt;&lt;/li&gt;
+                    &lt;/ul&gt;
+                  &lt;/div&gt;
+                &lt;/div&gt;
+              &lt;/div&gt;
+            &lt;/div&gt;
+          &lt;/li&gt;</code></pre>
+              <p class="kit-markup-note">
+                <span class="cmu-label">Cascade Markup</span> <code>nav#nav</code> in the footer,
+                which the previous template's script turns into header tabs and a slide-out menu.
               </p>
-              <pre class="kit-code"><code>&lt;nav id="nav"&gt;
-  &lt;ul&gt;
-    &lt;li&gt;&lt;a href="/queues"&gt;Queues&lt;/a&gt;&lt;/li&gt;
-    &lt;li&gt;&lt;a href="/my-courses"&gt;My Courses&lt;/a&gt;&lt;/li&gt;
-    &lt;li&gt;
-      &lt;a href="/help"&gt;Help&lt;/a&gt;
-      &lt;ul&gt;
-        &lt;li&gt;&lt;a href="/help/students"&gt;For Students&lt;/a&gt;&lt;/li&gt;
-        &lt;li&gt;
-          &lt;a href="/help/staff"&gt;For Course Staff&lt;/a&gt;
-          &lt;ul&gt;
-            &lt;li class="active"&gt;&lt;a href="/help/staff/open" aria-current="page"&gt;Open Office Hours&lt;/a&gt;&lt;/li&gt;
-            &lt;li&gt;&lt;a href="/help/staff/canvas"&gt;Link It From Canvas&lt;/a&gt;&lt;/li&gt;
-          &lt;/ul&gt;
-        &lt;/li&gt;
-      &lt;/ul&gt;
-    &lt;/li&gt;
-    &lt;li class="secondary"&gt;&lt;a class="external" href="https://www.cmu.edu/tli-office/"&gt;Teach, Learn, Innovate&lt;/a&gt;&lt;/li&gt;
-    &lt;li class="secondary"&gt;&lt;a href="/logout"&gt;Sign Out&lt;/a&gt;&lt;/li&gt;
-  &lt;/ul&gt;
-&lt;/nav&gt;</code></pre>
-              <table class="alternate cmu-full">
-                <thead>
-                  <tr>
-                    <th scope="col">Mark</th>
-                    <th scope="col">What it does</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td class="cmu-fit"><code>li.active</code></td>
-                    <td>
-                      The page you're on, red in the menu. Put it on the current page's own item,
-                      however deep; the template marks the items above it, so its section's tab
-                      turns red too and its sub-lists open. Add <code>aria-current="page"</code> to
-                      its link for screen readers.
-                    </td>
-                  </tr>
-                  <tr>
-                    <td class="cmu-fit">A sub-list (<code>ul</code> in an <code>li</code>)</td>
-                    <td>
-                      A section's pages, shown only in the menu, folded under an arrow. Nest as deep
-                      as you need. The template opens the ones holding the active item.
-                    </td>
-                  </tr>
-                  <tr>
-                    <td class="cmu-fit">A nested active item</td>
-                    <td>
-                      On a computer screen, when the current page is below the top level or has
-                      pages of its own, the menu starts open beside the page, so people can see
-                      where they are. Top-level pages with nothing under them start with it closed.
-                      Tablets and phones always start closed.
-                    </td>
-                  </tr>
-                  <tr>
-                    <td class="cmu-fit"><code>li.secondary</code></td>
-                    <td>
-                      Kept out of the tabs; in the menu, shown in lighter type. For links such as
-                      Contact Us or Sign Out.
-                    </td>
-                  </tr>
-                  <tr>
-                    <td class="cmu-fit"><code>a.external</code></td>
-                    <td>Adds the template's leave-site icon to a link to another site.</td>
-                  </tr>
-                </tbody>
-              </table>
-              <p>
-                This site's own menu is an example: Components is a section, with its pages under
-                it. Keep to about six top-level items so the tabs fit on one row. To show the
-                signed-in person beside the menu button, see
-                <a href="accounts.html#account">Account Status</a>.
-              </p>
-              <div class="cmu-callout">
-                <p class="cmu-label">Style</p>
-                <p>Keep menu labels short, in Title Case.</p>
-              </div>
-
               <h2 id="which-nav" class="rule-top">Navigation, Tabs or Sidebar?</h2>
               <p>
                 <strong>Pages of the site</strong> go in the navigation, which the template shows as
@@ -771,7 +589,6 @@
                 <strong>The current page</strong> goes in the
                 <a href="#breadcrumbs">breadcrumbs</a>, when a page sits below another.
               </p>
-
               <h2 id="tabs" class="rule-top">
                 Tabs
                 <span class="kit-where"
@@ -834,7 +651,6 @@
           <p>Open Software Center and choose Install under Campus Printing.</p>
         </div>
       </div>
-
               <h2 id="breadcrumbs" class="rule-top">
                 Breadcrumbs
                 <span class="kit-where"
@@ -845,38 +661,20 @@
                   ></span
                 >
               </h2>
-              <p>Breadcrumbs show the path from the site's home to the current page.</p>
-              <ul class="cmu-checks">
-                <li><strong>Place the trail first</strong> inside <code>#content</code>.</li>
-                <li>
-                  <strong>Link each preceding step.</strong> Leave the current page as plain text at
-                  the end.
-                </li>
-                <li>
-                  <strong>Match the navigation labels.</strong> Use "Install," not "Install the
-                  Kit," and "Gallery," not "Sites and Apps Built With the Kit."
-                </li>
-                <li><strong>Omit breadcrumbs on the home page.</strong></li>
-              </ul>
-              <p class="kit-classes"><code>breadcrumbs</code></p>
-              <figure class="cmu-shot cmu-shot--browser">
-                <img
-                  src="images/layout-breadcrumbs.png"
-                  alt="The breadcrumbs under the header tabs: Carnegie Mellon Web Kilt, Components, then People as plain text."
-                  width="1300"
-                  height="292"
-                />
-                <figcaption>Breadcrumbs on a page three levels down.</figcaption>
-              </figure>
-              <pre class="kit-code"><code>&lt;div class="breadcrumbs"&gt;
-  &lt;a href="/"&gt;Office Hours Queue&lt;/a&gt;&amp;nbsp;&amp;rsaquo;&amp;nbsp;&lt;a href="/help"&gt;Help&lt;/a&gt;&amp;nbsp;&amp;rsaquo;&amp;nbsp;For Course Staff
-&lt;/div&gt;</code></pre>
               <p>
-                Separate the steps with
-                <code>&amp;nbsp;&amp;rsaquo;&amp;nbsp;</code> (&nbsp;&rsaquo;&nbsp;), as Cascade
-                does, so a step never starts a new line with the arrow.
+                The way back up, from the site's home page to the current page, separated by
+                slashes. On a page with a photo hero they sit right under it; on a page with a
+                sidebar, under the page's <code>&lt;h1&gt;</code>. Mark the current page with
+                <code>aria-current="page"</code>.
               </p>
-
+              <p class="kit-classes"><code>Breadcrumbs</code></p>
+              <pre
+                class="kit-code"
+              ><code>&lt;nav class="Breadcrumbs" aria-label="Breadcrumbs"&gt;&lt;a href="/"&gt;Equipment Checkout&lt;/a&gt; / &lt;a href="/policies"&gt;Policies&lt;/a&gt; / &lt;a aria-current="page"&gt;Late Returns&lt;/a&gt;&lt;/nav&gt;</code></pre>
+              <p class="kit-markup-note">
+                <span class="cmu-label">Cascade Markup</span> <code>div.breadcrumbs</code> with
+                <code>&amp;rsaquo;</code> between the links.
+              </p>
               <h2 id="content-area" class="rule-top">
                 Content and Sidebar
                 <span class="kit-where"
@@ -888,71 +686,59 @@
                 >
               </h2>
               <p>
-                <code>.content</code> lays out its direct children as columns. Put the page in one
-                <code>&lt;div&gt;</code> inside it, and for a sidebar, add a second
-                <code>div.sidebar</code> beside it; on phones the sidebar drops below.
+                A page with a sidebar is a <code>ContentSidebar</code>: a header with the page's
+                <code>&lt;h1&gt;</code> and its breadcrumbs, the side navigation, the page's content
+                (a run of <code>Section</code>s) and an optional sidebar of widgets. The side
+                navigation and the sidebar share a column on the right; on phones they drop below
+                the content. These docs pages are all built this way.
               </p>
               <p class="kit-classes">
-                <code>content</code>, <code>wide</code>, <code>sidebar</code>
+                <code>ContentSidebar</code>, <code>ContentSidebar__header</code>,
+                <code>ContentSidebar__subnav</code>, <code>ContentSidebar__content</code>,
+                <code>ContentSidebar__sidebar</code>, <code>Section</code>
               </p>
-              <figure class="cmu-shot cmu-shot--browser">
-                <img
-                  src="images/layout-sidebar.png"
-                  alt="An Equipment Checkout page: the page's text on the left, and a sidebar on the right with a Reserve a Camera Kit button, a blue Quick Links box, a gold Holiday Hours note and a Questions note with a line beside it and a link to email the desk."
-                  width="1300"
-                  height="809"
-                />
-                <figcaption>A page with a sidebar.</figcaption>
-              </figure>
-              <pre class="kit-code"><code>&lt;div class="content"&gt;
-  &lt;div&gt;
-    &lt;h1&gt;Equipment Checkout&lt;/h1&gt;
-    &lt;p class="cmu-lead"&gt;Cameras, lights, microphones and tripods for any CMU course, free for up to a&amp;nbsp;week.&lt;/p&gt;
-    &lt;p&gt;Reserve a kit online, then pick it up at the checkout desk&hellip;&lt;/p&gt;
-    &lt;p&gt;Return kits to the desk by closing time on their due date&hellip;&lt;/p&gt;
-  &lt;/div&gt;&lt;div class="sidebar"&gt;
-    &lt;div class="simple"&gt;
-      &lt;a class="Button cmu-solid cmu-wide" href="#"&gt;Reserve a Camera Kit&lt;/a&gt;
+              <pre class="kit-code"><code>  &lt;section class="ContentSidebar"&gt;
+    &lt;div class="ContentSidebar__header flush"&gt;
+      &lt;h1&gt;Loan Policies&lt;/h1&gt;
+      &lt;nav class="Breadcrumbs" aria-label="Breadcrumbs"&gt;&lt;a href="/"&gt;Equipment Checkout&lt;/a&gt; / &lt;a aria-current="page"&gt;Loan Policies&lt;/a&gt;&lt;/nav&gt;
     &lt;/div&gt;
-    &lt;div class="list blue invert"&gt;
-      &lt;h1&gt;Quick Links&lt;/h1&gt;
-      &lt;ul&gt;
-        &lt;li&gt;&lt;a href="#"&gt;Browse Equipment&lt;/a&gt;&lt;/li&gt;
-        &lt;li&gt;&lt;a href="#"&gt;My Reservations&lt;/a&gt;&lt;/li&gt;
-        &lt;li&gt;&lt;a href="#"&gt;Loan Policies&lt;/a&gt;&lt;/li&gt;
-      &lt;/ul&gt;
+    &lt;div class="ContentSidebar__subnav flush"&gt;
+      &lt;!-- The section's pages: see Side Navigation --&gt;
     &lt;/div&gt;
-    &lt;div class="gold"&gt;
-      &lt;h2&gt;Holiday Hours&lt;/h2&gt;
-      &lt;p&gt;The desk closes Dec. 19 and reopens Jan. 12.&lt;/p&gt;
+    &lt;div class="ContentSidebar__content flush"&gt;
+      &lt;div class="Section"&gt;
+        &lt;div class="Common flush"&gt;
+          &lt;p&gt;The page.&lt;/p&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
     &lt;/div&gt;
-    &lt;div class="left-rule"&gt;
-      &lt;h2&gt;Questions?&lt;/h2&gt;
-      &lt;p&gt;The checkout desk answers email within one business&amp;nbsp;day.&lt;/p&gt;
-      &lt;p&gt;&lt;a class="cmu-cta" href="#"&gt;Email the Checkout Desk&lt;/a&gt;&lt;/p&gt;
+    &lt;div class="ContentSidebar__sidebar flush"&gt;
+      &lt;!-- Optional: Widgets --&gt;
     &lt;/div&gt;
-  &lt;/div&gt;
-&lt;/div&gt;</code></pre>
+  &lt;/section&gt;</code></pre>
+              <p class="kit-markup-note">
+                <span class="cmu-label">Cascade Markup</span> <code>.content</code> with a
+                <code>div.sidebar</code> right after the page's <code>div</code>, no space between
+                them.
+              </p>
+              <h2 id="page-types" class="rule-top">Page Types</h2>
+              <p>Unit sites use three kinds of page, named in the body's class:</p>
               <ul>
                 <li>
-                  <strong
-                    >Leave no space between the page's <code>&lt;/div&gt;</code> and
-                    <code>&lt;div class="sidebar"&gt;</code></strong
-                  >, as above. The two columns fill the width exactly, so even a line break between
-                  them pushes the sidebar below the page. It's the same trap as a
-                  <a href="#site-name">logo</a> in the header.
+                  <strong>Home and section pages</strong> (<code>page-node-type-secondary</code>): a
+                  photo hero with the page's <code>&lt;h1&gt;</code>, breadcrumbs under it, then
+                  full-width sections. See <a href="tops.html#photo-hero">Full-Width Photo Hero</a>.
                 </li>
                 <li>
-                  Without <code>wide</code>, the page takes about 60% of the width, leaving room for
-                  the sidebar. Add <code>wide</code> to give it the full width when there's no
-                  sidebar.
+                  <strong>Pages with a sidebar</strong> (<code>page-node-type-tertiary</code>): a
+                  <code>ContentSidebar</code>, as above, usually with no hero.
                 </li>
                 <li>
-                  Several <code>.content</code> blocks can follow one another, for a page in bands.
+                  <strong>A college or division's front page</strong>
+                  (<code>page-node-type-college-landing</code>): a hero, then bands of features,
+                  stats and news.
                 </li>
               </ul>
-              <p><a class="cmu-cta" href="sidebars.html">See the Sidebar Boxes</a></p>
-
               <h2 id="subnav" class="rule-top">
                 Side Navigation
                 <span class="kit-where"
@@ -964,14 +750,11 @@
                 >
               </h2>
               <p>
-                A list of the pages in the current section, at the top of the sidebar, new in this
-                template. Mark the current page with <code>aria-current="page"</code>; a page with
-                pages under it gets a toggle (<code>Subnav__subtoggle</code>) that the template's
-                script opens and closes. Give the heading the section's name or "In This Section."
-              </p>
-              <p>
-                It repeats part of the menu, so use it on sites with deep sections, where people
-                move between sibling pages. A small site doesn't need it.
+                The pages of the current section, in <code>ContentSidebar__subnav</code>, above the
+                sidebar. Its heading links to the section's first page; a page with pages under it
+                gets a toggle (<code>Subnav__subtoggle</code>), and the current page has
+                <code>aria-current="page"</code>. The template's script opens and closes the
+                toggles.
               </p>
               <p class="kit-classes">
                 <code>Subnav</code>, <code>Subnav__heading</code>, <code>Subnav__menu</code>,
@@ -1018,7 +801,7 @@
         <ul>
           <li><span><a class="link-underline-swipe" href="#subnav">Browse Equipment</a></span></li>
           <li>
-            <span><a href="#subnav-policies" aria-current="page">Loan Policies</a></span>
+            <span><a href="#subnav" aria-current="page">Loan Policies</a></span>
             <button class="Subnav__subtoggle" aria-label="Toggle submenu" aria-expanded="true"></button>
             <div class="Subnav__nested">
               <ul>
@@ -1027,7 +810,7 @@
               </ul>
             </div>
           </li>
-          <li><span><a class="link-underline-swipe" href="#subnav-hours">Hours and Location</a></span></li>
+          <li><span><a class="link-underline-swipe" href="#subnav">Hours and Location</a></span></li>
         </ul>
       </div>
     </nav>
@@ -1049,66 +832,230 @@
                 >
               </h2>
               <p>
-                The template's footer: CMU's logo in a red square with the site's address under it,
-                columns of links, a Back to Top button and a row of legal links. The navigation
-                list,
-                <code>nav#nav</code>, goes at the end of the footer, as before; the template's
-                script copies it into the header and the menu.
-              </p>
-              <p>
-                The link columns (<code>Footer__nav</code>) are optional. Use them for the few pages
-                people look for at the bottom of any page, such as contact information and policies.
-                Keep the Legal Info link in the legal row; a page with analytics requires it.
+                The university's footer, the same on every unit site: CMU's logo in a red square
+                with the address and phone number, the social links, four columns of university
+                links, a Back to Top button and a row of legal links. Copy it as it is; a unit's own
+                contact information goes above it, in the page. Keep the Legal link: a page with
+                analytics requires it.
               </p>
               <p class="kit-classes">
                 <code>Footer</code>, <code>Footer__main</code>, <code>Footer__brand</code>,
-                <code>Footer__brand-main</code>, <code>Footer__logo</code>,
-                <code>Footer__nav</code>, <code>Footer__back-to-top</code>,
-                <code>Footer__legal</code>
+                <code>Footer__social</code>, <code>Footer__nav</code>,
+                <code>Footer__back-to-top</code>, <code>Footer__legal</code>
               </p>
-              <p>The logo is an inline SVG, so it takes the square's white. The whole footer:</p>
+              <p>
+                This page's own footer is the example. Its markup, with the logo and icons cut
+                short:
+              </p>
               <pre class="kit-code"><code>&lt;footer class="Footer"&gt;
   &lt;div class="Footer__main"&gt;
-    &lt;div class="Footer__brand"&gt;
-      &lt;div class="Footer__brand-main"&gt;
-        &lt;a class="Footer__logo" href="https://www.cmu.edu/" aria-label="Carnegie Mellon University"&gt;&lt;svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 71.98 45.87"&gt;
-            &lt;path d="M56.07 11.96V4.91h-3.26v.5h.92v6.55h-1.18v.46h4.7v-.46h-1.18zM9.7.36h-.42c-.02.36-.21.52-.57.52C7.98.88 6.93 0 5.68 0 2.14 0 0 3.49 0 6.56s2.04 6.14 5.45 6.14c2.07 0 2.85-.98 3.4-.98.36 0 .43.32.43.71h.47V8.2h-.47l-.1.59c-.24 1.4-1.33 3.46-3.55 3.46-1.97 0-2.73-1.7-2.73-5.9C2.9 1.95 3.93.47 5.68.47 7.65.47 9 2.68 9.28 4.43h.42V.36ZM15.75 10.4c-.03.9-.54 1.64-1.34 1.64-1.16 0-1.21-.98-1.21-1.72 0-.9.1-1.5 1.21-1.62l1.34-.14v1.83Zm3.11.56c0 .44-.29.95-.48.95-.31 0-.38-.32-.38-.85V7.15c0-1.94-1.82-2.42-3.57-2.42s-2.95.83-2.95 1.79c0 .6.34 1.11 1.11 1.11.65 0 1.04-.43 1.04-1.02 0-.87-.9-.88-.9-.9 0-.39 1-.51 1.58-.51 1.28 0 1.45.47 1.45 1.49v1.43l-1.67.14c-1.55.12-3.23.53-3.23 2.3 0 1.48 1.33 2.08 2.64 2.08.66 0 1.84-.25 2.28-1.07.31.71.94 1.07 1.7 1.07 1.11 0 1.82-.66 1.82-1.67h-.43ZM57.9 41.22v-7.05h-3.52v.5h1.17v6.55h-1.17v.46h4.69v-.46H57.9zM13.71 15.73v-.48H9.83l-2.82 8.07-2.74-8.08H0v.49h1.15v9.72c0 .73-.18 1.3-1.15 1.3v.47h2.94v-.47h-.05c-.92 0-1.28-.07-1.28-1.45v-9.66h.03l4.07 11.57h.46l3.97-11.37h.03v10.9H9.03v.47h4.67v-.47h-1.11V15.73h1.11ZM16.43 22.64V21.5c0-1.14.49-1.5 1.07-1.5.82 0 1.07.56 1.07 1.5v1.14h-2.14Zm0 .46h4.7c-.02-1.84-1.72-3.61-3.51-3.57-2.01 0-3.74 1.74-3.74 4.03s1.62 3.86 3.8 3.86 3.13-1.29 3.51-2.98h-.46c-.37 1.58-1.2 2.48-2.53 2.48-1.58 0-1.75-1.24-1.75-2.4v-1.43ZM35.99 37.1v-1.14c0-1.14.49-1.5 1.07-1.5.82 0 1.07.56 1.07 1.5v1.14h-2.14Zm0 .46h4.7c-.02-1.84-1.72-3.61-3.51-3.57-2.01 0-3.74 1.74-3.74 4.03s1.62 3.86 3.8 3.86 3.13-1.29 3.51-2.98h-.46c-.37 1.58-1.2 2.48-2.53 2.48-1.58 0-1.75-1.24-1.75-2.4v-1.43Z"&gt;&lt;/path&gt;
-            &lt;path d="M21.16 15.26v.43h1.18v11.04h-1.18v.49h4.7v-.49h-1.18V15.26h-3.52zM26.19 15.26v.43h1.17v11.04h-1.17v.49h4.69v-.49h-1.17V15.26h-3.52zM36.28 25.15c0 1.28-.53 1.8-1.4 1.8s-1.4-.53-1.4-1.8V21.8c0-1.28.53-1.8 1.4-1.8s1.4.53 1.4 1.8v3.35Zm2.65-1.68c0-2.33-1.8-3.95-4.05-3.95s-4.05 1.62-4.05 3.95 1.8 3.95 4.05 3.95 4.05-1.62 4.05-3.95M0 30.14h1.19v7.56c0 2.64 1.82 4.24 4.6 4.24 3.13 0 4.49-1.65 4.49-4.15v-6.46c0-.99.27-1.18.89-1.18h.34v-.46H8.52v.46h.21c.87 0 .99.26.99 1.25v6.57c0 2.32-1.44 3.37-2.89 3.37-2.48 0-2.98-1.67-3.13-3.85v-7.34h1.12v-.46H0v.46ZM29.49 41.87h.46l2.52-5.96c.51-1.11.78-1.25 1.17-1.27h.15v-.47h-2.66v.47h.32c.49 0 .72-.03.72.41 0 .27-.09.54-.29 1.03l-1.16 2.72-1.85-4.17h.94v-.47h-4.27v.47h.8l3.13 7.22ZM48.45 41.87h.4c.08-.27.26-.41.6-.41.44 0 .97.41 1.92.41 1.62 0 2.72-1.4 2.72-2.79 0-2.08-1.43-2.23-3.25-2.49-.95-.14-1.49-.27-1.49-1.02 0-.8.7-1.14 1.62-1.14 1.28 0 1.77.85 2.2 1.95h.4v-2.42h-.39c0 .2-.18.37-.5.37-.55 0-.99-.37-1.77-.37-1.7 0-2.54 1.45-2.54 2.54 0 2.2 1.67 2.38 2.96 2.54 1.23.15 1.67.23 1.67 1.01 0 .9-.75 1.31-1.67 1.31-1.29 0-2.18-1.12-2.49-2.36h-.4v2.86ZM24.93 41.22v-7.05h-3.52v.5h1.18v6.55h-1.18v.46h4.7v-.46h-1.18zM22.59 31.82c0 .65.52 1.17 1.17 1.17s1.17-.52 1.17-1.17-.52-1.17-1.17-1.17-1.17.52-1.17 1.17M55.55 31.82c0 .65.52 1.17 1.17 1.17s1.17-.52 1.17-1.17-.52-1.17-1.17-1.17-1.17.52-1.17 1.17M39.33 7.84V6.7c0-1.14.49-1.5 1.07-1.5.82 0 1.07.56 1.07 1.5v1.14h-2.14Zm0 .46h4.7c-.02-1.84-1.72-3.61-3.51-3.57-2.01 0-3.74 1.74-3.74 4.03s1.62 3.86 3.8 3.86 3.13-1.29 3.51-2.98h-.46c-.37 1.58-1.2 2.48-2.53 2.48-1.58 0-1.75-1.24-1.75-2.4V8.29ZM59.88 7.84V6.7c0-1.14.49-1.5 1.07-1.5.61 0 1.07.35 1.07 1.5v1.14h-2.14Zm0 .46h4.7c-.02-1.84-1.72-3.61-3.51-3.57-2.01 0-3.74 1.74-3.74 4.03s1.62 3.86 3.8 3.86 3.13-1.29 3.51-2.98h-.46c-.37 1.58-1.2 2.48-2.53 2.48-1.58 0-1.75-1.24-1.75-2.4V8.29ZM19.9 41.22v-4.6c0-1.84-.78-2.7-2.4-2.7-1.14 0-2.3.65-2.76 1.64v-1.38h-3.52v.46h1.17v6.57h-1.17v.46h4.53v-.46h-1v-4.49c.15-.63.95-2.09 1.88-2.09.62 0 .93.21.93 1.36v5.23h-.97v.46h4.49v-.46h-1.17ZM47.61 26.76v-4.6c0-1.84-.78-2.7-2.4-2.7-1.14 0-2.3.65-2.76 1.64v-1.38h-3.52v.46h1.17v6.57h-1.17v.46h4.53v-.46h-1v-4.49c.15-.63.95-2.09 1.88-2.09.62 0 .93.21.93 1.36v5.23h-.97v.46h4.49v-.46h-1.17ZM35.59 11.96V7.37c0-1.84-.78-2.7-2.4-2.7-1.14 0-2.3.65-2.76 1.64V4.93h-3.52v.46h1.17v6.57h-1.17v.46h4.53v-.46h-1V7.47c.15-.63.95-2.09 1.88-2.09.62 0 .93.21.93 1.36v5.23h-.97v.46h4.49v-.46H35.6ZM53.73 2.59c0 .65.52 1.17 1.17 1.17s1.17-.52 1.17-1.17-.52-1.17-1.17-1.17-1.17.52-1.17 1.17M69.32 34.17v.49c.73 0 1.04.07 1.04.39 0 .27-.09.54-.29 1.03l-1.16 2.72-1.85-4.15h.97v-.49h-5.87v-3.65h-.31c0 1.8-1.23 3.66-2.94 3.66v.49h.9v5.27c0 1.62 1.39 1.94 1.87 1.94 1.04 0 1.74-.42 2.26-1.31l-.36-.2c-.2.31-.48.71-.9.71-.34 0-.52-.24-.52-.8v-5.61h2.37l3.11 7.17-1.08 2.54s-.07.08-.13.08-.11-.04-.13-.1a1.16 1.16 0 0 0-1.12-.85c-.65 0-1.17.52-1.17 1.17 0 .46.26.85.64 1.04.01 0 .02.01.04.02s.05.02.07.03c.13.05.27.09.43.09.99.08 1.49-.65 1.84-1.39.08-.17.15-.34.22-.5.15-.36.41-.98.72-1.7s.3-.69.3-.69l2.39-5.66c.51-1.11.71-1.25 1.33-1.25v-.49h-2.66ZM25.19 4.65c-1.09 0-1.92.75-2.25 1.6h-.03v-1.3h-3.49v.48h1.17v6.55h-1.17v.47h5.09v-.47h-1.57V8.31c0-1.09.29-2.22 1.01-2.83.04-.03.1-.04.15-.01.06.03.08.09.08.14-.05.13-.08.29-.09.49-.02.62.49 1.11 1.16 1.11.82 0 1.29-.6 1.29-1.24 0-.82-.54-1.31-1.34-1.31ZM50.81 5.21s.08-.03.1 0 .03.06 0 .09c-.1.18-.14.39-.06.63s.28.41.51.46c.49.11.91-.25.91-.71 0-.3-.19-.53-.4-.66s-.47-.2-.75-.2c-.45 0-.92.24-1.25.53-.08-.06-.16-.11-.24-.16-.47-.27-1.08-.45-1.89-.45-1.43 0-2.96.94-2.96 2.48 0 .94.51 1.67 1.41 2.08v.03c-.66.08-1.7.54-1.7 1.96 0 .85.39 1.5 1.11 1.7v.03c-.68.19-1.46.87-1.46 1.69 0 1.26 1.48 2.23 3.37 2.23 2.37 0 3.91-1.6 3.91-3.68 0-1.65-.82-2.4-2.48-2.37h-2.83c-.43 0-.71-.02-.71-.48 0-.42.65-.88 1.3-.88.11 0 .3.09.35.1.21.07.43.1.7.1 1.46 0 3.03-.83 3.03-2.45 0-.5-.22-1.18-.62-1.61-.02-.03-.02-.07 0-.09.16-.13.35-.24.44-.29.07-.04.13-.07.2-.09Zm-2.26 7.83c1.7 0 2.15.07 2.15 1.11 0 1.24-1.52 2.38-3.24 2.38-1.53 0-2.27-.94-2.3-1.76 0-.75.37-1.24.83-1.74h2.56Zm.29-5.81c0 1.98-.46 2.04-1.07 2.04-.68 0-1.04-.13-1.04-2.1 0-1.38.15-1.97 1.04-1.97.8 0 1.06.05 1.07 2.01ZM46.65 33.87c-1.09 0-1.92.75-2.25 1.6h-.03v-1.3h-3.49v.48h1.17v6.55h-1.17v.47h5.09v-.47H44.4v-3.67c0-1.09.29-2.21 1-2.83.04-.03.1-.04.15-.01.06.03.08.09.08.14-.05.14-.08.29-.09.49-.02.62.49 1.11 1.16 1.11.82 0 1.29-.6 1.29-1.24 0-.82-.54-1.31-1.34-1.31Z"&gt;&lt;/path&gt;
-          &lt;/svg&gt;&lt;/a&gt;
-        &lt;div&gt;Equipment Checkout&lt;br&gt;Carnegie Mellon University&lt;br&gt;5000 Forbes Avenue&lt;br&gt;Pittsburgh, PA 15213&lt;/div&gt;
-      &lt;/div&gt;
-    &lt;/div&gt;
-    &lt;div class="Footer__nav"&gt;
-      &lt;div&gt;
-        &lt;p&gt;Equipment&lt;/p&gt;
-        &lt;ul&gt;
-          &lt;li&gt;&lt;a href="/equipment"&gt;Browse Equipment&lt;/a&gt;&lt;/li&gt;
-          &lt;li&gt;&lt;a href="/reservations"&gt;My Reservations&lt;/a&gt;&lt;/li&gt;
-        &lt;/ul&gt;
-      &lt;/div&gt;
-      &lt;div&gt;
-        &lt;p&gt;Help&lt;/p&gt;
-        &lt;ul&gt;
-          &lt;li&gt;&lt;a href="/policies"&gt;Loan Policies&lt;/a&gt;&lt;/li&gt;
-          &lt;li&gt;&lt;a href="/contact"&gt;Contact the Desk&lt;/a&gt;&lt;/li&gt;
-        &lt;/ul&gt;
-        &lt;button class="Button Button--alt Footer__back-to-top" type="button"&gt;Back to Top&lt;/button&gt;
-      &lt;/div&gt;
-    &lt;/div&gt;
-  &lt;/div&gt;
-  &lt;div class="Footer__legal"&gt;
-    &lt;p&gt;&amp;copy; 2026 Carnegie Mellon University&lt;/p&gt;
-    &lt;ul&gt;
-      &lt;li&gt;&lt;a class="link-underline" href="https://www.cmu.edu/legal/"&gt;Legal Info&lt;/a&gt;&lt;/li&gt;
-      &lt;li&gt;&lt;a class="link-underline" href="https://www.cmu.edu/legal/privacy-notice"&gt;Privacy&lt;/a&gt;&lt;/li&gt;
-    &lt;/ul&gt;
-  &lt;/div&gt;
-  &lt;nav id="nav"&gt;
-    &lt;!-- the site's navigation; see Navigation --&gt;
-  &lt;/nav&gt;
-&lt;/footer&gt;</code></pre>
-              <p>This page's own footer is an example.</p>
+      &lt;div class="Footer__brand"&gt;
+        &lt;div class="Footer__brand-main"&gt;
+          &lt;a href="https://www.cmu.edu/" class="Footer__logo" aria-label="Carnegie Mellon University"&gt;
+            &lt;svg&gt;&lt;!-- as published --&gt;&lt;/svg&gt;
+          &lt;/a&gt;
+            &lt;div class="region region-footer-blocks"&gt;
+    
+  
+    
+      
+            &lt;div class="clearfix text-formatted field field--name-body field--type-text-with-summary field--label-hidden field__item"&gt;&lt;p&gt;5000 Forbes Avenue &lt;br&gt;Pittsburgh, PA 15213  &lt;br&gt;&lt;a href="tel:4122682000"&gt;(412) 268-2000&lt;/a&gt;&lt;/p&gt;&lt;/div&gt;
+      
+      
 
+  &lt;/div&gt;
+
+        &lt;/div&gt;
+          &lt;div class="region region-footer-social"&gt;
+    &lt;div id="block-cmu-base-sociallinks" class="block block-block-content block-block-contentcf9779e5-02e4-4fce-9623-d56be5406967"&gt;
+  
+    
+      
+
+&lt;ul class="Footer__social inline horizontal"&gt;
+      &lt;li&gt;
+              &lt;a href="https://www.facebook.com/carnegiemellonu" aria-label="facebook" target="_self" class="Footer__social-link"&gt;
+          &lt;svg&gt;&lt;!-- as published --&gt;&lt;/svg&gt;
+        &lt;/a&gt;
+          &lt;/li&gt;
+      &lt;li&gt;
+              &lt;a href="https://www.instagram.com/carnegiemellon/" aria-label="instagram" target="_self" class="Footer__social-link"&gt;
+          &lt;svg&gt;&lt;!-- as published --&gt;&lt;/svg&gt;
+        &lt;/a&gt;
+          &lt;/li&gt;
+      &lt;li&gt;
+              &lt;a href="https://x.com/carnegiemellon" aria-label="twitter" target="_self" class="Footer__social-link"&gt;
+          &lt;svg&gt;&lt;!-- as published --&gt;&lt;/svg&gt;
+        &lt;/a&gt;
+          &lt;/li&gt;
+      &lt;li&gt;
+              &lt;a href="https://www.linkedin.com/company/carnegie-mellon-university" aria-label="linkedin" target="_self" class="Footer__social-link"&gt;
+          &lt;svg&gt;&lt;!-- as published --&gt;&lt;/svg&gt;
+        &lt;/a&gt;
+          &lt;/li&gt;
+      &lt;li&gt;
+              &lt;a href="https://www.youtube.com/carnegiemellonu" aria-label="youtube" target="_self" class="Footer__social-link"&gt;
+          &lt;svg&gt;&lt;!-- as published --&gt;&lt;/svg&gt;
+        &lt;/a&gt;
+          &lt;/li&gt;
+      &lt;li&gt;
+              &lt;a href="https://bsky.app/profile/cmu.edu" aria-label="bluesky" target="_self" class="Footer__social-link"&gt;
+          &lt;svg&gt;&lt;!-- as published --&gt;&lt;/svg&gt;
+        &lt;/a&gt;
+          &lt;/li&gt;
+      &lt;li&gt;
+              &lt;a href="https://www.threads.net/@carnegiemellon" aria-label="threads" target="_self" class="Footer__social-link"&gt;
+          &lt;svg&gt;&lt;!-- as published --&gt;&lt;/svg&gt;
+        &lt;/a&gt;
+          &lt;/li&gt;
+      &lt;li&gt;
+              &lt;a href="https://www.cmu.edu/social-media" aria-label="more" target="_self" class="Footer__social-link"&gt;
+          &lt;svg&gt;&lt;!-- as published --&gt;&lt;/svg&gt;
+        &lt;/a&gt;
+          &lt;/li&gt;
+  &lt;/ul&gt;
+
+  &lt;/div&gt;
+
+  &lt;/div&gt;
+
+      &lt;/div&gt;
+      &lt;div class="Footer__nav"&gt;
+        &lt;div&gt;
+          
+
+                                                      &lt;p&gt;&lt;a href="https://www.cmu.edu/about" target="_self"&gt;About CMU&lt;/a&gt;&lt;/p&gt;
+                                                                                                                                                                                &lt;ul&gt;
+                                                                    &lt;li&gt;
+              &lt;a href="https://athletics.cmu.edu/landing/index"&gt;Athletics&lt;/a&gt;
+            &lt;/li&gt;
+                                                      &lt;li&gt;
+              &lt;a href="https://events.cmu.edu/"&gt;Events Calendar&lt;/a&gt;
+            &lt;/li&gt;
+                                                      &lt;li&gt;
+              &lt;a href="https://www.cmu.edu/jobs/"&gt;Careers at CMU&lt;/a&gt;
+            &lt;/li&gt;
+                                                      &lt;li&gt;
+              &lt;a href="https://www.cmu.edu/visit/visitor-information"&gt;Maps, Parking &amp;amp; Transportation&lt;/a&gt;
+            &lt;/li&gt;
+                                                      &lt;li&gt;
+              &lt;a href="https://www.cmu.edu/health-safety" target="_self"&gt;Health &amp;amp; Safety&lt;/a&gt;
+            &lt;/li&gt;
+                                                      &lt;li&gt;
+              &lt;a href="https://www.cmu.edu/news/"&gt;News&lt;/a&gt;
+            &lt;/li&gt;
+                            &lt;/ul&gt;
+  
+
+
+        &lt;/div&gt;
+        &lt;div&gt;
+          
+
+                                                      &lt;p&gt;&lt;a href="https://www.cmu.edu/academics" target="_self"&gt;Academics&lt;/a&gt;&lt;/p&gt;
+                                                                                                                                                                                &lt;ul&gt;
+                                                                    &lt;li&gt;
+              &lt;a href="https://www.cmu.edu/admission/majors-programs"&gt;Majors&lt;/a&gt;
+            &lt;/li&gt;
+                                                      &lt;li&gt;
+              &lt;a href="https://www.cmu.edu/graduate/"&gt;Graduate&lt;/a&gt;
+            &lt;/li&gt;
+                                                      &lt;li&gt;
+              &lt;a href="https://www.cmu.edu/admission/" target="_self"&gt;Undergraduate Admission&lt;/a&gt;
+            &lt;/li&gt;
+                                                      &lt;li&gt;
+              &lt;a href="https://www.cmu.edu/graduate/prospective/" target="_self"&gt;Graduate Admission&lt;/a&gt;
+            &lt;/li&gt;
+                                                      &lt;li&gt;
+              &lt;a href="https://www.cmu.edu/oie/"&gt;International Students&lt;/a&gt;
+            &lt;/li&gt;
+                                                      &lt;li&gt;
+              &lt;a href="https://www.cmu.edu/sfs/"&gt;Scholarship &amp;amp; Financial Aid&lt;/a&gt;
+            &lt;/li&gt;
+                            &lt;/ul&gt;
+  
+
+
+        &lt;/div&gt;
+        &lt;div&gt;
+          
+
+                                                      &lt;p&gt;&lt;a href="https://research.cmu.edu" target="_self"&gt;Our Impact&lt;/a&gt;&lt;/p&gt;
+                                                                                                                                                                                &lt;ul&gt;
+                                                                    &lt;li&gt;
+              &lt;a href="https://www.cmu.edu/research-and-creativity/centers-and-institutes" target="_self"&gt;Centers &amp;amp; Institutes&lt;/a&gt;
+            &lt;/li&gt;
+                                                      &lt;li&gt;
+              &lt;a href="https://www.cmu.edu/business-engagement/"&gt;Business Engagement&lt;/a&gt;
+            &lt;/li&gt;
+                                                      &lt;li&gt;
+              &lt;a href="https://www.cmu.edu/global" target="_self"&gt;Global Locations&lt;/a&gt;
+            &lt;/li&gt;
+                                                      &lt;li&gt;
+              &lt;a href="https://www.cmu.edu/work-that-matters" target="_self"&gt;Work That Matters&lt;/a&gt;
+            &lt;/li&gt;
+                                                      &lt;li&gt;
+              &lt;a href="https://www.cmu.edu/regional-impact" target="_self"&gt;Regional Impact&lt;/a&gt;
+            &lt;/li&gt;
+                                                      &lt;li&gt;
+              &lt;a href="https://www.library.cmu.edu/"&gt;Libraries&lt;/a&gt;
+            &lt;/li&gt;
+                            &lt;/ul&gt;
+  
+
+
+        &lt;/div&gt;
+        &lt;div&gt;
+          
+                                                      &lt;p&gt;Top Tools&lt;/p&gt;
+                                                                                                                                                                                &lt;ul&gt;
+                                                                    &lt;li&gt;
+              &lt;a href="https://rainier.accessiblelearning.com/s-CMU/Feedback.aspx?TID=2OZKVmkBkGikuPoGBST1ciVMcWKHwaTjhawfBSDPJQA" target="_self"&gt;Report Digital Accessibility Barrier&lt;/a&gt;
+            &lt;/li&gt;
+                                                      &lt;li&gt;
+              &lt;a href="https://www.cmu.edu/hub/calendar/"&gt;Academic Calendar&lt;/a&gt;
+            &lt;/li&gt;
+                                                      &lt;li&gt;
+              &lt;a href="https://bookstore.web.cmu.edu/home"&gt;Bookstore&lt;/a&gt;
+            &lt;/li&gt;
+                                                      &lt;li&gt;
+              &lt;a href="https://www.cmu.edu/canvas/"&gt;Canvas&lt;/a&gt;
+            &lt;/li&gt;
+                                                      &lt;li&gt;
+              &lt;a href="https://www.cmu.edu/hub/" target="_self"&gt;The HUB&lt;/a&gt;
+            &lt;/li&gt;
+                                                      &lt;li&gt;
+              &lt;a href="https://www.cmu.edu/hr/resources/workday.html"&gt;Workday&lt;/a&gt;
+            &lt;/li&gt;
+                            &lt;/ul&gt;
+  
+
+
+          &lt;button class="Button Button--alt Footer__back-to-top"&gt;Back to top&lt;/button&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div class="Footer__legal"&gt;
+      &lt;div class="Footer__copyright"&gt;&lt;p&gt;Copyright © 2026 Carnegie Mellon University&lt;/p&gt;&lt;/div&gt;
+      
+      
+  &lt;ul&gt;
+          &lt;li class="menu-item"&gt;
+      &lt;a href="https://www.cmu.edu/directory-contact/a-z-index" target="_self" class="menu-item link-underline"&gt;Site A-Z&lt;/a&gt;
+    &lt;/li&gt;
+          &lt;li class="menu-item"&gt;
+      &lt;a href="https://www.cmu.edu/title-ix/" class="menu-item link-underline"&gt;Title IX&lt;/a&gt;
+    &lt;/li&gt;
+          &lt;li class="menu-item"&gt;
+      &lt;a href="https://www.cmu.edu/legal/privacy-notice" target="_self" class="menu-item link-underline"&gt;Privacy&lt;/a&gt;
+    &lt;/li&gt;
+          &lt;li class="menu-item"&gt;
+      &lt;a href="https://www.cmu.edu/legal" target="_self" class="menu-item link-underline"&gt;Legal&lt;/a&gt;
+    &lt;/li&gt;
+
+  &lt;/ul&gt;
+
+    &lt;/div&gt;&lt;/footer&gt;</code></pre>
               <h2 id="service-home" class="rule-top">Home Page for a Service Description</h2>
               <div class="cmu-annotated cmu-annotated--wide">
                 <div class="cmu-annotated-text">
@@ -1164,7 +1111,6 @@
                   <figcaption>Select the screenshot to enlarge it.</figcaption>
                 </figure>
               </div>
-
               <h2 id="panels" class="rule-top">
                 Panels for Framed Pages
                 <span class="kit-where"
@@ -1204,247 +1150,121 @@
           </div>
         </div>
       </div>
-
               <h2 id="scripts" class="rule-top">Scripts</h2>
               <p>
-                Just before <code>&lt;/body&gt;</code>, from the template, in this order. Without
-                them the page still works, with the navigation as a list in the footer.
+                The new template has two scripts. <code>script.js</code> runs the header, the hero's
+                video and popups; it's a JavaScript module that loads another file, and www.cmu.edu
+                doesn't let other sites load modules from it, so it works only on the template's own
+                Drupal sites. <code>script2.js</code> runs the side navigation, accordions, image
+                carousels and Back to Top; it loads anywhere as an ordinary script with
+                <code>defer</code>.
+              </p>
+              <p>
+                Off the template's own sites, load <code>script2.js</code> and the kit's
+                <code>cmu-app.js</code>, which runs the header's toggles in place of
+                <code>script.js</code>. Without either, the page still reads: the menu, search and
+                folded sections just stay closed.
               </p>
               <pre
                 class="kit-code"
-              ><code>&lt;script src="https://www.cmu.edu/common/standard-v6/js/jquery-1.10.1.min.js"&gt;&lt;/script&gt;
-&lt;script src="https://www.cmu.edu/common/standard-v6/js/list.min.js"&gt;&lt;/script&gt;
-&lt;script src="https://www.cmu.edu/common/standard-v6/js/main.6.7.min.js"&gt;&lt;/script&gt;
-&lt;script defer src="https://www.cmu.edu/themes/custom/cmu_base/dist/assets/script2.js"&gt;&lt;/script&gt;
-&lt;script src="https://cdn.jsdelivr.net/gh/cmu-web/cmu-web-kilt@1.0.0/js/cmu-app.js" integrity="sha384-G7NEDoQ0KAwVH+QxdB1UCxjTQkZbaJhqytULfwVaa8+dahifDiSlMshugcvC2xrZ" crossorigin="anonymous"&gt;&lt;/script&gt;  &lt;!-- for components that depend on it --&gt;</code></pre>
-              <p>
-                On a page with components that depend on a script, the kit's
-                <code>cmu-app.js</code> comes last, after the template's.
-              </p>
-              <p>
-                Besides the navigation, the template's script removes <code>style=""</code> from
-                spans, and opens and closes the template's <code>.collapsed</code> headings.
-              </p>
-
+              ><code>&lt;script defer src="https://www.cmu.edu/themes/custom/cmu_base/dist/assets/script2.js"&gt;&lt;/script&gt;</code></pre>
               <h2 id="skeleton" class="rule-top">The Whole Page</h2>
               <p>
-                All the parts above in one page, with every optional extra in place and marked: the
-                app stylesheet and <code>cmu-app</code>, icons, search, Sign In, a sidebar and the
-                kit's script. Leave out what you don't use. The navigation goes in the footer: the
-                template's script copies it into the header and the menu, and without the script it
-                stays a plain list in the footer.
-              </p>
-              <p>
-                Its head also requires the tags that give a shared link its title, sentence and
-                picture; see <a href="previews.html">Link Previews</a>.
+                All of it in one page with a sidebar: the template's fonts and stylesheet, the kit,
+                the header, a <code>ContentSidebar</code>, the footer and the scripts. Leave out
+                what you don't use. Its head also requires the tags that give a shared link its
+                title, sentence and picture; see <a href="previews.html">Link Previews</a>.
               </p>
               <pre class="kit-code"><code>&lt;!DOCTYPE html&gt;
 &lt;html lang="en"&gt;
 &lt;head&gt;
   &lt;meta charset="utf-8"&gt;
-  &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
-  &lt;title&gt;Open Office Hours - Office Hours Queue - Carnegie Mellon University&lt;/title&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
+  &lt;title&gt;Loan Policies - Equipment Checkout - Carnegie Mellon University&lt;/title&gt;
   &lt;link href="https://use.typekit.net/jfh3qah.css" rel="stylesheet"&gt;
-  &lt;link href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300..800;1,300..800&amp;family=Source+Serif+4:ital,opsz,wght@0,8..60,300..700;1,8..60,300..700&amp;display=swap" rel="stylesheet"&gt;
+  &lt;link href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300..800;1,300..800&amp;amp;family=Source+Serif+4:ital,opsz,wght@0,8..60,300..700;1,8..60,300..700&amp;amp;display=swap" rel="stylesheet"&gt;
   &lt;link href="https://www.cmu.edu/themes/custom/cmu_base/dist/assets/all.css" rel="stylesheet"&gt;
-  &lt;link href="https://www.cmu.edu/favicon.ico" rel="icon"&gt;
-  &lt;link href="https://www.cmu.edu/favicon-152.png" rel="apple-touch-icon-precomposed"&gt;
-  &lt;meta content="#9f0000" name="msapplication-TileColor"&gt;
-  &lt;meta content="https://www.cmu.edu/favicon-144.png" name="msapplication-TileImage"&gt;
-
+  &lt;link href="https://www.cmu.edu/themes/custom/cmu_base/favicon.ico" rel="icon"&gt;
   &lt;!-- The kit, after the template --&gt;
-  &lt;link href="https://cdn.jsdelivr.net/gh/cmu-web/cmu-web-kilt@1.0.0/css/cmu-cms.css" integrity="sha384-TyZ53GSgSlLAkB0WQuUcI+GBzb/B3INbiTuo5+CUnRfozytILpTmZjZbB+ur7ewl" crossorigin="anonymous" rel="stylesheet"&gt;
-  &lt;link href="https://cdn.jsdelivr.net/gh/cmu-web/cmu-web-kilt@1.0.0/css/cmu-app.css" integrity="sha384-kh/y4QbKIw4cxkslPl0prGaNsZN9m95pcBxk02T0SwkRAubV6TgmmuuBJma625nk" crossorigin="anonymous" rel="stylesheet"&gt;  &lt;!-- apps only --&gt;
-  &lt;!-- Optional: Bootstrap Icons, if the page uses icons --&gt;
-  &lt;link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css" integrity="sha384-CK2SzKma4jA5H/MXDUU7i1TqZlCFaD4T01vtyDFvPlD97JQyS+IsSh1nI2EFbpyk" crossorigin="anonymous" rel="stylesheet"&gt;
+  &lt;link href="https://cdn.jsdelivr.net/gh/cmu-web/cmu-web-kilt@1.0.0/css/cmu-cms.css" integrity="sha384-qi5t9Ub1bJISr+YD3TObq1BpmBi6wtu47sVCsG8UZs40QcQ3dIl/UKHrAS7l9UoK" crossorigin="anonymous" rel="stylesheet"&gt;
+  &lt;link href="https://cdn.jsdelivr.net/gh/cmu-web/cmu-web-kilt@1.0.0/css/cmu-app.css" integrity="sha384-Gp872Zvm4VouK4QH+RRoilDn9KIOZBDhn5mruByIxHtwJNkMbUfEqevPC3iry6Za" crossorigin="anonymous" rel="stylesheet"&gt;  &lt;!-- apps only --&gt;
   &lt;!-- Your own stylesheet, last --&gt;
   &lt;link href="/css/your-site.css" rel="stylesheet"&gt;
 &lt;/head&gt;
-&lt;body class="no-js cmu-app"&gt;  &lt;!-- cmu-app in apps only --&gt;
-&lt;div id="container"&gt;
-  &lt;header&gt;
-    &lt;!-- The utility bar: the same on every CMU site --&gt;
-    &lt;div class="Header__utility"&gt;
-      &lt;ul class="Header__audience"&gt;
-        &lt;li&gt;&lt;a class="link-underline-swipe" href="https://www.cmu.edu/current-students"&gt;Current Students&lt;/a&gt;&lt;/li&gt;
-        &lt;li&gt;&lt;a class="link-underline-swipe" href="https://www.cmu.edu/faculty-staff"&gt;Faculty &amp;amp; Staff&lt;/a&gt;&lt;/li&gt;
-        &lt;li&gt;&lt;a class="link-underline-swipe" href="https://www.cmu.edu/engage/alumni/"&gt;Alumni&lt;/a&gt;&lt;/li&gt;
-        &lt;li&gt;&lt;a class="link-underline-swipe" href="https://www.cmu.edu/directory-contact"&gt;Office Directory&lt;/a&gt;&lt;/li&gt;
-      &lt;/ul&gt;
-      &lt;ul class="Header__actions"&gt;
-        &lt;li&gt;&lt;a class="Button" href="https://www.cmu.edu/visit/"&gt;Visit&lt;/a&gt;&lt;/li&gt;
-        &lt;li&gt;&lt;a class="Button" href="https://givenow.cmu.edu/"&gt;Give&lt;/a&gt;&lt;/li&gt;
-      &lt;/ul&gt;
+&lt;body class="page-node-type-tertiary cmu-app"&gt;  &lt;!-- cmu-app in apps only --&gt;
+&lt;a class="Button invis skip-link" href="#main-content"&gt;Skip to Main Content&lt;/a&gt;
+&lt;header class="Header Header--college"&gt;
+  &lt;div class="Header__utility"&gt;
+    &lt;ul class="Header__audience"&gt;
+      &lt;li&gt;&lt;a class="link-underline-swipe" href="https://www.cmu.edu/current-students"&gt;Current Students&lt;/a&gt;&lt;/li&gt;
+      &lt;li&gt;&lt;a class="link-underline-swipe" href="https://www.cmu.edu/faculty-staff"&gt;Faculty &amp;amp; Staff&lt;/a&gt;&lt;/li&gt;
+      &lt;li&gt;&lt;a class="link-underline-swipe" href="https://www.cmu.edu/engage/alumni/"&gt;Alumni&lt;/a&gt;&lt;/li&gt;
+      &lt;li&gt;&lt;a class="link-underline-swipe" href="https://www.cmu.edu/directory-contact"&gt;Office Directory&lt;/a&gt;&lt;/li&gt;
+    &lt;/ul&gt;
+    &lt;ul class="Header__actions"&gt;
+      &lt;li&gt;&lt;a class="Button" href="https://www.cmu.edu/visit/"&gt;Visit&lt;/a&gt;&lt;/li&gt;
+      &lt;li&gt;&lt;a class="Button" href="https://givenow.cmu.edu/"&gt;Give&lt;/a&gt;&lt;/li&gt;
+    &lt;/ul&gt;
+  &lt;/div&gt;
+  &lt;div class="Header__primary"&gt;
+    &lt;div class="Header__logo-wrapper"&gt;
+      &lt;a class="Header__logo" href="https://www.cmu.edu/" aria-label="Carnegie Mellon University"&gt;&lt;!-- CMU's logo: three SVGs, as on any unit site --&gt;&lt;/a&gt;
     &lt;/div&gt;
-    &lt;div class="roof"&gt;
-      &lt;div&gt;
-        &lt;a class="wordmark" href="https://www.cmu.edu/"&gt;Carnegie Mellon University&lt;/a&gt;
-        &lt;!-- Optional: search cmu.edu; set "your-site-id" to your Cascade site ID --&gt;
-        &lt;form action="https://search.cmu.edu" class="search search-form" method="get" name="customForm"&gt;
-          &lt;input name="form_id" type="hidden" value="basic-form"&gt;
-          &lt;input name="site" type="hidden" value=""&gt;
-          &lt;input name="ie" type="hidden" value="UTF-8"&gt;
-          &lt;label&gt;&lt;span&gt;Search&lt;/span&gt; &lt;input aria-label="Search" name="q" placeholder="Search"&gt;&lt;/label&gt;
-          &lt;button title="Submit" type="submit"&gt;Search&lt;/button&gt;
-          &lt;label class="searchSite"&gt;&lt;span&gt;Search this site only&lt;/span&gt; &lt;input checked name="site" type="checkbox" value="your-site-id"&gt;&lt;/label&gt;
-        &lt;/form&gt;
-        &lt;!-- Optional: Sign In, or the signed-in person's name, before the menu button --&gt;
-        &lt;a class="cmu-account" href="/login"&gt;Sign In&lt;/a&gt;
-        &lt;button aria-label="toggle menu" aria-pressed="false" class="menu-btn" href="#nav"&gt;&lt;b&gt;&amp;#8212;&lt;/b&gt;&lt;b&gt;&amp;#8212;&lt;/b&gt;&lt;b&gt;&amp;#8212;&lt;/b&gt;&lt;/button&gt;
-      &lt;/div&gt;
-    &lt;/div&gt;
-    &lt;div id="sitename"&gt;
-      &lt;div class="sitetitle"&gt;&lt;a href="/"&gt;Office Hours Queue&lt;/a&gt;&lt;/div&gt;
-      &lt;div class="siteorganization"&gt;Your Office&lt;/div&gt;
-    &lt;/div&gt;
-  &lt;/header&gt;
-
-  &lt;main id="content"&gt;
-    &lt;div class="breadcrumbs"&gt;
-      &lt;a href="/"&gt;Office Hours Queue&lt;/a&gt;&amp;nbsp;&amp;rsaquo;&amp;nbsp;&lt;a href="/help"&gt;Help&lt;/a&gt;&amp;nbsp;&amp;rsaquo;&amp;nbsp;&lt;a href="/help/staff"&gt;For Course Staff&lt;/a&gt;&amp;nbsp;&amp;rsaquo;&amp;nbsp;Open Office Hours
-    &lt;/div&gt;
-    &lt;!-- Optional: a sidebar; it must touch the page's &lt;/div&gt;, or it drops below the page --&gt;
-    &lt;div class="content"&gt;
-      &lt;div&gt;
-        &lt;h1&gt;Open Office Hours&lt;/h1&gt;
-        &lt;p&gt;The page.&lt;/p&gt;
-      &lt;/div&gt;&lt;div class="sidebar"&gt;
-        &lt;div class="simple"&gt;
-          &lt;a class="Button cmu-solid cmu-wide" href="/queues/new"&gt;Open a Queue&lt;/a&gt;
-        &lt;/div&gt;
-      &lt;/div&gt;
-    &lt;/div&gt;
-  &lt;/main&gt;
-
-  &lt;footer class="Footer"&gt;
-    &lt;div class="Footer__main"&gt;
-      &lt;div class="Footer__brand"&gt;
-        &lt;div class="Footer__brand-main"&gt;
-          &lt;a class="Footer__logo" href="https://www.cmu.edu/" aria-label="Carnegie Mellon University"&gt;&lt;!-- CMU's logo: the &lt;svg&gt; from Footer, above --&gt;&lt;/a&gt;
-          &lt;div&gt;Office Hours Queue&lt;br&gt;Carnegie Mellon University&lt;br&gt;5000 Forbes Avenue&lt;br&gt;Pittsburgh, PA 15213&lt;/div&gt;
-        &lt;/div&gt;
-      &lt;/div&gt;
-      &lt;div class="Footer__nav"&gt;
-        &lt;div&gt;
-          &lt;button class="Button Button--alt Footer__back-to-top" type="button"&gt;Back to Top&lt;/button&gt;
-        &lt;/div&gt;
-      &lt;/div&gt;
-    &lt;/div&gt;
-    &lt;div class="Footer__legal"&gt;
-      &lt;p&gt;&amp;copy; 2026 Carnegie Mellon University&lt;/p&gt;
-      &lt;ul&gt;
-        &lt;li&gt;&lt;a class="link-underline" href="https://www.cmu.edu/legal/"&gt;Legal Info&lt;/a&gt;&lt;/li&gt;
-        &lt;li&gt;&lt;a class="link-underline" href="https://www.cmu.edu/"&gt;www.cmu.edu&lt;/a&gt;&lt;/li&gt;
-      &lt;/ul&gt;
-    &lt;/div&gt;
-      &lt;nav id="nav"&gt;
-        &lt;ul&gt;
-          &lt;li&gt;&lt;a href="/queues"&gt;Queues&lt;/a&gt;&lt;/li&gt;
-          &lt;li&gt;&lt;a href="/my-courses"&gt;My Courses&lt;/a&gt;&lt;/li&gt;
-          &lt;li&gt;
-            &lt;a href="/help"&gt;Help&lt;/a&gt;
-            &lt;ul&gt;
-              &lt;li&gt;&lt;a href="/help/students"&gt;For Students&lt;/a&gt;&lt;/li&gt;
-              &lt;li&gt;
-                &lt;a href="/help/staff"&gt;For Course Staff&lt;/a&gt;
-                &lt;ul&gt;
-                  &lt;li class="active"&gt;&lt;a href="/help/staff/open" aria-current="page"&gt;Open Office Hours&lt;/a&gt;&lt;/li&gt;
-                  &lt;li&gt;&lt;a href="/help/staff/canvas"&gt;Link It From Canvas&lt;/a&gt;&lt;/li&gt;
-                &lt;/ul&gt;
-              &lt;/li&gt;
-            &lt;/ul&gt;
-          &lt;/li&gt;
-          &lt;!-- The utility bar's links, in the menu on phones --&gt;
-          &lt;li class="secondary mobile-only"&gt;&lt;a href="https://www.cmu.edu/visit/"&gt;Visit&lt;/a&gt;&lt;/li&gt;
-          &lt;li class="secondary mobile-only"&gt;&lt;a href="https://givenow.cmu.edu/"&gt;Give&lt;/a&gt;&lt;/li&gt;
-          &lt;li class="secondary mobile-only"&gt;&lt;a href="https://www.cmu.edu/current-students"&gt;Current Students&lt;/a&gt;&lt;/li&gt;
-          &lt;li class="secondary mobile-only"&gt;&lt;a href="https://www.cmu.edu/faculty-staff"&gt;Faculty &amp;amp; Staff&lt;/a&gt;&lt;/li&gt;
-          &lt;li class="secondary mobile-only"&gt;&lt;a href="https://www.cmu.edu/engage/alumni/"&gt;Alumni&lt;/a&gt;&lt;/li&gt;
-          &lt;li class="secondary mobile-only"&gt;&lt;a href="https://www.cmu.edu/directory-contact"&gt;Office Directory&lt;/a&gt;&lt;/li&gt;
+    &lt;div class="Header__college-title"&gt;&lt;a href="/"&gt;Equipment Checkout&lt;/a&gt;&lt;/div&gt;
+    &lt;div id="main-menu-nav" class="contents"&gt;
+      &lt;button class="Header__menu-toggle" aria-label="Toggle menu" aria-expanded="false"&gt;&lt;/button&gt;
+      &lt;nav class="Header__menu" aria-label="Main navigation"&gt;
+        &lt;ul class="Header__nav"&gt;
+          &lt;li&gt;&lt;a class="Header__mega-link" href="#navigation"&gt;&lt;span class="menu-no-wrap"&gt;Equipment&lt;/span&gt;&lt;/a&gt;&lt;/li&gt;
+          &lt;li&gt;&lt;a class="Header__mega-link" href="#navigation"&gt;&lt;span class="menu-no-wrap"&gt;Reservations&lt;/span&gt;&lt;/a&gt;&lt;/li&gt;
+          &lt;li&gt;&lt;a class="Header__mega-link" href="#navigation"&gt;&lt;span class="menu-no-wrap"&gt;Policies&lt;/span&gt;&lt;/a&gt;&lt;/li&gt;
         &lt;/ul&gt;
       &lt;/nav&gt;
-  &lt;/footer&gt;
-&lt;/div&gt;
-
-&lt;!-- The template's scripts, in this order --&gt;
-&lt;script src="https://www.cmu.edu/common/standard-v6/js/jquery-1.10.1.min.js"&gt;&lt;/script&gt;
-&lt;script src="https://www.cmu.edu/common/standard-v6/js/list.min.js"&gt;&lt;/script&gt;
-&lt;script src="https://www.cmu.edu/common/standard-v6/js/main.6.7.min.js"&gt;&lt;/script&gt;
+    &lt;/div&gt;
+    &lt;div id="main-search-nav" class="contents"&gt;
+      &lt;button class="Header__search-toggle" aria-label="Toggle search" aria-expanded="false"&gt;&lt;/button&gt;
+      &lt;div class="Header__search"&gt;
+        &lt;div class="Header__form-wrapper"&gt;
+          &lt;p class="Header__heading"&gt;What can we help you find?&lt;/p&gt;
+          &lt;form class="Header__form" action="https://search.cmu.edu" method="get"&gt;
+            &lt;label class="Header__label" aria-label="Search"&gt;&lt;input class="Header__input" type="search" name="q" placeholder="Search"&gt;&lt;/label&gt;
+            &lt;button class="Header__submit" type="submit" aria-label="Submit"&gt;&lt;/button&gt;
+          &lt;/form&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/header&gt;
+&lt;main id="main-content"&gt;
+  &lt;section class="ContentSidebar"&gt;
+    &lt;div class="ContentSidebar__header flush"&gt;
+      &lt;h1&gt;Loan Policies&lt;/h1&gt;
+      &lt;nav class="Breadcrumbs" aria-label="Breadcrumbs"&gt;&lt;a href="/"&gt;Equipment Checkout&lt;/a&gt; / &lt;a aria-current="page"&gt;Loan Policies&lt;/a&gt;&lt;/nav&gt;
+    &lt;/div&gt;
+    &lt;div class="ContentSidebar__subnav flush"&gt;
+      &lt;!-- The section's pages: see Side Navigation --&gt;
+    &lt;/div&gt;
+    &lt;div class="ContentSidebar__content flush"&gt;
+      &lt;div class="Section"&gt;
+        &lt;div class="Common flush"&gt;
+          &lt;p&gt;The page.&lt;/p&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div class="ContentSidebar__sidebar flush"&gt;
+      &lt;!-- Optional: Widgets --&gt;
+    &lt;/div&gt;
+  &lt;/section&gt;
+&lt;/main&gt;
+&lt;footer class="Footer"&gt;
+  &lt;!-- The university footer, the same on every unit site: copy it from Footer, above --&gt;
+&lt;/footer&gt;
+&lt;!-- The template's shared script, a classic script with defer (see Scripts) --&gt;
 &lt;script defer src="https://www.cmu.edu/themes/custom/cmu_base/dist/assets/script2.js"&gt;&lt;/script&gt;
-&lt;!-- The kit's script, last, for copy buttons, countdowns and screenshots that enlarge --&gt;
-&lt;script src="https://cdn.jsdelivr.net/gh/cmu-web/cmu-web-kilt@1.0.0/js/cmu-app.js" integrity="sha384-G7NEDoQ0KAwVH+QxdB1UCxjTQkZbaJhqytULfwVaa8+dahifDiSlMshugcvC2xrZ" crossorigin="anonymous"&gt;&lt;/script&gt;
+&lt;!-- The kit's script, last: it also runs the header's toggles off www.cmu.edu --&gt;
+&lt;script src="https://cdn.jsdelivr.net/gh/cmu-web/cmu-web-kilt@1.0.0/js/cmu-app.js" integrity="sha384-giY6nOYJbQwnf9/6+EarABjxykpXa6MS4YEKk2xZWeOeBkUhCNL4KRr/NFMRrZ9R" crossorigin="anonymous"&gt;&lt;/script&gt;
 &lt;/body&gt;
 &lt;/html&gt;</code></pre>
-              <ul>
-                <li>
-                  <strong>Keep <code>no-js</code> on <code>&lt;body&gt;</code>.</strong> The
-                  template's script removes it, and the template styles the page differently until
-                  then.
-                </li>
-                <li>
-                  <strong>The roof</strong> (<code>div.roof</code>) is the strip across the top with
-                  the wordmark. The new template's roof is white, with the red wordmark; the
-                  previous template's <code>red invert</code> and <code>darkgrey invert</code> still
-                  work, but CMU's own sites keep it white.
-                </li>
-                <li>
-                  <strong>The favicon</strong> is CMU's own, from www.cmu.edu, as on every CMS site:
-                  the four lines after the stylesheets.
-                </li>
-                <li>
-                  <strong>The footer</strong> starts with the site or app name, the same as in the
-                  header, on the line above Carnegie Mellon University's address.
-                </li>
-                <li>
-                  Add <code>cmu-app</code> to <code>&lt;body&gt;</code> in an app (see
-                  <a href="forms.html#setup">App Components</a>).
-                </li>
-              </ul>
-            </div>
-          </div>
-          <div class="content wide gold boxes">
-            <div>
-              <h1 id="quirks">Template Quirks</h1>
-              <ul>
-                <li>
-                  Tables are <code>display: block</code> so they scroll on phones, which stops them
-                  stretching. Add <code>cmu-full</code> to stretch one to full width from 768px up.
-                </li>
-                <li>
-                  The template's script removes <code>style=""</code> from spans. Use a div when you
-                  need an inline style, such as a bar's width.
-                </li>
-                <li>
-                  <code>.content</code> lays out its direct children as columns, so put one wrapper
-                  <code>&lt;div&gt;</code> inside it.
-                </li>
-                <li>
-                  A logo in the header must follow the site name's <code>&lt;div&gt;</code> with no
-                  space between them, or it drops below the name.
-                </li>
-                <li>
-                  A sidebar must follow the page's <code>&lt;div&gt;</code> in
-                  <code>.content</code> the same way,
-                  <code>&lt;/div&gt;&lt;div class="sidebar"&gt;</code>, or it drops below the page.
-                </li>
-                <li>
-                  A formatter such as Prettier, run on your HTML or templates, can put a line break
-                  between those two pairs, and the logo or sidebar drops. Put
-                  <code>&lt;!-- prettier-ignore --&gt;</code> right before the site name's
-                  <code>&lt;div&gt;</code> and before the <code>.content</code> block, so it leaves
-                  them as written.
-                </li>
-                <li>
-                  <code>.Button</code> and other classes that set <code>display</code> override a
-                  bare <code>hidden</code> attribute. The kit makes <code>hidden</code> always hide.
-                </li>
-                <li>
-                  The template's script turns every in-page link (<code>href="#id"</code>) into
-                  <code>javascript:void(0)</code> and scrolls with its own animation, so the address
-                  never shows the section and Back doesn't return. With <code>cmu-app.js</code>, the
-                  links stay real: the address shows the section, and Back works.
-                </li>
-              </ul>
             </div>
           </div>
         </div>
@@ -1453,7 +1273,7 @@
             <div class="Widget__links flush">
               <h2>On This Page</h2>
               <ul>
-                <li><a class="link-underline" href="#try-header">The Header</a></li>
+                <li><a class="link-underline" href="#header">The Header</a></li>
                 <li><a class="link-underline" href="#utility-bar">Utility Bar</a></li>
                 <li><a class="link-underline" href="#site-name">Site Name</a></li>
                 <li><a class="link-underline" href="#search">Site Search</a></li>
@@ -1464,6 +1284,7 @@
                 <li><a class="link-underline" href="#tabs">Tabs</a></li>
                 <li><a class="link-underline" href="#breadcrumbs">Breadcrumbs</a></li>
                 <li><a class="link-underline" href="#content-area">Content and Sidebar</a></li>
+                <li><a class="link-underline" href="#page-types">Page Types</a></li>
                 <li><a class="link-underline" href="#subnav">Side Navigation</a></li>
                 <li><a class="link-underline" href="#footer">Footer</a></li>
                 <li>
