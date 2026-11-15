@@ -328,95 +328,31 @@
               <h2 id="cms" class="rule-top">CMS Sites</h2>
               <p>
                 A university-provided CMS site already has CMU's template, so you only have to add
-                the kit's files. This line of the kit is for sites on the new template, whose pages
-                load
-                <code>cascade.css</code>; a site still on <code>main.6.7.min.css</code> uses line 0.
-                Add <code>cmu-cms.css</code> in the head of every page, after the template's
-                stylesheet and before the site's own, if it has one, so the site's styles take
-                priority. Components labeled Script also use <code>cmu-app.js</code>, loaded just
-                before <code>&lt;/body&gt;</code>. Keep the comment above each line, so whoever
-                changes versions later can find the kit's lines among the site's other code.
+                the kit's files. This line of the kit is for sites on the new template: unit sites
+                in Drupal, which use its Drupal markup (<code>all.css</code>), and Cascade sites
+                moved to its Cascade stylesheet (<code>cascade.css</code>). A Cascade site still on
+                <code>main.6.7.min.css</code> uses line 0. Add <code>cmu-cms.css</code> in the head
+                of every page, after the template's stylesheet and before the site's own, so the
+                site's styles take priority. Components labeled Script also use
+                <code>cmu-app.js</code>, loaded just before <code>&lt;/body&gt;</code>. Keep the
+                comment above each line, so whoever changes versions later can find the kit's lines
+                among the site's other code.
               </p>
 
               <div class="kit-options" data-kit-options="cms">
-                <div class="kit-option" id="cascade" data-option="Cascade">
-                  <h3 class="kit-option-label">In Cascade</h3>
-                  <p>
-                    Cascade adds code to every page from text blocks that the site's
-                    <code>setup</code> block lists under Additional Code, each at a location: In
-                    Head or Before Closing Body. Keep one block for each location, holding
-                    everything the site adds there: the kit, the site's own stylesheet, analytics.
-                  </p>
-                  <ol class="cmu-steps">
-                    <li>
-                      In the site's top folder, choose <strong>Add Content</strong> &rsaquo;
-                      <strong>Block</strong> &rsaquo; <strong>Text Block</strong>. Name it
-                      <code>head-includes</code>, check <strong>Advanced editor</strong>, paste the
-                      kit's lines and save it:
-                      <pre class="kit-code"><code>&lt;!-- Carnegie Mellon Web Kilt --&gt;
-&lt;link href="https://cdn.jsdelivr.net/gh/cmu-web/cmu-web-kilt@1.0.0/css/cmu-cms.css" integrity="sha384-qi5t9Ub1bJISr+YD3TObq1BpmBi6wtu47sVCsG8UZs40QcQ3dIl/UKHrAS7l9UoK" crossorigin="anonymous" media="screen" rel="stylesheet" type="text/css"/&gt;
-&lt;!-- Optional: Bootstrap Icons, for components labeled Icons --&gt;
-&lt;link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css" integrity="sha384-CK2SzKma4jA5H/MXDUU7i1TqZlCFaD4T01vtyDFvPlD97JQyS+IsSh1nI2EFbpyk" crossorigin="anonymous" rel="stylesheet" type="text/css"/&gt;</code></pre>
-                      <figure class="cmu-shot">
-                        <img
-                          src="images/install-cascade-head.png"
-                          alt="Cascade's head-includes text block, with Advanced editor checked and the kit's comment and link in it."
-                          width="700"
-                          height="200"
-                        />
-                      </figure>
-                    </li>
-                    <li>
-                      For components labeled Script, make a second text block,
-                      <code>body-end-includes</code>, the same way:
-                      <pre class="kit-code"><code>&lt;!-- Carnegie Mellon Web Kilt --&gt;
-&lt;script src="https://cdn.jsdelivr.net/gh/cmu-web/cmu-web-kilt@1.0.0/js/cmu-app.js" integrity="sha384-giY6nOYJbQwnf9/6+EarABjxykpXa6MS4YEKk2xZWeOeBkUhCNL4KRr/NFMRrZ9R" crossorigin="anonymous"&gt;&lt;/script&gt;</code></pre>
-                      <figure class="cmu-shot">
-                        <img
-                          src="images/install-cascade-end.png"
-                          alt="Cascade's body-end-includes text block, with the kit's comment and script line in it."
-                          width="700"
-                          height="200"
-                        />
-                      </figure>
-                    </li>
-                    <li>
-                      Open the site's <code>setup</code> block and select <strong>Edit</strong>.
-                      Near the end, set <strong>Additional Code</strong> to <strong>Yes</strong>.
-                      Add a <strong>Code</strong> item for each block: <code>head-includes</code> at
-                      <strong>In Head</strong>, and <code>body-end-includes</code> at
-                      <strong>Before Closing Body</strong>. Save it.
-                      <figure class="cmu-shot">
-                        <img
-                          src="images/install-cascade-setup.png"
-                          alt="The setup block's Additional Code: Yes, with two Code items, head-includes In Head and body-end-includes Before Closing Body."
-                          width="602"
-                          height="412"
-                        />
-                      </figure>
-                    </li>
-                    <li>
-                      Preview a page to check, then publish the site's pages, which pick up the
-                      <code>setup</code> block's code when they're published.
-                    </li>
-                    <li>
-                      From then on, paste components into any page's content section, in its Source
-                      code view.
-                      <a class="cmu-cta" href="components.html">Find a Component</a>
-                    </li>
-                  </ol>
-                </div>
                 <div
                   class="kit-option"
                   id="other-cms"
-                  data-option="Another CMS"
-                  data-label="Another CMS (Drupal and Others)"
+                  data-option="Drupal"
+                  data-label="Drupal (Unit Sites) and Others"
                 >
-                  <h3 class="kit-option-label">In Another CMS</h3>
+                  <h3 class="kit-option-label">In Drupal</h3>
                   <p>
-                    In Drupal or another CMS on CMU's template, add the kit's lines where the theme
-                    adds code to every page, usually the theme's page template or a setting for
-                    extra code. If you don't manage the theme, ask whoever does.
+                    A unit's Drupal site on the new template adds its own code to every page through
+                    the Asset Injector module: a CSS injector for the head and a JS injector for the
+                    end of the page. Ask whoever manages the site to add the kit's lines there, or
+                    to the theme if they manage it. Another CMS on CMU's template works the same
+                    way: add the lines where it adds code to every page.
                   </p>
                   <p>In the head, after the template's stylesheet:</p>
                   <pre class="kit-code"><code>&lt;!-- Carnegie Mellon Web Kilt --&gt;
@@ -436,6 +372,79 @@
                     <code>cmu-</code> classes there; if a component doesn't fit, ask for a change to
                     the kit. Try a new version on staging before you publish.
                   </p>
+                  <div
+                    class="kit-option"
+                    id="cascade"
+                    data-option="Cascade"
+                    data-label="Cascade (cascade.css)"
+                  >
+                    <h3 class="kit-option-label">In Cascade</h3>
+                    <p>
+                      Cascade adds code to every page from text blocks that the site's
+                      <code>setup</code> block lists under Additional Code, each at a location: In
+                      Head or Before Closing Body. Keep one block for each location, holding
+                      everything the site adds there: the kit, the site's own stylesheet, analytics.
+                    </p>
+                    <ol class="cmu-steps">
+                      <li>
+                        In the site's top folder, choose <strong>Add Content</strong> &rsaquo;
+                        <strong>Block</strong> &rsaquo; <strong>Text Block</strong>. Name it
+                        <code>head-includes</code>, check <strong>Advanced editor</strong>, paste
+                        the kit's lines and save it:
+                        <pre class="kit-code"><code>&lt;!-- Carnegie Mellon Web Kilt --&gt;
+&lt;link href="https://cdn.jsdelivr.net/gh/cmu-web/cmu-web-kilt@1.0.0/css/cmu-cms.css" integrity="sha384-qi5t9Ub1bJISr+YD3TObq1BpmBi6wtu47sVCsG8UZs40QcQ3dIl/UKHrAS7l9UoK" crossorigin="anonymous" media="screen" rel="stylesheet" type="text/css"/&gt;
+&lt;!-- Optional: Bootstrap Icons, for components labeled Icons --&gt;
+&lt;link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css" integrity="sha384-CK2SzKma4jA5H/MXDUU7i1TqZlCFaD4T01vtyDFvPlD97JQyS+IsSh1nI2EFbpyk" crossorigin="anonymous" rel="stylesheet" type="text/css"/&gt;</code></pre>
+                        <figure class="cmu-shot">
+                          <img
+                            src="images/install-cascade-head.png"
+                            alt="Cascade's head-includes text block, with Advanced editor checked and the kit's comment and link in it."
+                            width="700"
+                            height="200"
+                          />
+                        </figure>
+                      </li>
+                      <li>
+                        For components labeled Script, make a second text block,
+                        <code>body-end-includes</code>, the same way:
+                        <pre class="kit-code"><code>&lt;!-- Carnegie Mellon Web Kilt --&gt;
+&lt;script src="https://cdn.jsdelivr.net/gh/cmu-web/cmu-web-kilt@1.0.0/js/cmu-app.js" integrity="sha384-giY6nOYJbQwnf9/6+EarABjxykpXa6MS4YEKk2xZWeOeBkUhCNL4KRr/NFMRrZ9R" crossorigin="anonymous"&gt;&lt;/script&gt;</code></pre>
+                        <figure class="cmu-shot">
+                          <img
+                            src="images/install-cascade-end.png"
+                            alt="Cascade's body-end-includes text block, with the kit's comment and script line in it."
+                            width="700"
+                            height="200"
+                          />
+                        </figure>
+                      </li>
+                      <li>
+                        Open the site's <code>setup</code> block and select <strong>Edit</strong>.
+                        Near the end, set <strong>Additional Code</strong> to <strong>Yes</strong>.
+                        Add a <strong>Code</strong> item for each block:
+                        <code>head-includes</code> at <strong>In Head</strong>, and
+                        <code>body-end-includes</code> at <strong>Before Closing Body</strong>. Save
+                        it.
+                        <figure class="cmu-shot">
+                          <img
+                            src="images/install-cascade-setup.png"
+                            alt="The setup block's Additional Code: Yes, with two Code items, head-includes In Head and body-end-includes Before Closing Body."
+                            width="602"
+                            height="412"
+                          />
+                        </figure>
+                      </li>
+                      <li>
+                        Preview a page to check, then publish the site's pages, which pick up the
+                        <code>setup</code> block's code when they're published.
+                      </li>
+                      <li>
+                        From then on, paste components into any page's content section, in its
+                        Source code view.
+                        <a class="cmu-cta" href="components.html">Find a Component</a>
+                      </li>
+                    </ol>
+                  </div>
                 </div>
               </div>
 
@@ -469,20 +478,25 @@
 
   &lt;!-- The template's header, your page, the template's footer --&gt;
 
-  &lt;script src="https://www.cmu.edu/common/standard-v6/js/jquery-1.10.1.min.js"&gt;&lt;/script&gt;
-  &lt;script src="https://www.cmu.edu/common/standard-v6/js/list.min.js"&gt;&lt;/script&gt;
-  &lt;script src="https://www.cmu.edu/common/standard-v6/js/main.6.7.min.js"&gt;&lt;/script&gt;
   &lt;script defer src="https://www.cmu.edu/themes/custom/cmu_base/dist/assets/script2.js"&gt;&lt;/script&gt;
   &lt;script src="/vendor/cmu-web-kilt-1.0.0/js/cmu-app.js"&gt;&lt;/script&gt;
 &lt;/body&gt;</code></pre>
               <p>
-                The new template's stylesheet, <code>cascade.css</code>, takes the place of the
-                previous template's <code>main.6.7.min.css</code> and styles the same page markup.
-                Its script, <code>script2.js</code>, runs the side navigation, accordions, carousel
-                and Back to Top button; load it with <code>defer</code> and without
-                <code>type="module"</code>, since www.cmu.edu doesn't let other sites load it as a
-                module. The previous template's <code>main.6.7.min.js</code>, with jQuery and
-                <code>list.min.js</code>, still runs the menu and the expandable sections.
+                The new template's stylesheet, <code>all.css</code>, styles its Drupal markup: the
+                header, sections, panels and the rest of these docs. Its script is two files.
+                <code>script.js</code> runs the header and is a JavaScript module that loads the
+                other; www.cmu.edu doesn't let other sites load modules from it, so an app can't use
+                it. <code>script2.js</code> runs the side navigation, accordions, carousels and Back
+                to Top, and loads anywhere as an ordinary script with <code>defer</code>. The kit's
+                <code>cmu-app.js</code> runs the header's toggles in place of
+                <code>script.js</code>.
+              </p>
+              <p>
+                An app built on the previous template's markup can use the template's Cascade
+                stylesheet instead: <code>cascade.css</code> in place of <code>all.css</code>, with
+                the previous template's <code>main.6.7.min.js</code>, jQuery and
+                <code>list.min.js</code> before <code>script2.js</code>. It's the secondary path in
+                these docs; each component shows its Cascade markup where it differs.
               </p>
               <p>
                 The template names its fonts from CMU's Adobe Fonts account, which serves them only
@@ -558,9 +572,6 @@ done</code></pre>
     &lt;main id="content"&gt;&lt;/main&gt;
     &lt;!-- The template's footer --&gt;
   &lt;/div&gt;
-  &lt;script src="https://www.cmu.edu/common/standard-v6/js/jquery-1.10.1.min.js"&gt;&lt;/script&gt;
-  &lt;script src="https://www.cmu.edu/common/standard-v6/js/list.min.js"&gt;&lt;/script&gt;
-  &lt;script src="https://www.cmu.edu/common/standard-v6/js/main.6.7.min.js"&gt;&lt;/script&gt;
   &lt;script defer src="https://www.cmu.edu/themes/custom/cmu_base/dist/assets/script2.js"&gt;&lt;/script&gt;
   &lt;script src="/vendor/cmu-web-kilt-1.0.0/js/cmu-app.js"&gt;&lt;/script&gt;
   &lt;script type="module" src="/src/main.jsx"&gt;&lt;/script&gt;
@@ -595,9 +606,6 @@ done</code></pre>
     &lt;main id="content"&gt;%sveltekit.body%&lt;/main&gt;
     &lt;!-- The template's footer --&gt;
   &lt;/div&gt;
-  &lt;script src="https://www.cmu.edu/common/standard-v6/js/jquery-1.10.1.min.js"&gt;&lt;/script&gt;
-  &lt;script src="https://www.cmu.edu/common/standard-v6/js/list.min.js"&gt;&lt;/script&gt;
-  &lt;script src="https://www.cmu.edu/common/standard-v6/js/main.6.7.min.js"&gt;&lt;/script&gt;
   &lt;script defer src="https://www.cmu.edu/themes/custom/cmu_base/dist/assets/script2.js"&gt;&lt;/script&gt;
   &lt;script src="%sveltekit.assets%/vendor/cmu-web-kilt-1.0.0/js/cmu-app.js"&gt;&lt;/script&gt;
 &lt;/body&gt;
@@ -633,9 +641,6 @@ done</code></pre>
     &lt;main id="content"&gt;&lt;/main&gt;
     &lt;!-- The template's footer --&gt;
   &lt;/div&gt;
-  &lt;script src="https://www.cmu.edu/common/standard-v6/js/jquery-1.10.1.min.js"&gt;&lt;/script&gt;
-  &lt;script src="https://www.cmu.edu/common/standard-v6/js/list.min.js"&gt;&lt;/script&gt;
-  &lt;script src="https://www.cmu.edu/common/standard-v6/js/main.6.7.min.js"&gt;&lt;/script&gt;
   &lt;script defer src="https://www.cmu.edu/themes/custom/cmu_base/dist/assets/script2.js"&gt;&lt;/script&gt;
   &lt;script src="/vendor/cmu-web-kilt-1.0.0/js/cmu-app.js"&gt;&lt;/script&gt;
   &lt;script type="module" src="/src/main.js"&gt;&lt;/script&gt;
@@ -679,9 +684,6 @@ done</code></pre>
     &lt;main id="content"&gt;&lt;%= yield %&gt;&lt;/main&gt;
     &lt;!-- The template's footer --&gt;
   &lt;/div&gt;
-  &lt;script src="https://www.cmu.edu/common/standard-v6/js/jquery-1.10.1.min.js"&gt;&lt;/script&gt;
-  &lt;script src="https://www.cmu.edu/common/standard-v6/js/list.min.js"&gt;&lt;/script&gt;
-  &lt;script src="https://www.cmu.edu/common/standard-v6/js/main.6.7.min.js"&gt;&lt;/script&gt;
   &lt;script defer src="https://www.cmu.edu/themes/custom/cmu_base/dist/assets/script2.js"&gt;&lt;/script&gt;
 &lt;/body&gt;
 &lt;/html&gt;</code></pre>
@@ -753,9 +755,6 @@ app.use("/vendor/cmu-web-kilt-1.0.0/js", express.static(path.join(kit, "js")));<
 
   &lt;!-- The template's header, your page, the template's footer --&gt;
 
-  &lt;script src="https://www.cmu.edu/common/standard-v6/js/jquery-1.10.1.min.js"&gt;&lt;/script&gt;
-  &lt;script src="https://www.cmu.edu/common/standard-v6/js/list.min.js"&gt;&lt;/script&gt;
-  &lt;script src="https://www.cmu.edu/common/standard-v6/js/main.6.7.min.js"&gt;&lt;/script&gt;
   &lt;script defer src="https://www.cmu.edu/themes/custom/cmu_base/dist/assets/script2.js"&gt;&lt;/script&gt;
   &lt;script src="https://cdn.jsdelivr.net/gh/cmu-web/cmu-web-kilt@1.0.0/js/cmu-app.js" integrity="sha384-giY6nOYJbQwnf9/6+EarABjxykpXa6MS4YEKk2xZWeOeBkUhCNL4KRr/NFMRrZ9R" crossorigin="anonymous"&gt;&lt;/script&gt;
 &lt;/body&gt;</code></pre>
@@ -821,8 +820,8 @@ app.use("/vendor/cmu-web-kilt-1.0.0/js", express.static(path.join(kit, "js")));<
                 <tbody>
                   <tr>
                     <td>
-                      CMU's template: <code>cascade.css</code>, <code>script2.js</code>, the
-                      previous template's <code>main.6.7.min.js</code> and the fonts
+                      CMU's template: <code>all.css</code> (or <code>cascade.css</code>),
+                      <code>script2.js</code> and the fonts
                     </td>
                     <td>
                       Every page, first. A university-provided CMS site already has it; an app adds

@@ -227,9 +227,9 @@ function saveChoice(key, value) {
   document.cookie =
     key + "=" + encodeURIComponent(value) + "; path=/; max-age=31536000; SameSite=Lax";
 }
-var CMSES = ["Cascade", "Another CMS"];
+var CMSES = ["Drupal", "Cascade"];
 // What the CMS menus say
-var CMS_NAMES = { Cascade: "Cascade", "Another CMS": "Another CMS (Drupal and Others)" };
+var CMS_NAMES = { Drupal: "Drupal (Unit Sites)", Cascade: "Cascade" };
 function cmsChoice() {
   var saved = savedChoice("kit-cms");
   return CMSES.indexOf(saved) >= 0 ? saved : CMSES[0];
@@ -262,8 +262,8 @@ function standIn(cms, section) {
   var block = document.createElement("div");
   block.className = "kit-cms kit-cms--none";
   block.setAttribute("data-cms", cms);
-  var other = cms === "Another CMS",
-    name = other ? "another CMS" : cms;
+  var other = cms === "Drupal",
+    name = cms;
   var label = '<p class="cmu-label kit-cms-label">In ' + name + "</p>";
   var script = has("script")
     ? " It also requires the kit's script, <code>cmu-app.js</code>; see " +
@@ -278,7 +278,13 @@ function standIn(cms, section) {
       label + '<p class="kit-unavailable">This component isn\'t available in ' + name + ".</p>";
   else if (other)
     block.innerHTML =
-      label + "<p>Paste the HTML from the HTML tab into the page's HTML source." + script + "</p>";
+      label +
+      (has("template")
+        ? "<p>Add it with the site's matching paragraph type, if it has one." + script + "</p>"
+        : "<p>Paste the HTML from the HTML tab into a text paragraph whose text format keeps " +
+          "classes; ask whoever manages the site which one." +
+          script +
+          "</p>");
   else
     block.innerHTML =
       label +
