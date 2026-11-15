@@ -14,7 +14,7 @@ callouts to status pills, dialogs and file drop zones.
 [Install the Kit](https://webkilt.andrew.cmu.edu/1/install.html) ·
 [See It in Use](https://webkilt.andrew.cmu.edu/1/gallery.html)
 
-[![The Web Kilt home page: Made to Measure for CMU Sites and Apps, with examples from Spring Carnival Binder, the Minecraft server and the Syllabus Registry.](docs/images/preview.jpg)](https://webkilt.andrew.cmu.edu/)
+[![The Web Kilt home page: Made to Measure for CMU Sites and Apps, on the new CMU template, next to screenshots of three of its own pages.](docs/images/preview.jpg)](https://webkilt.andrew.cmu.edu/)
 
 The kit starts with what CMU's template already does, documents the markup
 and adds components where you need more. Your CMS pages and custom apps can
