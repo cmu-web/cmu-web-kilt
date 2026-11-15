@@ -166,6 +166,14 @@ body:not(:has(#container)) table.alternate tbody tr:nth-child(2n) {
   pointer-events: none;
 }
 
+/* The short footer (the university footer without its link columns): Back
+   to Top sits straight in Footer__main, so the template's own rules put it
+   on the right; this keeps it at the bottom instead of stretched to the
+   footer's height */
+.Footer__main > .Footer__back-to-top {
+  align-self: flex-end;
+}
+
 /* Text for screen readers only. The previous template had sr-only and many
    pages use it; the new one calls it screen-reader-text. Keep both working. */
 .sr-only:not(:focus, :focus-within) {
