@@ -276,7 +276,9 @@
               Options: <code>tall</code> fills the window and adds an arrow down to the page, a
               <code>p.caption</code> puts a line of text in a white strip near the bottom, and
               <code>small</code> or <code>large</code> on the box sets its width.
-              <code>mask</code> lays a fine screen over a soft, low-resolution photo.
+              <code>mask</code> lays a fine screen over a soft, low-resolution photo. The kit's
+              <code>cmu-photo-hero--short</code> makes the hero a strip 30% as tall as the window is
+              wide, at least 260px on phones, so the page's heading shows without scrolling.
             </p>
             <p>
               For a service description, the kit's <a href="#hero">split hero</a> with screenshots
@@ -286,7 +288,7 @@
             <p class="kit-classes">
               <code>hero</code>, <code>text</code>, <code>box left</code>, <code>box right</code>,
               <code>small</code>, <code>large</code>, <code>caption</code>, <code>tall</code>,
-              <code>mask</code>
+              <code>mask</code>, <code>cmu-photo-hero--short</code>
             </p>
             <h3 id="photo-hero-text" class="kit-example">With Text in a Dark Box</h3>
             <p>A line of text in a dark box, with an optional second line under it:</p>
@@ -323,6 +325,25 @@
             <p class="cta">Reserve a Camera Kit</p>
           </a>
         </div>
+      </div>
+        <div class="content wide">
+          <div>
+            <h3 id="photo-hero-short" class="kit-example">
+              Short
+              <span class="kit-where"
+                ><span class="kit-where-cms" title="Requires cmu-cms.css">CMS</span></span
+              >
+            </h3>
+            <p>
+              A strip of photo, for a page whose heading should show without scrolling. Add
+              <code>cmu-photo-hero--short</code> to the hero, and give it a 1400 &times; 420 version
+              in <code>data-img</code>, so the photo isn't cropped more than it has to be:
+            </p>
+          </div>
+        </div>
+        <!-- prettier-ignore -->
+        <div class="kit-demo kit-demo--wide">
+        <div class="hero cmu-photo-hero--short" role="img" aria-label="Placeholder photo of the Carnegie Mellon campus." data-img="https://placemellon.andrew.cmu.edu/1400/420?category=campus" style="background-image:url(https://placemellon.andrew.cmu.edu/900/600?category=campus)"></div>
       </div>
         <div class="content wide">
           <div>

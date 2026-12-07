@@ -230,6 +230,13 @@ p:has(> .cta:only-child):has(+ :is(h2, h3, h4, .cmu-agent)) {
   margin-bottom: 1.3rem;
 }
 
+/* Short full-width photo hero: show the photo as a strip 30% of the
+   window's width tall, at least 260px on phones */
+#content .hero.cmu-photo-hero--short {
+  height: 30vw;
+  min-height: 260px;
+}
+
 /* Hero card: copy on the left, a screenshot in a browser frame on the right */
 .cmu-hero {
   /* The rule along the top and the tint of the gradient; red unless a

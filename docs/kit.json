@@ -1077,7 +1077,7 @@
       "page": "Page Sections",
       "url": "https://webkilt.andrew.cmu.edu/0/sections.html#photo-hero",
       "labels": ["Template"],
-      "description": "A full-width photo at the top of a page, before the breadcrumbs. It's a div.hero with the photo as its background: a 900 × 600 version in style for phones, and a 1400 × 700 version in data-img, which the template's script swaps in on wider screens. Give it role=\"img\" and an aria-label describing the photo. On a page with a hero, the template drops the line under the header's tabs, since the photo sits right below them.\n\nOver the photo, either a line of text in a dark box (div.text, with an <h1> and an optional <h2>), or a white box that links somewhere (a.box, with left or right).\n\nOptions: tall fills the window and adds an arrow down to the page, a p.caption puts a line of text in a white strip near the bottom, and small or large on the box sets its width. mask lays a fine screen over a soft, low-resolution photo.\n\nFor a service description, the kit's split hero with screenshots usually says more than a photo.\n\nA line of text in a dark box, with an optional second line under it:",
+      "description": "A full-width photo at the top of a page, before the breadcrumbs. It's a div.hero with the photo as its background: a 900 × 600 version in style for phones, and a 1400 × 700 version in data-img, which the template's script swaps in on wider screens. Give it role=\"img\" and an aria-label describing the photo. On a page with a hero, the template drops the line under the header's tabs, since the photo sits right below them.\n\nOver the photo, either a line of text in a dark box (div.text, with an <h1> and an optional <h2>), or a white box that links somewhere (a.box, with left or right).\n\nOptions: tall fills the window and adds an arrow down to the page, a p.caption puts a line of text in a white strip near the bottom, and small or large on the box sets its width. mask lays a fine screen over a soft, low-resolution photo. The kit's cmu-photo-hero--short makes the hero a strip 30% as tall as the window is wide, at least 260px on phones, so the page's heading shows without scrolling.\n\nFor a service description, the kit's split hero with screenshots usually says more than a photo.\n\nA line of text in a dark box, with an optional second line under it:",
       "notes": [],
       "classes": [
         "hero",
@@ -1088,11 +1088,13 @@
         "large",
         "caption",
         "tall",
-        "mask"
+        "mask",
+        "cmu-photo-hero--short"
       ],
       "examples": [
         "<div class=\"hero\" role=\"img\" aria-label=\"Placeholder photo of the Carnegie Mellon campus.\" data-img=\"https://placemellon.andrew.cmu.edu/1400/700?category=campus\" style=\"background-image:url(https://placemellon.andrew.cmu.edu/1400/700?category=campus)\">\n  <div class=\"text\">\n    <h1>Get Help Without the Line</h1>\n    <h2>Office hours for every course, in one queue</h2>\n  </div>\n</div>",
-        "<div class=\"hero\" role=\"img\" aria-label=\"Placeholder photo of the Carnegie Mellon campus.\" data-img=\"https://placemellon.andrew.cmu.edu/1400/700?category=campus\" style=\"background-image:url(https://placemellon.andrew.cmu.edu/1400/700?category=campus)\">\n  <a class=\"box left\" href=\"#photo-hero\">\n    <h1>Camera Kits Are Back for Spring</h1>\n    <p>Reserve one for your class project.</p>\n    <p class=\"cta\">Reserve a Camera Kit</p>\n  </a>\n</div>"
+        "<div class=\"hero\" role=\"img\" aria-label=\"Placeholder photo of the Carnegie Mellon campus.\" data-img=\"https://placemellon.andrew.cmu.edu/1400/700?category=campus\" style=\"background-image:url(https://placemellon.andrew.cmu.edu/1400/700?category=campus)\">\n  <a class=\"box left\" href=\"#photo-hero\">\n    <h1>Camera Kits Are Back for Spring</h1>\n    <p>Reserve one for your class project.</p>\n    <p class=\"cta\">Reserve a Camera Kit</p>\n  </a>\n</div>",
+        "<div class=\"hero cmu-photo-hero--short\" role=\"img\" aria-label=\"Placeholder photo of the Carnegie Mellon campus.\" data-img=\"https://placemellon.andrew.cmu.edu/1400/420?category=campus\" style=\"background-image:url(https://placemellon.andrew.cmu.edu/900/600?category=campus)\"></div>"
       ],
       "frameworks": {}
     },
