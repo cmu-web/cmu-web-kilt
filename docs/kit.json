@@ -1959,7 +1959,7 @@
       "notes": [],
       "classes": ["hero tubular", "data-vid", "cmu-video-wide"],
       "examples": [
-        "<div class=\"hero tubular cmu-video-wide\" role=\"img\" aria-label=\"Video of the Carnegie Mellon campus.\" data-vid=\"hAdHQCNtGUk\" data-img=\"https://placemellon.andrew.cmu.edu/1400/700?category=campus\" style=\"background-image:url(https://placemellon.andrew.cmu.edu/900/600?category=campus)\">\n  <p class=\"caption\">My heart is in the work. Classes start Jan. 12.</p>\n</div>"
+        "<div class=\"hero tubular cmu-video-wide\" role=\"img\" aria-label=\"Video of a person in a busy workshop.\" data-vid=\"hAdHQCNtGUk\" data-img=\"https://placemellon.andrew.cmu.edu/1400/700?category=campus\" style=\"background-image:url(https://placemellon.andrew.cmu.edu/900/600?category=campus)\">\n  <p class=\"caption\">My heart is in the work. Classes start Jan. 12.</p>\n</div>"
       ],
       "frameworks": {}
     },
