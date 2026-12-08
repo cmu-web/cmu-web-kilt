@@ -1154,8 +1154,8 @@ a.cmu-annotated-pin:is(:hover, :focus-visible, .cmu-annotated-lit, .cmu-annotate
 /* QR code to scan: a code for people to scan from another screen, such as
    a laptop or a projector; see On-Screen QR Code in the docs (media.html).
    Put the image on its own row above its link, fit it to the column and
-   hide it on phones. Make its paragraph as wide as the code, and center
-   the link under it */
+   hide it on phones, with its paragraph when it's alone there. Make its
+   paragraph as wide as the code, and center the link under it */
 .cmu-scan {
   display: block;
   max-width: 100%;
@@ -1168,7 +1168,8 @@ p:has(> .cmu-scan) {
   text-align: center;
 }
 @media (max-width: 767px) {
-  .cmu-scan {
+  .cmu-scan,
+  p:has(> .cmu-scan:only-child) {
     display: none;
   }
 }
@@ -1637,7 +1638,8 @@ p:not(.cmu-label):has(+ :is(.cmu-snippet, .cmu-copyable)) {
   white-space: pre-wrap;
   overflow-wrap: anywhere;
 }
-/* A named copy button beside its block, on the right; under it on phones */
+/* A named copy button beside its block, on the right, wherever the column
+   has room for both; under it in a narrower one */
 .cmu-copy-row {
   display: flex;
   flex-wrap: wrap;
@@ -1646,12 +1648,20 @@ p:not(.cmu-label):has(+ :is(.cmu-snippet, .cmu-copyable)) {
   margin: 0 0 1em;
 }
 .cmu-copy-row > .cmu-snippet {
-  flex: 1 1 18rem;
+  flex: 1 1 12rem;
   min-width: 0;
   margin: 0;
 }
 .cmu-copy-row > .btn {
   margin: 0;
+}
+/* In a sidebar box, a copy row or a cta row is a row, not one of the
+   template's padded boxes */
+.content .sidebar .cmu-copy-row,
+.content .sidebar .cmu-cta-row {
+  margin-top: 0;
+  padding: 0;
+  font-size: inherit;
 }
 /* A hint under the row, close to it, as under a field */
 .cmu-copy-row:has(+ .cmu-hint) {

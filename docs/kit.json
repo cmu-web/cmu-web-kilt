@@ -580,7 +580,7 @@
       "page": "Content",
       "url": "https://webkilt.andrew.cmu.edu/0/content.html#copy",
       "labels": ["CMS", "Script"],
-      "description": "Copies a block of text for people to paste somewhere else. Give the block an id and point the button's data-cmu-copy at it. When the user selects a copy button:\n\nCode gets an icon in its corner, where people who copy code expect it. Anything else, such as a link to share, an address to paste or a code to type somewhere else, gets a named button beside the block, for people who don't copy code every day. Put the block and the button in a cmu-copy-row, which lines them up like a field with a button.\n\nPut the block and the button in a cmu-copyable box, and name the button with aria-label and title, such as \"Copy Code\" or \"Copy HTML,\" for screen readers and the tooltip:",
+      "description": "Copies a block of text for people to paste somewhere else. Give the block an id and point the button's data-cmu-copy at it. When the user selects a copy button:\n\nCode gets an icon in its corner, where people who copy code expect it. Anything else, such as a link to share, an address to paste or a code to type somewhere else, gets a named button beside the block, for people who don't copy code every day. Put the block and the button in a cmu-copy-row, which lines them up like a field with a button. The button goes under the block only where the column is too narrow for both, such as a long line on a phone.\n\nPut the block and the button in a cmu-copyable box, and name the button with aria-label and title, such as \"Copy Code\" or \"Copy HTML,\" for screen readers and the tooltip:",
       "notes": [
         "It says it worked. An icon turns into a green check, a named button reads \"Copied\" for two seconds and screen readers hear \"Copied.\"",
         "If automatic copying isn't available, the button selects the text and tells the user to press Ctrl+C or Command+C."
@@ -1436,9 +1436,9 @@
       "page": "Media and Embeds",
       "url": "https://webkilt.andrew.cmu.edu/0/media.html#on-screen-qr",
       "labels": ["CMS"],
-      "description": "A QR code for people to scan with a phone from another screen, such as a laptop turned around at a registration table or a slide on a projector. It's hidden on phones. Give the code's image cmu-scan, and put it in the paragraph with its link, under a heading.\n\nA heat schedule's code, hidden on phones. On a larger screen, scan it with your phone to see this section without it:",
+      "description": "A QR code for people to scan with a phone from another screen, such as a laptop turned around at a registration table or a slide on a projector. It's hidden on phones. Give the code's image cmu-scan, and put it under a heading, in the paragraph with its link or in a paragraph of its own.\n\nA heat schedule's code, hidden on phones. On a larger screen, scan it with your phone to see this section without it:",
       "notes": [
-        "Put its link under it as a cta. On phones, the heading and the link are all that show.",
+        "Put another way in under it, such as a cta to the same page or a code to copy: it's what people on phones see instead of the code.",
         "Write alt text that says where the code goes, not only that it's a QR code."
       ],
       "classes": ["cmu-scan"],
