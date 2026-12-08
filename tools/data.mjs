@@ -203,12 +203,45 @@ for (const file of PAGES) {
           ),
     );
     if (SKIP.has(id) || !kinds.size) continue;
-    // The section's own text ends where its first example starts
-    const firstDemo = body.search(/<div class="kit-demo[" ]/);
-    const prose = firstDemo < 0 ? body : body.slice(0, firstDemo);
+    const name = text(heading.replace(/<span class="kit-where"\s*>[\s\S]*<\/span\s*>/, ""));
+    // Its components: each h3 with labels of its own (not an example, which
+    // is marked kit-example), with the part of the section under it, as on
+    // the Components page
+    const subs = [...body.matchAll(/<h3 id="([\w-]+)"([^>]*)>(.*?)<\/h3\s*>/gs)]
+      .filter((m) => !/kit-example/.test(m[2]) && labelsIn(m[3]).length)
+      .map((m, i, all) => ({
+        id: m[1],
+        heading: m[3],
+        start: m.index,
+        body: body.slice(m.index + m[0].length, all[i + 1] ? all[i + 1].index : undefined),
+      }));
+    // The section's own text ends at its first component, if it has any
+    components.push(
+      entry(id, name, kinds, subs.length ? body.slice(0, subs[0].start) : body, body),
+    );
+    for (const sub of subs)
+      components.push(
+        entry(
+          sub.id,
+          `${name}: ${text(sub.heading.replace(/<span class="kit-where"\s*>[\s\S]*<\/span\s*>/, ""))}`,
+          new Set(labelsIn(sub.heading)),
+          sub.body,
+          sub.body,
+          body,
+        ),
+      );
+  }
+
+  // One component: its text from own (up to its first example), its
+  // examples and classes from all (the section's classes when it lists
+  // none of its own)
+  function entry(id, name, kinds, own, all, section = all) {
+    // The text ends where the first example starts
+    const firstDemo = own.search(/<div class="kit-demo[" ]/);
+    const prose = firstDemo < 0 ? own : own.slice(0, firstDemo);
     const examples = [];
-    for (const m of body.matchAll(/<div class="kit-demo[" ][^>]*>/g))
-      examples.push(example(balanced(body, m.index)));
+    for (const m of all.matchAll(/<div class="kit-demo[" ][^>]*>/g))
+      examples.push(example(balanced(all, m.index)));
     // A section with no live example shows its markup in code blocks instead,
     // not counting its CMS and framework blocks' own code
     if (!examples.length)
@@ -220,19 +253,20 @@ for (const file of PAGES) {
     // the example's sidebar, marked data-demo-skip; read them from there then
     const described = /<p>/.test(prose)
       ? withoutCallouts(prose)
-      : (body.match(/<p[^>]*data-demo-skip[^>]*>[\s\S]*?<\/p>/g) ?? [])
+      : (all.match(/<p[^>]*data-demo-skip[^>]*>[\s\S]*?<\/p>/g) ?? [])
           .map((p) => p.replace(/ data-demo-skip/, ""))
           .join("\n");
-    const classes = [
+    const classesOf = (part) => [
       ...new Set(
-        [
-          ...(described + withoutBlocks(body)).matchAll(/<p class="kit-classes">(.*?)<\/p>/gs),
-        ].flatMap((l) => [...l[1].matchAll(/<code>(.*?)<\/code>/g)].map((c) => decode(c[1]))),
+        [...part.matchAll(/<p class="kit-classes">(.*?)<\/p>/gs)].flatMap((l) =>
+          [...l[1].matchAll(/<code>(.*?)<\/code>/g)].map((c) => decode(c[1])),
+        ),
       ),
     ];
-    components.push({
+    const classes = classesOf(described + withoutBlocks(all));
+    return {
       id,
-      name: text(heading.replace(/<span class="kit-where"\s*>[\s\S]*<\/span\s*>/, "")),
+      name,
       page,
       url: `https://webkilt.andrew.cmu.edu/0/${file}#${id}`,
       labels: Object.keys(LABELS)
@@ -242,10 +276,10 @@ for (const file of PAGES) {
         .map((m) => text(m[1]))
         .join("\n\n"),
       notes: [...described.matchAll(/<li>([\s\S]*?)<\/li>/g)].map((m) => text(m[1])),
-      classes,
+      classes: classes.length ? classes : classesOf(withoutBlocks(section)),
       examples,
-      frameworks: frameworkNotes(body),
-    });
+      frameworks: frameworkNotes(all),
+    };
   }
 }
 

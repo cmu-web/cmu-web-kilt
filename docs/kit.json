@@ -79,7 +79,7 @@
       "page": "Page Sections",
       "url": "https://webkilt.andrew.cmu.edu/0/sections.html#annotated",
       "labels": ["CMS"],
-      "description": "An image, such as a screenshot or a diagram, with numbered callouts that name its parts, so people can read it part by part. Align each callout beside its part of a tall image, or pin each one to its part with a numbered marker.\n\nSee How This Guide Uses It\n\nEach callout lines up beside its part of a tall image:",
+      "description": "An image, such as a screenshot or a diagram, with numbered callouts that name its parts, so people can read it part by part. Align each callout beside its part of a tall image, or pin each one to its part with a numbered marker.\n\nSee How This Guide Uses It",
       "notes": [
         "Name each part. Use a callout with a cmu-label title. If a part has its own page, add a call to action linking to it.",
         "Line up callouts on a tall image. Set --cmu-at on each callout to the middle of the part it describes: 0 is the top of the image, 0.5 is halfway down, and 1 is the bottom. Keep the introduction short enough to end above the first callout.",
@@ -100,6 +100,56 @@
       ],
       "examples": [
         "<div class=\"cmu-annotated\">\n  <div class=\"cmu-annotated-text\">\n    <ol class=\"cmu-annotated-notes\">\n      <li class=\"cmu-callout\" style=\"--cmu-at: 0.1\">\n        <p class=\"cmu-label\">1. Header</p>\n        <p>The red strip, then the site's name and its navigation.</p>\n      </li>\n      <li class=\"cmu-callout\" style=\"--cmu-at: 0.305\">\n        <p class=\"cmu-label\">2. A Section</p>\n        <p>A full-width section with its own color, here a hero with a heading, a button and a photo.</p>\n      </li>\n      <li class=\"cmu-callout\" style=\"--cmu-at: 0.6\">\n        <p class=\"cmu-label\">3. Content and Sidebar</p>\n        <p>The page's own text, with boxes beside it for links, contacts or signing in.</p>\n      </li>\n      <li class=\"cmu-callout\" style=\"--cmu-at: 0.9\">\n        <p class=\"cmu-label\">4. Footer</p>\n        <p>The office's address and links, the same on every page.</p>\n      </li>\n    </ol>\n  </div>\n  <figure class=\"cmu-shot\">\n    <a href=\"images/annotated-page.svg\" data-cmu-zoom><img src=\"images/annotated-page.svg\" alt=\"A drawing of a page on CMU's template, top to bottom: a red strip, the site name and tabs, a gray section with a heading, a button and a photo, the page's text with a sidebar box, and a dark footer.\" width=\"600\" height=\"900\"></a>\n    <figcaption>Select the drawing to enlarge it.</figcaption>\n  </figure>\n</div>",
+        "<div class=\"cmu-annotated cmu-annotated--pins\">\n  <div class=\"cmu-annotated-text\">\n    <p>The top of a home page on CMU's template.</p>\n    <ol class=\"cmu-annotated-notes\">\n      <li class=\"cmu-callout\" id=\"example-note-1\">\n        <p class=\"cmu-label\">1. Red Strip</p>\n        <p>The template's strip with the CMU wordmark, on every page.</p>\n      </li>\n      <li class=\"cmu-callout\" id=\"example-note-2\">\n        <p class=\"cmu-label\">2. Menu Button</p>\n        <p>Opens the menu, with every page of the site.</p>\n      </li>\n      <li class=\"cmu-callout\" id=\"example-note-3\">\n        <p class=\"cmu-label\">3. Site Name</p>\n        <p>The site's name, linking to its home page.</p>\n      </li>\n      <li class=\"cmu-callout\" id=\"example-note-4\">\n        <p class=\"cmu-label\">4. Tagline</p>\n        <p>A short line about the site, under its name.</p>\n      </li>\n      <li class=\"cmu-callout\" id=\"example-note-5\">\n        <p class=\"cmu-label\">5. Tabs</p>\n        <p>The site's main sections, one tab each.</p>\n      </li>\n      <li class=\"cmu-callout\" id=\"example-note-6\">\n        <p class=\"cmu-label\">6. Hero Heading</p>\n        <p>What the site is for, in a few words.</p>\n      </li>\n      <li class=\"cmu-callout\" id=\"example-note-7\">\n        <p class=\"cmu-label\">7. Hero Text</p>\n        <p>A sentence that says a little more.</p>\n      </li>\n      <li class=\"cmu-callout\" id=\"example-note-8\">\n        <p class=\"cmu-label\">8. Screenshots</p>\n        <p>What the site looks like in use.</p>\n      </li>\n    </ol>\n  </div>\n  <figure class=\"cmu-shot cmu-shot--browser\">\n    <img src=\"images/example-browser.jpg\" alt=\"The top of a home page on CMU's template: the site name and tabs, then a hero with a heading beside screenshots.\" width=\"600\" height=\"338\">\n    <a class=\"cmu-annotated-pin\" style=\"--cmu-x: 0.6; --cmu-y: 0.027\" href=\"#example-note-1\" aria-label=\"Note 1, Red Strip\">1</a>\n    <a class=\"cmu-annotated-pin\" style=\"--cmu-x: 0.87; --cmu-y: 0.045\" href=\"#example-note-2\" aria-label=\"Note 2, Menu Button\">2</a>\n    <a class=\"cmu-annotated-pin\" style=\"--cmu-x: 0.5; --cmu-y: 0.12\" href=\"#example-note-3\" aria-label=\"Note 3, Site Name\">3</a>\n    <a class=\"cmu-annotated-pin\" style=\"--cmu-x: 0.36; --cmu-y: 0.2\" href=\"#example-note-4\" aria-label=\"Note 4, Tagline\">4</a>\n    <a class=\"cmu-annotated-pin\" style=\"--cmu-x: 0.5; --cmu-y: 0.335\" href=\"#example-note-5\" aria-label=\"Note 5, Tabs\">5</a>\n    <a class=\"cmu-annotated-pin\" style=\"--cmu-x: 0.2; --cmu-y: 0.43\" href=\"#example-note-6\" aria-label=\"Note 6, Hero Heading\">6</a>\n    <a class=\"cmu-annotated-pin\" style=\"--cmu-x: 0.47; --cmu-y: 0.88\" href=\"#example-note-7\" aria-label=\"Note 7, Hero Text\">7</a>\n    <a class=\"cmu-annotated-pin\" style=\"--cmu-x: 0.93; --cmu-y: 0.5\" href=\"#example-note-8\" aria-label=\"Note 8, Screenshots\">8</a>\n  </figure>\n</div>"
+      ],
+      "frameworks": {}
+    },
+    {
+      "id": "annotated-aligned",
+      "name": "Annotated Image: Aligned Callouts",
+      "page": "Page Sections",
+      "url": "https://webkilt.andrew.cmu.edu/0/sections.html#annotated-aligned",
+      "labels": ["CMS"],
+      "description": "Each callout lines up beside its part of a tall image:",
+      "notes": [],
+      "classes": [
+        "cmu-annotated",
+        "cmu-annotated-text",
+        "cmu-annotated-notes",
+        "cmu-annotated--wide",
+        "--cmu-at",
+        "cmu-annotated--pins",
+        "cmu-annotated-pin",
+        "--cmu-x",
+        "--cmu-y",
+        "cmu-callout"
+      ],
+      "examples": [
+        "<div class=\"cmu-annotated\">\n  <div class=\"cmu-annotated-text\">\n    <ol class=\"cmu-annotated-notes\">\n      <li class=\"cmu-callout\" style=\"--cmu-at: 0.1\">\n        <p class=\"cmu-label\">1. Header</p>\n        <p>The red strip, then the site's name and its navigation.</p>\n      </li>\n      <li class=\"cmu-callout\" style=\"--cmu-at: 0.305\">\n        <p class=\"cmu-label\">2. A Section</p>\n        <p>A full-width section with its own color, here a hero with a heading, a button and a photo.</p>\n      </li>\n      <li class=\"cmu-callout\" style=\"--cmu-at: 0.6\">\n        <p class=\"cmu-label\">3. Content and Sidebar</p>\n        <p>The page's own text, with boxes beside it for links, contacts or signing in.</p>\n      </li>\n      <li class=\"cmu-callout\" style=\"--cmu-at: 0.9\">\n        <p class=\"cmu-label\">4. Footer</p>\n        <p>The office's address and links, the same on every page.</p>\n      </li>\n    </ol>\n  </div>\n  <figure class=\"cmu-shot\">\n    <a href=\"images/annotated-page.svg\" data-cmu-zoom><img src=\"images/annotated-page.svg\" alt=\"A drawing of a page on CMU's template, top to bottom: a red strip, the site name and tabs, a gray section with a heading, a button and a photo, the page's text with a sidebar box, and a dark footer.\" width=\"600\" height=\"900\"></a>\n    <figcaption>Select the drawing to enlarge it.</figcaption>\n  </figure>\n</div>"
+      ],
+      "frameworks": {}
+    },
+    {
+      "id": "annotated-pinned",
+      "name": "Annotated Image: Pinned Callouts",
+      "page": "Page Sections",
+      "url": "https://webkilt.andrew.cmu.edu/0/sections.html#annotated-pinned",
+      "labels": ["CMS"],
+      "description": "Each callout has a numbered pin on its part, anywhere on the image:",
+      "notes": [],
+      "classes": [
+        "cmu-annotated",
+        "cmu-annotated-text",
+        "cmu-annotated-notes",
+        "cmu-annotated--wide",
+        "--cmu-at",
+        "cmu-annotated--pins",
+        "cmu-annotated-pin",
+        "--cmu-x",
+        "--cmu-y",
+        "cmu-callout"
+      ],
+      "examples": [
         "<div class=\"cmu-annotated cmu-annotated--pins\">\n  <div class=\"cmu-annotated-text\">\n    <p>The top of a home page on CMU's template.</p>\n    <ol class=\"cmu-annotated-notes\">\n      <li class=\"cmu-callout\" id=\"example-note-1\">\n        <p class=\"cmu-label\">1. Red Strip</p>\n        <p>The template's strip with the CMU wordmark, on every page.</p>\n      </li>\n      <li class=\"cmu-callout\" id=\"example-note-2\">\n        <p class=\"cmu-label\">2. Menu Button</p>\n        <p>Opens the menu, with every page of the site.</p>\n      </li>\n      <li class=\"cmu-callout\" id=\"example-note-3\">\n        <p class=\"cmu-label\">3. Site Name</p>\n        <p>The site's name, linking to its home page.</p>\n      </li>\n      <li class=\"cmu-callout\" id=\"example-note-4\">\n        <p class=\"cmu-label\">4. Tagline</p>\n        <p>A short line about the site, under its name.</p>\n      </li>\n      <li class=\"cmu-callout\" id=\"example-note-5\">\n        <p class=\"cmu-label\">5. Tabs</p>\n        <p>The site's main sections, one tab each.</p>\n      </li>\n      <li class=\"cmu-callout\" id=\"example-note-6\">\n        <p class=\"cmu-label\">6. Hero Heading</p>\n        <p>What the site is for, in a few words.</p>\n      </li>\n      <li class=\"cmu-callout\" id=\"example-note-7\">\n        <p class=\"cmu-label\">7. Hero Text</p>\n        <p>A sentence that says a little more.</p>\n      </li>\n      <li class=\"cmu-callout\" id=\"example-note-8\">\n        <p class=\"cmu-label\">8. Screenshots</p>\n        <p>What the site looks like in use.</p>\n      </li>\n    </ol>\n  </div>\n  <figure class=\"cmu-shot cmu-shot--browser\">\n    <img src=\"images/example-browser.jpg\" alt=\"The top of a home page on CMU's template: the site name and tabs, then a hero with a heading beside screenshots.\" width=\"600\" height=\"338\">\n    <a class=\"cmu-annotated-pin\" style=\"--cmu-x: 0.6; --cmu-y: 0.027\" href=\"#example-note-1\" aria-label=\"Note 1, Red Strip\">1</a>\n    <a class=\"cmu-annotated-pin\" style=\"--cmu-x: 0.87; --cmu-y: 0.045\" href=\"#example-note-2\" aria-label=\"Note 2, Menu Button\">2</a>\n    <a class=\"cmu-annotated-pin\" style=\"--cmu-x: 0.5; --cmu-y: 0.12\" href=\"#example-note-3\" aria-label=\"Note 3, Site Name\">3</a>\n    <a class=\"cmu-annotated-pin\" style=\"--cmu-x: 0.36; --cmu-y: 0.2\" href=\"#example-note-4\" aria-label=\"Note 4, Tagline\">4</a>\n    <a class=\"cmu-annotated-pin\" style=\"--cmu-x: 0.5; --cmu-y: 0.335\" href=\"#example-note-5\" aria-label=\"Note 5, Tabs\">5</a>\n    <a class=\"cmu-annotated-pin\" style=\"--cmu-x: 0.2; --cmu-y: 0.43\" href=\"#example-note-6\" aria-label=\"Note 6, Hero Heading\">6</a>\n    <a class=\"cmu-annotated-pin\" style=\"--cmu-x: 0.47; --cmu-y: 0.88\" href=\"#example-note-7\" aria-label=\"Note 7, Hero Text\">7</a>\n    <a class=\"cmu-annotated-pin\" style=\"--cmu-x: 0.93; --cmu-y: 0.5\" href=\"#example-note-8\" aria-label=\"Note 8, Screenshots\">8</a>\n  </figure>\n</div>"
       ],
       "frameworks": {}
@@ -262,13 +312,69 @@
       "page": "Content",
       "url": "https://webkilt.andrew.cmu.edu/0/content.html#checks",
       "labels": ["Template", "CMS"],
-      "description": "A kind of list for each job. Start each item with a short bold phrase when it helps people scan.\n\nFor describing things, such as the parts of a component or the options there are. Use the template's own list: a plain <ul> with no class, which gets gray open circles:",
+      "description": "A kind of list for each job. Start each item with a short bold phrase when it helps people scan.",
       "notes": [],
       "classes": ["ul", "ul.cmu-checks", "ul.cmu-fixes", "ul.cmu-notes", "ul.cmu-plain"],
       "examples": [
         "<ul>\n  <li><strong>Borrowing for a class?</strong> Give the course number, and you can keep it for a week.</li>\n  <li><strong>Late returns</strong> pause your borrowing until the equipment is back.</li>\n</ul>",
         "<p>Every camera kit includes:</p>\n<ul class=\"cmu-checks\">\n  <li><strong>A camera body</strong> with a zoom lens</li>\n  <li><strong>Two batteries</strong> and a charger</li>\n  <li><strong>A tripod</strong> and a carrying case</li>\n</ul>",
         "<h4>To Fix</h4>\n<ul class=\"cmu-fixes\">\n  <li><strong>Course number:</strong> Add the course number, such as 15-112.</li>\n  <li><strong>Return date:</strong> Pick a date within two weeks.</li>\n</ul>\n<h4>Worth Knowing</h4>\n<ul class=\"cmu-notes\">\n  <li><strong>Tripod:</strong> It's checked out until Friday, so the kit comes without one.</li>\n</ul>\n<h4>Looks Good</h4>\n<ul class=\"cmu-checks\">\n  <li><strong>Andrew ID:</strong> Signed in as ac00.</li>\n</ul>",
+        "<ul class=\"cmu-plain\">\n  <li><span class=\"cmu-pill cmu-pill--green\">Available</span> Ready to borrow today.</li>\n  <li><span class=\"cmu-pill cmu-pill--amber\">Reserved</span> Someone has it until Friday.</li>\n  <li><span class=\"cmu-pill\">Retired</span> No longer lent out.</li>\n</ul>"
+      ],
+      "frameworks": {}
+    },
+    {
+      "id": "checks-bullets",
+      "name": "Bullet, Check and Plain Lists: Bullet List",
+      "page": "Content",
+      "url": "https://webkilt.andrew.cmu.edu/0/content.html#checks-bullets",
+      "labels": ["Template"],
+      "description": "For describing things, such as the parts of a component or the options there are. Use the template's own list: a plain <ul> with no class, which gets gray open circles:",
+      "notes": [],
+      "classes": ["ul"],
+      "examples": [
+        "<ul>\n  <li><strong>Borrowing for a class?</strong> Give the course number, and you can keep it for a week.</li>\n  <li><strong>Late returns</strong> pause your borrowing until the equipment is back.</li>\n</ul>"
+      ],
+      "frameworks": {}
+    },
+    {
+      "id": "checks-checks",
+      "name": "Bullet, Check and Plain Lists: Check List",
+      "page": "Content",
+      "url": "https://webkilt.andrew.cmu.edu/0/content.html#checks-checks",
+      "labels": ["CMS"],
+      "description": "Use cmu-checks for dos and don'ts or to show what's included, such as the contents of a kit. Use it sparingly so the page doesn't read like a to-do list:",
+      "notes": [],
+      "classes": ["ul.cmu-checks"],
+      "examples": [
+        "<p>Every camera kit includes:</p>\n<ul class=\"cmu-checks\">\n  <li><strong>A camera body</strong> with a zoom lens</li>\n  <li><strong>Two batteries</strong> and a charger</li>\n  <li><strong>A tripod</strong> and a carrying case</li>\n</ul>"
+      ],
+      "frameworks": {}
+    },
+    {
+      "id": "checks-results",
+      "name": "Bullet, Check and Plain Lists: Fix and Note Lists",
+      "page": "Content",
+      "url": "https://webkilt.andrew.cmu.edu/0/content.html#checks-results",
+      "labels": ["CMS"],
+      "description": "For the results of a check, such as a form's problems or a page's settings. Use cmu-fixes for what to fix, cmu-notes for what's worth knowing and cmu-checks for what passed, in that order, each under its own heading:",
+      "notes": [],
+      "classes": ["ul.cmu-fixes", "ul.cmu-notes", "ul.cmu-checks"],
+      "examples": [
+        "<h4>To Fix</h4>\n<ul class=\"cmu-fixes\">\n  <li><strong>Course number:</strong> Add the course number, such as 15-112.</li>\n  <li><strong>Return date:</strong> Pick a date within two weeks.</li>\n</ul>\n<h4>Worth Knowing</h4>\n<ul class=\"cmu-notes\">\n  <li><strong>Tripod:</strong> It's checked out until Friday, so the kit comes without one.</li>\n</ul>\n<h4>Looks Good</h4>\n<ul class=\"cmu-checks\">\n  <li><strong>Andrew ID:</strong> Signed in as ac00.</li>\n</ul>"
+      ],
+      "frameworks": {}
+    },
+    {
+      "id": "checks-plain",
+      "name": "Bullet, Check and Plain Lists: Plain List",
+      "page": "Content",
+      "url": "https://webkilt.andrew.cmu.edu/0/content.html#checks-plain",
+      "labels": ["CMS"],
+      "description": "When each item starts with its own label, such as a pill, add cmu-plain for no bullets:",
+      "notes": [],
+      "classes": ["ul.cmu-plain"],
+      "examples": [
         "<ul class=\"cmu-plain\">\n  <li><span class=\"cmu-pill cmu-pill--green\">Available</span> Ready to borrow today.</li>\n  <li><span class=\"cmu-pill cmu-pill--amber\">Reserved</span> Someone has it until Friday.</li>\n  <li><span class=\"cmu-pill\">Retired</span> No longer lent out.</li>\n</ul>"
       ],
       "frameworks": {}
@@ -669,7 +775,7 @@
       "page": "News and Events",
       "url": "https://webkilt.andrew.cmu.edu/0/news.html#dates",
       "labels": ["Template", "CMS"],
-      "description": "A date as a month-and-day block, in one of two looks: light blocks, the template's, or the kit's blocks, gray or red, in the style of the events.cmu.edu widgets. Choose one look for a page, then where the dates go. For a calendar of events, embed its events.cmu.edu widget.\n\nA gray block and a red one:",
+      "description": "A date as a month-and-day block, in one of two looks: light blocks, the template's, or the kit's blocks, gray or red, in the style of the events.cmu.edu widgets. Choose one look for a page, then where the dates go. For a calendar of events, embed its events.cmu.edu widget.",
       "notes": [
         "Use one look on a page, wherever the dates go.",
         "Put each block in a <time> with a datetime, so the full date is in the markup, and add cmu-date--red for the red look.",
@@ -681,14 +787,70 @@
         "cmu-date-day",
         "cmu-date--red",
         "cmu-date-list",
-        "cmu-event-cards",
-        "events"
+        "events",
+        "cmu-event-cards"
       ],
       "examples": [
         "<p>\n  <time class=\"cmu-date\" datetime=\"2027-01-11\"><span class=\"cmu-date-month\">Jan</span> <span class=\"cmu-date-day\">11</span></time>\n  <time class=\"cmu-date cmu-date--red\" datetime=\"2027-01-20\"><span class=\"cmu-date-month\">Jan</span> <span class=\"cmu-date-day\">20</span></time>\n</p>",
         "<div class=\"content\">\n  <div>\n    <h2>Buggy</h2>\n    <p>The page's own content goes here, beside the dates.</p>\n  </div><div class=\"sidebar\">\n    <div>\n      <h1>Race Days</h1>\n      <ul class=\"cmu-date-list\">\n        <li><time class=\"cmu-date cmu-date--red\" datetime=\"2027-04-16\"><span class=\"cmu-date-month\">Apr</span> <span class=\"cmu-date-day\">16</span></time> <span>Preliminary heats, 8-11 a.m., Schenley Drive</span></li>\n        <li><a href=\"#date-list\"><time class=\"cmu-date cmu-date--red\" datetime=\"2027-04-17\"><span class=\"cmu-date-month\">Apr</span> <span class=\"cmu-date-day\">17</span></time> <span>Final heats, 8 a.m.-noon, Schenley Drive</span></a></li>\n        <li><time class=\"cmu-date cmu-date--red\" datetime=\"2027-04-18\"><span class=\"cmu-date-month\">Apr</span> <span class=\"cmu-date-day\">18</span></time> <span>Awards, 3 p.m., the Midway</span></li>\n      </ul>\n    </div>\n  </div>\n</div>",
         "<div class=\"content\">\n  <div>\n    <h2>Buggy</h2>\n    <p>The page's own content goes here, beside the dates.</p>\n  </div><div class=\"sidebar\">\n    <div class=\"events simple\">\n      <h1>Race Days</h1>\n      <ul>\n        <li><i><span><span>Apr </span>16</span> Preliminary heats, 8-11 a.m., Schenley Drive</i></li>\n        <li><a href=\"#event-list\"><span><span>Apr </span>17</span> Final heats, 8 a.m.-noon, Schenley Drive</a></li>\n        <li><i><span><span>Apr </span>18</span> Awards, 3 p.m., the Midway</i></li>\n      </ul>\n    </div>\n  </div>\n</div>",
         "<ul class=\"cmu-event-cards\">\n  <li>\n    <img src=\"https://placemellon.andrew.cmu.edu/900/600?category=classrooms\" alt=\"\">\n    <time class=\"cmu-date cmu-date--red\" datetime=\"2027-01-11\"><span class=\"cmu-date-month\">Jan</span> <span class=\"cmu-date-day\">11</span></time>\n    <h3><a href=\"#dates\">Spring Syllabi Due</a></h3>\n    <p>11:59 p.m.</p>\n  </li>\n  <li>\n    <img src=\"https://placemellon.andrew.cmu.edu/900/600?category=life\" alt=\"\">\n    <time class=\"cmu-date cmu-date--red\" datetime=\"2027-01-20\"><span class=\"cmu-date-month\">Jan</span> <span class=\"cmu-date-day\">20</span></time>\n    <h3><a href=\"#dates\">Training for Course Staff</a></h3>\n    <p>2-3 p.m., Zoom</p>\n  </li>\n  <li>\n    <img src=\"https://placemellon.andrew.cmu.edu/900/600?category=labs\" alt=\"\">\n    <time class=\"cmu-date cmu-date--red\" datetime=\"2027-02-03\"><span class=\"cmu-date-month\">Feb</span> <span class=\"cmu-date-day\">3</span></time>\n    <h3><a href=\"#dates\">Camera Kit Workshop</a></h3>\n    <p>Noon-1 p.m., Hunt Library</p>\n  </li>\n</ul>"
+      ],
+      "frameworks": {}
+    },
+    {
+      "id": "date-list",
+      "name": "Dates: Blocks in a List",
+      "page": "News and Events",
+      "url": "https://webkilt.andrew.cmu.edu/0/news.html#date-list",
+      "labels": ["CMS"],
+      "description": "A cmu-date-list makes blocks in a list, here Spring Carnival's Buggy races in a sidebar box beside the page's content:",
+      "notes": [],
+      "classes": ["cmu-date-list", "cmu-date", "cmu-date-month", "cmu-date-day", "cmu-date--red"],
+      "examples": [
+        "<div class=\"content\">\n  <div>\n    <h2>Buggy</h2>\n    <p>The page's own content goes here, beside the dates.</p>\n  </div><div class=\"sidebar\">\n    <div>\n      <h1>Race Days</h1>\n      <ul class=\"cmu-date-list\">\n        <li><time class=\"cmu-date cmu-date--red\" datetime=\"2027-04-16\"><span class=\"cmu-date-month\">Apr</span> <span class=\"cmu-date-day\">16</span></time> <span>Preliminary heats, 8-11 a.m., Schenley Drive</span></li>\n        <li><a href=\"#date-list\"><time class=\"cmu-date cmu-date--red\" datetime=\"2027-04-17\"><span class=\"cmu-date-month\">Apr</span> <span class=\"cmu-date-day\">17</span></time> <span>Final heats, 8 a.m.-noon, Schenley Drive</span></a></li>\n        <li><time class=\"cmu-date cmu-date--red\" datetime=\"2027-04-18\"><span class=\"cmu-date-month\">Apr</span> <span class=\"cmu-date-day\">18</span></time> <span>Awards, 3 p.m., the Midway</span></li>\n      </ul>\n    </div>\n  </div>\n</div>"
+      ],
+      "frameworks": {}
+    },
+    {
+      "id": "event-cards",
+      "name": "Dates: Blocks on Event Cards",
+      "page": "News and Events",
+      "url": "https://webkilt.andrew.cmu.edu/0/news.html#event-cards",
+      "labels": ["CMS"],
+      "description": "Three events in a cmu-event-cards list, each date over the corner of its photo, with a red rule under the photo:",
+      "notes": [],
+      "classes": ["cmu-event-cards", "cmu-date", "cmu-date-month", "cmu-date-day", "cmu-date--red"],
+      "examples": [
+        "<ul class=\"cmu-event-cards\">\n  <li>\n    <img src=\"https://placemellon.andrew.cmu.edu/900/600?category=classrooms\" alt=\"\">\n    <time class=\"cmu-date cmu-date--red\" datetime=\"2027-01-11\"><span class=\"cmu-date-month\">Jan</span> <span class=\"cmu-date-day\">11</span></time>\n    <h3><a href=\"#dates\">Spring Syllabi Due</a></h3>\n    <p>11:59 p.m.</p>\n  </li>\n  <li>\n    <img src=\"https://placemellon.andrew.cmu.edu/900/600?category=life\" alt=\"\">\n    <time class=\"cmu-date cmu-date--red\" datetime=\"2027-01-20\"><span class=\"cmu-date-month\">Jan</span> <span class=\"cmu-date-day\">20</span></time>\n    <h3><a href=\"#dates\">Training for Course Staff</a></h3>\n    <p>2-3 p.m., Zoom</p>\n  </li>\n  <li>\n    <img src=\"https://placemellon.andrew.cmu.edu/900/600?category=labs\" alt=\"\">\n    <time class=\"cmu-date cmu-date--red\" datetime=\"2027-02-03\"><span class=\"cmu-date-month\">Feb</span> <span class=\"cmu-date-day\">3</span></time>\n    <h3><a href=\"#dates\">Camera Kit Workshop</a></h3>\n    <p>Noon-1 p.m., Hunt Library</p>\n  </li>\n</ul>"
+      ],
+      "frameworks": {}
+    },
+    {
+      "id": "date-blocks",
+      "name": "Dates: Blocks on Their Own",
+      "page": "News and Events",
+      "url": "https://webkilt.andrew.cmu.edu/0/news.html#date-blocks",
+      "labels": ["CMS"],
+      "description": "A gray block and a red one, each a <time> with its month and day:",
+      "notes": [],
+      "classes": ["cmu-date", "cmu-date-month", "cmu-date-day", "cmu-date--red"],
+      "examples": [
+        "<p>\n  <time class=\"cmu-date\" datetime=\"2027-01-11\"><span class=\"cmu-date-month\">Jan</span> <span class=\"cmu-date-day\">11</span></time>\n  <time class=\"cmu-date cmu-date--red\" datetime=\"2027-01-20\"><span class=\"cmu-date-month\">Jan</span> <span class=\"cmu-date-day\">20</span></time>\n</p>"
+      ],
+      "frameworks": {}
+    },
+    {
+      "id": "event-list",
+      "name": "Dates: Light Blocks in a List",
+      "page": "News and Events",
+      "url": "https://webkilt.andrew.cmu.edu/0/news.html#event-list",
+      "labels": ["Template"],
+      "description": "Cascade's Event List box, or the template's events class, makes light blocks in a list, here Spring Carnival's Buggy races in a sidebar box:",
+      "notes": [],
+      "classes": ["events"],
+      "examples": [
+        "<div class=\"content\">\n  <div>\n    <h2>Buggy</h2>\n    <p>The page's own content goes here, beside the dates.</p>\n  </div><div class=\"sidebar\">\n    <div class=\"events simple\">\n      <h1>Race Days</h1>\n      <ul>\n        <li><i><span><span>Apr </span>16</span> Preliminary heats, 8-11 a.m., Schenley Drive</i></li>\n        <li><a href=\"#event-list\"><span><span>Apr </span>17</span> Final heats, 8 a.m.-noon, Schenley Drive</a></li>\n        <li><i><span><span>Apr </span>18</span> Awards, 3 p.m., the Midway</i></li>\n      </ul>\n    </div>\n  </div>\n</div>"
       ],
       "frameworks": {}
     },
@@ -1049,12 +1211,40 @@
       "page": "Lists and Tables",
       "url": "https://webkilt.andrew.cmu.edu/0/lists.html#more",
       "labels": ["App"],
-      "description": "A <details> whose summary reads as a line of text ending in a bold toggle with a chevron, which points down while closed, flips up when open and turns red on hover. It opens right there, so it doesn't look like a call to action to another page. Closed, the toggle names what's hidden; open, it says how to fold it back. It slides open and closed where the browser supports that (not for people who turn motion down). Tabs fold the same way.\n\nThe first few items, then the count of the rest; open, the whole list shows:",
+      "description": "A <details> whose summary reads as a line of text ending in a bold toggle with a chevron, which points down while closed, flips up when open and turns red on hover. It opens right there, so it doesn't look like a call to action to another page. Closed, the toggle names what's hidden; open, it says how to fold it back. It slides open and closed where the browser supports that (not for people who turn motion down). Tabs fold the same way.",
       "notes": [],
       "classes": ["cmu-more", "cmu-more-link", "cmu-more-closed", "cmu-more-open"],
       "examples": [
         "<details class=\"cmu-more\">\n  <summary><span class=\"cmu-more-closed\">ARC, CS, ECE and</span> <span class=\"cmu-more-link cta\"><span class=\"cmu-more-closed\">6 More</span><span class=\"cmu-more-open\">Show Fewer</span></span></summary>\n  <p>ARC, CS, ECE, HIS, HSS, MSE, MUS, PHI, STA</p>\n</details>",
         "<details class=\"cmu-more\">\n  <summary>Want to read it first? <span class=\"cmu-more-link\"><span class=\"cmu-more-closed\">See the Prompt</span><span class=\"cmu-more-open\">Hide the Prompt</span></span></summary>\n  <pre class=\"cmu-snippet\"><code>Use the Carnegie Mellon Web Kilt for this page. Read https://webkilt.andrew.cmu.edu/ first, start from its Prototypes section and keep its class names as they are.</code></pre>\n</details>"
+      ],
+      "frameworks": {}
+    },
+    {
+      "id": "more-block",
+      "name": "Folded Lists: Folded Block",
+      "page": "Lists and Tables",
+      "url": "https://webkilt.andrew.cmu.edu/0/lists.html#more-block",
+      "labels": ["App"],
+      "description": "A question that leads to something people may want to read, such as a long prompt or the full terms, then a toggle that names it. Nothing on the line moves: only the toggle's words change, and the block slides open under it:",
+      "notes": [],
+      "classes": ["cmu-more", "cmu-more-link", "cmu-more-closed", "cmu-more-open"],
+      "examples": [
+        "<details class=\"cmu-more\">\n  <summary>Want to read it first? <span class=\"cmu-more-link\"><span class=\"cmu-more-closed\">See the Prompt</span><span class=\"cmu-more-open\">Hide the Prompt</span></span></summary>\n  <pre class=\"cmu-snippet\"><code>Use the Carnegie Mellon Web Kilt for this page. Read https://webkilt.andrew.cmu.edu/ first, start from its Prototypes section and keep its class names as they are.</code></pre>\n</details>"
+      ],
+      "frameworks": {}
+    },
+    {
+      "id": "more-list",
+      "name": "Folded Lists: Folded List",
+      "page": "Lists and Tables",
+      "url": "https://webkilt.andrew.cmu.edu/0/lists.html#more-list",
+      "labels": ["App"],
+      "description": "The first few items, then the count of the rest; open, the whole list shows:",
+      "notes": [],
+      "classes": ["cmu-more", "cmu-more-link", "cmu-more-closed", "cmu-more-open"],
+      "examples": [
+        "<details class=\"cmu-more\">\n  <summary><span class=\"cmu-more-closed\">ARC, CS, ECE and</span> <span class=\"cmu-more-link cta\"><span class=\"cmu-more-closed\">6 More</span><span class=\"cmu-more-open\">Show Fewer</span></span></summary>\n  <p>ARC, CS, ECE, HIS, HSS, MSE, MUS, PHI, STA</p>\n</details>"
       ],
       "frameworks": {}
     },
@@ -2159,7 +2349,7 @@
       "page": "Lists and Tables",
       "url": "https://webkilt.andrew.cmu.edu/0/lists.html#tables",
       "labels": ["CMS", "App", "Script"],
-      "description": "Give every table a header row, with <th scope=\"col\"> for each column, so screen readers can say which column a cell is in. A column of buttons gets a header too, hidden with sr-only, such as \"Actions.\"\n\nA table in an app can also sort, filter, count its rows, keep its view in the page's address, keep its head in view and leave the work to the server. Add data-cmu-table to the table, then any of them; each works on its own, and without the script the table shows every row in its first order.\n\nUse the template's table.alternate for striped rows. Add cmu-full to stretch a table to full width from 768px up (below that, the template lets it scroll sideways). cmu-compare splits a two-column table evenly, for before-and-after comparisons. Cells are centered top to bottom, so a one-line cell sits level with a wrapped one or a picture beside it; to center pictures of different widths across their column too, add the template's aligncenter to those cells.",
+      "description": "Give every table a header row, with <th scope=\"col\"> for each column, so screen readers can say which column a cell is in. A column of buttons gets a header too, hidden with sr-only, such as \"Actions.\"\n\nA table in an app can also sort, filter, count its rows, keep its view in the page's address, keep its head in view and leave the work to the server. Add data-cmu-table to the table, then any of them; each works on its own, and without the script the table shows every row in its first order.",
       "notes": [],
       "classes": [
         "table.cmu-full",
@@ -2225,17 +2415,156 @@
       "frameworks": {}
     },
     {
+      "id": "table-filtering",
+      "name": "Tables: Filtering",
+      "page": "Lists and Tables",
+      "url": "https://webkilt.andrew.cmu.edu/0/lists.html#table-filtering",
+      "labels": ["App", "Script"],
+      "description": "A search box for the whole table is an <input> with data-cmu-filter set to the table's id, placed as a search. For a box per column, add a tr.cmu-filter-row to the table's head with an <input data-cmu-filter-column> under each column that needs one, named like the column's data-sort-key (or data-cmu-column on a heading that doesn't sort), and a label for screen readers. Rows match as people type, words in a row's data-keywords match too, and hidden rows move to the end so the stripes stay even. Type in any of the boxes:",
+      "notes": [],
+      "classes": [
+        "data-cmu-filter",
+        "data-cmu-filter-column",
+        "cmu-filter-row",
+        "data-cmu-column",
+        "data-keywords"
+      ],
+      "examples": [
+        "<div class=\"cmu-search-bar\">\n  <label for=\"kit-checkout-search\" class=\"cmu-label\">Find Checkouts</label>\n  <input type=\"text\" id=\"kit-checkout-search\" placeholder=\"Person, item or organization\" data-cmu-filter=\"kit-filter-table\">\n</div>\n<table class=\"alternate cmu-full\" id=\"kit-filter-table\" data-cmu-table=\"kit-filter\" data-cmu-noun=\"checkout\">\n  <thead>\n    <tr>\n      <th scope=\"col\" data-sort-key=\"person\"><button type=\"button\" class=\"cmu-sort\">Person<span class=\"cmu-sort-arrow\"></span></button></th>\n      <th scope=\"col\" data-sort-key=\"item\"><button type=\"button\" class=\"cmu-sort\">Item<span class=\"cmu-sort-arrow\"></span></button></th>\n      <th scope=\"col\" data-cmu-column=\"organization\">Organization</th>\n    </tr>\n    <tr class=\"cmu-filter-row\">\n      <td><label for=\"kit-f-person\" class=\"sr-only\">Filter by Person</label><input type=\"text\" id=\"kit-f-person\" data-cmu-filter-column=\"person\" placeholder=\"Person\"></td>\n      <td><label for=\"kit-f-item\" class=\"sr-only\">Filter by Item</label><input type=\"text\" id=\"kit-f-item\" data-cmu-filter-column=\"item\" placeholder=\"Item\"></td>\n      <td><label for=\"kit-f-org\" class=\"sr-only\">Filter by Organization</label><input type=\"text\" id=\"kit-f-org\" data-cmu-filter-column=\"organization\" placeholder=\"Organization\"></td>\n    </tr>\n  </thead>\n  <tbody>\n    <tr><td>Andrew Carnegie</td><td>Cordless Drill</td><td>Booth Crew</td></tr>\n    <tr data-keywords=\"aerial work platform\"><td>Margaret Morrison</td><td>Scissor Lift</td><td>Lighting Crew</td></tr>\n    <tr><td>Andrew Mellon</td><td>Extension Cord</td><td>Buggy Team</td></tr>\n    <tr><td>Margaret Morrison</td><td>Hard Hat</td><td>Booth Crew</td></tr>\n    <tr><td>Andrew Carnegie</td><td>Ladder</td><td>Lighting Crew</td></tr>\n  </tbody>\n</table>\n<p class=\"cmu-results-count\" data-cmu-count=\"kit-filter-table\" aria-live=\"polite\">Showing all 5 checkouts</p>"
+      ],
+      "frameworks": {}
+    },
+    {
+      "id": "table-basic",
+      "name": "Tables: Full-Width and Comparison Tables",
+      "page": "Lists and Tables",
+      "url": "https://webkilt.andrew.cmu.edu/0/lists.html#table-basic",
+      "labels": ["CMS"],
+      "description": "Use the template's table.alternate for striped rows. Add cmu-full to stretch a table to full width from 768px up (below that, the template lets it scroll sideways). cmu-compare splits a two-column table evenly, for before-and-after comparisons. Cells are centered top to bottom, so a one-line cell sits level with a wrapped one or a picture beside it; to center pictures of different widths across their column too, add the template's aligncenter to those cells.",
+      "notes": [],
+      "classes": ["table.cmu-full", "table.cmu-compare"],
+      "examples": [
+        "<table class=\"alternate cmu-full cmu-compare\">\n  <thead><tr><th scope=\"col\">Before</th><th scope=\"col\">Now</th></tr></thead>\n  <tbody>\n    <tr><td>One file per section</td><td>One file can cover many sections</td></tr>\n    <tr><td>Count modules to see where you stand</td><td>A completion bar and status filters</td></tr>\n  </tbody>\n</table>"
+      ],
+      "frameworks": {}
+    },
+    {
+      "id": "table-server",
+      "name": "Tables: Long Tables",
+      "page": "Lists and Tables",
+      "url": "https://webkilt.andrew.cmu.edu/0/lists.html#table-server",
+      "labels": ["App", "Script"],
+      "description": "Sorting and filtering in the browser suit a table of up to a few thousand rows sent with the page. For a longer one, let the server do it with the same markup and the same address parameters:",
+      "notes": [
+        "Add data-cmu-table-server to the table. The script then leaves the rows alone, and typing in a filter submits its form after a pause.",
+        "Put the filter boxes in a <form method=\"get\"> named q and filter[organization], with a Search button for people without the script.",
+        "Make each sorting heading a link (a.cmu-sort) to the same page with ?sort= set, and mark the current one with aria-sort; the kit draws its arrow.",
+        "Page the rows on the server, with a count over them and a pager or Load More under them."
+      ],
+      "classes": ["data-cmu-table-server"],
+      "examples": [],
+      "frameworks": {}
+    },
+    {
+      "id": "table-count",
+      "name": "Tables: Row Count",
+      "page": "Lists and Tables",
+      "url": "https://webkilt.andrew.cmu.edu/0/lists.html#table-count",
+      "labels": ["App", "Script"],
+      "description": "An element with data-cmu-count set to the table's id, under the table with aria-live=\"polite\", says how many rows show after each change, as in the example above. Name the rows with data-cmu-noun on the table, as one word or as \"person|people\" where the plural isn't just an s. Write the first count into the page too, for people without the script.\n\nType a team or a driver, and the count under the table changes:",
+      "notes": [],
+      "classes": ["data-cmu-count", "data-cmu-noun"],
+      "examples": [
+        "<div class=\"cmu-search-bar\">\n  <label for=\"kit-count-search\" class=\"cmu-label\">Find Teams</label>\n  <input type=\"text\" id=\"kit-count-search\" placeholder=\"Team or driver\" data-cmu-filter=\"kit-count-table\">\n</div>\n<table class=\"alternate cmu-full\" id=\"kit-count-table\" data-cmu-table=\"kit-count\" data-cmu-noun=\"team\">\n  <thead>\n    <tr>\n      <th scope=\"col\" data-cmu-column=\"team\">Team</th>\n      <th scope=\"col\" data-cmu-column=\"driver\">Driver</th>\n      <th scope=\"col\" data-cmu-column=\"heat\">Heat</th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr><td>Plaid Pushers</td><td>Andrew Carnegie</td><td>Prelims, Heat 1</td></tr>\n    <tr><td>Red Scarves</td><td>Margaret Morrison</td><td>Prelims, Heat 1</td></tr>\n    <tr><td>Downhill Dynamos</td><td>Andrew Mellon</td><td>Prelims, Heat 1</td></tr>\n    <tr><td>Fence Painters</td><td>Henry Clay Frick</td><td>Prelims, Heat 2</td></tr>\n    <tr><td>Hill One Heroes</td><td>Herbert Simon</td><td>Prelims, Heat 2</td></tr>\n    <tr><td>Tartan Turners</td><td>Allen Newell</td><td>Prelims, Heat 2</td></tr>\n    <tr><td>Bagpipe Brigade</td><td>Arthur Hamerschlag</td><td>Prelims, Heat 3</td></tr>\n    <tr><td>Kiltie Kickers</td><td>Margaret Morrison</td><td>Prelims, Heat 3</td></tr>\n  </tbody>\n</table>\n<p class=\"cmu-results-count\" data-cmu-count=\"kit-count-table\" aria-live=\"polite\">Showing all 8 teams</p>"
+      ],
+      "frameworks": {}
+    },
+    {
+      "id": "table-sorting",
+      "name": "Tables: Sorting",
+      "page": "Lists and Tables",
+      "url": "https://webkilt.andrew.cmu.edu/0/lists.html#table-sorting",
+      "labels": ["App", "Script"],
+      "description": "Give a column's heading data-sort-key and put its words in a button.cmu-sort with an empty span.cmu-sort-arrow. Clicking sorts by that column, and clicking again reverses it; the heading turns red, shows ▲ or ▼ and gets aria-sort. Numbers sort as numbers, even with a dollar sign or commas. For a cell whose words don't sort well, such as a date, put the value to sort by in data-sort-value. A table can arrive sorted: mark that column's heading with aria-sort=\"ascending\" or \"descending\", leave its arrow empty, and the kit draws the arrow and starts from that sort, so the first click reverses it. Click a heading:",
+      "notes": [],
+      "classes": [
+        "data-cmu-table",
+        "data-sort-key",
+        "cmu-sort",
+        "cmu-sort-arrow",
+        "data-sort-value"
+      ],
+      "examples": [
+        "<table class=\"alternate cmu-full\" id=\"kit-sort-table\" data-cmu-table=\"kit-sort\" data-cmu-noun=\"checkout\">\n  <thead><tr>\n    <th scope=\"col\" data-sort-key=\"person\"><button type=\"button\" class=\"cmu-sort\">Person<span class=\"cmu-sort-arrow\"></span></button></th>\n    <th scope=\"col\" data-sort-key=\"item\"><button type=\"button\" class=\"cmu-sort\">Item<span class=\"cmu-sort-arrow\"></span></button></th>\n    <th scope=\"col\" data-sort-key=\"due\"><button type=\"button\" class=\"cmu-sort\">Due<span class=\"cmu-sort-arrow\"></span></button></th>\n    <th scope=\"col\" class=\"num\" data-sort-key=\"fee\"><button type=\"button\" class=\"cmu-sort\">Fee<span class=\"cmu-sort-arrow\"></span></button></th>\n  </tr></thead>\n  <tbody>\n    <tr><td>Andrew Carnegie</td><td>Cordless Drill</td><td data-sort-value=\"2027-04-08\">April 8</td><td class=\"num\">$15.00</td></tr>\n    <tr><td>Margaret Morrison</td><td>Scissor Lift</td><td data-sort-value=\"2027-04-06\">April 6</td><td class=\"num\">$120.00</td></tr>\n    <tr><td>Andrew Mellon</td><td>Extension Cord</td><td data-sort-value=\"2027-04-10\">April 10</td><td class=\"num\">$5.00</td></tr>\n    <tr><td>Margaret Morrison</td><td>Hard Hat</td><td data-sort-value=\"2027-04-09\">April 9</td><td class=\"num\">$0.00</td></tr>\n  </tbody>\n</table>"
+      ],
+      "frameworks": {}
+    },
+    {
+      "id": "table-sticky",
+      "name": "Tables: Sticky Header",
+      "page": "Lists and Tables",
+      "url": "https://webkilt.andrew.cmu.edu/0/lists.html#table-sticky",
+      "labels": ["App"],
+      "description": "Add cmu-sticky to a long table, and its head, with any filter row, stays at the top of the window as people scroll down the rows. It works from 768px up, with cmu-full; below that the table scrolls sideways instead. Here, every roll time from race day, fastest first; scroll down the rows, then sort by another column:",
+      "notes": [],
+      "classes": ["cmu-sticky"],
+      "examples": [
+        "<table class=\"alternate cmu-full cmu-sticky\" id=\"kit-sticky-table\" data-cmu-table=\"kit-sticky\">\n  <thead><tr>\n    <th scope=\"col\" data-sort-key=\"heat\"><button type=\"button\" class=\"cmu-sort\">Heat<span class=\"cmu-sort-arrow\"></span></button></th>\n    <th scope=\"col\" data-sort-key=\"team\"><button type=\"button\" class=\"cmu-sort\">Team<span class=\"cmu-sort-arrow\"></span></button></th>\n    <th scope=\"col\" data-sort-key=\"driver\"><button type=\"button\" class=\"cmu-sort\">Driver<span class=\"cmu-sort-arrow\"></span></button></th>\n    <th scope=\"col\" class=\"num\" data-sort-key=\"time\" aria-sort=\"ascending\"><button type=\"button\" class=\"cmu-sort\">Roll Time<span class=\"cmu-sort-arrow\"></span></button></th>\n  </tr></thead>\n  <tbody>\n    <tr><td>Finals, Heat 1</td><td>Hill One Heroes</td><td>Herbert Simon</td><td class=\"num\" data-sort-value=\"123.06\">2:03.06</td></tr>\n    <tr><td>Finals, Heat 1</td><td>Fence Painters</td><td>Henry Clay Frick</td><td class=\"num\" data-sort-value=\"123.58\">2:03.58</td></tr>\n    <tr><td>Prelims, Heat 1</td><td>Downhill Dynamos</td><td>Andrew Mellon</td><td class=\"num\" data-sort-value=\"123.80\">2:03.80</td></tr>\n    <tr><td>Finals, Heat 2</td><td>Plaid Pushers</td><td>Andrew Carnegie</td><td class=\"num\" data-sort-value=\"124.51\">2:04.51</td></tr>\n    <tr><td>Prelims, Heat 1</td><td>Fence Painters</td><td>Henry Clay Frick</td><td class=\"num\" data-sort-value=\"125.44\">2:05.44</td></tr>\n    <tr><td>Prelims, Heat 2</td><td>Hill One Heroes</td><td>Herbert Simon</td><td class=\"num\" data-sort-value=\"125.63\">2:05.63</td></tr>\n    <tr><td>Prelims, Heat 2</td><td>Fence Painters</td><td>Henry Clay Frick</td><td class=\"num\" data-sort-value=\"126.21\">2:06.21</td></tr>\n    <tr><td>Finals, Heat 2</td><td>Fence Painters</td><td>Henry Clay Frick</td><td class=\"num\" data-sort-value=\"126.56\">2:06.56</td></tr>\n    <tr><td>Prelims, Heat 3</td><td>Downhill Dynamos</td><td>Andrew Mellon</td><td class=\"num\" data-sort-value=\"127.08\">2:07.08</td></tr>\n    <tr><td>Finals, Heat 1</td><td>Red Scarves</td><td>Margaret Morrison</td><td class=\"num\" data-sort-value=\"127.45\">2:07.45</td></tr>\n    <tr><td>Finals, Heat 2</td><td>Hill One Heroes</td><td>Herbert Simon</td><td class=\"num\" data-sort-value=\"127.61\">2:07.61</td></tr>\n    <tr><td>Finals, Heat 2</td><td>Downhill Dynamos</td><td>Andrew Mellon</td><td class=\"num\" data-sort-value=\"127.72\">2:07.72</td></tr>\n    <tr><td>Prelims, Heat 1</td><td>Plaid Pushers</td><td>Andrew Carnegie</td><td class=\"num\" data-sort-value=\"128.43\">2:08.43</td></tr>\n    <tr><td>Finals, Heat 2</td><td>Red Scarves</td><td>Margaret Morrison</td><td class=\"num\" data-sort-value=\"128.96\">2:08.96</td></tr>\n    <tr><td>Finals, Heat 1</td><td>Downhill Dynamos</td><td>Andrew Mellon</td><td class=\"num\" data-sort-value=\"129.13\">2:09.13</td></tr>\n    <tr><td>Prelims, Heat 3</td><td>Red Scarves</td><td>Margaret Morrison</td><td class=\"num\" data-sort-value=\"129.32\">2:09.32</td></tr>\n    <tr><td>Finals, Heat 1</td><td>Plaid Pushers</td><td>Andrew Carnegie</td><td class=\"num\" data-sort-value=\"131.24\">2:11.24</td></tr>\n    <tr><td>Prelims, Heat 2</td><td>Red Scarves</td><td>Margaret Morrison</td><td class=\"num\" data-sort-value=\"131.42\">2:11.42</td></tr>\n    <tr><td>Prelims, Heat 2</td><td>Downhill Dynamos</td><td>Andrew Mellon</td><td class=\"num\" data-sort-value=\"133.66\">2:13.66</td></tr>\n    <tr><td>Prelims, Heat 2</td><td>Plaid Pushers</td><td>Andrew Carnegie</td><td class=\"num\" data-sort-value=\"133.90\">2:13.90</td></tr>\n    <tr><td>Prelims, Heat 3</td><td>Plaid Pushers</td><td>Andrew Carnegie</td><td class=\"num\" data-sort-value=\"135.77\">2:15.77</td></tr>\n    <tr><td>Prelims, Heat 1</td><td>Hill One Heroes</td><td>Herbert Simon</td><td class=\"num\" data-sort-value=\"136.85\">2:16.85</td></tr>\n    <tr><td>Prelims, Heat 3</td><td>Fence Painters</td><td>Henry Clay Frick</td><td class=\"num\" data-sort-value=\"137.75\">2:17.75</td></tr>\n    <tr><td>Prelims, Heat 1</td><td>Red Scarves</td><td>Margaret Morrison</td><td class=\"num\" data-sort-value=\"138.65\">2:18.65</td></tr>\n    <tr><td>Prelims, Heat 3</td><td>Hill One Heroes</td><td>Herbert Simon</td><td class=\"num\" data-sort-value=\"139.79\">2:19.79</td></tr>\n  </tbody>\n</table>"
+      ],
+      "frameworks": {}
+    },
+    {
+      "id": "table-address",
+      "name": "Tables: View in the Address",
+      "page": "Lists and Tables",
+      "url": "https://webkilt.andrew.cmu.edu/0/lists.html#table-address",
+      "labels": ["App", "Script"],
+      "description": "The search, the column filters and the sort go in the page's address as people change them, and come back from it when the page loads, so a filtered, sorted table can be bookmarked and shared: ?q=drill, ?filter[organization]=booth, ?sort=due and ?sort=-due for the reverse. On a page with more than one table, give each a name in data-cmu-table, and its settings go under that name (?checkouts[q]=drill). Frameworks such as Rails read these as nested parameters.",
+      "notes": [],
+      "classes": ["data-cmu-table"],
+      "examples": [],
+      "frameworks": {}
+    },
+    {
       "id": "tabs",
       "name": "Tabs",
       "page": "Page Layout",
       "url": "https://webkilt.andrew.cmu.edu/0/layout.html#tabs",
       "labels": ["App", "Script"],
-      "description": "A row of tabs: links to other views of the same page, or buttons that switch panels in place.\n\nLinks between views of the same page, such as semesters. Mark the current one with aria-current=\"page\". Use a div with role=\"navigation\", not a nav: the template takes the borders off every link in a nav, including the underline that marks the current tab. To fold a long row, put the rest in a details.cmu-more.cmu-tabs-more at the end, like a folded list: a \"2 More\" link stays at the end of the first row, and when it opens, the rest wrap onto the next line and the link says Show Fewer. Keep the current tab out of the folded part, so it always shows.\n\nEach tab goes to its own page, with the current one marked:",
+      "description": "A row of tabs: links to other views of the same page, or buttons that switch panels in place.",
       "notes": [],
       "classes": ["cmu-tabs", "cmu-tabs-more", "data-cmu-tabs", "data-cmu-tab"],
       "examples": [
         "<div class=\"cmu-tabs\" role=\"navigation\" aria-label=\"Semester\">\n  <a href=\"#tabs\" aria-current=\"page\">Spring 2027</a>\n  <a href=\"#tabs\">Fall 2026</a>\n  <a href=\"#tabs\">Summer 2026</a>\n  <details class=\"cmu-more cmu-tabs-more\">\n    <summary><span class=\"cmu-more-link cta\"><span class=\"cmu-more-closed\">2 More</span><span class=\"cmu-more-open\">Show Fewer</span></span></summary>\n    <div>\n      <a href=\"#tabs\">Spring 2026</a>\n      <a href=\"#tabs\">Fall 2025</a>\n    </div>\n  </details>\n</div>",
         "<div class=\"cmu-tabs\" role=\"tablist\" id=\"kit-os\" aria-label=\"Get the app\" data-cmu-tabs=\"kit-demo-os\">\n  <button type=\"button\" role=\"tab\" id=\"kit-os-mac-tab\" aria-controls=\"kit-os-mac\" aria-selected=\"true\" data-cmu-tab=\"mac\">Mac</button>\n  <button type=\"button\" role=\"tab\" id=\"kit-os-windows-tab\" aria-controls=\"kit-os-windows\" aria-selected=\"false\" data-cmu-tab=\"windows\">Windows</button>\n  <button type=\"button\" role=\"tab\" id=\"kit-os-linux-tab\" aria-controls=\"kit-os-linux\" aria-selected=\"false\" data-cmu-tab=\"linux\">Linux</button>\n</div>\n<div role=\"tabpanel\" id=\"kit-os-mac\" aria-labelledby=\"kit-os-mac-tab\">\n  <p>Open Self Service and choose Install under Campus Printing.</p>\n</div>\n<div role=\"tabpanel\" id=\"kit-os-windows\" aria-labelledby=\"kit-os-windows-tab\" hidden>\n  <p>Open Software Center and choose Install under Campus Printing.</p>\n</div>\n<div role=\"tabpanel\" id=\"kit-os-linux\" aria-labelledby=\"kit-os-linux-tab\" hidden>\n  <p>Download the Campus Printing package for your distribution and install it with your package manager.</p>\n</div>"
+      ],
+      "frameworks": {}
+    },
+    {
+      "id": "tab-panels",
+      "name": "Tabs: Tab Panels",
+      "page": "Page Layout",
+      "url": "https://webkilt.andrew.cmu.edu/0/layout.html#tab-panels",
+      "labels": ["App", "Script"],
+      "description": "Tabs can also switch what shows in place, such as the same steps for different platforms. Then each tab is a button with role=\"tab\" in a row with role=\"tablist\", and each panel a div with role=\"tabpanel\", hidden until its tab is picked. The kit's script switches them, with the arrow keys too. Give the row a data-cmu-tabs name and each tab a data-cmu-tab value, and every row with that name on the page switches together, and the choice is remembered across pages. A link to a panel’s id, or to anything inside a panel, opens that panel and remembers the choice, as a click would, so one link can send people straight to the right tab. Then the address moves to the tab row’s own id, if it has one, so a reload keeps whatever tab people pick next. Without the script, every panel shows.\n\nHere, the same steps for Mac, Windows and Linux:",
+      "notes": [],
+      "classes": ["cmu-tabs", "data-cmu-tabs", "data-cmu-tab"],
+      "examples": [
+        "<div class=\"cmu-tabs\" role=\"tablist\" id=\"kit-os\" aria-label=\"Get the app\" data-cmu-tabs=\"kit-demo-os\">\n  <button type=\"button\" role=\"tab\" id=\"kit-os-mac-tab\" aria-controls=\"kit-os-mac\" aria-selected=\"true\" data-cmu-tab=\"mac\">Mac</button>\n  <button type=\"button\" role=\"tab\" id=\"kit-os-windows-tab\" aria-controls=\"kit-os-windows\" aria-selected=\"false\" data-cmu-tab=\"windows\">Windows</button>\n  <button type=\"button\" role=\"tab\" id=\"kit-os-linux-tab\" aria-controls=\"kit-os-linux\" aria-selected=\"false\" data-cmu-tab=\"linux\">Linux</button>\n</div>\n<div role=\"tabpanel\" id=\"kit-os-mac\" aria-labelledby=\"kit-os-mac-tab\">\n  <p>Open Self Service and choose Install under Campus Printing.</p>\n</div>\n<div role=\"tabpanel\" id=\"kit-os-windows\" aria-labelledby=\"kit-os-windows-tab\" hidden>\n  <p>Open Software Center and choose Install under Campus Printing.</p>\n</div>\n<div role=\"tabpanel\" id=\"kit-os-linux\" aria-labelledby=\"kit-os-linux-tab\" hidden>\n  <p>Download the Campus Printing package for your distribution and install it with your package manager.</p>\n</div>"
+      ],
+      "frameworks": {}
+    },
+    {
+      "id": "tabs-links",
+      "name": "Tabs: Tabs That Link",
+      "page": "Page Layout",
+      "url": "https://webkilt.andrew.cmu.edu/0/layout.html#tabs-links",
+      "labels": ["App"],
+      "description": "Links between views of the same page, such as semesters. Mark the current one with aria-current=\"page\". Use a div with role=\"navigation\", not a nav: the template takes the borders off every link in a nav, including the underline that marks the current tab. To fold a long row, put the rest in a details.cmu-more.cmu-tabs-more at the end, like a folded list: a \"2 More\" link stays at the end of the first row, and when it opens, the rest wrap onto the next line and the link says Show Fewer. Keep the current tab out of the folded part, so it always shows.\n\nEach tab goes to its own page, with the current one marked:",
+      "notes": [],
+      "classes": ["cmu-tabs", "cmu-tabs-more"],
+      "examples": [
+        "<div class=\"cmu-tabs\" role=\"navigation\" aria-label=\"Semester\">\n  <a href=\"#tabs\" aria-current=\"page\">Spring 2027</a>\n  <a href=\"#tabs\">Fall 2026</a>\n  <a href=\"#tabs\">Summer 2026</a>\n  <details class=\"cmu-more cmu-tabs-more\">\n    <summary><span class=\"cmu-more-link cta\"><span class=\"cmu-more-closed\">2 More</span><span class=\"cmu-more-open\">Show Fewer</span></span></summary>\n    <div>\n      <a href=\"#tabs\">Spring 2026</a>\n      <a href=\"#tabs\">Fall 2025</a>\n    </div>\n  </details>\n</div>"
       ],
       "frameworks": {}
     },
