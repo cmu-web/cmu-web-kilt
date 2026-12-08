@@ -556,6 +556,156 @@
         </div>
         <div class="content wide">
           <div>
+            <h2 id="password-sign-in" class="rule-top">
+              Password Sign-In
+              <span class="kit-where"
+                ><span class="kit-where-app" title="Requires cmu-app.css and cmu-app on body"
+                  >App</span
+                ></span
+              >
+            </h2>
+            <p>
+              Use CMU's single sign-on whenever you can: It's the password people already have, and
+              the university handles two-factor authentication and closes accounts when people leave
+              CMU. Where you can't set up single sign-on, such as in a tool from outside CMU,
+              Password Sign-In puts a username and password form in the
+              <a href="#sign-in-page">Sign-In Page</a>'s card.
+            </p>
+            <ul class="cmu-checks">
+              <li>
+                <strong>Mark each field for the browser.</strong>
+                <code>autocomplete="username"</code> and
+                <code>autocomplete="current-password"</code> let password managers fill them in. A
+                page that sets a password uses <code>new-password</code>.
+              </li>
+              <li><strong>Put the reset link under the password,</strong> as the field's hint.</li>
+              <li>
+                <strong>One button.</strong> Sign In is the template's button at its usual size.
+                Another way in, such as creating an account, goes under it, after
+                <code>cmu-or</code>, as a cta.
+              </li>
+              <li>
+                <strong>After a failed sign-in,</strong> say that the username or password didn't
+                match, not which one, and keep the username in its box.
+              </li>
+            </ul>
+            <div class="cmu-callout">
+              <p class="cmu-label">Style</p>
+              <p>
+                The heading should be &ldquo;Sign In&rdquo; with no period. Label the fields
+                &ldquo;Username&rdquo; (or &ldquo;Email&rdquo;) and &ldquo;Password,&rdquo; the
+                checkbox &ldquo;Keep Me Signed In,&rdquo; the reset link &ldquo;Forgot your
+                password?&rdquo; and the cta &ldquo;Create an Account.&rdquo;
+              </p>
+            </div>
+            <p class="cmu-label kit-classes-label">Classes</p>
+            <p class="kit-classes">
+              The <a href="#sign-in-page">Sign-In Page</a>'s classes, with the Kilt's
+              <a href="forms.html">form fields</a> and <code>btn wide</code>
+            </p>
+            <p>The whole page, embedded:</p>
+            <div
+              class="kit-page-frame"
+              data-src="examples/password-sign-in.html"
+              data-frame-width="1280"
+              data-title="Password Sign-In for a Buggy app"
+            >
+              <p><a href="examples/password-sign-in.html">The example page</a></p>
+            </div>
+            <p><a class="cta" href="examples/password-sign-in.html">Open the Example Page</a></p>
+            <div class="cmu-peek">
+              <pre class="kit-code" data-kit-demo-code><code>&lt;body class="cmu-app"&gt;
+  &lt;div id="container"&gt;
+    &lt;header&gt;
+      &lt;div class="roof"&gt;
+        &lt;div&gt;
+          &lt;a class="wordmark" href="https://www.cmu.edu/"&gt;Carnegie Mellon University&lt;/a&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/header&gt;
+    &lt;main id="content" class="cmu-sign-in-page"&gt;
+      &lt;div class="content"&gt;
+        &lt;div&gt;
+          &lt;h1&gt;Sign In&lt;/h1&gt;
+          &lt;p&gt;to sweepstakes.example.cmu.edu&lt;/p&gt;
+        &lt;/div&gt;
+        &lt;div class="cmu-sign-in-card"&gt;
+          &lt;form method="post" action="/login"&gt;
+            &lt;label for="username"&gt;Username&lt;/label&gt;
+            &lt;input type="text" id="username" name="username" autocomplete="username" required&gt;
+            &lt;label for="password"&gt;Password&lt;/label&gt;
+            &lt;input type="password" id="password" name="password" autocomplete="current-password" required&gt;
+            &lt;p class="cmu-hint"&gt;&lt;a href="/password/reset"&gt;Forgot your password?&lt;/a&gt;&lt;/p&gt;
+            &lt;p&gt;&lt;label&gt;&lt;input type="checkbox" name="remember"&gt; Keep Me Signed In&lt;/label&gt;&lt;/p&gt;
+            &lt;button type="submit" class="btn wide"&gt;Sign In&lt;/button&gt;
+          &lt;/form&gt;
+          &lt;p class="cmu-or"&gt;or&lt;/p&gt;
+          &lt;p&gt;&lt;a class="cta" href="/signup"&gt;Create an Account&lt;/a&gt;&lt;/p&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/main&gt;
+    &lt;div class="cmu-sign-in-footer" role="contentinfo"&gt;
+      &lt;ul&gt;
+        &lt;li&gt;Need help? Email &lt;a href="mailto:example@cmu.edu"&gt;example@cmu.edu&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;a href="https://www.cmu.edu/legal/"&gt;Legal Info&lt;/a&gt;&lt;/li&gt;
+      &lt;/ul&gt;
+    &lt;/div&gt;
+    &lt;!-- No menu, but the template's script expects one --&gt;
+    &lt;nav id="nav" hidden&gt;&lt;ul&gt;&lt;/ul&gt;&lt;/nav&gt;
+  &lt;/div&gt;
+  &lt;script src="https://www.cmu.edu/common/standard-v6/js/list.min.js"&gt;&lt;/script&gt;
+  &lt;script src="https://www.cmu.edu/common/standard-v6/js/jquery-1.10.1.min.js"&gt;&lt;/script&gt;
+  &lt;script src="https://www.cmu.edu/common/standard-v6/js/main.6.7.min.js"&gt;&lt;/script&gt;
+&lt;/body&gt;</code></pre>
+              <details class="cmu-more">
+                <summary>
+                  <span class="cmu-more-link"
+                    ><span class="cmu-more-closed">See the Whole Page</span
+                    ><span class="cmu-more-open">Hide the Whole Page</span></span
+                  >
+                </summary>
+              </details>
+            </div>
+            <div class="kit-cms" data-cms="Cascade">
+              <p class="cmu-label kit-cms-label">In Cascade</p>
+              <p class="kit-unavailable">This component isn't available in Cascade.</p>
+            </div>
+            <div class="kit-cms" data-cms="WordPress">
+              <p class="cmu-label kit-cms-label">In WordPress</p>
+              <p class="kit-unavailable">This component isn't available in WordPress.</p>
+            </div>
+            <div class="kit-cms" data-cms="Another CMS">
+              <p class="cmu-label kit-cms-label">In another CMS</p>
+              <p class="kit-unavailable">This component isn't available in another CMS.</p>
+            </div>
+            <div class="kit-framework" data-framework="Django" data-kit-no-code>
+              <p class="cmu-label kit-framework-label">In Django</p>
+              <p>
+                Make the HTML tab's page the template for Django's <code>LoginView</code>, with
+                <code>{% csrf_token %}</code> and a hidden <code>next</code> field in the form. Its
+                fields are already named <code>username</code> and <code>password</code>.
+              </p>
+            </div>
+            <div class="kit-framework" data-framework="Rails" data-kit-no-code>
+              <p class="cmu-label kit-framework-label">In Rails</p>
+              <p>
+                Rails' authentication generator makes a sessions controller with an
+                <code>email_address</code> and a <code>password</code>. Make its
+                <code>sessions/new</code> view the HTML tab's page, with the email box in place of
+                the username.
+              </p>
+            </div>
+            <div class="kit-framework" data-framework="React Svelte Vue Astro" data-kit-no-code>
+              <p class="cmu-label kit-framework-label">In {framework}</p>
+              <p>
+                Serve the HTML tab's page as you would the
+                <a href="#sign-in-page">Sign-In Page</a>, and post the form to the app's server.
+              </p>
+            </div>
+          </div>
+        </div>
+        <div class="content wide">
+          <div>
             <h2 id="developer-sign-in" class="rule-top">
               Developer Sign-In
               <span class="kit-where"

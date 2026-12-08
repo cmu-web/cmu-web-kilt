@@ -1508,6 +1508,25 @@
       "frameworks": {}
     },
     {
+      "id": "password-sign-in",
+      "name": "Password Sign-In",
+      "page": "Accounts",
+      "url": "https://webkilt.andrew.cmu.edu/0/accounts.html#password-sign-in",
+      "labels": ["App"],
+      "description": "Use CMU's single sign-on whenever you can: It's the password people already have, and the university handles two-factor authentication and closes accounts when people leave CMU. Where you can't set up single sign-on, such as in a tool from outside CMU, Password Sign-In puts a username and password form in the Sign-In Page's card.\n\nThe whole page, embedded:\n\nThe example page\n\nOpen the Example Page\n\nMake the HTML tab's page the template for Django's LoginView, with {% csrf_token %} and a hidden next field in the form. Its fields are already named username and password.\n\nRails' authentication generator makes a sessions controller with an email_address and a password. Make its sessions/new view the HTML tab's page, with the email box in place of the username.\n\nServe the HTML tab's page as you would the Sign-In Page, and post the form to the app's server.",
+      "notes": [
+        "Mark each field for the browser. autocomplete=\"username\" and autocomplete=\"current-password\" let password managers fill them in. A page that sets a password uses new-password.",
+        "Put the reset link under the password, as the field's hint.",
+        "One button. Sign In is the template's button at its usual size. Another way in, such as creating an account, goes under it, after cmu-or, as a cta.",
+        "After a failed sign-in, say that the username or password didn't match, not which one, and keep the username in its box."
+      ],
+      "classes": ["btn wide"],
+      "examples": [
+        "<body class=\"cmu-app\">\n  <div id=\"container\">\n    <header>\n      <div class=\"roof\">\n        <div>\n          <a class=\"wordmark\" href=\"https://www.cmu.edu/\">Carnegie Mellon University</a>\n        </div>\n      </div>\n    </header>\n    <main id=\"content\" class=\"cmu-sign-in-page\">\n      <div class=\"content\">\n        <div>\n          <h1>Sign In</h1>\n          <p>to sweepstakes.example.cmu.edu</p>\n        </div>\n        <div class=\"cmu-sign-in-card\">\n          <form method=\"post\" action=\"/login\">\n            <label for=\"username\">Username</label>\n            <input type=\"text\" id=\"username\" name=\"username\" autocomplete=\"username\" required>\n            <label for=\"password\">Password</label>\n            <input type=\"password\" id=\"password\" name=\"password\" autocomplete=\"current-password\" required>\n            <p class=\"cmu-hint\"><a href=\"/password/reset\">Forgot your password?</a></p>\n            <p><label><input type=\"checkbox\" name=\"remember\"> Keep Me Signed In</label></p>\n            <button type=\"submit\" class=\"btn wide\">Sign In</button>\n          </form>\n          <p class=\"cmu-or\">or</p>\n          <p><a class=\"cta\" href=\"/signup\">Create an Account</a></p>\n        </div>\n      </div>\n    </main>\n    <div class=\"cmu-sign-in-footer\" role=\"contentinfo\">\n      <ul>\n        <li>Need help? Email <a href=\"mailto:example@cmu.edu\">example@cmu.edu</a></li>\n        <li><a href=\"https://www.cmu.edu/legal/\">Legal Info</a></li>\n      </ul>\n    </div>\n    <!-- No menu, but the template's script expects one -->\n    <nav id=\"nav\" hidden><ul></ul></nav>\n  </div>\n  <script src=\"https://www.cmu.edu/common/standard-v6/js/list.min.js\"></script>\n  <script src=\"https://www.cmu.edu/common/standard-v6/js/jquery-1.10.1.min.js\"></script>\n  <script src=\"https://www.cmu.edu/common/standard-v6/js/main.6.7.min.js\"></script>\n</body>"
+      ],
+      "frameworks": {}
+    },
+    {
       "id": "paths",
       "name": "Path Cards",
       "page": "Pathways",

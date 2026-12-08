@@ -88,7 +88,8 @@ body:is(.cmu-app, .cmu-framed) input[type="radio"] {
   margin-right: 0.5em;
 }
 body:is(.cmu-app, .cmu-framed) select,
-body:is(.cmu-app, .cmu-framed) input[type="text"] {
+body:is(.cmu-app, .cmu-framed)
+  input:is([type="text"], [type="email"], [type="password"], [type="url"], [type="tel"]) {
   width: 100%;
   margin-bottom: 2em;
 }
@@ -2660,11 +2661,12 @@ header:has(+ main.cmu-sign-in-page) .roof {
    phones, where a sign-in button most needs room. A sign-in that starts with
    a POST is a form with a button in it (Rails' button_to, Django's allauth),
    so a button fills the row like a link. Developer Sign-In's people are
-   buttons of their own size */
+   buttons of their own size, and Password Sign-In's Sign In is the
+   template's button */
 .cmu-sign-in-card form {
   margin: 0;
 }
-.cmu-sign-in-card :is(a, button).btn:not(.cmu-dev-card) {
+.cmu-sign-in-card > ul :is(a, button).btn:not(.cmu-dev-card) {
   display: block;
   width: 100%;
   box-sizing: border-box;
