@@ -2210,8 +2210,7 @@ table.cmu-compare {
 }
 
 /* Dates: a month-and-day block in the style of the events.cmu.edu (LiveWhale)
-   widgets, for a date on its own or over a photo. A list of dates is the
-   template's .events. Markup: <time class="cmu-date" datetime="2026-10-28">
+   widgets, on its own, in a date list or over a photo. Markup: <time class="cmu-date" datetime="2026-10-28">
    <span class="cmu-date-month">Oct</span> <span class="cmu-date-day">28</span></time> */
 .cmu-date {
   display: inline-flex;
@@ -2242,6 +2241,32 @@ table.cmu-compare {
 }
 .cmu-date--red .cmu-date-month {
   background: var(--cmu-red);
+}
+/* Date list: each block beside its details, the details centered on it; an
+   item that links is a link around both, so the whole row is the link */
+#content .cmu-date-list,
+.cmu-date-list {
+  list-style: none;
+  margin: 0 0 1.5em;
+  padding: 0;
+}
+#content .cmu-date-list > li,
+.cmu-date-list > li,
+.cmu-date-list > li > a {
+  display: flex;
+  align-items: center;
+  gap: 1em;
+  margin: 0 0 1em;
+  padding: 0;
+}
+/* As in the template's event list, a row's link has no underline */
+#content .cmu-date-list > li > a,
+.cmu-date-list > li > a {
+  border-bottom-color: transparent;
+}
+#content .cmu-date-list > li:last-child,
+.cmu-date-list > li:last-child {
+  margin-bottom: 0;
 }
 /* Event cards: a photo with the date over its corner and a red rule under it */
 #content .cmu-event-cards,

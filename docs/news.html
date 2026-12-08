@@ -18,14 +18,14 @@
     <!-- Link previews: written by tools/opengraph.mjs -->
     <meta
       name="description"
-      content="News stories and events: the news grid, articles, event lists, events from events.cmu.edu, and date blocks and event cards."
+      content="News stories and events: the news grid, articles, dates and events from events.cmu.edu."
     />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Carnegie Mellon Web Kilt" />
     <meta property="og:title" content="News and Events - Carnegie Mellon Web Kilt" />
     <meta
       property="og:description"
-      content="News stories and events: the news grid, articles, event lists, events from events.cmu.edu, and date blocks and event cards."
+      content="News stories and events: the news grid, articles, dates and events from events.cmu.edu."
     />
     <meta property="og:url" content="https://webkilt.andrew.cmu.edu/0/news.html" />
     <meta property="og:image" content="https://webkilt.andrew.cmu.edu/0/images/preview.jpg" />
@@ -83,8 +83,8 @@
           <div>
             <h1>News and Events</h1>
             <p class="cmu-lead">
-              News stories and events: the news grid, articles, event lists, events from
-              events.cmu.edu, and date blocks and event cards.
+              News stories and events: the news grid, articles, dates and events from
+              events.cmu.edu.
             </p>
 
             <h2 id="news" class="rule-top">
@@ -276,27 +276,38 @@
               </p>
             </div>
 
-            <h2 id="dates" class="rule-top">Date Blocks and Event Cards</h2>
+            <h2 id="dates" class="rule-top">Dates</h2>
             <p>
-              A month-and-day block in the style of the events.cmu.edu widgets, for a date that
-              stands on its own or sits over a photo. For a list of dates, use the template's
-              <a href="#event-list">event list</a>; for a calendar of events,
-              <a href="#events">embed its events.cmu.edu widget</a>. Use a
-              <code>&lt;time&gt;</code> with a <code>datetime</code> so the full date is in the
-              markup, and add <code>cmu-date--red</code> for a red month.
+              A date as a month-and-day block, in one of two looks: light blocks, the template's, or
+              the kit's blocks, gray or red, in the style of the events.cmu.edu widgets. Choose one
+              look for a page, then where the dates go. For a calendar of events,
+              <a href="#events">embed its events.cmu.edu widget</a>.
+            </p>
+            <ul class="cmu-checks">
+              <li><strong>Use one look on a page,</strong> wherever the dates go.</li>
+              <li>
+                <strong>Put each block in a <code>&lt;time&gt;</code></strong> with a
+                <code>datetime</code>, so the full date is in the markup, and add
+                <code>cmu-date--red</code> for the red look.
+              </li>
+              <li>
+                <strong>Use photos of the same shape</strong> on event cards; the kit crops them to
+                3:2.
+              </li>
+            </ul>
+            <p class="cmu-label kit-classes-label">Classes</p>
+            <p class="kit-classes">
+              <code>cmu-date</code>, <code>cmu-date-month</code>, <code>cmu-date-day</code>,
+              <code>cmu-date--red</code>, <code>cmu-date-list</code>, <code>cmu-event-cards</code>,
+              <code>events</code>
             </p>
             <h3 id="date-blocks">
-              Date Blocks
+              Blocks on Their Own
               <span class="kit-where"
                 ><span class="kit-where-cms" title="Requires cmu-cms.css">CMS</span></span
               >
             </h3>
-            <p>Each event's date as a block beside its details:</p>
-            <p class="cmu-label kit-classes-label">Classes</p>
-            <p class="kit-classes">
-              <code>cmu-date</code>, <code>cmu-date-month</code>, <code>cmu-date-day</code>,
-              <code>cmu-date--red</code>
-            </p>
+            <p>A gray block and a red one:</p>
             <!-- prettier-ignore -->
             <div class="kit-demo">
         <p>
@@ -304,19 +315,101 @@
           <time class="cmu-date cmu-date--red" datetime="2027-01-20"><span class="cmu-date-month">Jan</span> <span class="cmu-date-day">20</span></time>
         </p>
       </div>
-            <h3 id="event-cards">
-              Event Cards
+            <h3 id="date-list">
+              Blocks in a List
               <span class="kit-where"
                 ><span class="kit-where-cms" title="Requires cmu-cms.css">CMS</span></span
               >
             </h3>
             <p>
-              Event cards put the date over the corner of a photo, with a red rule under it. Use
-              photos of the same shape; the kit crops them to 3:2.
+              A <code>cmu-date-list</code> makes blocks in a list, here Spring Carnival's Buggy
+              races in a sidebar box beside the page's content:
             </p>
-            <p class="cmu-label kit-classes-label">Classes</p>
-            <p class="kit-classes"><code>cmu-event-cards</code>, <code>cmu-date--red</code></p>
-            <p>Here, three events as cards:</p>
+          </div>
+        </div>
+        <!-- prettier-ignore -->
+        <div class="kit-demo kit-demo--wide">
+        <div class="content">
+          <div>
+            <h2>Buggy</h2>
+            <p>The page's own content goes here, beside the dates.</p>
+          </div><div class="sidebar">
+            <div>
+              <h1>Race Days</h1>
+              <ul class="cmu-date-list">
+                <li><time class="cmu-date cmu-date--red" datetime="2027-04-16"><span class="cmu-date-month">Apr</span> <span class="cmu-date-day">16</span></time> <span>Preliminary heats, 8-11 a.m., Schenley Drive</span></li>
+                <li><a href="#date-list"><time class="cmu-date cmu-date--red" datetime="2027-04-17"><span class="cmu-date-month">Apr</span> <span class="cmu-date-day">17</span></time> <span>Final heats, 8 a.m.-noon, Schenley Drive</span></a></li>
+                <li><time class="cmu-date cmu-date--red" datetime="2027-04-18"><span class="cmu-date-month">Apr</span> <span class="cmu-date-day">18</span></time> <span>Awards, 3 p.m., the Midway</span></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+        <div class="content wide">
+          <div>
+            <h3 id="event-list">
+              Light Blocks in a List
+              <span class="kit-where"
+                ><span
+                  class="kit-where-template"
+                  title="In the template's main stylesheet and script; nothing from the kit"
+                  >Template</span
+                ></span
+              >
+            </h3>
+            <p>
+              Cascade's Event List box, or the template's <code>events</code> class, makes light
+              blocks in a list, here the same races:
+            </p>
+          </div>
+        </div>
+        <!-- prettier-ignore -->
+        <div class="kit-demo kit-demo--wide">
+        <div class="content">
+          <div>
+            <h2>Buggy</h2>
+            <p>The page's own content goes here, beside the dates.</p>
+          </div><div class="sidebar">
+            <div class="events simple">
+              <h1>Race Days</h1>
+              <ul>
+                <li><i><span><span>Apr </span>16</span> Preliminary heats, 8-11 a.m., Schenley Drive</i></li>
+                <li><a href="#event-list"><span><span>Apr </span>17</span> Final heats, 8 a.m.-noon, Schenley Drive</a></li>
+                <li><i><span><span>Apr </span>18</span> Awards, 3 p.m., the Midway</i></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+        <div class="content wide">
+          <div>
+            <p>
+              In light blocks in a list, each item is a link whose first <code>span</code> holds the
+              month (in its own <code>span</code>) and the day; the whole row is the link. For an
+              item with nothing to link to, use <code>&lt;i&gt;</code> instead of
+              <code>&lt;a&gt;</code>. Add <code>simple</code> to the box for no gray.
+            </p>
+            <div class="kit-cms" data-cms="Cascade">
+              <p class="cmu-label kit-cms-label">In Cascade</p>
+              <p>
+                In the page's content, add a section with the green <strong>+</strong> on any
+                section, then set its Type to Grid, then <strong>Mixed</strong>, and make a box an
+                <strong>Event List</strong>. Add each event's dates, title and link, or import an
+                event RSS feed. For a whole grid of events from a feed, use Grid &rsaquo;
+                <strong>Event RSS Feed</strong> instead.
+              </p>
+            </div>
+
+            <h3 id="event-cards">
+              Blocks on Event Cards
+              <span class="kit-where"
+                ><span class="kit-where-cms" title="Requires cmu-cms.css">CMS</span></span
+              >
+            </h3>
+            <p>
+              Three events in a <code>cmu-event-cards</code> list, each date over the corner of its
+              photo, with a red rule under the photo:
+            </p>
             <!-- prettier-ignore -->
             <div class="kit-demo">
         <ul class="cmu-event-cards">
@@ -340,59 +433,6 @@
           </li>
         </ul>
       </div>
-
-            <h2 id="event-list" class="rule-top">
-              Event List
-              <span class="kit-where"
-                ><span
-                  class="kit-where-template"
-                  title="In the template's main stylesheet and script; nothing from the kit"
-                  >Template</span
-                ></span
-              >
-            </h2>
-            <p>
-              A short list of dates, each with a month-and-day block beside it. Each item is a link
-              whose first
-              <code>span</code> holds the month (in its own <code>span</code>) and the day; the
-              whole row is the link. For an item with nothing to link to, use
-              <code>&lt;i&gt;</code> instead of <code>&lt;a&gt;</code>. It fits a sidebar box; add
-              <code>simple</code> for no gray.
-            </p>
-            <p class="cmu-label kit-classes-label">Classes</p>
-            <p class="kit-classes"><code>events</code></p>
-          </div>
-        </div>
-        <!-- prettier-ignore -->
-        <div class="kit-demo kit-demo--wide">
-        <div class="content">
-          <div>
-            <h2>Office Hours Queue</h2>
-            <p>The page's own content goes here, beside the dates.</p>
-          </div><div class="sidebar">
-            <div class="events simple">
-              <h1>Upcoming Dates</h1>
-              <ul>
-                <li><a href="#event-list"><span><span>Jan </span>11</span> Queues open for spring courses</a></li>
-                <li><a href="#event-list"><span><span>Jan </span>20</span> Training for course staff, 2-3 p.m., Zoom</a></li>
-                <li><i><span><span>Feb </span>3</span> Last day to add a course</i></li>
-              </ul>
-            </div>
-          </div>
-        </div>
-      </div>
-        <div class="content wide">
-          <div>
-            <div class="kit-cms" data-cms="Cascade">
-              <p class="cmu-label kit-cms-label">In Cascade</p>
-              <p>
-                In the page's content, add a section with the green <strong>+</strong> on any
-                section, then set its Type to Grid, then <strong>Mixed</strong>, and make a box an
-                <strong>Event List</strong>. Add each event's dates, title and link, or import an
-                event RSS feed. For a whole grid of events from a feed, use Grid &rsaquo;
-                <strong>Event RSS Feed</strong> instead.
-              </p>
-            </div>
 
             <h2 id="events" class="rule-top">
               Events From events.cmu.edu
@@ -425,9 +465,8 @@
                 choose which events it shows and how many.
               </li>
               <li>
-                <strong>For dates you list yourself</strong>, such as deadlines, use the template's
-                <a href="#event-list">event list</a>, or the kit's <a href="#dates">date blocks</a>,
-                which match the widget's look.
+                <strong>For dates you list yourself</strong>, such as deadlines, use
+                <a href="#dates">dates</a>; the kit's blocks match the widget's look.
               </li>
             </ul>
           </div>
