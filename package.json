@@ -1,6 +1,6 @@
 {
   "name": "@cmu-web/kilt",
-  "version": "0.8.32",
+  "version": "0.8.33",
   "description": "Components for pages on Carnegie Mellon's web template: CMS sites and web apps.",
   "license": "BSD-3-Clause",
   "homepage": "https://webkilt.andrew.cmu.edu/",
@@ -55,8 +55,8 @@
     "prettier": "^3.10.1"
   },
   "integrity": {
-    "css/cmu-cms.css": "sha384-fniUvqryPmSoBCit8emKQ0xxzoBxDqQwxD231RZPLPx9wDSLUoWPVxtJ/kAUQGTN",
-    "css/cmu-app.css": "sha384-XZULDT9KUB4e+6Q5f1lyos80L3A6hANF/h2AuF0w0QZAfBju6UCXV2ArBPCc+Ml/",
-    "js/cmu-app.js": "sha384-qlNFbFiQbYHtzMUMcdKsE98QzQorkdy6qXYEPPNzzwZ7CSjC05A8Lr7cWqrCqKPd"
+    "css/cmu-cms.css": "sha384-sXmNygUlBPWEVwH5Q2aK0eU6w6zAOUOWMLhEiHGhnmWYnMwEuJ+rkxUySW8KyerB",
+    "css/cmu-app.css": "sha384-nmyjqm11MoriBMtfcN+XLuga5bvndAwRbgqgYDEarrDtp3jhERALnniXn2a85Fbl",
+    "js/cmu-app.js": "sha384-fCnORwjgwufSp7VgNqyrpuz5Yn3tFMHVlBSkuZxGX7cH3AodUHxE5y0had0mdXOC"
   }
 }
