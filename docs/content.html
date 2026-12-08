@@ -447,11 +447,22 @@
               write <code>&amp;lt;</code> for each <code>&lt;</code> in HTML.
             </p>
             <p class="cmu-label kit-classes-label">Classes</p>
-            <p class="kit-classes"><code>pre.cmu-snippet</code></p>
+            <p class="kit-classes"><code>pre.cmu-snippet</code>, <code>cmu-snippet--prose</code></p>
+            <h3 id="snippet-code" class="kit-example">Code</h3>
+            <p>A tag and an address, each on one long line:</p>
             <!-- prettier-ignore -->
             <div class="kit-demo">
         <pre class="cmu-snippet"><code>&lt;link href="https://cdn.jsdelivr.net/gh/cmu-web/cmu-web-kilt@0.8.32/css/cmu-cms.css" integrity="sha384-fniUvqryPmSoBCit8emKQ0xxzoBxDqQwxD231RZPLPx9wDSLUoWPVxtJ/kAUQGTN" crossorigin="anonymous" rel="stylesheet"&gt;</code></pre>
         <pre class="cmu-snippet"><code>https://placemellon.andrew.cmu.edu/1400/700?category=campus&amp;gray</code></pre>
+      </div>
+            <h3 id="snippet-prose" class="kit-example">Prose</h3>
+            <p>
+              Text for people to copy and paste, such as a message, with
+              <code>cmu-snippet--prose</code>: its rows wrap like a paragraph, without hanging:
+            </p>
+            <!-- prettier-ignore -->
+            <div class="kit-demo">
+        <pre class="cmu-snippet cmu-snippet--prose"><code>Heats for the Sweepstakes finals start at 8 a.m. Saturday on Tech Street. Drivers check in at the Hill by 7 a.m. with their helmets, and pushers line up by team in heat order. The heat schedule is on the Sweepstakes site.</code></pre>
       </div>
 
             <h2 id="peek" class="rule-top">
@@ -586,8 +597,9 @@
               itself sits folded under it in a <a href="lists.html#more">folded list</a>, so people
               can read it before they paste it. Put the prompt in a <code>code</code> element with
               an <code>id</code> for the button to copy; it copies the whole prompt whether the fold
-              is open or not. On a home page, it's the last h2 in the Get Started section, after the
-              other h2s.
+              is open or not. The prompt wraps like a paragraph, as a
+              <a href="#snippet-prose">prose code block</a> does. On a home page, it's the last h2
+              in the Get Started section, after the other h2s.
             </p>
             <p class="cmu-label kit-classes-label">Classes</p>
             <p class="kit-classes">

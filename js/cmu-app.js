@@ -316,9 +316,11 @@
   // instead of back at the left edge. The newlines between lines stay, so
   // copying gives the code as written. A block whose text a page sets later
   // is split again; one with markup inside (links, highlighting) is left as
-  // it is. See Code Block in the docs (content.html).
+  // it is, and so is prose (cmu-snippet--prose), which wraps like a
+  // paragraph, as is the prompt in an AI agent prompt (.cmu-agent). See
+  // Code Block and AI Agent Prompt in the docs (content.html).
   function hangLines(code) {
-    if (code.querySelector(".cmu-line")) return;
+    if (code.closest(".cmu-snippet--prose, .cmu-agent") || code.querySelector(".cmu-line")) return;
     for (var n = code.firstChild; n; n = n.nextSibling) if (n.nodeType !== 3) return;
     var text = code.textContent;
     if (text.indexOf("\n") < 0 && text.length < 60) return;

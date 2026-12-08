@@ -65,7 +65,7 @@
       "page": "Content",
       "url": "https://webkilt.andrew.cmu.edu/0/content.html#agent-prompt",
       "labels": ["App", "Script"],
-      "description": "A prompt for people to paste into an AI coding agent, such as the steps to set up a tool in their project. The kit puts a robot before the heading. A sentence says what the prompt does and ends with a lone copy button, and the prompt itself sits folded under it in a folded list, so people can read it before they paste it. Put the prompt in a code element with an id for the button to copy; it copies the whole prompt whether the fold is open or not. On a home page, it's the last h2 in the Get Started section, after the other h2s.",
+      "description": "A prompt for people to paste into an AI coding agent, such as the steps to set up a tool in their project. The kit puts a robot before the heading. A sentence says what the prompt does and ends with a lone copy button, and the prompt itself sits folded under it in a folded list, so people can read it before they paste it. Put the prompt in a code element with an id for the button to copy; it copies the whole prompt whether the fold is open or not. The prompt wraps like a paragraph, as a prose code block does. On a home page, it's the last h2 in the Get Started section, after the other h2s.",
       "notes": [],
       "classes": ["cmu-agent", "cmu-copy", "cmu-more"],
       "examples": [
@@ -529,11 +529,12 @@
       "page": "Content",
       "url": "https://webkilt.andrew.cmu.edu/0/content.html#snippet",
       "labels": ["CMS"],
-      "description": "Code or an address for people to read or copy, on a light gray box. Long lines wrap, so each one stays in view even on a phone; copying still gives each line as written. With cmu-app.js, a wrapped line's next rows hang under its own indent, so nested code stays easy to follow. Put the text inside <code>, and write &lt; for each < in HTML.",
+      "description": "Code or an address for people to read or copy, on a light gray box. Long lines wrap, so each one stays in view even on a phone; copying still gives each line as written. With cmu-app.js, a wrapped line's next rows hang under its own indent, so nested code stays easy to follow. Put the text inside <code>, and write &lt; for each < in HTML.\n\nA tag and an address, each on one long line:",
       "notes": [],
-      "classes": ["pre.cmu-snippet"],
+      "classes": ["pre.cmu-snippet", "cmu-snippet--prose"],
       "examples": [
-        "<pre class=\"cmu-snippet\"><code>&lt;link href=\"https://cdn.jsdelivr.net/gh/cmu-web/cmu-web-kilt@0.8.32/css/cmu-cms.css\" integrity=\"sha384-fniUvqryPmSoBCit8emKQ0xxzoBxDqQwxD231RZPLPx9wDSLUoWPVxtJ/kAUQGTN\" crossorigin=\"anonymous\" rel=\"stylesheet\"&gt;</code></pre>\n<pre class=\"cmu-snippet\"><code>https://placemellon.andrew.cmu.edu/1400/700?category=campus&amp;gray</code></pre>"
+        "<pre class=\"cmu-snippet\"><code>&lt;link href=\"https://cdn.jsdelivr.net/gh/cmu-web/cmu-web-kilt@0.8.32/css/cmu-cms.css\" integrity=\"sha384-fniUvqryPmSoBCit8emKQ0xxzoBxDqQwxD231RZPLPx9wDSLUoWPVxtJ/kAUQGTN\" crossorigin=\"anonymous\" rel=\"stylesheet\"&gt;</code></pre>\n<pre class=\"cmu-snippet\"><code>https://placemellon.andrew.cmu.edu/1400/700?category=campus&amp;gray</code></pre>",
+        "<pre class=\"cmu-snippet cmu-snippet--prose\"><code>Heats for the Sweepstakes finals start at 8 a.m. Saturday on Tech Street. Drivers check in at the Hill by 7 a.m. with their helmets, and pushers line up by team in heat order. The heat schedule is on the Sweepstakes site.</code></pre>"
       ],
       "frameworks": {}
     },
