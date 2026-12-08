@@ -272,14 +272,35 @@ https://cmu-web.github.io/cmu-web-kilt/0/. Check a live example as well as the
 page text when assets changed. The public documentation address is
 https://webkilt.andrew.cmu.edu/0/; hosting at that address is managed outside
 the Publish Test Copy workflow in this repository. It serves each template line's docs
-under its own number (line 0 at /0/), each from a pinned release tag, so
-docs-only changes reach it with the next release. The site's root redirects
-to the newest line; other paths outside a line are not found.
+under its own number (line 0 at /0/), and pins two commits for each line:
+the release tag, for the kit's CSS and JavaScript, and a docs commit, for
+`docs/`. The docs commit is the same tag, or a docs-only fix after it
+(below). The site's root redirects to the newest line; other paths outside a
+line are not found.
 
 The Publish Test Copy workflow publishes independently of the Check Code workflow. Check a
 change before pushing it to `0.x`; a later validation failure does not
 undo publication. To correct a published docs change, push a follow-up fix
 or revert. Keep release tags in place.
+
+### Publish a Docs-Only Fix
+
+A fix to the docs can reach https://webkilt.andrew.cmu.edu/0/ without a
+release, which would publish a version with no changes to npm, RubyGems and
+PyPI. It works only when nothing the kit publishes (`bin/`, `css/`, `js/`
+and `packages/`) has changed on `0.x` since the last release tag. Push the
+fix to `0.x`; this then prints nothing when that's true:
+
+```bash
+git fetch origin
+git diff --stat "$(git describe --tags --abbrev=0 origin/0.x)" origin/0.x -- bin css js packages
+```
+
+Then pin the site's docs commit to the fix, leaving the release tag as it is.
+If it printed anything, the fix waits for the next release: the site's build
+fails when its docs commit changes those folders since its release tag.
+
+Every release pins both commits to the new tag.
 
 ## Release
 
