@@ -1430,6 +1430,23 @@
       "frameworks": {}
     },
     {
+      "id": "on-screen-qr",
+      "name": "On-Screen QR Code",
+      "page": "Media and Embeds",
+      "url": "https://webkilt.andrew.cmu.edu/0/media.html#on-screen-qr",
+      "labels": ["CMS"],
+      "description": "A QR code for people to scan with a phone from another screen, such as a laptop turned around at a registration table or a slide on a projector. It's hidden on phones. Give the code's image cmu-scan, and put it in the paragraph with its link, under a heading.\n\nA code that opens this section. Scan it to see the section on a phone, where the code is hidden:",
+      "notes": [
+        "Put its link under it as a cta. On phones, the heading and the link are all that show.",
+        "Write alt text that says where the code goes, not only that it's a QR code."
+      ],
+      "classes": ["cmu-scan"],
+      "examples": [
+        "<h3>This Section on Your Phone</h3>\n<p><img class=\"cmu-scan\" src=\"https://qrnegie.andrew.cmu.edu/qr.svg?text=https%3A%2F%2Fwebkilt.andrew.cmu.edu%2F0%2Fmedia.html%23on-screen-qr&amp;style=icon&amp;icon=phone&amp;width=512\" alt=\"QR code for this section of the Web Kilt docs.\" width=\"256\" height=\"256\">\n  <a class=\"cta\" href=\"#on-screen-qr\">Open This Section</a></p>"
+      ],
+      "frameworks": {}
+    },
+    {
       "id": "sub-options",
       "name": "Options Under a Choice",
       "page": "Forms",

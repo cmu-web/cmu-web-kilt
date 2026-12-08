@@ -1151,6 +1151,28 @@ a.cmu-annotated-pin:is(:hover, :focus-visible, .cmu-annotated-lit, .cmu-annotate
   height: auto;
 }
 
+/* QR code to scan: a code for people to scan from another screen, such as
+   a laptop or a projector; see On-Screen QR Code in the docs (media.html).
+   Put the image on its own row above its link, fit it to the column and
+   hide it on phones. Make its paragraph as wide as the code, and center
+   the link under it */
+.cmu-scan {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 0 0 0.5rem;
+}
+p:has(> .cmu-scan) {
+  width: fit-content;
+  max-width: 100%;
+  text-align: center;
+}
+@media (max-width: 767px) {
+  .cmu-scan {
+    display: none;
+  }
+}
+
 /* Enlarge on click (uses cmu-app.js): a link to the full-size image with
    data-cmu-zoom opens it over the page, dimmed behind, in a <dialog>; see
    Enlarge on Click in the docs (content.html) */
