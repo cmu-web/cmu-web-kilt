@@ -1865,10 +1865,10 @@
       "frameworks": {}
     },
     {
-      "id": "photo",
+      "id": "profile-picture",
       "name": "Profile Picture",
       "page": "Accounts",
-      "url": "https://webkilt.andrew.cmu.edu/0/accounts.html#photo",
+      "url": "https://webkilt.andrew.cmu.edu/0/accounts.html#profile-picture",
       "labels": ["App"],
       "description": "A round picture of the signed-in user, also called an avatar or account photo, before their name in the roof and the menu. Their initials can stand in for a photo. Try it on this site's header.\n\nPut it before the name, at the start of the roof's account link and of cmu-account-name in the menu (see Account). A photo gets empty alt text, since the name is right beside it; initials are hidden from screen readers. With the name in data-cmu-name, the kit writes the first letters of the first and last names, so Andrew Carnegie is AC and Henry Clay Frick is HF. It reads “Carnegie, Andrew” the same way and skips a suffix such as Jr. If the app already has initials, put them in data-cmu-initials instead, and the kit uses them as they are. For another size, set --cmu-size. For a picture without photos, PlaceMellon has a default profile picture.",
       "notes": [],
@@ -2231,10 +2231,10 @@
       "frameworks": {}
     },
     {
-      "id": "search",
+      "id": "site-search",
       "name": "Site Search",
       "page": "Page Layout",
-      "url": "https://webkilt.andrew.cmu.edu/0/layout.html#search",
+      "url": "https://webkilt.andrew.cmu.edu/0/layout.html#site-search",
       "labels": ["Template"],
       "description": "The template's search box goes in the roof, before the menu button, and searches all of cmu.edu. The template also puts a copy at the top of the menu, and on phones shows it as a row under the wordmark. Cascade adds it for you; add it to any other site yourself.\n\nAn app can use the same box to search itself instead, such as its people or records: keep the markup, point the form's action at the app's own search and drop the hidden form_id and ie fields.",
       "notes": [
