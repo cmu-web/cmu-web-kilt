@@ -1,6 +1,6 @@
 {
   "name": "cmu-web-kilt",
-  "version": "1.0.0-rc.2",
+  "version": "1.0.0-rc.3",
   "description": "Components for pages on Carnegie Mellon's web template: CMS sites and web apps.",
   "license": "BSD-3-Clause",
   "files": [
@@ -34,8 +34,8 @@
     "prettier": "^3.9.10"
   },
   "integrity": {
-    "css/cmu-cms.css": "sha384-YCQvNmPbovbNQyZcd4eWzAR22okdnuJxHFfzg7yJZ+Vkcwr6drI2fMVwW95ICcrx",
-    "css/cmu-app.css": "sha384-AKserMJJSQBoj6Rj/hnhs0Og05AObqmL4KsKtZ3pUS4m6Kvpzu6FachGcVzXMY09",
+    "css/cmu-cms.css": "sha384-6QXnhpc9wwBfPUU+FPx0ipmFyHsSUknDYcDegCGn+ApAjZY2nHiIzox/aPBW33C4",
+    "css/cmu-app.css": "sha384-ldQ+r20SX/nVBGAXF3AWwVqYKCEXf8fX+rXBI8CqAr1Q7GxWLlRWqJZJZIXc2BI/",
     "js/cmu-app.js": "sha384-YA/3Zup/rQe4yu3f9JyHKWKgloBaAxzhqk9IpnBy8iUMdomCCWnSzheBZCltNAK+"
   }
 }
