@@ -149,15 +149,15 @@
               >
             </h2>
             <p>
-              A slim gold bar at the top of every page, for a state that lasts until someone turns
-              it off. Useful for a preview of unpublished changes, extra content switched on or a
-              test account in development.
+              A slim bar at the top of the page, for a state that lasts until someone turns it off
+              or a notice about the site itself. Useful for a preview of unpublished changes, extra
+              content switched on, a test account in development or a site's next version.
             </p>
             <ul class="cmu-checks">
               <li>
-                <strong>First in the header.</strong> Put it first in <code>&lt;header&gt;</code>,
-                in the layout every page uses, so it's on every page or none. There it lines up with
-                the wordmark.
+                <strong>First in the header,</strong> where it lines up with the wordmark. A state
+                applies everywhere, so its bar goes in the layout every page uses. A notice about
+                the site can go on every page or on the home page alone.
               </li>
               <li>
                 <strong>One short line.</strong> Name the state in bold, then say why it matters if
@@ -176,20 +176,24 @@
                 <a href="accounts.html#developer-sign-in">Developer Sign-In</a>.
               </li>
               <li>
+                <strong>Dark</strong> (<code>cmu-site-bar--dark</code>) for a notice about the site
+                itself, such as a preview of its next version.
+              </li>
+              <li>
                 <strong>Not for acting as another user.</strong> That has its own frame and bar,
                 meant to be hard to miss; see
                 <a href="accounts.html#acting-as">Acting as Another User</a>.
               </li>
               <li>
-                <strong>Not for news or emergencies.</strong> A standing notice for everyone is an
-                <a href="#announcements">announcement</a>, and a campus emergency is CMU's alert
-                bar.
+                <strong>Not for news or emergencies.</strong> What everyone on a page should know
+                first is an <a href="#announcements">announcement</a>, and a campus emergency is
+                CMU's alert bar.
               </li>
             </ul>
             <p class="cmu-label kit-classes-label">Classes</p>
             <p class="kit-classes">
               <code>cmu-site-bar</code>, <code>ghost</code> on its button,
-              <code>cmu-site-bar--tape</code>
+              <code>cmu-site-bar--tape</code>, <code>cmu-site-bar--dark</code>
             </p>
             <!-- prettier-ignore -->
             <div class="kit-demo">
@@ -209,6 +213,10 @@
             <!-- prettier-ignore -->
             <div class="kit-demo">
         <div class="cmu-site-bar"><p><strong>Showing past heats</strong> from the last three years.</p><p><button type="button">Hide All</button><a class="cta" href="#site-bar">Choose Which Years to Show</a></p></div>
+      </div>
+            <!-- prettier-ignore -->
+            <div class="kit-demo">
+        <div class="cmu-site-bar cmu-site-bar--dark"><p><strong>Preview:</strong> Next year's sweepstakes site is ready to try.</p><p><a class="cta" href="#site-bar">Take a Look</a></p></div>
       </div>
             <p>
               A development or staging copy can add caution tape, a bar with no words
@@ -891,6 +899,7 @@
         <div>
           <nav id="nav">
             <ul>
+              <li><a href="./">Home</a></li>
               <li>
                 <a href="install.html">Install</a>
                 <ul>

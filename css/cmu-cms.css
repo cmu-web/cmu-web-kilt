@@ -2119,12 +2119,47 @@ table.cmu-compare {
   color: #fff;
   background: var(--cmu-ink);
 }
-/* A cta beside the button, to the place to choose what to turn off: the
-   template's dark cta, sized to the bar */
+/* The button and cta's paragraph: room between them on one line, none at
+   the start of a line when they wrap */
+.cmu-site-bar > p + p {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 1.25rem;
+}
+/* A cta, to the place to choose what to turn off: the template's dark cta,
+   sized to the bar */
 #container .cmu-site-bar .cta {
-  margin: 0.1rem 0 0.1rem 1.25rem;
+  margin: 0.1rem 0;
   font-size: 0.8rem;
   vertical-align: baseline;
+}
+
+/* Dark (cmu-site-bar--dark): white text on dark gray, with the bold
+   lead-in in gold, for a notice about the site itself */
+.cmu-site-bar.cmu-site-bar--dark {
+  background: var(--cmu-ink);
+  color: #fff;
+}
+.cmu-site-bar--dark strong {
+  color: var(--cmu-gold);
+}
+#container .cmu-site-bar--dark :is(.btn, button) {
+  color: var(--cmu-ink);
+  border-color: #fff;
+  background: #fff;
+}
+#container .cmu-site-bar--dark :is(.btn, button):is(:hover, :focus-visible),
+#container .cmu-site-bar--dark :is(.btn, button).ghost {
+  color: #fff;
+  background: transparent;
+}
+#container .cmu-site-bar--dark :is(.btn, button).ghost:is(:hover, :focus-visible) {
+  color: var(--cmu-ink);
+  background: #fff;
+}
+#container .cmu-site-bar--dark .cta {
+  color: #fff;
 }
 
 /* Tape (cmu-site-bar--tape): the site bar as a strip of caution tape with
