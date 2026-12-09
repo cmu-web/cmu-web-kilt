@@ -7,3 +7,6 @@ packages/rails/css/
 packages/rails/js/
 packages/rails/LICENSE
 packages/rails/VERSION
+
+# lychee's link cache
+.lycheecache

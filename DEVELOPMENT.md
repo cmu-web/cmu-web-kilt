@@ -128,13 +128,33 @@ because of the ignore markers. Additional ignore markers are sometimes
 needed where template elements must touch without whitespace; explain
 those exceptions in a comment.
 
-The everyday check is `npm run check`: it needs nothing beyond `npm ci`, plus
-network access, since it fetches CMU's live template CSS. It runs linting,
-formatting, release version and integrity checks, template class collision
-checks and validation of generated docs. The Check Code workflow runs the
-same command on every push and pull request, and weekly to catch template
-changes, and also runs the Rails package's tests (see
+The everyday check is `npm run check`: it needs `npm ci`, lychee (see
+[Check Links](#check-links)) and network access, since it fetches CMU's
+live template CSS. It runs linting, formatting, release version and
+integrity checks, template class collision checks, validation of generated
+docs and the docs' own links. The Check Code workflow runs the same command
+on every push and pull request, and weekly to catch template changes, and
+also runs the Rails package's tests (see
 [Work on the Rails Package](#work-on-the-rails-package)).
+
+### Check Links
+
+`npm run check:links` checks the links between docs pages, to their images,
+scripts and styles, and to `#` anchors, which must match an `id` on the
+target page. It reads the files in `docs/` offline with
+[lychee](https://lychee.cli.rs/), using the settings in `lychee.toml`, so
+the docs server doesn't have to be running.
+
+The command uses `lychee` from your `PATH`, or runs it through Nix when
+`nix` is installed. Otherwise, install it with Homebrew
+(`brew install lychee`), Cargo (`cargo install lychee`) or a release binary
+from [lychee's releases](https://github.com/lycheeverse/lychee/releases).
+
+Links to other sites aren't part of `npm run check`. The
+[Check Links workflow](.github/workflows/check-links.yml) checks them
+weekly and opens an issue listing the broken ones, or updates the one
+already open. Exclude a link in `lychee.toml` only when no checker can
+reach it, with a comment saying why.
 
 ### When a Check Fails
 
@@ -146,6 +166,7 @@ changes, and also runs the Rails package's tests (see
 | A version or integrity hash differs   | Check against `package.json`; keep published release hashes intact while editing browser assets |
 | The template defines a kit class      | Inspect the template change and resolve the overlap before releasing                            |
 | The template cannot be fetched        | Restore network access and rerun the check                                                      |
+| A link or anchor is broken            | Fix the link, or add the missing `id` to the target page                                        |
 
 `npm run lint` and `npm run format:check` check without changing files.
 
