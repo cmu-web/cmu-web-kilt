@@ -721,11 +721,11 @@
                 outline button, <code>Button</code>.
               </p>
               <p>
-                In the new template's Drupal markup it's a <code>FeaturePanel</code>: the photo and
-                a text box over an offset black block, which the template draws itself. Add
-                <code>FeaturePanel--flip</code> to put the photo on the other side, and
-                <code>FeaturePanel--alt</code> for a light gray box with no black block. On phones
-                the photo goes above the text.
+                In the new template's Drupal markup it's a <code>FeaturePanel</code>: a gray text
+                box and the photo over an offset black block, which the template draws itself. Add
+                <code>FeaturePanel--flip</code> to put the photo on the left, and
+                <code>FeaturePanel--alt</code> for a white text box over a light gray block on the
+                left. On phones the photo goes above the text.
               </p>
               <p class="kit-classes"><code>grid column2 red invert</code>, <code>Button</code></p>
             </div>
@@ -733,7 +733,7 @@
           <div class="kit-variants">
             <div class="kit-variant" data-markup="drupal">
               <!-- prettier-ignore -->
-              <div class="kit-demo">
+              <div class="kit-demo" data-frame data-frame-width="1280">
 <section class="FeaturePanel">
   <figure class="Image"><img src="https://placemellon.andrew.cmu.edu/800/600?category=classrooms" width="800" height="600" alt="Placeholder photo of a Carnegie Mellon classroom."></figure>
   <div class="FeaturePanel__content">
@@ -741,6 +741,26 @@
       <h2>Watch Your Heat</h2>
       <p>We film every heat from the Hill to the finish and send your team the captioned video.</p>
       <div class="Buttons"><a class="Button" href="#feature">Watch the Heats</a></div>
+    </div>
+  </div>
+</section>
+<section class="FeaturePanel FeaturePanel--flip">
+  <figure class="Image"><img src="https://placemellon.andrew.cmu.edu/800/600?category=campus" width="800" height="600" alt="Placeholder photo of the Carnegie Mellon campus."></figure>
+  <div class="FeaturePanel__content">
+    <div class="Common flush">
+      <h2>Heat Schedule</h2>
+      <p>Heats run on the Friday and Saturday mornings of Spring Carnival, in the order teams registered.</p>
+      <div class="Buttons"><a class="Button" href="#feature">See the Heat Schedule</a></div>
+    </div>
+  </div>
+</section>
+<section class="FeaturePanel FeaturePanel--alt">
+  <figure class="Image"><img src="https://placemellon.andrew.cmu.edu/800/600?category=life" width="800" height="600" alt="Placeholder photo of Carnegie Mellon student life."></figure>
+  <div class="FeaturePanel__content">
+    <div class="Common flush">
+      <h2>The Sweepstakes Office</h2>
+      <p>The Sweepstakes office in the Cohon Center answers questions about teams, rules and roll times.</p>
+      <div class="Buttons"><a class="Button" href="#feature">Email the Sweepstakes Chair</a></div>
     </div>
   </div>
 </section>
