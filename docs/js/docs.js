@@ -1,7 +1,7 @@
 // Docs only: show each live example's markup under it, so every example is
 // written once. Elements marked data-demo-skip are left out of the code.
 // A section's background classes: its color, invert for dark ones and its pattern
-var BAND = [
+var BACKGROUNDS = [
   "grey",
   "darkgrey",
   "red",
@@ -91,7 +91,7 @@ function kitCodeReplace(code, from, to) {
 }
 
 document.querySelectorAll("[data-kit-countdown]").forEach(function (field) {
-  var target = field.closest(".kit-demo").querySelector(".cmu-countdown");
+  var target = field.closest(".kit-demo").querySelector(".cmu-Countdown");
   var sentence = target.querySelector("p");
   var lead = sentence.textContent.replace(/ [A-Z][a-z]+day, .*$/, " ");
   function set(d) {
@@ -121,12 +121,12 @@ document.querySelectorAll("[data-kit-countdown]").forEach(function (field) {
   var replace = field.closest(".kit-demo").querySelector("[data-kit-countdown-replace]");
   if (replace)
     replace.addEventListener("change", function () {
-      target.classList.toggle("cmu-countdown--replace", replace.checked);
+      target.classList.toggle("cmu-Countdown--replace", replace.checked);
       var code = target.closest(".kit-demo").kitCode;
       kitCodeReplace(
         code,
-        replace.checked ? 'class="cmu-countdown"' : 'class="cmu-countdown cmu-countdown--replace"',
-        replace.checked ? 'class="cmu-countdown cmu-countdown--replace"' : 'class="cmu-countdown"',
+        replace.checked ? 'class="cmu-Countdown"' : 'class="cmu-Countdown cmu-Countdown--replace"',
+        replace.checked ? 'class="cmu-Countdown cmu-Countdown--replace"' : 'class="cmu-Countdown"',
       );
     });
 });
@@ -134,10 +134,13 @@ document.querySelectorAll("[data-kit-countdown]").forEach(function (field) {
 document.querySelectorAll(".kit-demo").forEach(function (demo) {
   var copy = demo.cloneNode(true);
   copy.querySelectorAll("[data-demo-skip]").forEach(function (el) {
+    // Remove its line too, so the code shows no blank line in its place
+    var before = el.previousSibling;
+    if (before && before.nodeType === 3 && !before.textContent.trim()) before.remove();
     el.remove();
   });
   // What the kit's script added: a countdown's cards, sorting buttons
-  copy.querySelectorAll(".cmu-countdown-clock, .cmu-sort-moves").forEach(function (el) {
+  copy.querySelectorAll(".cmu-Countdown__clock, .cmu-Sort__moves").forEach(function (el) {
     el.remove();
   });
   copy.querySelectorAll("a[data-cmu-email]").forEach(function (el) {
@@ -145,8 +148,8 @@ document.querySelectorAll(".kit-demo").forEach(function (demo) {
       el.removeAttribute(name);
     });
   });
-  copy.querySelectorAll(".cmu-countdown-on").forEach(function (el) {
-    el.classList.remove("cmu-countdown-on", "cmu-countdown-ended");
+  copy.querySelectorAll(".cmu-Countdown.is-started").forEach(function (el) {
+    el.classList.remove("is-started", "is-ended");
   });
   // A count-up number back to the number itself
   copy.querySelectorAll("[data-count]").forEach(function (el) {
@@ -188,11 +191,23 @@ document.querySelectorAll(".kit-demo").forEach(function (demo) {
       return l.slice(indent);
     })
     .join("\n")
-    .replace(/=""/g, "")
+    // Drop empty values (hidden="" is just hidden), except alt, where empty means something
+    .replace(/ (?!alt=)([\w-]+)=""/g, " $1")
     .replace(/ data-preview/g, "")
     .replace(/ data-kit-[\w-]+="[^"]*"/g, "");
   pre.appendChild(code);
   demo.kitCode = code;
+  // A long example (data-kit-peek on the demo): fold its code in a cmu-Peek
+  var node = pre;
+  if (demo.hasAttribute("data-kit-peek")) {
+    node = document.createElement("div");
+    node.className = "cmu-Peek";
+    node.innerHTML =
+      '<details class="cmu-More"><summary><span class="cmu-More__link">' +
+      '<span class="cmu-More__closed">See the Whole Example</span>' +
+      '<span class="cmu-More__open">Hide the Whole Example</span></span></summary></details>';
+    node.prepend(pre);
+  }
   // A wide example is a real page section, edge to edge, shown at its real
   // size: its code goes at the top of the text block after it, or of its notes
   // (a kit-follow block right after it), never inside the section.
@@ -208,7 +223,7 @@ document.querySelectorAll(".kit-demo").forEach(function (demo) {
     var section = demo.querySelector(".content, .grid");
     if (
       section &&
-      BAND.some(function (c) {
+      BACKGROUNDS.some(function (c) {
         return section.classList.contains(c);
       })
     )
@@ -221,10 +236,10 @@ document.querySelectorAll(".kit-demo").forEach(function (demo) {
       next.appendChild(document.createElement("div"));
       demo.after(next);
     }
-    next.firstElementChild.prepend(pre);
-    pre.after.apply(pre, extras);
+    next.firstElementChild.prepend(node);
+    node.after.apply(node, extras);
   } else {
-    demo.after(pre);
+    demo.after(node);
   }
 });
 
@@ -265,7 +280,10 @@ function showCms(name) {
     set.kitShow && set.kitShow(name);
   });
 }
-var sections = Array.prototype.slice.call(document.querySelectorAll("h2.rule-top[id]"));
+// The docs sections: each starts with an h2 whose id doesn't start with kit-
+var sections = Array.prototype.slice.call(
+  document.querySelectorAll('#main-content h2[id]:not([id^="kit-"])'),
+);
 function sectionOf(el) {
   var found = null;
   sections.forEach(function (h) {
@@ -509,7 +527,7 @@ function cmsPanel(blocks) {
 }
 function frameworkPanel(pre) {
   var found = [],
-    next = pre.nextElementSibling;
+    next = peekOf(pre).nextElementSibling;
   while (next && next.matches(".kit-cms, .kit-framework")) {
     if (next.classList.contains("kit-framework")) found.push(next);
     next = next.nextElementSibling;
@@ -523,7 +541,7 @@ function frameworkPanel(pre) {
       return b.dataset.framework.split(/\s+/).indexOf(name) >= 0;
     });
     var whole = mine.filter(function (b) {
-      return b.querySelector("pre");
+      return b.querySelector("pre") && !b.hasAttribute("data-kit-no-code");
     })[0];
     if (whole) {
       whole.dataset.framework = name;
@@ -536,16 +554,38 @@ function frameworkPanel(pre) {
     var notes = mine.map(function (b) {
       return b.innerHTML.replace(/\{framework\}/g, name);
     });
+    // A note marked data-kit-no-code says what to do instead, with any code
+    // of its own, and no copy of the HTML follows it
+    var bare = mine.some(function (b) {
+      return b.hasAttribute("data-kit-no-code");
+    });
+    if (bare) block.classList.add("kit-framework--note");
     block.innerHTML =
       (notes.length ? notes.join("") : "<p>" + frameworkText(name, section) + "</p>") +
-      '<pre class="kit-code"><code>' +
-      escapeHtml(name === "React" ? toJsx(html) : html) +
-      "</code></pre>";
+      (bare
+        ? ""
+        : '<pre class="kit-code"><code>' +
+          escapeHtml(name === "React" ? toJsx(html) : html) +
+          "</code></pre>");
     mine.forEach(function (b) {
       b.remove();
     });
     return block;
   });
+  // Fold the frameworks made from a folded HTML tab the same way. A block
+  // written for its framework shows only its own part and stays open
+  var fold = peekOf(pre) !== pre && peekOf(pre).querySelector(":scope > .cmu-More");
+  if (fold)
+    found.forEach(function (block) {
+      var code =
+        block.matches(".kit-framework--made:not(.kit-framework--note)") &&
+        block.querySelector(":scope > pre");
+      if (!code) return;
+      var peek = document.createElement("div");
+      peek.className = "cmu-Peek";
+      code.before(peek);
+      peek.append(code, fold.cloneNode(true));
+    });
   var panel = document.createElement("div"),
     id = "kit-framework-" + ++frameworkPanels,
     choice = frameworkChoice();
@@ -644,9 +684,14 @@ document.querySelectorAll(".kit-options").forEach(function (set) {
   window.addEventListener("hashchange", fromHash);
 });
 
+// A long demo's code can be folded (cmu-Peek): the fold goes into the HTML
+// tab with it, and the CMS and Framework blocks follow the fold
+function peekOf(pre) {
+  return pre.parentNode.matches(".cmu-Peek") ? pre.parentNode : pre;
+}
 document.querySelectorAll("pre.kit-code[data-kit-demo-code]").forEach(function (pre, n) {
   var given = {};
-  var next = pre.nextElementSibling;
+  var next = peekOf(pre).nextElementSibling;
   while (next && next.matches(".kit-cms, .kit-framework")) {
     if (next.classList.contains("kit-cms")) given[next.dataset.cms] = next;
     next = next.nextElementSibling;
@@ -660,13 +705,15 @@ document.querySelectorAll("pre.kit-code[data-kit-demo-code]").forEach(function (
   var set = document.createElement("div");
   set.className = "kit-how";
   var list = document.createElement("div");
-  list.className = "cmu-tabs";
+  list.className = "cmu-Tabs";
   list.setAttribute("role", "tablist");
   list.setAttribute("aria-label", "How to make it");
   list.setAttribute("data-cmu-tabs", "kit-how");
-  pre.before(set);
+  // Give the row an id, for the address to move to after a link into one of its tabs
+  list.id = "kit-how-" + n;
+  peekOf(pre).before(set);
   set.appendChild(list);
-  [{ key: "html", label: "HTML", el: pre }]
+  [{ key: "html", label: "HTML", el: peekOf(pre) }]
     .concat(blocks.length ? [{ key: "cms", label: "CMS", el: cmsPanel(blocks) }] : [])
     .concat(framework ? [{ key: "framework", label: "Framework", el: framework }] : [])
     .forEach(function (item, i) {
@@ -722,9 +769,9 @@ document.querySelectorAll("[data-open-dialog]").forEach(function (b) {
 
 // Demo filters. An input with data-kit-filter="list id" hides the list's
 // items (or a table body's rows) that don't match its text or data-keywords.
-// A cmu-filters box with data-kit-filters="table body id" also hides rows
+// A cmu-Filters box with data-kit-filters="table body id" also hides rows
 // whose data-status isn't among the checked boxes. Hidden rows go to the end,
-// so table.alternate's stripes stay even, and a count says how many show.
+// so the stripes stay even, and a count says how many show.
 function kitFilter(list, count, noun, keep) {
   var items = Array.prototype.slice.call(list.children);
   return function () {
@@ -812,7 +859,7 @@ document.querySelectorAll("[data-kit-filters]").forEach(function (box) {
     state.photo = "on";
   }
   var actingBar =
-    '<form class="cmu-acting-bar kit-try-added"><p>You\u2019re acting as Andrew Carnegie (ac00)</p>' +
+    '<form class="cmu-ActingBar kit-try-added"><p>You\u2019re acting as Andrew Carnegie (ac00)</p>' +
     '<button type="submit" class="Button cmu-small">Stop Acting as Andrew Carnegie</button></form>';
   var searchForm =
     '<form action="https://search.cmu.edu" class="search search-form kit-try-added" method="get">' +
@@ -866,15 +913,15 @@ document.querySelectorAll("[data-kit-filters]").forEach(function (box) {
       var inn = state.account === "in",
         pic =
           state.photo === "on"
-            ? '<img class="cmu-profile-picture" src="images/scotty.png" alt="">'
+            ? '<img class="cmu-ProfilePicture" src="images/scotty.png" alt="">'
             : "",
         prefs = state.prefs === "on" ? '<a href="accounts.html#preferences">Preferences</a>' : "";
       var a = html(
         inn
-          ? '<a class="cmu-account cmu-account-open kit-try-added" href="#nav">' +
+          ? '<a class="cmu-Account is-open kit-try-added" href="#nav">' +
               pic +
               "Andrew Carnegie</a>"
-          : '<a class="cmu-account kit-try-added" href="layout.html#try-header">Sign In</a>',
+          : '<a class="cmu-Account kit-try-added" href="layout.html#try-header">Sign In</a>',
       );
       if (inn)
         a.addEventListener("click", function (e) {
@@ -886,12 +933,12 @@ document.querySelectorAll("[data-kit-filters]").forEach(function (box) {
         ul.prepend(
           html(
             inn
-              ? '<li class="secondary cmu-account-menu kit-try-added"><a class="cmu-account-name">' +
+              ? '<li class="secondary cmu-AccountMenu kit-try-added"><a class="cmu-AccountMenu__name">' +
                   pic +
                   "Andrew Carnegie</a>" +
                   prefs +
                   '<a href="layout.html#try-header">Sign Out</a></li>'
-              : '<li class="secondary cmu-account-menu kit-try-added"><a href="layout.html#try-header">Sign In</a></li>',
+              : '<li class="secondary cmu-AccountMenu kit-try-added"><a href="layout.html#try-header">Sign In</a></li>',
           ),
         );
       });
@@ -1031,7 +1078,7 @@ document.querySelectorAll("table[data-kit-sortable]").forEach(function (table) {
           ? "Showing all " + rows.length + " " + noun + "s"
           : "Showing " + shown.length + " of " + rows.length + " " + noun + "s";
   }
-  table.querySelectorAll("th[data-sort-key] .cmu-sort").forEach(function (b) {
+  table.querySelectorAll("th[data-sort-key] .cmu-SortButton").forEach(function (b) {
     b.addEventListener("click", function () {
       var th = b.closest("th"),
         i = th.cellIndex;
@@ -1039,10 +1086,10 @@ document.querySelectorAll("table[data-kit-sortable]").forEach(function (table) {
       key = i;
       table.querySelectorAll("th[data-sort-key]").forEach(function (h) {
         h.removeAttribute("aria-sort");
-        h.querySelector(".cmu-sort-arrow").textContent = "";
+        h.querySelector(".cmu-SortButton__arrow").textContent = "";
       });
       th.setAttribute("aria-sort", dir === 1 ? "ascending" : "descending");
-      th.querySelector(".cmu-sort-arrow").textContent = dir === 1 ? " ▲" : " ▼";
+      th.querySelector(".cmu-SortButton__arrow").textContent = dir === 1 ? " ▲" : " ▼";
       render();
     });
   });
@@ -1093,6 +1140,25 @@ document.querySelectorAll("pre.kit-code > code").forEach(function (code) {
   });
 });
 
+// Give every code block the kit's copy icon in its corner (cmu-Copyable,
+// cmu-Copy; cmu-app.js does the copying). A block already in a copy box keeps
+// its own button.
+document.querySelectorAll("pre.kit-code").forEach(function (pre, n) {
+  if (pre.parentElement.classList.contains("cmu-Copyable")) return;
+  if (!pre.id) pre.id = "kit-code-" + n;
+  var box = document.createElement("div");
+  box.className = "cmu-Copyable kit-code-box";
+  pre.before(box);
+  box.appendChild(pre);
+  var button = document.createElement("button");
+  button.type = "button";
+  button.className = "cmu-Copy";
+  button.setAttribute("data-cmu-copy", "#" + pre.id);
+  button.setAttribute("aria-label", "Copy Code");
+  button.setAttribute("title", "Copy Code");
+  box.appendChild(button);
+});
+
 // A heading's labels (kit-where) never sit on a line by themselves: they wrap
 // together with the heading's last word
 document.querySelectorAll(".kit-where").forEach(function (where) {
@@ -1115,7 +1181,7 @@ document.querySelectorAll(".kit-where").forEach(function (where) {
 document.querySelectorAll("[data-kit-select]").forEach(function (bar) {
   var body = document.getElementById(bar.dataset.kitSelect),
     all = body.closest("table").querySelector("thead input[type=checkbox]"),
-    count = bar.querySelector(".cmu-selection-count"),
+    count = bar.querySelector(".cmu-SelectionCount"),
     buttons = bar.querySelectorAll("[data-kit-bulk]"),
     labels = Array.prototype.map.call(buttons, function (b) {
       return b.textContent.replace(/ \(\d+\)$/, "");
@@ -1131,7 +1197,7 @@ document.querySelectorAll("[data-kit-select]").forEach(function (bar) {
     count.textContent = n
       ? n + " section" + (n === 1 ? "" : "s") + " selected"
       : "No sections selected";
-    count.classList.toggle("cmu-has-selection", n > 0);
+    count.classList.toggle("is-active", n > 0);
     buttons.forEach(function (b, i) {
       var k = picked.filter(function (box) {
         return box.closest("tr").dataset.kitStatus === b.dataset.kitBulk;
@@ -1157,7 +1223,7 @@ document.querySelectorAll("[data-kit-select]").forEach(function (bar) {
 // the first question, and Submit takes the forward arrow's place on the last.
 document.querySelectorAll("[data-kit-steps]").forEach(function (form) {
   var steps = Array.prototype.slice.call(form.querySelectorAll("fieldset")),
-    back = form.querySelector(".cmu-question-back"),
+    back = form.querySelector(".cmu-Question__back"),
     next = form.querySelector('[aria-label="Next question"]'),
     submit = form.querySelector('[type="submit"]');
   function show(i) {
@@ -1307,7 +1373,7 @@ if (kitTryForm && window.IntersectionObserver)
         document.querySelector('link[href*="bootstrap-icons"]').href +
         '" rel="stylesheet">'
       : "") +
-    "<style>body{margin:0;background:#fff}#content{padding:0}#scrollToTopButton{display:none}</style>";
+    "<style>body{margin:0;background:#fff}#content{padding:0}#scrollToTopButton{display:none}.kit-frame-box{display:flow-root}</style>";
   var tail =
     '<script src="' +
     V6 +
@@ -1420,6 +1486,20 @@ if (kitTryForm && window.IntersectionObserver)
     note.className = "kit-markup-note";
     note.innerHTML =
       '<span class="cmu-label">Cascade Markup</span> Shown on <code>cascade.css</code>; the Drupal markup has no equivalent yet.';
+    // data-drupal="#id": the Drupal markup is another section on this page; link it by its name
+    var drupal = v.dataset.drupal && document.getElementById(v.dataset.drupal.slice(1));
+    if (drupal) {
+      var name = drupal.cloneNode(true);
+      name.querySelectorAll(".kit-where").forEach(function (el) {
+        el.remove();
+      });
+      note.innerHTML =
+        '<span class="cmu-label">Cascade Markup</span> Shown on <code>cascade.css</code>; for the Drupal markup, see <a href="' +
+        v.dataset.drupal +
+        '">' +
+        name.textContent.trim() +
+        "</a>.";
+    }
     v.prepend(note);
   });
   showMarkup(markupChoice());
@@ -1429,12 +1509,13 @@ if (kitTryForm && window.IntersectionObserver)
 // hero and change the modifier in its code, ready to copy. Nothing is saved.
 document.querySelectorAll("[data-kit-hero-colors]").forEach(function (set) {
   var demo = set.closest(".kit-demo"),
-    hero = demo && demo.querySelector(".cmu-hero");
+    hero = demo && demo.querySelector(".cmu-SplitHero");
   if (!hero) return;
   var current = 'class="' + hero.className + '"';
   set.addEventListener("change", function (e) {
     var value = e.target.value;
-    hero.className = hero.className.replace(/\s*cmu-hero--\w+/g, "") + (value ? " " + value : "");
+    hero.className =
+      hero.className.replace(/\s*cmu-SplitHero--\w+/g, "") + (value ? " " + value : "");
     var next = 'class="' + hero.className + '"';
     if (demo.kitCode) kitCodeReplace(demo.kitCode, current, next);
     current = next;

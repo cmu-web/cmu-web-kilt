@@ -51,14 +51,14 @@
     <meta content="#9f0000" name="msapplication-TileColor" />
     <meta content="https://www.cmu.edu/favicon-144.png" name="msapplication-TileImage" />
   </head>
-  <body class="page-node-type-tertiary">
+  <body class="page-node-type-tertiary cmu-app">
     <a class="Button invis skip-link" href="#main-content">Skip to Main Content</a>
-    <div class="Alert flush Alert--alt kit-preview">
+    <div class="Alert flush Alert--primary kit-preview">
       <div class="Alert__content flush">
         <p class="Alert__heading"><span class="Alert__warning">Preview</span></p>
         <p class="Alert__text">
-          This is release line 1 of the kit, for CMU's new web template. It isn't released yet, and
-          its components and markup may change before it is.
+          This is release line 1 of the Web Kilt, for CMU's new web template. It isn't released yet,
+          and its components and markup may change before it is.
         </p>
       </div>
     </div>
@@ -106,17 +106,20 @@
           ></button>
           <nav class="Header__menu" aria-label="Main navigation">
             <ul class="Header__nav">
-              <li>
+              <li class="menu-item">
+                <a class="Header__mega-link" href="./"><span class="menu-no-wrap">Home</span></a>
+              </li>
+              <li class="menu-item">
                 <a class="Header__mega-link" href="install.html"
                   ><span class="menu-no-wrap">Install</span></a
                 >
               </li>
-              <li>
+              <li class="menu-item">
                 <a class="Header__mega-link" href="layout.html"
                   ><span class="menu-no-wrap">Page Layout</span></a
                 >
               </li>
-              <li>
+              <li class="menu-item">
                 <button
                   class="Header__mega-toggle"
                   aria-expanded="false"
@@ -168,12 +171,12 @@
                   </div>
                 </div>
               </li>
-              <li>
+              <li class="menu-item">
                 <a class="Header__mega-link" href="conventions.html"
                   ><span class="menu-no-wrap">Conventions</span></a
                 >
               </li>
-              <li>
+              <li class="menu-item">
                 <a class="Header__mega-link" href="about.html"
                   ><span class="menu-no-wrap">About</span></a
                 >
@@ -189,7 +192,7 @@
         <div class="ContentSidebar__header flush">
           <h1>Lists and Tables</h1>
           <nav class="Breadcrumbs" aria-label="Breadcrumbs">
-            <a href="./">Carnegie Mellon Web Kilt</a> / <a href="components.html">Components</a> /
+            <a href="./">Home</a> / <a href="components.html">Components</a> /
             <a aria-current="page">Lists and Tables</a>
           </nav>
         </div>
@@ -197,6 +200,11 @@
           <nav class="Subnav" aria-labelledby="kit-subnav-heading">
             <h2 class="Subnav__heading" id="kit-subnav-heading">
               <a href="./">Carnegie Mellon Web Kilt</a>
+              <button
+                class="Subnav__subtoggle"
+                aria-label="Toggle navigation"
+                aria-expanded="false"
+              ></button>
             </h2>
             <div class="Subnav__menu">
               <ul>
@@ -321,7 +329,7 @@
         <div class="ContentSidebar__content flush">
           <div class="Section kit-text">
             <div class="Common flush">
-              <p class="cmu-lead">
+              <p class="text-intro">
                 Finding things in a long list: search, filters, tables with and without actions,
                 files to download, Load More and pages, and folded lists.
               </p>
@@ -331,7 +339,7 @@
 
           <div class="Section kit-text">
             <div class="Common flush">
-              <h2 id="search" class="rule-top">
+              <h2 id="search">
                 Search
                 <span class="kit-where"
                   ><span class="kit-where-app" title="Requires cmu-app.css and cmu-app on body"
@@ -346,25 +354,27 @@
                 <code>&lt;label&gt;</code> is for screen readers only (<code>sr-only</code>). The
                 placeholder says what you'll find, ending in an ellipsis.
               </p>
-              <p class="kit-classes"><code>cmu-search-bar</code>, <code>sr-only</code></p>
+              <p class="kit-classes"><code>cmu-SearchBar</code>, <code>sr-only</code></p>
               <!-- prettier-ignore -->
               <div class="kit-demo">
-        <div class="cmu-search-bar">
+        <div class="cmu-SearchBar">
           <p>Search by course number or title.</p>
           <label for="kit-search" class="sr-only">Find a Syllabus</label>
           <input type="text" id="kit-search" placeholder="Find a syllabus&hellip;" data-kit-filter="kit-search-rows" data-kit-count="kit-search-count" data-kit-noun="section">
         </div>
-          <table class="alternate cmu-full">
-            <thead><tr><th scope="col">Course</th><th scope="col">Title</th><th scope="col">Status</th></tr></thead>
-            <tbody id="kit-search-rows">
-              <tr data-status="available"><td class="cmu-fit"><span class="cmu-code">15-112</span></td><td>Fundamentals of Programming</td><td class="cmu-fit"><span class="cmu-pill cmu-pill--green">Available</span></td></tr>
-              <tr data-status="unavailable"><td class="cmu-fit"><span class="cmu-code">15-122</span></td><td>Principles of Imperative Computation</td><td class="cmu-fit"><span class="cmu-pill cmu-pill--amber">Unavailable</span></td></tr>
-              <tr data-status="available"><td class="cmu-fit"><span class="cmu-code">21-120</span></td><td>Differential and Integral Calculus</td><td class="cmu-fit"><span class="cmu-pill cmu-pill--green">Available</span></td></tr>
-              <tr data-status="unavailable"><td class="cmu-fit"><span class="cmu-code">48-100</span></td><td>Architecture Design Studio</td><td class="cmu-fit"><span class="cmu-pill cmu-pill--amber">Unavailable</span></td></tr>
-              <tr data-status="available"><td class="cmu-fit"><span class="cmu-code">76-101</span></td><td>Interpretation and Argument</td><td class="cmu-fit"><span class="cmu-pill cmu-pill--green">Available</span></td></tr>
-              <tr data-status="available"><td class="cmu-fit"><span class="cmu-code">85-102</span></td><td>Introduction to Psychology</td><td class="cmu-fit"><span class="cmu-pill cmu-pill--green">Available</span></td></tr>
-            </tbody>
-          </table>
+          <div class="Table__stack">
+            <table>
+              <thead><tr><th scope="col">Course</th><th scope="col">Title</th><th scope="col">Status</th></tr></thead>
+              <tbody id="kit-search-rows">
+                <tr data-status="available"><td class="cmu-fit" data-label="Course"><span class="cmu-code">15-112</span></td><td data-label="Title">Fundamentals of Programming</td><td class="cmu-fit" data-label="Status"><span class="cmu-Pill cmu-Pill--green">Available</span></td></tr>
+                <tr data-status="unavailable"><td class="cmu-fit" data-label="Course"><span class="cmu-code">15-122</span></td><td data-label="Title">Principles of Imperative Computation</td><td class="cmu-fit" data-label="Status"><span class="cmu-Pill cmu-Pill--amber">Unavailable</span></td></tr>
+                <tr data-status="available"><td class="cmu-fit" data-label="Course"><span class="cmu-code">21-120</span></td><td data-label="Title">Differential and Integral Calculus</td><td class="cmu-fit" data-label="Status"><span class="cmu-Pill cmu-Pill--green">Available</span></td></tr>
+                <tr data-status="unavailable"><td class="cmu-fit" data-label="Course"><span class="cmu-code">48-100</span></td><td data-label="Title">Architecture Design Studio</td><td class="cmu-fit" data-label="Status"><span class="cmu-Pill cmu-Pill--amber">Unavailable</span></td></tr>
+                <tr data-status="available"><td class="cmu-fit" data-label="Course"><span class="cmu-code">76-101</span></td><td data-label="Title">Interpretation and Argument</td><td class="cmu-fit" data-label="Status"><span class="cmu-Pill cmu-Pill--green">Available</span></td></tr>
+                <tr data-status="available"><td class="cmu-fit" data-label="Course"><span class="cmu-code">85-102</span></td><td data-label="Title">Introduction to Psychology</td><td class="cmu-fit" data-label="Status"><span class="cmu-Pill cmu-Pill--green">Available</span></td></tr>
+              </tbody>
+            </table>
+          </div>
           <p class="cmu-muted" id="kit-search-count" aria-live="polite">Showing all 6 sections</p>
       </div>
               <ul>
@@ -384,7 +394,7 @@
           </div>
           <div class="Section kit-text">
             <div class="Common flush">
-              <h2 id="search-box" class="rule-top">
+              <h2 id="search-box">
                 Search Box
                 <span class="kit-where"
                   ><span
@@ -432,7 +442,7 @@
           </div>
           <div class="Section kit-text">
             <div class="Common flush">
-              <h2 id="filters" class="rule-top">
+              <h2 id="filters">
                 Filters
                 <span class="kit-where"
                   ><span class="kit-where-app" title="Requires cmu-app.css and cmu-app on body"
@@ -447,45 +457,47 @@
                 <a href="#search">search</a> instead.
               </p>
               <p class="kit-classes">
-                <code>cmu-filters</code>, <code>cmu-filter-group</code>,
-                <code>cmu-filter-checks</code>
+                <code>cmu-Filters</code>, <code>cmu-Filters__group</code>,
+                <code>cmu-Filters__checks</code>
               </p>
               <!-- prettier-ignore -->
               <div class="kit-demo">
-        <div class="cmu-filters" data-kit-filters="kit-filter-rows" data-kit-count="kit-filter-count" data-kit-noun="section">
-          <div class="cmu-filter-group">
+        <div class="cmu-Filters" data-kit-filters="kit-filter-rows" data-kit-count="kit-filter-count" data-kit-noun="section">
+          <div class="cmu-Filters__group">
             <label class="cmu-label" for="kit-find">Find Sections</label>
             <input type="text" id="kit-find" placeholder="Course number or title">
           </div>
-          <div class="cmu-filter-group">
+          <div class="cmu-Filters__group">
             <div class="cmu-label">Status</div>
-            <div class="cmu-filter-checks">
+            <div class="cmu-Filters__checks">
               <label><input type="checkbox" value="available"> Available</label>
               <label><input type="checkbox" value="unavailable"> Unavailable</label>
             </div>
           </div>
         </div>
-          <table class="alternate cmu-full">
-            <thead><tr><th scope="col">Course</th><th scope="col">Title</th><th scope="col">Status</th></tr></thead>
-            <tbody id="kit-filter-rows">
-              <tr data-status="available"><td class="cmu-fit"><span class="cmu-code">15-112</span></td><td>Fundamentals of Programming</td><td class="cmu-fit"><span class="cmu-pill cmu-pill--green">Available</span></td></tr>
-              <tr data-status="unavailable"><td class="cmu-fit"><span class="cmu-code">15-122</span></td><td>Principles of Imperative Computation</td><td class="cmu-fit"><span class="cmu-pill cmu-pill--amber">Unavailable</span></td></tr>
-              <tr data-status="available"><td class="cmu-fit"><span class="cmu-code">21-120</span></td><td>Differential and Integral Calculus</td><td class="cmu-fit"><span class="cmu-pill cmu-pill--green">Available</span></td></tr>
-              <tr data-status="unavailable"><td class="cmu-fit"><span class="cmu-code">48-100</span></td><td>Architecture Design Studio</td><td class="cmu-fit"><span class="cmu-pill cmu-pill--amber">Unavailable</span></td></tr>
-              <tr data-status="available"><td class="cmu-fit"><span class="cmu-code">76-101</span></td><td>Interpretation and Argument</td><td class="cmu-fit"><span class="cmu-pill cmu-pill--green">Available</span></td></tr>
-              <tr data-status="available"><td class="cmu-fit"><span class="cmu-code">85-102</span></td><td>Introduction to Psychology</td><td class="cmu-fit"><span class="cmu-pill cmu-pill--green">Available</span></td></tr>
-            </tbody>
-          </table>
+          <div class="Table__stack">
+            <table>
+              <thead><tr><th scope="col">Course</th><th scope="col">Title</th><th scope="col">Status</th></tr></thead>
+              <tbody id="kit-filter-rows">
+                <tr data-status="available"><td class="cmu-fit" data-label="Course"><span class="cmu-code">15-112</span></td><td data-label="Title">Fundamentals of Programming</td><td class="cmu-fit" data-label="Status"><span class="cmu-Pill cmu-Pill--green">Available</span></td></tr>
+                <tr data-status="unavailable"><td class="cmu-fit" data-label="Course"><span class="cmu-code">15-122</span></td><td data-label="Title">Principles of Imperative Computation</td><td class="cmu-fit" data-label="Status"><span class="cmu-Pill cmu-Pill--amber">Unavailable</span></td></tr>
+                <tr data-status="available"><td class="cmu-fit" data-label="Course"><span class="cmu-code">21-120</span></td><td data-label="Title">Differential and Integral Calculus</td><td class="cmu-fit" data-label="Status"><span class="cmu-Pill cmu-Pill--green">Available</span></td></tr>
+                <tr data-status="unavailable"><td class="cmu-fit" data-label="Course"><span class="cmu-code">48-100</span></td><td data-label="Title">Architecture Design Studio</td><td class="cmu-fit" data-label="Status"><span class="cmu-Pill cmu-Pill--amber">Unavailable</span></td></tr>
+                <tr data-status="available"><td class="cmu-fit" data-label="Course"><span class="cmu-code">76-101</span></td><td data-label="Title">Interpretation and Argument</td><td class="cmu-fit" data-label="Status"><span class="cmu-Pill cmu-Pill--green">Available</span></td></tr>
+                <tr data-status="available"><td class="cmu-fit" data-label="Course"><span class="cmu-code">85-102</span></td><td data-label="Title">Introduction to Psychology</td><td class="cmu-fit" data-label="Status"><span class="cmu-Pill cmu-Pill--green">Available</span></td></tr>
+              </tbody>
+            </table>
+          </div>
           <p class="cmu-muted" id="kit-filter-count" aria-live="polite">Showing all 6 sections</p>
       </div>
-              <ul class="cmu-checks">
+              <ul class="cmu-Checks">
                 <li>
                   <strong>Filter as people type</strong>, and say how many rows are showing under
                   the table (see <a href="#load-more">Load More</a>).
                 </li>
                 <li>
                   <strong>Keep the stripes even:</strong> Move hidden rows to the end of the table,
-                  so <code>table.alternate</code> still alternates.
+                  so the rows still alternate.
                 </li>
                 <li>
                   <strong>Put the filters in the URL</strong>, so a filtered list can be bookmarked
@@ -498,52 +510,43 @@
                 </li>
               </ul>
 
-              <h2 id="tables" class="rule-top">
+              <h2 id="tables">
                 Tables
                 <span class="kit-where"
                   ><span class="kit-where-cms" title="Requires cmu-cms.css">CMS</span></span
                 >
               </h2>
               <p>
-                Use the template's <code>table.alternate</code> for striped rows. Add
-                <code>cmu-full</code> to stretch a table to full width from 768px up (below that,
-                the template lets it scroll sideways). <code>cmu-compare</code> splits a two-column
-                table evenly, for before-and-after comparisons. Cells are centered top to bottom, so
-                a one-line cell sits level with a wrapped one or a picture beside it; to center
-                pictures of different widths across their column too, add the template's
-                <code>aligncenter</code> to those cells.
+                The new template's own table: wrap it in <code>Table__stack</code> and give each
+                body cell a <code>data-label</code> with its column's heading. From 1,024 pixels
+                wide, it's a full-width table with a black rule under the header row and striped
+                rows. Narrower, each row becomes a card, with each cell's label above its value.
+              </p>
+              <p>
+                The kit aligns every cell left and to the top, and keeps code in a cell, such as a
+                class name, on one line. To center pictures of different widths across their column,
+                add the template's <code>aligncenter</code> to those cells.
+                <code>cmu-Compare</code> on the table splits two columns evenly, for
+                before-and-after comparisons.
               </p>
               <p>
                 Give every table a header row, with <code>&lt;th scope="col"&gt;</code> for each
                 column, so screen readers can say which column a cell is in. A column of buttons
                 gets a header too, hidden with <code>sr-only</code>, such as "Actions."
               </p>
-              <p class="kit-classes"><code>table.cmu-full</code>, <code>table.cmu-compare</code></p>
-              <!-- prettier-ignore -->
-              <div class="kit-demo">
-        <table class="alternate cmu-full cmu-compare">
-          <thead><tr><th scope="col">Before</th><th scope="col">Now</th></tr></thead>
-          <tbody>
-            <tr><td>One file per section</td><td>One file can cover many sections</td></tr>
-            <tr><td>Count modules to see where you stand</td><td>A completion bar and status filters</td></tr>
-          </tbody>
-        </table>
-      </div>
+              <p class="kit-classes">
+                <code>Table__stack</code>, <code>data-label</code>, <code>table.cmu-Compare</code>
+              </p>
+              <p class="kit-markup-note">
+                <span class="cmu-label">Drupal Markup</span> In the Drupal stylesheet only;
+                <code>cascade.css</code> has no equivalent.
+              </p>
             </div>
           </div>
           <div class="Section kit-text">
             <div class="Common flush">
               <h3 id="table-stack">Stacking Table</h3>
-              <p>
-                The new template's own table: wrap it in <code>Table__stack</code> and give each
-                cell a <code>data-label</code> with its column's name. On phones each row becomes a
-                card, with the labels beside the values.
-              </p>
-              <p class="kit-classes"><code>Table__stack</code>, <code>data-label</code></p>
-              <p class="kit-markup-note">
-                <span class="cmu-label">Drupal Markup</span> In the Drupal stylesheet only;
-                <code>cascade.css</code> has no equivalent.
-              </p>
+              <p>Each row is a team, with its driver and heat:</p>
             </div>
           </div>
           <div class="kit-variant" data-markup="drupal">
@@ -551,7 +554,7 @@
             <div class="kit-demo">
 <div class="Table__stack">
   <table>
-    <thead><tr><th>Team</th><th>Driver</th><th>Heat</th></tr></thead>
+    <thead><tr><th scope="col">Team</th><th scope="col">Driver</th><th scope="col">Heat</th></tr></thead>
     <tbody>
       <tr><td data-label="Team">Plaid Pushers</td><td data-label="Driver">Margaret Morrison</td><td data-label="Heat">Prelims, Heat 1</td></tr>
       <tr><td data-label="Team">Downhill Dynamos</td><td data-label="Driver">Andrew Carnegie</td><td data-label="Heat">Prelims, Heat 2</td></tr>
@@ -567,7 +570,27 @@
           </div>
           <div class="Section kit-text">
             <div class="Common flush">
-              <h2 id="table-actions" class="rule-top">
+              <h3 id="table-compare">Comparison Table</h3>
+              <p>Two columns of the same width, with <code>cmu-Compare</code>:</p>
+            </div>
+          </div>
+          <div class="kit-variant" data-markup="drupal">
+            <!-- prettier-ignore -->
+            <div class="kit-demo">
+<div class="Table__stack">
+  <table class="cmu-Compare">
+    <thead><tr><th scope="col">Before</th><th scope="col">Now</th></tr></thead>
+    <tbody>
+      <tr><td data-label="Before">One file per section</td><td data-label="Now">One file can cover many sections</td></tr>
+      <tr><td data-label="Before">Count modules to see where you stand</td><td data-label="Now">A completion bar and status filters</td></tr>
+    </tbody>
+  </table>
+</div>
+</div>
+          </div>
+          <div class="Section kit-text">
+            <div class="Common flush">
+              <h2 id="table-actions">
                 Tables With Actions
                 <span class="kit-where"
                   ><span class="kit-where-app" title="Requires cmu-app.css and cmu-app on body"
@@ -576,17 +599,17 @@
                 >
               </h2>
               <p>
-                The bulk bar sits on top of a <code>table.alternate</code>: the selection count,
-                then actions for the selected rows. Its height is fixed, so buttons appearing don't
-                push the table down. Each row gets one button, the next thing to do, and a ⋯ menu
-                with the rest; a row with nothing else to do gets no menu.
+                The bulk bar sits on top of a table: the selection count, then actions for the
+                selected rows. Its height is fixed, so buttons appearing don't push the table down.
+                Each row gets one button, the next thing to do, and a ⋯ menu with the rest; a row
+                with nothing else to do gets no menu.
               </p>
               <p class="kit-classes">
-                <code>cmu-bulk-bar</code>, <code>cmu-selection-count</code>,
-                <code>cmu-has-selection</code>, <code>cmu-select-cell</code>, <code>cmu-sort</code>,
-                <code>cmu-sort-arrow</code>, <code>cmu-fit</code>, <code>cmu-row-buttons</code>,
-                <code>cmu-row-menu</code>, <code>cmu-row-menu-list</code>,
-                <code>data-cmu-menu</code>,
+                <code>cmu-BulkBar</code>, <code>cmu-SelectionCount</code>, <code>is-active</code>,
+                <code>cmu-SelectCell</code>, <code>cmu-Sort</code>,
+                <code>cmu-SortButton__arrow</code>, <code>cmu-fit</code>,
+                <code>cmu-RowButtons</code>, <code>cmu-RowMenu</code>,
+                <code>cmu-RowMenu__list</code>, <code>data-cmu-menu</code>,
                 <code>num</code>
               </p>
               <ul>
@@ -596,7 +619,7 @@
                   height of a two-line button so rows stay even.
                 </li>
                 <li>
-                  <strong>The ⋯ menu</strong> (<code>cmu-row-menu</code>) holds the row's other
+                  <strong>The ⋯ menu</strong> (<code>cmu-RowMenu</code>) holds the row's other
                   actions, in the bulk bar's words: a button for each, or a link for one that goes
                   somewhere. Name the ⋯ button for screen readers ("More actions for 15-112 A") and
                   give it a matching <code>title</code>. <code>cmu-app.js</code> opens it, one at a
@@ -611,9 +634,9 @@
                 </li>
                 <li>
                   <strong>Selection:</strong> the app's script keeps the count current ("No sections
-                  selected" when there are none), adds <code>cmu-has-selection</code> to it when
-                  anything is selected and shows each bulk button only when it applies to a selected
-                  row, with how many: "Upload Syllabus (2)." Try it above.
+                  selected" when there are none), adds <code>is-active</code> to it when anything is
+                  selected and shows each bulk button only when it applies to a selected row, with
+                  how many: "Upload Syllabus (2)." Try it above.
                 </li>
                 <li>
                   <strong>Checkbox cells:</strong> the label fills the cell, so the whole cell is
@@ -621,8 +644,8 @@
                 </li>
                 <li>
                   <strong>Sorting:</strong> put <code>data-sort-key</code> on the header and a
-                  <code>button.cmu-sort</code> inside it; set <code>aria-sort</code> on the sorted
-                  column. For filtering, see <a href="#filters">Filters</a>.
+                  <code>button.cmu-SortButton</code> inside it; set <code>aria-sort</code> on the
+                  sorted column. For filtering, see <a href="#filters">Filters</a>.
                 </li>
                 <li>
                   <strong><code>cmu-fit</code></strong> shrinks a column to its content.
@@ -634,16 +657,16 @@
                 </li>
               </ul>
               <!-- prettier-ignore -->
-              <div class="kit-demo">
-        <div class="cmu-bulk-bar" data-kit-select="kit-select-rows">
-          <span class="cmu-selection-count cmu-has-selection" aria-live="polite">1 section selected</span>
-          <button class="Button cmu-solid cmu-small" type="button" data-kit-bulk="unavailable">Upload Syllabus (1)</button>
+              <div class="kit-demo" data-kit-peek>
+        <div class="cmu-BulkBar" data-kit-select="kit-select-rows">
+          <span class="cmu-SelectionCount is-active" aria-live="polite">1 section selected</span>
+          <button class="Button Button--filled cmu-small" type="button" data-kit-bulk="unavailable">Upload Syllabus (1)</button>
           <button class="Button cmu-small" type="button" data-kit-bulk="available" hidden>Remove Syllabus</button>
         </div>
         <table class="alternate cmu-full">
           <thead>
             <tr>
-              <th class="cmu-select-cell"><label><input type="checkbox" aria-label="Select all"></label></th>
+              <th class="cmu-SelectCell"><label><input type="checkbox" aria-label="Select all"></label></th>
               <th class="cmu-fit">Course</th>
               <th>Title</th>
               <th class="num cmu-fit">Seats</th>
@@ -654,18 +677,18 @@
           </thead>
           <tbody id="kit-select-rows">
             <tr data-kit-status="unavailable">
-              <td class="cmu-select-cell"><label><input type="checkbox" checked aria-label="Select 15-112 A"></label></td>
+              <td class="cmu-SelectCell"><label><input type="checkbox" checked aria-label="Select 15-112 A"></label></td>
               <td class="cmu-fit">15-112 A</td>
               <td>Fundamentals of Programming</td>
               <td class="num">120</td>
-              <td class="cmu-fit"><span class="cmu-pill cmu-pill--amber">Unavailable</span></td>
+              <td class="cmu-fit"><span class="cmu-Pill cmu-Pill--amber">Unavailable</span></td>
               <td class="cmu-fit"></td>
               <td class="cmu-fit">
-                <div class="cmu-row-buttons">
-                  <button class="Button cmu-solid cmu-small" type="button">Upload Syllabus</button>
-                  <div class="cmu-row-menu">
+                <div class="cmu-RowButtons">
+                  <button class="Button Button--filled cmu-small" type="button">Upload Syllabus</button>
+                  <div class="cmu-RowMenu">
                     <button class="Button cmu-small" type="button" data-cmu-menu aria-controls="kit-menu-112" aria-expanded="false" aria-label="More actions for 15-112 A" title="More actions"></button>
-                    <div class="cmu-row-menu-list" id="kit-menu-112" hidden>
+                    <div class="cmu-RowMenu__list" id="kit-menu-112" hidden>
                       <button type="button">Do Not Expect a&nbsp;Syllabus</button>
                     </div>
                   </div>
@@ -673,18 +696,18 @@
               </td>
             </tr>
             <tr data-kit-status="available">
-              <td class="cmu-select-cell"><label><input type="checkbox" aria-label="Select 15-122 A"></label></td>
+              <td class="cmu-SelectCell"><label><input type="checkbox" aria-label="Select 15-122 A"></label></td>
               <td class="cmu-fit">15-122 A</td>
               <td>Principles of Imperative Computation</td>
               <td class="num">95</td>
-              <td class="cmu-fit"><span class="cmu-pill cmu-pill--green">Available</span></td>
+              <td class="cmu-fit"><span class="cmu-Pill cmu-Pill--green">Available</span></td>
               <td class="cmu-fit"><a href="#table-actions">View</a> [PDF]</td>
               <td class="cmu-fit">
-                <div class="cmu-row-buttons">
+                <div class="cmu-RowButtons">
                   <button class="Button cmu-small" type="button">Replace Syllabus</button>
-                  <div class="cmu-row-menu">
+                  <div class="cmu-RowMenu">
                     <button class="Button cmu-small" type="button" data-cmu-menu aria-controls="kit-menu-122" aria-expanded="false" aria-label="More actions for 15-122 A" title="More actions"></button>
-                    <div class="cmu-row-menu-list" id="kit-menu-122" hidden>
+                    <div class="cmu-RowMenu__list" id="kit-menu-122" hidden>
                       <button type="button">Remove Syllabus</button>
                     </div>
                   </div>
@@ -695,33 +718,35 @@
         </table>
       </div>
 
-              <h2 id="files" class="rule-top">
+              <h2 id="files">
                 File Table
                 <span class="kit-where"
                   ><span class="kit-where-cms" title="Requires cmu-cms.css">CMS</span></span
                 >
               </h2>
               <p>
-                A list of forms or documents to download, with when each was last changed. Use
-                <code>table.alternate</code> with real column headings, and put the file type after
+                A list of forms or documents to download, with when each was last changed. Use a
+                <a href="#tables">table</a> with real column headings, and put the file type after
                 each link in plain text. Don't put the links in <code>&lt;h4&gt;</code> headings to
                 make them stand out, since screen readers then announce every row as a heading. A
                 long page of them can go under collapsed headings, as below.
               </p>
-              <p class="kit-classes"><code>table.alternate</code>, <code>cmu-full</code></p>
+              <p class="kit-classes"><code>Table__stack</code>, <code>data-label</code></p>
               <!-- prettier-ignore -->
               <div class="kit-demo">
-        <table class="alternate cmu-full">
-          <thead><tr><th scope="col">Form</th><th scope="col" class="cmu-fit">Last Updated</th></tr></thead>
-          <tbody>
-            <tr><td><a href="#files">Syllabus Template</a> [Word]</td><td>August 2026</td></tr>
-            <tr><td><a href="#files">Accessibility Checklist</a> [PDF]</td><td>June 2026</td></tr>
-            <tr><td><a href="#files">Department Administrator Guide</a> [PDF]</td><td>October 2026</td></tr>
-          </tbody>
-        </table>
+        <div class="Table__stack">
+          <table>
+            <thead><tr><th scope="col">Form</th><th scope="col" class="cmu-fit">Last Updated</th></tr></thead>
+            <tbody>
+              <tr><td data-label="Form"><a href="#files">Syllabus Template</a> [Word]</td><td data-label="Last Updated">August 2026</td></tr>
+              <tr><td data-label="Form"><a href="#files">Accessibility Checklist</a> [PDF]</td><td data-label="Last Updated">June 2026</td></tr>
+              <tr><td data-label="Form"><a href="#files">Department Administrator Guide</a> [PDF]</td><td data-label="Last Updated">October 2026</td></tr>
+            </tbody>
+          </table>
+        </div>
       </div>
 
-              <h2 id="load-more" class="rule-top">
+              <h2 id="load-more">
                 Load More
                 <span class="kit-where"
                   ><span class="kit-where-app" title="Requires cmu-app.css and cmu-app on body"
@@ -740,38 +765,40 @@
                 script. Load More is an outline Button half the page wide, and the full width on
                 phones. Hide its paragraph (<code>hidden</code>) once everything is showing.
               </p>
-              <div class="cmu-callout">
+              <div class="cmu-Callout">
                 <p class="cmu-label">Style</p>
                 <p>
                   Name what the button loads, with the same noun as the count: &ldquo;Load More
                   Sections.&rdquo;
                 </p>
               </div>
-              <p class="kit-classes"><code>cmu-results-count</code>, <code>cmu-load-more</code></p>
+              <p class="kit-classes"><code>cmu-ResultsCount</code>, <code>cmu-LoadMore</code></p>
               <!-- prettier-ignore -->
               <div class="kit-demo">
-          <table class="alternate cmu-full">
-            <thead><tr><th scope="col">Course</th><th scope="col">Title</th><th scope="col">Status</th></tr></thead>
-            <tbody id="kit-more-rows">
-              <tr><td class="cmu-fit"><span class="cmu-code">15-112</span></td><td>Fundamentals of Programming</td><td class="cmu-fit"><span class="cmu-pill cmu-pill--green">Available</span></td></tr>
-              <tr><td class="cmu-fit"><span class="cmu-code">15-122</span></td><td>Principles of Imperative Computation</td><td class="cmu-fit"><span class="cmu-pill cmu-pill--amber">Unavailable</span></td></tr>
-              <tr><td class="cmu-fit"><span class="cmu-code">15-150</span></td><td>Principles of Functional Programming</td><td class="cmu-fit"><span class="cmu-pill cmu-pill--green">Available</span></td></tr>
-              <tr><td class="cmu-fit"><span class="cmu-code">15-210</span></td><td>Parallel and Sequential Data Structures and Algorithms</td><td class="cmu-fit"><span class="cmu-pill cmu-pill--green">Available</span></td></tr>
-              <tr hidden><td class="cmu-fit"><span class="cmu-code">21-120</span></td><td>Differential and Integral Calculus</td><td class="cmu-fit"><span class="cmu-pill cmu-pill--green">Available</span></td></tr>
-              <tr hidden><td class="cmu-fit"><span class="cmu-code">21-122</span></td><td>Integration and Approximation</td><td class="cmu-fit"><span class="cmu-pill cmu-pill--amber">Unavailable</span></td></tr>
-              <tr hidden><td class="cmu-fit"><span class="cmu-code">48-100</span></td><td>Architecture Design Studio</td><td class="cmu-fit"><span class="cmu-pill cmu-pill--green">Available</span></td></tr>
-              <tr hidden><td class="cmu-fit"><span class="cmu-code">48-200</span></td><td>Architecture Design Studio: Composition</td><td class="cmu-fit"><span class="cmu-pill cmu-pill--amber">Unavailable</span></td></tr>
-              <tr hidden><td class="cmu-fit"><span class="cmu-code">76-101</span></td><td>Interpretation and Argument</td><td class="cmu-fit"><span class="cmu-pill cmu-pill--green">Available</span></td></tr>
-              <tr hidden><td class="cmu-fit"><span class="cmu-code">76-106</span></td><td>Writing About Literature, Art and Culture</td><td class="cmu-fit"><span class="cmu-pill cmu-pill--green">Available</span></td></tr>
-              <tr hidden><td class="cmu-fit"><span class="cmu-code">85-102</span></td><td>Introduction to Psychology</td><td class="cmu-fit"><span class="cmu-pill cmu-pill--green">Available</span></td></tr>
-              <tr hidden><td class="cmu-fit"><span class="cmu-code">85-211</span></td><td>Cognitive Psychology</td><td class="cmu-fit"><span class="cmu-pill cmu-pill--amber">Unavailable</span></td></tr>
-            </tbody>
-          </table>
-        <p class="cmu-results-count" id="kit-more-count" aria-live="polite">Showing 4 of 12 sections</p>
-        <p class="cmu-load-more"><button type="button" class="Button cmu-wide" data-kit-load-more="kit-more-rows" data-kit-count="kit-more-count" data-kit-batch="4">Load More Sections</button></p>
+          <div class="Table__stack">
+            <table>
+              <thead><tr><th scope="col">Course</th><th scope="col">Title</th><th scope="col">Status</th></tr></thead>
+              <tbody id="kit-more-rows">
+                <tr><td class="cmu-fit" data-label="Course"><span class="cmu-code">15-112</span></td><td data-label="Title">Fundamentals of Programming</td><td class="cmu-fit" data-label="Status"><span class="cmu-Pill cmu-Pill--green">Available</span></td></tr>
+                <tr><td class="cmu-fit" data-label="Course"><span class="cmu-code">15-122</span></td><td data-label="Title">Principles of Imperative Computation</td><td class="cmu-fit" data-label="Status"><span class="cmu-Pill cmu-Pill--amber">Unavailable</span></td></tr>
+                <tr><td class="cmu-fit" data-label="Course"><span class="cmu-code">15-150</span></td><td data-label="Title">Principles of Functional Programming</td><td class="cmu-fit" data-label="Status"><span class="cmu-Pill cmu-Pill--green">Available</span></td></tr>
+                <tr><td class="cmu-fit" data-label="Course"><span class="cmu-code">15-210</span></td><td data-label="Title">Parallel and Sequential Data Structures and Algorithms</td><td class="cmu-fit" data-label="Status"><span class="cmu-Pill cmu-Pill--green">Available</span></td></tr>
+                <tr hidden><td class="cmu-fit" data-label="Course"><span class="cmu-code">21-120</span></td><td data-label="Title">Differential and Integral Calculus</td><td class="cmu-fit" data-label="Status"><span class="cmu-Pill cmu-Pill--green">Available</span></td></tr>
+                <tr hidden><td class="cmu-fit" data-label="Course"><span class="cmu-code">21-122</span></td><td data-label="Title">Integration and Approximation</td><td class="cmu-fit" data-label="Status"><span class="cmu-Pill cmu-Pill--amber">Unavailable</span></td></tr>
+                <tr hidden><td class="cmu-fit" data-label="Course"><span class="cmu-code">48-100</span></td><td data-label="Title">Architecture Design Studio</td><td class="cmu-fit" data-label="Status"><span class="cmu-Pill cmu-Pill--green">Available</span></td></tr>
+                <tr hidden><td class="cmu-fit" data-label="Course"><span class="cmu-code">48-200</span></td><td data-label="Title">Architecture Design Studio: Composition</td><td class="cmu-fit" data-label="Status"><span class="cmu-Pill cmu-Pill--amber">Unavailable</span></td></tr>
+                <tr hidden><td class="cmu-fit" data-label="Course"><span class="cmu-code">76-101</span></td><td data-label="Title">Interpretation and Argument</td><td class="cmu-fit" data-label="Status"><span class="cmu-Pill cmu-Pill--green">Available</span></td></tr>
+                <tr hidden><td class="cmu-fit" data-label="Course"><span class="cmu-code">76-106</span></td><td data-label="Title">Writing About Literature, Art and Culture</td><td class="cmu-fit" data-label="Status"><span class="cmu-Pill cmu-Pill--green">Available</span></td></tr>
+                <tr hidden><td class="cmu-fit" data-label="Course"><span class="cmu-code">85-102</span></td><td data-label="Title">Introduction to Psychology</td><td class="cmu-fit" data-label="Status"><span class="cmu-Pill cmu-Pill--green">Available</span></td></tr>
+                <tr hidden><td class="cmu-fit" data-label="Course"><span class="cmu-code">85-211</span></td><td data-label="Title">Cognitive Psychology</td><td class="cmu-fit" data-label="Status"><span class="cmu-Pill cmu-Pill--amber">Unavailable</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        <p class="cmu-ResultsCount" id="kit-more-count" aria-live="polite">Showing 4 of 12 sections</p>
+        <p class="cmu-LoadMore"><button type="button" class="Button cmu-wide" data-kit-load-more="kit-more-rows" data-kit-count="kit-more-count" data-kit-batch="4">Load More Sections</button></p>
       </div>
 
-              <h2 id="pagination" class="rule-top">
+              <h2 id="pagination">
                 Pagination
                 <span class="kit-where"
                   ><span class="kit-where-app" title="Requires cmu-app.css and cmu-app on body"
@@ -808,7 +835,7 @@
                 for the Cascade markup, whose stylesheet has no pagination.
               </p>
               <p class="kit-classes"><code>Pagination</code>, <code>cmu-pagination-gap</code></p>
-              <p class="kit-classes"><code>cmu-results-count</code>, <code>cmu-pager</code></p>
+              <p class="kit-classes"><code>cmu-ResultsCount</code>, <code>cmu-Pager</code></p>
             </div>
           </div>
           <div class="kit-variant" data-markup="drupal">
@@ -844,11 +871,11 @@
             <div class="Common flush">
               <!-- prettier-ignore -->
               <div class="kit-demo">
-        <p class="cmu-results-count">Showing 21-40 of 312 sections</p>
-        <div class="cmu-pager" role="navigation" aria-label="Pages">
+        <p class="cmu-ResultsCount">Showing 21-40 of 312 sections</p>
+        <div class="cmu-Pager" role="navigation" aria-label="Pages">
           <ol>
-            <li class="cmu-pager-end"><a class="cmu-pager-arrow" href="?page=1" aria-label="First page">&laquo;</a></li>
-            <li><a class="cmu-pager-arrow" href="?page=1" rel="prev" aria-label="Previous page">&lsaquo;</a></li>
+            <li class="cmu-Pager__end"><a class="cmu-Pager__arrow" href="?page=1" aria-label="First page">&laquo;</a></li>
+            <li><a class="cmu-Pager__arrow" href="?page=1" rel="prev" aria-label="Previous page">&lsaquo;</a></li>
             <li><a href="?page=1">1</a></li>
             <li><a href="?page=2" aria-current="page">2</a></li>
             <li><a href="?page=3">3</a></li>
@@ -856,17 +883,17 @@
             <li><a href="?page=5">5</a></li>
             <li><span>&hellip;</span></li>
             <li><a href="?page=16">16</a></li>
-            <li><a class="cmu-pager-arrow" href="?page=3" rel="next" aria-label="Next page">&rsaquo;</a></li>
-            <li class="cmu-pager-end"><a class="cmu-pager-arrow" href="?page=16" aria-label="Last page">&raquo;</a></li>
+            <li><a class="cmu-Pager__arrow" href="?page=3" rel="next" aria-label="Next page">&rsaquo;</a></li>
+            <li class="cmu-Pager__end"><a class="cmu-Pager__arrow" href="?page=16" aria-label="Last page">&raquo;</a></li>
           </ol>
         </div>
       </div>
               <!-- prettier-ignore -->
               <div class="kit-demo">
-        <div class="cmu-pager" role="navigation" aria-label="Pages">
+        <div class="cmu-Pager" role="navigation" aria-label="Pages">
           <ol>
-            <li class="cmu-pager-end"><a class="cmu-pager-arrow" href="?page=1" aria-label="First page">&laquo;</a></li>
-            <li><a class="cmu-pager-arrow" href="?page=7" rel="prev" aria-label="Previous page">&lsaquo;</a></li>
+            <li class="cmu-Pager__end"><a class="cmu-Pager__arrow" href="?page=1" aria-label="First page">&laquo;</a></li>
+            <li><a class="cmu-Pager__arrow" href="?page=7" rel="prev" aria-label="Previous page">&lsaquo;</a></li>
             <li><a href="?page=1">1</a></li>
             <li><span>&hellip;</span></li>
             <li><a href="?page=7">7</a></li>
@@ -874,18 +901,18 @@
             <li><a href="?page=9">9</a></li>
             <li><span>&hellip;</span></li>
             <li><a href="?page=16">16</a></li>
-            <li><a class="cmu-pager-arrow" href="?page=9" rel="next" aria-label="Next page">&rsaquo;</a></li>
-            <li class="cmu-pager-end"><a class="cmu-pager-arrow" href="?page=16" aria-label="Last page">&raquo;</a></li>
+            <li><a class="cmu-Pager__arrow" href="?page=9" rel="next" aria-label="Next page">&rsaquo;</a></li>
+            <li class="cmu-Pager__end"><a class="cmu-Pager__arrow" href="?page=16" aria-label="Last page">&raquo;</a></li>
           </ol>
         </div>
       </div>
 
               <!-- prettier-ignore -->
               <div class="kit-demo">
-        <div class="cmu-pager" role="navigation" aria-label="Pages">
+        <div class="cmu-Pager" role="navigation" aria-label="Pages">
           <ol>
-            <li class="cmu-pager-end"><a class="cmu-pager-arrow" href="?page=1" aria-label="First page">&laquo;</a></li>
-            <li><a class="cmu-pager-arrow" href="?page=15" rel="prev" aria-label="Previous page">&lsaquo;</a></li>
+            <li class="cmu-Pager__end"><a class="cmu-Pager__arrow" href="?page=1" aria-label="First page">&laquo;</a></li>
+            <li><a class="cmu-Pager__arrow" href="?page=15" rel="prev" aria-label="Previous page">&lsaquo;</a></li>
             <li><a href="?page=1">1</a></li>
             <li><span>&hellip;</span></li>
             <li><a href="?page=12">12</a></li>
@@ -893,13 +920,13 @@
             <li><a href="?page=14">14</a></li>
             <li><a href="?page=15">15</a></li>
             <li><a href="?page=16" aria-current="page">16</a></li>
-            <li><a class="cmu-pager-arrow" aria-disabled="true" aria-label="Next page">&rsaquo;</a></li>
-            <li class="cmu-pager-end"><a class="cmu-pager-arrow" aria-disabled="true" aria-label="Last page">&raquo;</a></li>
+            <li><a class="cmu-Pager__arrow" aria-disabled="true" aria-label="Next page">&rsaquo;</a></li>
+            <li class="cmu-Pager__end"><a class="cmu-Pager__arrow" aria-disabled="true" aria-label="Last page">&raquo;</a></li>
           </ol>
         </div>
       </div>
 
-              <h2 id="more" class="rule-top">
+              <h2 id="more">
                 Folded Lists
                 <span class="kit-where"
                   ><span class="kit-where-app" title="Requires cmu-app.css and cmu-app on body"
@@ -909,21 +936,21 @@
               </h2>
               <p>
                 A <code>&lt;details&gt;</code> whose summary reads as a line of text ending in a
-                bold toggle with a chevron, which points down while closed, flips up when open and
-                turns red on hover. It opens right there, so it doesn't look like a call to action
-                to another page. Closed, the toggle is the count of what's hidden ("6 More"); open,
-                it says Show Fewer, and the whole list shows. It works without a script, and it
-                slides open and closed where the browser supports that (not for people who turn
-                motion down). <a href="layout.html#tabs">Tabs</a> fold the same way.
+                semibold toggle with the template's caret, which points down while closed, flips up
+                when open and turns red on hover. It opens right there, so it doesn't look like a
+                call to action to another page. Closed, the toggle is the count of what's hidden ("6
+                More"); open, it says Show Fewer, and the whole list shows. It works without a
+                script, and it slides open and closed where the browser supports that (not for
+                people who turn motion down). <a href="layout.html#tabs">Tabs</a> fold the same way.
               </p>
               <p class="kit-classes">
-                <code>cmu-more</code>, <code>cmu-more-link</code>, <code>cmu-more-closed</code>,
-                <code>cmu-more-open</code>
+                <code>cmu-More</code>, <code>cmu-More__link</code>, <code>cmu-More__closed</code>,
+                <code>cmu-More__open</code>
               </p>
               <!-- prettier-ignore -->
               <div class="kit-demo">
-        <details class="cmu-more">
-          <summary><span class="cmu-more-closed">ARC, CS, ECE and</span> <span class="cmu-more-link cmu-cta"><span class="cmu-more-closed">6 More</span><span class="cmu-more-open">Show Fewer</span></span></summary>
+        <details class="cmu-More">
+          <summary><span class="cmu-More__closed">ARC, CS, ECE and</span> <span class="cmu-More__link"><span class="cmu-More__closed">6 More</span><span class="cmu-More__open">Show Fewer</span></span></summary>
           <p>ARC, CS, ECE, HIS, HSS, MSE, MUS, PHI, STA</p>
         </details>
       </div>
@@ -951,29 +978,36 @@
       </section>
     </main>
 
-    <section class="Section Section--full Section--gray">
-      <div class="Section__main flush">
-        <div class="PreFooter theme-dark">
-          <div class="Common flush">
-            <h2 class="h3">Carnegie Mellon Web Kilt</h2>
-            <p>
-              <a class="link-underline" href="https://github.com/cmu-web/cmu-web-kilt/issues"
-                >Ask a Question or Report a Problem</a
-              >
-            </p>
+    <footer class="Footer">
+      <div class="region region-prefooter">
+        <div class="Section Section--full">
+          <div class="Section__main flush">
+            <div class="PreFooter theme-dark">
+              <div class="Common flush">
+                <h3 class="h3">Carnegie Mellon Web Kilt</h3>
+                <p>
+                  <a
+                    class="link-underline external"
+                    href="https://github.com/cmu-web/cmu-web-kilt/issues"
+                    >Ask a Question or Report a Problem</a
+                  >
+                </p>
+              </div>
+              <ul class="Router">
+                <li><a href="./">Home</a></li>
+                <li><a href="install.html">Install</a></li>
+                <li><a href="components.html">Components</a></li>
+                <li><a href="conventions.html">Conventions</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="gallery.html">Gallery</a></li>
+                <li>
+                  <a class="external" href="https://github.com/cmu-web/cmu-web-kilt">Source Code</a>
+                </li>
+              </ul>
+            </div>
           </div>
-          <ul class="Router">
-            <li><a href="install.html">Install</a></li>
-            <li><a href="components.html">Components</a></li>
-            <li><a href="conventions.html">Conventions</a></li>
-            <li><a href="about.html">About</a></li>
-            <li><a href="gallery.html">Gallery</a></li>
-            <li><a href="https://github.com/cmu-web/cmu-web-kilt">Source Code</a></li>
-          </ul>
         </div>
       </div>
-    </section>
-    <footer class="Footer">
       <div class="Footer__main">
         <div class="Footer__brand">
           <div class="Footer__brand-main">
@@ -1004,7 +1038,7 @@
             </div>
           </div>
         </div>
-        <button class="Button Button--alt Footer__back-to-top">Back to Top</button>
+        <button class="Button Button--alt Footer__back-to-top">Back to top</button>
       </div>
       <div class="Footer__legal">
         <div class="Footer__copyright"><p>Copyright © 2026 Carnegie Mellon University</p></div>

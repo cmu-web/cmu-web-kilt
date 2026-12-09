@@ -18,14 +18,14 @@
     <!-- Link previews: written by tools/opengraph.mjs -->
     <meta
       name="description"
-      content="News stories and events: the news grid, news posts, event lists, events from events.cmu.edu, and date blocks and event cards."
+      content="News stories and events: the news grid, posts, featured posts, events, events from events.cmu.edu, and event cards."
     />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Carnegie Mellon Web Kilt" />
     <meta property="og:title" content="News and Events - Carnegie Mellon Web Kilt" />
     <meta
       property="og:description"
-      content="News stories and events: the news grid, news posts, event lists, events from events.cmu.edu, and date blocks and event cards."
+      content="News stories and events: the news grid, posts, featured posts, events, events from events.cmu.edu, and event cards."
     />
     <meta property="og:url" content="https://webkilt.andrew.cmu.edu/1/news.html" />
     <meta property="og:image" content="https://webkilt.andrew.cmu.edu/1/images/preview.jpg" />
@@ -51,14 +51,14 @@
     <meta content="#9f0000" name="msapplication-TileColor" />
     <meta content="https://www.cmu.edu/favicon-144.png" name="msapplication-TileImage" />
   </head>
-  <body class="page-node-type-tertiary">
+  <body class="page-node-type-tertiary cmu-app">
     <a class="Button invis skip-link" href="#main-content">Skip to Main Content</a>
-    <div class="Alert flush Alert--alt kit-preview">
+    <div class="Alert flush Alert--primary kit-preview">
       <div class="Alert__content flush">
         <p class="Alert__heading"><span class="Alert__warning">Preview</span></p>
         <p class="Alert__text">
-          This is release line 1 of the kit, for CMU's new web template. It isn't released yet, and
-          its components and markup may change before it is.
+          This is release line 1 of the Web Kilt, for CMU's new web template. It isn't released yet,
+          and its components and markup may change before it is.
         </p>
       </div>
     </div>
@@ -106,17 +106,20 @@
           ></button>
           <nav class="Header__menu" aria-label="Main navigation">
             <ul class="Header__nav">
-              <li>
+              <li class="menu-item">
+                <a class="Header__mega-link" href="./"><span class="menu-no-wrap">Home</span></a>
+              </li>
+              <li class="menu-item">
                 <a class="Header__mega-link" href="install.html"
                   ><span class="menu-no-wrap">Install</span></a
                 >
               </li>
-              <li>
+              <li class="menu-item">
                 <a class="Header__mega-link" href="layout.html"
                   ><span class="menu-no-wrap">Page Layout</span></a
                 >
               </li>
-              <li>
+              <li class="menu-item">
                 <button
                   class="Header__mega-toggle"
                   aria-expanded="false"
@@ -168,12 +171,12 @@
                   </div>
                 </div>
               </li>
-              <li>
+              <li class="menu-item">
                 <a class="Header__mega-link" href="conventions.html"
                   ><span class="menu-no-wrap">Conventions</span></a
                 >
               </li>
-              <li>
+              <li class="menu-item">
                 <a class="Header__mega-link" href="about.html"
                   ><span class="menu-no-wrap">About</span></a
                 >
@@ -189,7 +192,7 @@
         <div class="ContentSidebar__header flush">
           <h1>News and Events</h1>
           <nav class="Breadcrumbs" aria-label="Breadcrumbs">
-            <a href="./">Carnegie Mellon Web Kilt</a> / <a href="components.html">Components</a> /
+            <a href="./">Home</a> / <a href="components.html">Components</a> /
             <a aria-current="page">News and Events</a>
           </nav>
         </div>
@@ -197,6 +200,11 @@
           <nav class="Subnav" aria-labelledby="kit-subnav-heading">
             <h2 class="Subnav__heading" id="kit-subnav-heading">
               <a href="./">Carnegie Mellon Web Kilt</a>
+              <button
+                class="Subnav__subtoggle"
+                aria-label="Toggle navigation"
+                aria-expanded="false"
+              ></button>
             </h2>
             <div class="Subnav__menu">
               <ul>
@@ -321,12 +329,12 @@
         <div class="ContentSidebar__content flush">
           <div class="Section kit-text">
             <div class="Common flush">
-              <p class="cmu-lead">
-                News stories and events: the news grid, news posts, event lists, events from
-                events.cmu.edu, and date blocks and event cards.
+              <p class="text-intro">
+                News stories and events: the news grid, posts, featured posts, events, events from
+                events.cmu.edu, and event cards.
               </p>
 
-              <h2 id="news" class="rule-top">
+              <h2 id="news">
                 News Grid
                 <span class="kit-where"
                   ><span
@@ -361,7 +369,7 @@
                   <a href="sections.html#backgrounds">Background Patterns</a>.
                 </li>
               </ul>
-              <div class="cmu-callout">
+              <div class="cmu-Callout">
                 <p class="cmu-label">Style</p>
                 <p>
                   Name what the button loads: &ldquo;Load More Stories,&rdquo; not just &ldquo;Load
@@ -408,7 +416,7 @@
             </div>
             <div class="kit-variant" data-markup="cascade">
               <!-- prettier-ignore -->
-              <div class="kit-demo">
+              <div class="kit-demo" data-kit-peek>
         <div class="section-id" data-filter-id="kit-news" id="kit-news">
           <div class="grid column3 news grey plaid">
             <div class="filterable">
@@ -488,8 +496,10 @@
                   </li>
                 </ol>
               </div>
-              <h2 id="news-posts" class="rule-top">
-                News Posts
+              <!-- The old address, news.html#news-posts, still lands here -->
+              <span id="news-posts"></span>
+              <h2 id="posts">
+                Posts
                 <span class="kit-where"
                   ><span
                     class="kit-where-template"
@@ -515,7 +525,7 @@
           <div class="kit-variants">
             <div class="kit-variant" data-markup="drupal">
               <!-- prettier-ignore -->
-              <div class="kit-demo">
+              <div class="kit-demo" data-kit-peek>
 <section class="Section">
   <div class="Common flush">
         <div class="Panel">
@@ -526,7 +536,7 @@
             </figure>
             <div class="flush">
               <p class="meta meta--alt">Nov. 10, 2026</p>
-              <h3 class="Posts__title"><a class="link-underline-show link-cover" href="#news-posts">Every Team Now Gets Two New Helmets</a></h3>
+              <h3 class="Posts__title"><a class="link-underline-show link-cover" href="#posts">Every Team Now Gets Two New Helmets</a></h3>
             </div>
           </div>
           <div class="Posts__item">
@@ -535,7 +545,7 @@
             </figure>
             <div class="flush">
               <p class="meta meta--alt">Nov. 3, 2026</p>
-              <h3 class="Posts__title"><a class="link-underline-show link-cover" href="#news-posts">The Sweepstakes Office Moves to the Cohon Center</a></h3>
+              <h3 class="Posts__title"><a class="link-underline-show link-cover" href="#posts">The Sweepstakes Office Moves to the Cohon Center</a></h3>
             </div>
           </div>
           <div class="Posts__item">
@@ -544,7 +554,7 @@
             </figure>
             <div class="flush">
               <p class="meta meta--alt">Oct. 27, 2026</p>
-              <h3 class="Posts__title"><a class="link-underline-show link-cover" href="#news-posts">Teams Can Now Change Drivers Online</a></h3>
+              <h3 class="Posts__title"><a class="link-underline-show link-cover" href="#posts">Teams Can Now Change Drivers Online</a></h3>
             </div>
           </div>
           <div class="Posts__item">
@@ -553,7 +563,7 @@
             </figure>
             <div class="flush">
               <p class="meta meta--alt">Oct. 20, 2026</p>
-              <h3 class="Posts__title"><a class="link-underline-show link-cover" href="#news-posts">New Timing Gear at the Finish Line</a></h3>
+              <h3 class="Posts__title"><a class="link-underline-show link-cover" href="#posts">New Timing Gear at the Finish Line</a></h3>
             </div>
           </div>
         </div>
@@ -573,7 +583,7 @@
             </div>
             <div class="kit-variant" data-markup="cascade">
               <!-- prettier-ignore -->
-              <div class="kit-demo">
+              <div class="kit-demo" data-kit-peek>
         <div class="content wide">
         <div>
         <div class="Panel">
@@ -584,7 +594,7 @@
             </figure>
             <div class="flush">
               <p class="meta meta--alt">Nov. 10, 2026</p>
-              <h3 class="Posts__title"><a class="link-underline-show link-cover" href="#news-posts">Every Team Now Gets Two New Helmets</a></h3>
+              <h3 class="Posts__title"><a class="link-underline-show link-cover" href="#posts">Every Team Now Gets Two New Helmets</a></h3>
             </div>
           </div>
           <div class="Posts__item">
@@ -593,7 +603,7 @@
             </figure>
             <div class="flush">
               <p class="meta meta--alt">Nov. 3, 2026</p>
-              <h3 class="Posts__title"><a class="link-underline-show link-cover" href="#news-posts">The Sweepstakes Office Moves to the Cohon Center</a></h3>
+              <h3 class="Posts__title"><a class="link-underline-show link-cover" href="#posts">The Sweepstakes Office Moves to the Cohon Center</a></h3>
             </div>
           </div>
           <div class="Posts__item">
@@ -602,7 +612,7 @@
             </figure>
             <div class="flush">
               <p class="meta meta--alt">Oct. 27, 2026</p>
-              <h3 class="Posts__title"><a class="link-underline-show link-cover" href="#news-posts">Teams Can Now Change Drivers Online</a></h3>
+              <h3 class="Posts__title"><a class="link-underline-show link-cover" href="#posts">Teams Can Now Change Drivers Online</a></h3>
             </div>
           </div>
           <div class="Posts__item">
@@ -611,7 +621,7 @@
             </figure>
             <div class="flush">
               <p class="meta meta--alt">Oct. 20, 2026</p>
-              <h3 class="Posts__title"><a class="link-underline-show link-cover" href="#news-posts">New Timing Gear at the Finish Line</a></h3>
+              <h3 class="Posts__title"><a class="link-underline-show link-cover" href="#posts">New Timing Gear at the Finish Line</a></h3>
             </div>
           </div>
         </div>
@@ -623,8 +633,150 @@
           </div>
           <div class="Section kit-text">
             <div class="Common flush">
-              <h2 id="featured" class="rule-top">
-                Featured Story
+              <h3 id="posts-list">As a List</h3>
+              <p>
+                On its own, as on a news index, a <code>Posts</code> list puts one story to a row,
+                its picture on the left and its date and title on the right, with a button under the
+                list:
+              </p>
+              <p class="kit-classes">
+                <code>Posts</code>, <code>Posts__item</code>, <code>Buttons--stack</code>
+              </p>
+            </div>
+          </div>
+          <div class="kit-variant" data-markup="drupal">
+            <!-- prettier-ignore -->
+            <div class="kit-demo">
+<div class="Posts">
+  <div class="Posts__item">
+    <figure class="Image"><img src="https://placemellon.andrew.cmu.edu/1600/900?category=labs" width="1600" height="900" alt="Placeholder photo of a Carnegie Mellon lab."></figure>
+    <div class="flush">
+      <p class="meta meta--alt">Nov. 10, 2026</p>
+      <h2 class="Posts__title"><a class="link-underline-show link-cover" href="#posts-list">Every Team Now Gets Two New Helmets</a></h2>
+    </div>
+  </div>
+  <div class="Posts__item">
+    <figure class="Image"><img src="https://placemellon.andrew.cmu.edu/1601/900?category=campus" width="1601" height="900" alt="Placeholder photo of the Carnegie Mellon campus."></figure>
+    <div class="flush">
+      <p class="meta meta--alt">Oct. 27, 2026</p>
+      <h2 class="Posts__title"><a class="link-underline-show link-cover" href="#posts-list">Teams Can Now Change Drivers Online</a></h2>
+    </div>
+  </div>
+  <div class="Posts__item">
+    <figure class="Image"><img src="https://placemellon.andrew.cmu.edu/1603/900?category=campus" width="1603" height="900" alt="Placeholder photo of the Carnegie Mellon campus."></figure>
+    <div class="flush">
+      <p class="meta meta--alt">Oct. 20, 2026</p>
+      <h2 class="Posts__title"><a class="link-underline-show link-cover" href="#posts-list">New Timing Gear at the Finish Line</a></h2>
+    </div>
+  </div>
+</div>
+<div class="Buttons Buttons--stack"><a class="Button" href="#posts-list">See All News</a></div>
+</div>
+          </div>
+          <div class="Section kit-text">
+            <div class="Common flush">
+              <h2 id="article-header">
+                Article Header
+                <span class="kit-where"
+                  ><span
+                    class="kit-where-template"
+                    title="In the template's main stylesheet and script; nothing from the kit"
+                    >Template</span
+                  ></span
+                >
+              </h2>
+              <p>
+                The top of a news story, first in its content: the date (<code>em.date</code>), the
+                title, a subtitle (<code>h2.h3</code>), the byline with an email icon
+                (<code>a.Widget__icon</code>, with the hidden words "Email" and the writer's name)
+                and a Media Inquiries contact folded in a minimal accordion. In the Drupal markup it
+                goes under a <a href="tops.html#news-hero">News Hero</a>; in the Cascade markup, the
+                story's text follows in <code>article-body</code>.
+              </p>
+              <p class="kit-classes">
+                <code>article-header</code>, <code>date</code>, <code>Widget__icon</code>,
+                <code>contact</code>, <code>rule-bottom</code>, <code>Accordion--minimal</code>,
+                <code>Widget__list</code>, <code>article-body</code>
+              </p>
+            </div>
+          </div>
+          <div class="kit-variants">
+            <div class="kit-variant" data-markup="drupal">
+              <!-- prettier-ignore -->
+              <div class="kit-demo">
+<div class="Common flush">
+  <div class="article-header">
+    <em class="date">Nov. 10, 2026</em>
+    <h1>Two Helmets per Team</h1>
+    <h2 class="h3">Every Sweepstakes Team Now Gets Two New Helmets for Its Drivers</h2>
+    <p><em>By Margaret Morrison</em> <a class="Widget__icon" href="mailto:mm00@andrew.cmu.edu"><span><span class="invis">Email Margaret Morrison</span><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 18 13"> <path d="M2.106 0h13.786c.038.006.075.015.113.019.338.036.66.134.96.31.109.065.11.084.013.175l-.035.031C14.477 2.767 12.01 4.997 9.545 7.23c-.353.319-.738.319-1.091 0L2.768 2.085 1.028.512C.92.412.922.396 1.045.324c.183-.107.377-.182.577-.238.16-.045.324-.054.485-.086ZM0 11.119V1.883c.05-.34.157-.652.348-.93C.415.857.461.85.548.928c2.01 1.823 4.024 3.643 6.036 5.463.12.11.12.11 0 .219L.555 12.064c-.116.104-.12.103-.212-.027A2.092 2.092 0 0 1 0 11.119Z"/> <path d="M8.995 13H2.32a2.48 2.48 0 0 1-1.25-.307c-.157-.09-.159-.1-.024-.223l4.97-4.495c.351-.317.703-.631 1.05-.952.08-.073.135-.077.215-.002.238.223.482.437.723.655a1.458 1.458 0 0 0 1.993-.004c.235-.214.474-.423.705-.641.085-.08.145-.083.234-.002.833.759 1.67 1.513 2.505 2.27l3.496 3.162.044.04c.093.088.092.106-.011.167-.3.178-.62.28-.96.311-.17.017-.342.02-.514.02H8.995ZM18 6.495v4.416c0 .42-.115.797-.347 1.131-.085.124-.094.126-.204.025l-3.497-3.161-2.533-2.293c-.124-.112-.124-.113.001-.227L17.422.955c.143-.13.144-.129.252.034.216.325.326.687.325 1.09v4.415Z"/> </svg></span></a></p>
+    <div class="contact rule-bottom">
+      <div class="Accordion Accordion--minimal flush">
+        <div class="Accordion__item">
+          <p class="Accordion__heading"><button class="Accordion__toggle" aria-expanded="false"><span class="link">Media Inquiries</span></button></p>
+          <div class="Accordion__collapse">
+            <div class="Accordion__content">
+              <div class="Common flush">
+                <strong>Andrew Mellon</strong>
+                <ul class="Widget__list">
+                  <li>Communications Chair, Spring Carnival Committee</li>
+                  <li><span class="Widget__icon"><span class="invis">Email</span><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 18 13"> <path d="M2.106 0h13.786c.038.006.075.015.113.019.338.036.66.134.96.31.109.065.11.084.013.175l-.035.031C14.477 2.767 12.01 4.997 9.545 7.23c-.353.319-.738.319-1.091 0L2.768 2.085 1.028.512C.92.412.922.396 1.045.324c.183-.107.377-.182.577-.238.16-.045.324-.054.485-.086ZM0 11.119V1.883c.05-.34.157-.652.348-.93C.415.857.461.85.548.928c2.01 1.823 4.024 3.643 6.036 5.463.12.11.12.11 0 .219L.555 12.064c-.116.104-.12.103-.212-.027A2.092 2.092 0 0 1 0 11.119Z"/> <path d="M8.995 13H2.32a2.48 2.48 0 0 1-1.25-.307c-.157-.09-.159-.1-.024-.223l4.97-4.495c.351-.317.703-.631 1.05-.952.08-.073.135-.077.215-.002.238.223.482.437.723.655a1.458 1.458 0 0 0 1.993-.004c.235-.214.474-.423.705-.641.085-.08.145-.083.234-.002.833.759 1.67 1.513 2.505 2.27l3.496 3.162.044.04c.093.088.092.106-.011.167-.3.178-.62.28-.96.311-.17.017-.342.02-.514.02H8.995ZM18 6.495v4.416c0 .42-.115.797-.347 1.131-.085.124-.094.126-.204.025l-3.497-3.161-2.533-2.293c-.124-.112-.124-.113.001-.227L17.422.955c.143-.13.144-.129.252.034.216.325.326.687.325 1.09v4.415Z"/> </svg></span> <span><a class="link-underline" href="mailto:am00@andrew.cmu.edu">am00@andrew.cmu.edu</a></span></li>
+                  <li><span class="Widget__icon"><span class="invis">Phone</span><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 18 18"> <path d="M0 4.251c.049-.337.065-.677.156-1.01C.388 2.396.79 1.642 1.339.963a1.997 1.997 0 0 1 1-.675 7.862 7.862 0 0 1 1.326-.28c.298-.036.536.05.704.318.37.593.682 1.219 1.024 1.828.295.525.595 1.046.931 1.546.373.555.338.832-.116 1.325-.405.44-.906.768-1.352 1.16-.675.592-.708.8-.257 1.575.558.959 1.14 1.898 1.878 2.734.924 1.048 2.006 1.896 3.21 2.591.347.2.679.426 1.05.587.288.124.517.05.73-.146.27-.248.512-.519.731-.81.273-.365.57-.706.91-1.009.363-.323.623-.374 1.025-.109 1.081.712 2.23 1.303 3.355 1.938.25.141.483.3.512.626v.133c-.026.176-.055.35-.077.527-.13 1.038-.61 1.827-1.545 2.35-.7.39-1.418.699-2.21.828h-1.114a11.108 11.108 0 0 1-1.837-.52c-1.007-.38-2.028-.725-2.957-1.285-1.442-.87-2.679-1.987-3.867-3.171-1.938-1.932-3.279-4.209-4.054-6.83C.172 5.63.036 5.065 0 4.475v-.223Z"/> </svg></span> <span><a class="link-underline" href="tel:+14125550102">412-555-0102</a></span></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <p>Starting this spring, the Sweepstakes Committee gives every team two new helmets for its drivers.</p>
+</div>
+</div>
+            </div>
+            <div class="kit-variant" data-markup="cascade">
+              <!-- prettier-ignore -->
+              <div class="kit-demo">
+        <div class="content">
+          <div>
+            <div class="article-header">
+              <em class="date">Nov. 10, 2026</em>
+              <h1>Two Helmets per Team</h1>
+              <h2 class="h3">Every Sweepstakes Team Now Gets Two New Helmets for Its Drivers</h2>
+              <p><em>By Margaret Morrison</em> <a class="Widget__icon" href="mailto:mm00@andrew.cmu.edu"><span><span class="invis">Email Margaret Morrison</span><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 18 13"> <path d="M2.106 0h13.786c.038.006.075.015.113.019.338.036.66.134.96.31.109.065.11.084.013.175l-.035.031C14.477 2.767 12.01 4.997 9.545 7.23c-.353.319-.738.319-1.091 0L2.768 2.085 1.028.512C.92.412.922.396 1.045.324c.183-.107.377-.182.577-.238.16-.045.324-.054.485-.086ZM0 11.119V1.883c.05-.34.157-.652.348-.93C.415.857.461.85.548.928c2.01 1.823 4.024 3.643 6.036 5.463.12.11.12.11 0 .219L.555 12.064c-.116.104-.12.103-.212-.027A2.092 2.092 0 0 1 0 11.119Z"/> <path d="M8.995 13H2.32a2.48 2.48 0 0 1-1.25-.307c-.157-.09-.159-.1-.024-.223l4.97-4.495c.351-.317.703-.631 1.05-.952.08-.073.135-.077.215-.002.238.223.482.437.723.655a1.458 1.458 0 0 0 1.993-.004c.235-.214.474-.423.705-.641.085-.08.145-.083.234-.002.833.759 1.67 1.513 2.505 2.27l3.496 3.162.044.04c.093.088.092.106-.011.167-.3.178-.62.28-.96.311-.17.017-.342.02-.514.02H8.995ZM18 6.495v4.416c0 .42-.115.797-.347 1.131-.085.124-.094.126-.204.025l-3.497-3.161-2.533-2.293c-.124-.112-.124-.113.001-.227L17.422.955c.143-.13.144-.129.252.034.216.325.326.687.325 1.09v4.415Z"/> </svg></span></a></p>
+              <div class="contact rule-bottom">
+                <div class="Accordion Accordion--minimal flush">
+                  <div class="Accordion__item">
+                    <p class="Accordion__heading"><button class="Accordion__toggle" aria-expanded="false"><span class="link">Media Inquiries</span></button></p>
+                    <div class="Accordion__collapse">
+                      <div class="Accordion__content">
+                        <div class="Common flush">
+                          <strong>Andrew Mellon</strong>
+                          <ul class="Widget__list">
+                            <li>Communications Chair, Spring Carnival Committee</li>
+                            <li><span class="Widget__icon"><span class="invis">Email</span><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 18 13"> <path d="M2.106 0h13.786c.038.006.075.015.113.019.338.036.66.134.96.31.109.065.11.084.013.175l-.035.031C14.477 2.767 12.01 4.997 9.545 7.23c-.353.319-.738.319-1.091 0L2.768 2.085 1.028.512C.92.412.922.396 1.045.324c.183-.107.377-.182.577-.238.16-.045.324-.054.485-.086ZM0 11.119V1.883c.05-.34.157-.652.348-.93C.415.857.461.85.548.928c2.01 1.823 4.024 3.643 6.036 5.463.12.11.12.11 0 .219L.555 12.064c-.116.104-.12.103-.212-.027A2.092 2.092 0 0 1 0 11.119Z"/> <path d="M8.995 13H2.32a2.48 2.48 0 0 1-1.25-.307c-.157-.09-.159-.1-.024-.223l4.97-4.495c.351-.317.703-.631 1.05-.952.08-.073.135-.077.215-.002.238.223.482.437.723.655a1.458 1.458 0 0 0 1.993-.004c.235-.214.474-.423.705-.641.085-.08.145-.083.234-.002.833.759 1.67 1.513 2.505 2.27l3.496 3.162.044.04c.093.088.092.106-.011.167-.3.178-.62.28-.96.311-.17.017-.342.02-.514.02H8.995ZM18 6.495v4.416c0 .42-.115.797-.347 1.131-.085.124-.094.126-.204.025l-3.497-3.161-2.533-2.293c-.124-.112-.124-.113.001-.227L17.422.955c.143-.13.144-.129.252.034.216.325.326.687.325 1.09v4.415Z"/> </svg></span> <span><a class="link-underline" href="mailto:am00@andrew.cmu.edu">am00@andrew.cmu.edu</a></span></li>
+                          </ul>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="article-body">
+              <p>Starting this spring, the Sweepstakes Committee gives every team two new helmets for its drivers.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+            </div>
+          </div>
+          <div class="Section kit-text">
+            <div class="Common flush">
+              <!-- The old address, news.html#featured, still lands here -->
+              <span id="featured"></span>
+              <h2 id="featured-posts">
+                Featured Posts
                 <span class="kit-where"
                   ><span
                     class="kit-where-template"
@@ -645,6 +797,8 @@
                 <span class="cmu-label">Drupal Markup</span> In the Drupal stylesheet only;
                 <code>cascade.css</code> has no equivalent.
               </p>
+              <h3 id="featured-posts-news">Latest News</h3>
+              <p>One story large, with the next few beside it:</p>
             </div>
           </div>
           <div class="kit-variant" data-markup="drupal">
@@ -655,12 +809,12 @@
     <figure class="Image"><img src="https://placemellon.andrew.cmu.edu/1000/1000?category=labs" width="1000" height="1000" alt="Placeholder photo of a Carnegie Mellon lab."></figure>
     <div class="FeaturedPosts__content">
       <p class="meta meta--alt">Teams</p>
-      <h3 class="Posts__title"><a class="link-underline link-cover" href="#featured">Every Team Now Gets Two New Helmets</a></h3>
+      <h3 class="Posts__title"><a class="link-underline link-cover" href="#featured-posts">Every Team Now Gets Two New Helmets</a></h3>
     </div>
   </div>
   <div class="FeaturedPosts__list flush">
-    <div class="Posts__item"><figure class="Image"><img src="https://placemellon.andrew.cmu.edu/900/600?category=campus" width="900" height="600" alt="Placeholder photo of the Carnegie Mellon campus."></figure><div class="flush"><p class="meta meta--alt">Hours</p><h3 class="Posts__title"><a class="link-underline link-cover" href="#featured">The Sweepstakes Office Moves to the Cohon Center</a></h3></div></div>
-    <div class="Posts__item"><figure class="Image"><img src="https://placemellon.andrew.cmu.edu/900/600?category=life" width="900" height="600" alt="Placeholder photo of Carnegie Mellon student life."></figure><div class="flush"><p class="meta meta--alt">Heats</p><h3 class="Posts__title"><a class="link-underline link-cover" href="#featured">Teams Can Now Change Drivers Online</a></h3></div></div>
+    <div class="Posts__item"><figure class="Image"><img src="https://placemellon.andrew.cmu.edu/900/600?category=campus" width="900" height="600" alt="Placeholder photo of the Carnegie Mellon campus."></figure><div class="flush"><p class="meta meta--alt">Hours</p><h3 class="Posts__title"><a class="link-underline link-cover" href="#featured-posts">The Sweepstakes Office Moves to the Cohon Center</a></h3></div></div>
+    <div class="Posts__item"><figure class="Image"><img src="https://placemellon.andrew.cmu.edu/900/600?category=life" width="900" height="600" alt="Placeholder photo of Carnegie Mellon student life."></figure><div class="flush"><p class="meta meta--alt">Heats</p><h3 class="Posts__title"><a class="link-underline link-cover" href="#featured-posts">Teams Can Now Change Drivers Online</a></h3></div></div>
   </div>
 </div>
 </div>
@@ -674,8 +828,60 @@
           </div>
           <div class="Section kit-text">
             <div class="Common flush">
-              <h2 id="event-list" class="rule-top">
-                Event List
+              <!-- The old address, news.html#featured-events, still lands here -->
+              <span id="featured-events"></span>
+              <h3 id="featured-posts-flip">Flipped</h3>
+              <p>
+                One event large, with its photo, beside a short list of the next few: the same
+                layout flipped (<code>FeaturedPosts--flip</code>), so the list is on the left and
+                the photo on the right. Each date sits in a box above its title, red on the photo
+                and gray in the list. Put it in a <code>Section--gray</code> section with
+                <code>Section--bg-split-alt</code>, whose gray runs behind the list and stops
+                partway under the photo, and end with a button to the full calendar.
+              </p>
+              <p>
+                On phones the photo comes first and the list follows it, one column. Show the date
+                and title only; the event's page has the time and place.
+              </p>
+              <p class="kit-classes">
+                <code>FeaturedPosts--flip</code>, <code>Section--bg-split-alt</code>,
+                <code>meta meta--alt</code>, <code>Posts__item</code>, <code>Posts__title</code>
+              </p>
+            </div>
+          </div>
+          <div class="kit-variant" data-markup="drupal">
+            <!-- prettier-ignore -->
+            <div class="kit-demo" data-frame data-frame-width="1280">
+<section class="Section Section--gray Section--bg-split-alt">
+  <div class="Section__main flush">
+    <div class="FeaturedPosts FeaturedPosts--flip">
+      <div class="FeaturedPosts__card theme-dark flush">
+        <figure class="Image"><img src="https://placemellon.andrew.cmu.edu/1000/1000?category=life" width="1000" height="1000" alt="Placeholder photo of Carnegie Mellon student life."></figure>
+        <div class="FeaturedPosts__content">
+          <p class="meta meta--alt">Nov. 30</p>
+          <h3 class="Posts__title"><a class="link-underline link-cover" href="#featured-posts-flip">Buggy Design Night</a></h3>
+        </div>
+      </div>
+      <div class="FeaturedPosts__list flush">
+        <h2 class="h2">Events</h2>
+        <div class="Posts__item"><div class="flush"><p class="meta meta--alt">Dec. 2</p><h3 class="Posts__title h5"><a class="link-underline link-cover" href="#featured-posts-flip">Driving a Buggy: A Hands-On Workshop</a></h3></div></div>
+        <div class="Posts__item"><div class="flush"><p class="meta meta--alt">Dec. 9</p><h3 class="Posts__title h5"><a class="link-underline link-cover" href="#featured-posts-flip">Buggy Showcase</a></h3></div></div>
+        <div class="Posts__item"><div class="flush"><p class="meta meta--alt">Jan. 13, 2027</p><h3 class="Posts__title h5"><a class="link-underline link-cover" href="#featured-posts-flip">Spring Pusher Orientation</a></h3></div></div>
+      </div>
+    </div>
+  </div>
+  <div class="Section__footer flush">
+    <div class="Buttons Buttons--alt">
+      <a href="#featured-posts-flip" class="Button">Explore More Events</a>
+    </div>
+  </div>
+</section>
+</div>
+          </div>
+          <div class="Section kit-text">
+            <div class="Common flush">
+              <h2 id="event-list">
+                Events
                 <span class="kit-where"
                   ><span
                     class="kit-where-template"
@@ -695,9 +901,11 @@
               <p>
                 In the Drupal markup, each event is an <code>Events__item</code>: its date in a gray
                 box (<code>meta meta--alt</code>) above its title, which links to the event. The
-                list runs in two columns on wide screens.
+                list runs in two columns on wide screens. In a sidebar box
+                (<code>ContentSidebar__sidebar</code>), <code>cmu-cms.css</code> stacks it in one
+                column.
               </p>
-              <div class="cmu-callout">
+              <div class="cmu-Callout">
                 <p class="cmu-label">Style</p>
                 <p>
                   Write dates as AP does: abbreviate Jan., Feb., Aug., Sept., Oct., Nov. and Dec.
@@ -754,71 +962,11 @@
                   <strong>Event RSS Feed</strong> instead.
                 </p>
               </div>
-              <h2 id="featured-events" class="rule-top">
-                Featured Event With Dates
-                <span class="kit-where"
-                  ><span
-                    class="kit-where-template"
-                    title="In the template's main stylesheet and script; nothing from the kit"
-                    >Template</span
-                  ></span
-                >
-              </h2>
-              <p>
-                One event large, with its photo, beside a short list of the next few: the
-                <a href="#featured">featured story</a> layout flipped
-                (<code>FeaturedPosts--flip</code>), so the list is on the left and the photo on the
-                right. Each date sits in a box above its title, red on the photo and gray in the
-                list. Put it in a <code>Section--gray</code> section with
-                <code>Section--bg-split-alt</code>, whose gray runs behind the list and stops
-                partway under the photo, and end with a button to the full calendar.
-              </p>
-              <p>
-                On phones the photo comes first and the list follows it, one column. Show the date
-                and title only; the event's page has the time and place.
-              </p>
-              <p class="kit-classes">
-                <code>FeaturedPosts--flip</code>, <code>Section--bg-split-alt</code>,
-                <code>meta meta--alt</code>, <code>Posts__item</code>, <code>Posts__title</code>
-              </p>
-              <p class="kit-markup-note">
-                <span class="cmu-label">Drupal Markup</span> In the Drupal stylesheet only;
-                <code>cascade.css</code> has no equivalent.
-              </p>
             </div>
-          </div>
-          <div class="kit-variant" data-markup="drupal">
-            <!-- prettier-ignore -->
-            <div class="kit-demo" data-frame data-frame-width="1280">
-<section class="Section Section--gray Section--bg-split-alt">
-  <div class="Section__main flush">
-    <div class="FeaturedPosts FeaturedPosts--flip">
-      <div class="FeaturedPosts__card theme-dark flush">
-        <figure class="Image"><img src="https://placemellon.andrew.cmu.edu/1000/1000?category=life" width="1000" height="1000" alt="Placeholder photo of Carnegie Mellon student life."></figure>
-        <div class="FeaturedPosts__content">
-          <p class="meta meta--alt">Nov. 30</p>
-          <h3 class="Posts__title"><a class="link-underline link-cover" href="#featured-events">Buggy Design Night</a></h3>
-        </div>
-      </div>
-      <div class="FeaturedPosts__list flush">
-        <h2 class="h2">Events</h2>
-        <div class="Posts__item"><div class="flush"><p class="meta meta--alt">Dec. 2</p><h3 class="Posts__title h5"><a class="link-underline link-cover" href="#featured-events">Driving a Buggy: A Hands-On Workshop</a></h3></div></div>
-        <div class="Posts__item"><div class="flush"><p class="meta meta--alt">Dec. 9</p><h3 class="Posts__title h5"><a class="link-underline link-cover" href="#featured-events">Buggy Showcase</a></h3></div></div>
-        <div class="Posts__item"><div class="flush"><p class="meta meta--alt">Jan. 13, 2027</p><h3 class="Posts__title h5"><a class="link-underline link-cover" href="#featured-events">Spring Pusher Orientation</a></h3></div></div>
-      </div>
-    </div>
-  </div>
-  <div class="Section__footer flush">
-    <div class="Buttons Buttons--alt">
-      <a href="#featured-events" class="Button">Explore More Events</a>
-    </div>
-  </div>
-</section>
-</div>
           </div>
           <div class="Section kit-text">
             <div class="Common flush">
-              <h2 id="events" class="rule-top">
+              <h2 id="events">
                 Events From events.cmu.edu
                 <span class="kit-where"
                   ><span
@@ -838,7 +986,7 @@
                 class="kit-code"
               ><code>&lt;div class="lwcw" data-options="id=24&amp;amp;format=html"&gt;&lt;/div&gt;
 &lt;script id="lw_lwcw" src="//events.cmu.edu/livewhale/theme/core/scripts/lwcw.js"&gt;&lt;/script&gt;</code></pre>
-              <ul class="cmu-checks">
+              <ul class="cmu-Checks">
                 <li>
                   <strong>Put it in a grid box or a sidebar box</strong> with a heading, and end
                   with a call to action that links to the full calendar, such as &ldquo;View the
@@ -850,64 +998,53 @@
                 </li>
                 <li>
                   <strong>For dates you list yourself</strong>, such as deadlines, use the
-                  template's <a href="#event-list">event list</a>, or the kit's
-                  <a href="#dates">date blocks</a>, which match the widget's look.
+                  template's <a href="#event-list">events</a>, or the kit's
+                  <a href="#event-cards">event cards</a> for dates with photos.
                 </li>
               </ul>
 
-              <h2 id="dates" class="rule-top">
-                Date Blocks and Event Cards
+              <!-- The old address, news.html#dates, still lands here -->
+              <span id="dates"></span>
+              <h2 id="event-cards">
+                Event Cards
                 <span class="kit-where"
                   ><span class="kit-where-cms" title="Requires cmu-cms.css">CMS</span></span
                 >
               </h2>
               <p>
                 <strong>From the kit</strong> (<code>cmu-cms.css</code>), unlike the rest of this
-                page: the template has no date block that stands on its own or sits over a photo.
+                page: the template has no cards that put a date over a photo.
               </p>
               <p>
-                A month-and-day block in the style of the events.cmu.edu widgets, for a date that
-                stands on its own or sits over a photo. For a list of dates, use the template's
-                <a href="#event-list">event list</a>; for a calendar of events,
-                <a href="#events">embed its events.cmu.edu widget</a>. Use a
+                Event cards put the date over the corner of a photo, with a red rule under it. The
+                date is the template's red date tag, <code>meta meta--alt</code>, on a
                 <code>&lt;time&gt;</code> with a <code>datetime</code> so the full date is in the
-                markup, and add <code>cmu-date--red</code> for a red month.
+                markup. Use photos of the same shape; the kit crops them to 3:2. For a list of
+                dates, use the template's <a href="#event-list">events</a>; for a calendar of
+                events, <a href="#events">embed its events.cmu.edu widget</a>.
               </p>
               <p class="kit-classes">
-                <code>cmu-date</code>, <code>cmu-date-month</code>, <code>cmu-date-day</code>,
-                <code>cmu-date--red</code>
+                <code>cmu-EventCards</code>, <code>meta</code>, <code>meta--alt</code>
               </p>
               <!-- prettier-ignore -->
               <div class="kit-demo">
-        <p>
-          <time class="cmu-date" datetime="2027-01-11"><span class="cmu-date-month">Jan</span> <span class="cmu-date-day">11</span></time>
-          <time class="cmu-date cmu-date--red" datetime="2027-01-20"><span class="cmu-date-month">Jan</span> <span class="cmu-date-day">20</span></time>
-        </p>
-      </div>
-              <p>
-                Event cards put the date over the corner of a photo, with a red rule under it. Use
-                photos of the same shape; the kit crops them to 3:2.
-              </p>
-              <p class="kit-classes"><code>cmu-event-cards</code>, <code>cmu-date--red</code></p>
-              <!-- prettier-ignore -->
-              <div class="kit-demo">
-        <ul class="cmu-event-cards">
+        <ul class="cmu-EventCards">
           <li>
             <img src="https://placemellon.andrew.cmu.edu/900/600?category=classrooms" alt="">
-            <time class="cmu-date cmu-date--red" datetime="2027-01-11"><span class="cmu-date-month">Jan</span> <span class="cmu-date-day">11</span></time>
-            <h3><a href="#dates">Spring Syllabi Due</a></h3>
+            <time class="meta meta--alt" datetime="2027-01-11">Jan. 11</time>
+            <h3><a href="#event-cards">Spring Syllabi Due</a></h3>
             <p>11:59 p.m.</p>
           </li>
           <li>
             <img src="https://placemellon.andrew.cmu.edu/900/600?category=life" alt="">
-            <time class="cmu-date cmu-date--red" datetime="2027-01-20"><span class="cmu-date-month">Jan</span> <span class="cmu-date-day">20</span></time>
-            <h3><a href="#dates">Training for Course Staff</a></h3>
+            <time class="meta meta--alt" datetime="2027-01-20">Jan. 20</time>
+            <h3><a href="#event-cards">Training for Course Staff</a></h3>
             <p>2-3 p.m., Zoom</p>
           </li>
           <li>
             <img src="https://placemellon.andrew.cmu.edu/900/600?category=labs" alt="">
-            <time class="cmu-date cmu-date--red" datetime="2027-02-03"><span class="cmu-date-month">Feb</span> <span class="cmu-date-day">3</span></time>
-            <h3><a href="#dates">Buggy Design Workshop</a></h3>
+            <time class="meta meta--alt" datetime="2027-02-03">Feb. 3</time>
+            <h3><a href="#event-cards">Buggy Design Workshop</a></h3>
             <p>Noon-1 p.m., Hunt Library</p>
           </li>
         </ul>
@@ -918,29 +1055,36 @@
       </section>
     </main>
 
-    <section class="Section Section--full Section--gray">
-      <div class="Section__main flush">
-        <div class="PreFooter theme-dark">
-          <div class="Common flush">
-            <h2 class="h3">Carnegie Mellon Web Kilt</h2>
-            <p>
-              <a class="link-underline" href="https://github.com/cmu-web/cmu-web-kilt/issues"
-                >Ask a Question or Report a Problem</a
-              >
-            </p>
+    <footer class="Footer">
+      <div class="region region-prefooter">
+        <div class="Section Section--full">
+          <div class="Section__main flush">
+            <div class="PreFooter theme-dark">
+              <div class="Common flush">
+                <h3 class="h3">Carnegie Mellon Web Kilt</h3>
+                <p>
+                  <a
+                    class="link-underline external"
+                    href="https://github.com/cmu-web/cmu-web-kilt/issues"
+                    >Ask a Question or Report a Problem</a
+                  >
+                </p>
+              </div>
+              <ul class="Router">
+                <li><a href="./">Home</a></li>
+                <li><a href="install.html">Install</a></li>
+                <li><a href="components.html">Components</a></li>
+                <li><a href="conventions.html">Conventions</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="gallery.html">Gallery</a></li>
+                <li>
+                  <a class="external" href="https://github.com/cmu-web/cmu-web-kilt">Source Code</a>
+                </li>
+              </ul>
+            </div>
           </div>
-          <ul class="Router">
-            <li><a href="install.html">Install</a></li>
-            <li><a href="components.html">Components</a></li>
-            <li><a href="conventions.html">Conventions</a></li>
-            <li><a href="about.html">About</a></li>
-            <li><a href="gallery.html">Gallery</a></li>
-            <li><a href="https://github.com/cmu-web/cmu-web-kilt">Source Code</a></li>
-          </ul>
         </div>
       </div>
-    </section>
-    <footer class="Footer">
       <div class="Footer__main">
         <div class="Footer__brand">
           <div class="Footer__brand-main">
@@ -971,7 +1115,7 @@
             </div>
           </div>
         </div>
-        <button class="Button Button--alt Footer__back-to-top">Back to Top</button>
+        <button class="Button Button--alt Footer__back-to-top">Back to top</button>
       </div>
       <div class="Footer__legal">
         <div class="Footer__copyright"><p>Copyright © 2026 Carnegie Mellon University</p></div>

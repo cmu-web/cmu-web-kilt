@@ -46,7 +46,10 @@ to the source using the table above.
 Keep reusable component behavior in the kit rather than making an example
 work only through the docs script. New behavior should also work with
 markup added after page load. Prefix kit classes, custom properties and
-hooks with `cmu-`; use `--` for class modifiers.
+hooks with `cmu-`. Name components the template's way (SUIT CSS):
+`cmu-Component`, `cmu-Component__part`, `cmu-Component--variant` and
+`is-state` for a state the script sets; utilities stay lowercase kebab
+(`cmu-small`).
 
 ### Make the Example the Source
 
@@ -56,13 +59,14 @@ before the wrapper. The docs script generates the displayed code.
 
 For a new component, copy a neighboring reference section's structure:
 
-- An `h2` with `id` followed by `class="rule-top"`, a component name and
-  `span.kit-where` requirement labels
+- An `h2` with only an `id`, a component name and `span.kit-where`
+  requirement labels; a heading inside an example has no `id` or one that
+  starts with `kit-`
 - A short explanation of when to use it
 - A `p.kit-classes` listing the classes and variants
 - A live example with enough content to show the behavior
 
-Keep the heading's attribute order and requirement labels: the generators
+Keep the heading's lone `id` and its requirement labels: the generators
 use them to discover the component and list its dependencies. Use `h1`
 for sections on pages with a hero; reference components use the `h2`
 structure above. If adding a new reference page, add it to the `PAGES`
@@ -70,7 +74,7 @@ lists in both `tools/components.mjs` and `tools/data.mjs`.
 
 Whole page examples use `div.kit-demo.kit-demo--wide` directly inside
 `#content`. Follow them with `div.content.wide.kit-follow` containing
-`p.cmu-note` notes. The docs script places their code and notes alongside
+`p.cmu-Note` notes. The docs script places their code and notes alongside
 the section. Use an existing wide example as the starting point.
 
 ### Add CMS and Framework Notes

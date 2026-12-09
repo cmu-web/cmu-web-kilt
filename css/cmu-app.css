@@ -7,7 +7,7 @@
 
 /* Pages framed by another tool: no CMU chrome */
 body.cmu-framed {
-  padding: 1.5rem;
+  padding: var(--gap-sm, 1.5rem);
 }
 
 /* Forms; see Page Setup and Forms in the docs (forms.html) */
@@ -19,38 +19,44 @@ body:is(.cmu-app, .cmu-framed) fieldset > ul > li {
   margin-left: 0;
 }
 /* A label right before a text box or menu, and a fieldset's legend: on their
-   own line, in small gray capitals like cmu-label. Checkbox and radio button
-   labels stay as they are, and so does a legend that asks a question (choice
-   rows, a question card, matching, sorting, a card sort). */
+   own line, in small capitals like cmu-label. Checkbox and radio button
+   labels stay as they are, and so do a matching item's label and a legend
+   that asks a question (choice rows, a question card, matching, sorting, a
+   card sort). */
 body:is(.cmu-app, .cmu-framed)
-  label:has(
+  label:not(.cmu-Match *):has(
     + select,
     + textarea,
     + input[type="text"],
     + input[type="email"],
     + input[type="search"],
+    + input[type="url"],
+    + input[type="tel"],
+    + input[type="password"],
     + input[type="number"],
     + input[type="date"],
+    + input[type="time"],
     + input[type="datetime-local"],
-    + .cmu-field-button,
-    + .cmu-suggest
+    + input[type="month"],
+    + input[type="week"],
+    + .cmu-FieldButton,
+    + .cmu-Suggest
   ),
 body:is(.cmu-app, .cmu-framed)
-  fieldset:not(.cmu-choices, .cmu-match, .cmu-question *, .cmu-card-sort *, :has(> .cmu-sort))
+  fieldset:not(.cmu-Choices, .cmu-Match, .cmu-Question *, .cmu-CardSort *, :has(> .cmu-Sort))
   > legend {
   display: block;
   margin: 0 0 0.35em;
   padding: 0;
-  font-size: 0.8rem;
-  font-weight: 700;
-  letter-spacing: 0.12em;
+  font: var(--text-eyebrow, 600 0.875rem / 1.1 "Open Sans", sans-serif);
+  letter-spacing: 2px;
   text-transform: uppercase;
-  color: var(--cmu-muted);
+  color: var(--black, #000);
 }
 /* A legend that asks a question: bold, in sentence case (a question card
    styles its own) */
 body:is(.cmu-app, .cmu-framed)
-  fieldset:is(.cmu-choices, .cmu-match, :has(> .cmu-sort)):not(.cmu-question *)
+  fieldset:is(.cmu-Choices, .cmu-Match, :has(> .cmu-Sort)):not(.cmu-Question *)
   > legend {
   display: block;
   margin: 0 0 0.35em;
@@ -59,7 +65,7 @@ body:is(.cmu-app, .cmu-framed)
 }
 /* A group: a fieldset whose legend names fields in a row (Size: Width and
    Height). The fields' own labels are quieter, in ordinary case. */
-body:is(.cmu-app, .cmu-framed) fieldset .cmu-field-row label {
+body:is(.cmu-app, .cmu-framed) fieldset .cmu-FieldRow label {
   font-size: 0.9rem;
   font-weight: 600;
   letter-spacing: normal;
@@ -75,7 +81,11 @@ body:is(.cmu-app, .cmu-framed) input[type="radio"] {
   margin-right: 0.5em;
 }
 body:is(.cmu-app, .cmu-framed) select,
-body:is(.cmu-app, .cmu-framed) input[type="text"] {
+body:is(.cmu-app, .cmu-framed) input[type="text"],
+body:is(.cmu-app, .cmu-framed)
+  :where(
+    input:is([type="email"], [type="search"], [type="url"], [type="tel"], [type="password"])
+  ):not([class*="__"]) {
   width: 100%;
   margin-bottom: 2em;
 }
@@ -107,47 +117,47 @@ body:is(.cmu-app, .cmu-framed) input[type="text"].inline {
 }
 /* Fields in one row, each with its label above (Width × Height, From and
    To); they wrap onto more lines when the row is too narrow */
-body:is(.cmu-app, .cmu-framed) .cmu-field-row {
+body:is(.cmu-app, .cmu-framed) .cmu-FieldRow {
   display: flex;
   flex-wrap: wrap;
   align-items: flex-end;
   gap: 0.75em 1em;
   margin: 0 0 2em;
 }
-body:is(.cmu-app, .cmu-framed) .cmu-field-row > div {
+body:is(.cmu-app, .cmu-framed) .cmu-FieldRow > div {
   flex: 1 1 7em;
   min-width: 0;
 }
 /* A hint for one field goes under that field, in its div; the row then lines
    up along the top, so the taller field doesn't push the others down */
-body:is(.cmu-app, .cmu-framed) .cmu-field-row:has(> div > .cmu-hint) {
+body:is(.cmu-app, .cmu-framed) .cmu-FieldRow:has(> div > .cmu-hint) {
   align-items: flex-start;
 }
-body:is(.cmu-app, .cmu-framed) .cmu-field-row > div > .cmu-hint {
+body:is(.cmu-app, .cmu-framed) .cmu-FieldRow > div > .cmu-hint {
   padding: 0;
   margin: 0.35rem 0 0;
 }
 /* Short fields (numbers, codes) keep to 7em instead of sharing the row */
-body:is(.cmu-app, .cmu-framed) .cmu-field-row--short > div {
+body:is(.cmu-app, .cmu-framed) .cmu-FieldRow--short > div {
   flex-grow: 0;
 }
 /* Field with a button: one text box and the button that acts on it, on one
    line. The box takes the spare width (the template's 14px right cap
    lifted, so the gap is only the gap). The button drops its top and bottom
    padding, and flex stretches it to the box's height. */
-body:is(.cmu-app, .cmu-framed) .cmu-field-button {
+body:is(.cmu-app, .cmu-framed) .cmu-FieldButton {
   display: flex;
   gap: 0.5em;
   margin: 0 0 2em;
 }
-body:is(.cmu-app, .cmu-framed) .cmu-field-button > input {
+body:is(.cmu-app, .cmu-framed) .cmu-FieldButton > input {
   flex: 1;
   width: auto;
   min-width: 0;
   max-width: none;
   margin: 0;
 }
-:is(#content, #main-content) .cmu-field-button > .Button {
+:is(#content, #main-content) .cmu-FieldButton > .Button {
   flex: none;
   margin: 0;
   padding-top: 0;
@@ -155,35 +165,34 @@ body:is(.cmu-app, .cmu-framed) .cmu-field-button > input {
 }
 /* max-width: the template caps inputs at calc(100% - 6px - .5em), which
    leaves a gap in a border-box cell and pushes the separator off center */
-body:is(.cmu-app, .cmu-framed) .cmu-field-row :is(input, select) {
+body:is(.cmu-app, .cmu-framed) .cmu-FieldRow :is(input, select) {
   width: 100%;
   max-width: 100%;
   margin: 0;
   box-sizing: border-box;
 }
 /* A separator (×, to) padded like a text box, so it lines up with the boxes */
-body:is(.cmu-app, .cmu-framed) .cmu-field-row > span {
-  padding: 0.35em 0;
+body:is(.cmu-app, .cmu-framed) .cmu-FieldRow > span {
+  padding: 0.75rem 0;
   border: 1px solid transparent;
-  line-height: normal;
 }
 /* Search suggestions: a list under a text box, filled by the page as
    people type (cmu-app.js shows it and handles the keyboard). The box keeps
    a text box's space below; the list floats over what follows. */
-body:is(.cmu-app, .cmu-framed) .cmu-suggest {
+body:is(.cmu-app, .cmu-framed) .cmu-Suggest {
   position: relative;
   margin: 0 0 2em;
 }
-body:is(.cmu-app, .cmu-framed) .cmu-suggest > input {
+body:is(.cmu-app, .cmu-framed) .cmu-Suggest > input {
   width: 100%;
   margin: 0;
 }
-body:is(.cmu-app, .cmu-framed) .cmu-field-button > .cmu-suggest {
+body:is(.cmu-app, .cmu-framed) .cmu-FieldButton > .cmu-Suggest {
   flex: 1;
   min-width: 0;
   margin: 0;
 }
-:is(#content, #main-content, body) .cmu-suggest-list {
+:is(#content, #main-content, body) .cmu-Suggest__list {
   position: absolute;
   z-index: 20;
   top: 100%;
@@ -194,38 +203,38 @@ body:is(.cmu-app, .cmu-framed) .cmu-field-button > .cmu-suggest {
   margin: 0;
   padding: 0;
   list-style: none;
-  background: #fff;
-  border: 1px solid var(--cmu-line);
+  background: var(--white, #fff);
+  border: 1px solid var(--gray-medium, #948f8f);
   border-top: 0;
-  box-shadow: 0 6px 18px rgba(23, 44, 75, 0.12);
+  box-shadow: var(--shadow, 0 0 0.75rem rgba(0, 0, 0, 0.25));
 }
-:is(#content, #main-content, body) .cmu-suggest-list[hidden] {
+:is(#content, #main-content, body) .cmu-Suggest__list[hidden] {
   display: none;
 }
-:is(#content, #main-content, body) .cmu-suggest-list > li {
+:is(#content, #main-content, body) .cmu-Suggest__list > li {
   margin: 0;
   padding: 0.5em 0.75em;
   border-left: 3px solid transparent;
   line-height: 1.4;
   cursor: pointer;
 }
-:is(#content, #main-content, body) .cmu-suggest-list > li:is(:hover, [aria-selected="true"]) {
+:is(#content, #main-content, body) .cmu-Suggest__list > li:is(:hover, [aria-selected="true"]) {
   background: var(--cmu-tint);
   border-left-color: var(--cmu-red);
 }
 /* A hint right under a row of fields, a field with a button or a field with
    suggestions, as under a single field */
 body:is(.cmu-app, .cmu-framed)
-  :is(.cmu-field-row, .cmu-field-button, .cmu-suggest):has(+ p.cmu-hint) {
+  :is(.cmu-FieldRow, .cmu-FieldButton, .cmu-Suggest):has(+ p.cmu-hint) {
   margin-bottom: 0;
 }
-body:is(.cmu-app, .cmu-framed) :is(.cmu-field-row, .cmu-field-button, .cmu-suggest) + p.cmu-hint {
+body:is(.cmu-app, .cmu-framed) :is(.cmu-FieldRow, .cmu-FieldButton, .cmu-Suggest) + p.cmu-hint {
   padding: 0;
   margin: 0.35rem 0 2rem;
 }
 
 /* Account: your name (or Sign In) beside the menu button; in the menu, name and Sign Out (or Sign In) */
-.roof .cmu-account {
+.roof .cmu-Account {
   position: absolute;
   top: 0;
   bottom: 0;
@@ -241,89 +250,89 @@ body:is(.cmu-app, .cmu-framed) :is(.cmu-field-row, .cmu-field-button, .cmu-sugge
 }
 /* Signed out, Sign In looks like the template's header links (header li a):
    bold gray, red on hover. Signed in, the name is plain text. */
-.roof .cmu-account:not(.cmu-account-open) {
+.roof .cmu-Account:not(.is-open) {
   font-weight: 700;
   color: rgba(0, 0, 0, 0.65);
 }
-.roof .cmu-account:not(.cmu-account-open):hover {
-  color: #c00;
+.roof .cmu-Account:not(.is-open):hover {
+  color: var(--carnegie-red, #c41230);
 }
 /* On a red roof (roof red invert), white either way: dark text on red is hard to read */
-.roof.invert .cmu-account {
+.roof.invert .cmu-Account {
   color: #fff;
 }
-.roof.invert .cmu-account:hover {
+.roof.invert .cmu-Account:hover {
   color: rgba(255, 255, 255, 0.8);
 }
 /* The name leaves the roof when the menu opens (as the menu button does);
    the menu's account item has it instead. Below 768px the template's
    wordmark fills the roof, so there it's only in the menu. */
-.menu-on .roof .cmu-account {
+.menu-on .roof .cmu-Account {
   display: none;
 }
 /* With the template's search as well: search, then the account, then the
    menu button. Both join the roof's flex row instead of sitting on top of
    each other at the right. */
-.roof > div:has(> .cmu-account) > form.search {
+.roof > div:has(> .cmu-Account) > form.search {
   position: relative;
   right: auto;
   margin-left: auto;
   align-self: stretch;
   height: auto;
 }
-.roof > div:has(> form.search) > .cmu-account {
+.roof > div:has(> form.search) > .cmu-Account {
   position: static;
   flex: 0 0 auto;
   max-width: 12em;
   margin: 0 3.4em 0 1.25em;
 }
 @media (max-width: 767px) {
-  .roof .cmu-account {
+  .roof .cmu-Account {
     display: none;
   }
 }
 /* The account block at the top of the menu: the name, then Preferences and
    Sign Out side by side under it, the photo (if any) on the right, and a rule under it
    that sets it apart from the menu's sections */
-nav#nav li.cmu-account-menu {
+nav#nav li.cmu-AccountMenu {
   position: relative;
   display: block;
   padding: 0.9rem 0;
   border-bottom: 1px solid color-mix(in srgb, currentColor 15%, transparent);
 }
-nav#nav li.cmu-account-menu > a {
+nav#nav li.cmu-AccountMenu > a {
   display: inline-block;
   padding-top: 0.25em;
   padding-bottom: 0.25em;
   padding-right: 0;
 }
-nav#nav li.cmu-account-menu > .cmu-account-name {
+nav#nav li.cmu-AccountMenu > .cmu-AccountMenu__name {
   display: block;
   padding-bottom: 0.4em;
   font-size: 1.2em;
   font-weight: 700;
 }
-nav#nav li.cmu-account-menu:has(.cmu-profile-picture) > a {
+nav#nav li.cmu-AccountMenu:has(.cmu-ProfilePicture) > a {
   max-width: calc(100% - 56px - 3rem); /* clear of the photo */
 }
 /* Preferences and Sign Out a step larger than the menu's links. The
    template indents menu links 2em; at these larger sizes, scale it back so
    the name and Preferences line up with the menu */
-nav#nav li.cmu-account-menu > .cmu-account-name ~ a {
+nav#nav li.cmu-AccountMenu > .cmu-AccountMenu__name ~ a {
   margin-right: 0.5em;
   padding-left: 0.4em;
   padding-right: 0.4em;
   font-size: 1.1em;
 }
-nav#nav li.cmu-account-menu > .cmu-account-name {
+nav#nav li.cmu-AccountMenu > .cmu-AccountMenu__name {
   padding-left: calc(2em / 1.2);
 }
 /* A short line between Preferences and Sign Out, in the gap between them;
    decoration, so screen readers skip it */
-nav#nav li.cmu-account-menu > .cmu-account-name ~ a ~ a {
+nav#nav li.cmu-AccountMenu > .cmu-AccountMenu__name ~ a ~ a {
   position: relative;
 }
-nav#nav li.cmu-account-menu > .cmu-account-name ~ a ~ a::before {
+nav#nav li.cmu-AccountMenu > .cmu-AccountMenu__name ~ a ~ a::before {
   content: "" / "";
   position: absolute;
   top: 30%;
@@ -333,27 +342,26 @@ nav#nav li.cmu-account-menu > .cmu-account-name ~ a ~ a::before {
 }
 /* The indent goes outside Preferences, so its pressed and focus highlight
    sits evenly around the word, as Sign Out's does */
-nav#nav li.cmu-account-menu > .cmu-account-name + a {
+nav#nav li.cmu-AccountMenu > .cmu-AccountMenu__name + a {
   margin-left: calc(2em / 1.1 - 0.4em);
 }
-.cmu-account-name,
-.cmu-account-name:hover {
+.cmu-AccountMenu__name,
+.cmu-AccountMenu__name:hover {
   cursor: default;
   color: inherit;
 }
-/* The signed-in user's photo (cmu-profile-picture): small and round before their
-   name in the roof, larger on the right of the menu's account block */
-.cmu-profile-picture {
+/* The signed-in user's photo (cmu-ProfilePicture): small and square before
+   their name in the roof, larger on the right of the menu's account block */
+.cmu-ProfilePicture {
   width: 28px;
   height: 28px;
-  border-radius: 50%;
   object-fit: cover;
   flex: 0 0 auto;
 }
-.roof .cmu-account .cmu-profile-picture {
+.roof .cmu-Account .cmu-ProfilePicture {
   margin-right: 0.5em;
 }
-nav li.cmu-account-menu .cmu-profile-picture {
+nav li.cmu-AccountMenu .cmu-ProfilePicture {
   position: absolute;
   top: 50%;
   right: 1.5rem;
@@ -362,33 +370,34 @@ nav li.cmu-account-menu .cmu-profile-picture {
   transform: translateY(-50%);
 }
 
-/* Tabs: the one you're on is red and underlined, like the active nav tab */
-.cmu-tabs {
+/* Tabs: black words over a thin rule; the one you're on has a red bar under
+   it */
+.cmu-Tabs {
   display: flex;
   flex-wrap: wrap;
   gap: 0 1.75em;
   margin: 0 0 1.75em;
-  border-bottom: 1px solid var(--cmu-line);
+  border-bottom: 1px solid var(--black-10, rgba(0, 0, 0, 0.1));
 }
-:is(#content, #main-content) .cmu-tabs a,
-:is(#content, #main-content) .cmu-tabs a:hover {
+:is(#content, #main-content) .cmu-Tabs a,
+:is(#content, #main-content) .cmu-Tabs a:hover {
   margin-bottom: -1px;
   padding-top: 0.2em; /* the template fixes padding-bottom at 1px */
   line-height: 2.2;
   border-bottom: 3px solid transparent;
-  color: var(--cmu-ink);
+  color: var(--black, #000);
   font-weight: 600;
+  text-decoration: none;
 }
-:is(#content, #main-content) .cmu-tabs a:hover {
-  color: var(--cmu-red);
+:is(#content, #main-content) .cmu-Tabs a:hover {
+  border-bottom-color: var(--black-10, rgba(0, 0, 0, 0.1));
 }
-:is(#content, #main-content) .cmu-tabs a[aria-current="page"] {
-  color: var(--cmu-red);
-  border-bottom-color: var(--cmu-red);
+:is(#content, #main-content) .cmu-Tabs a[aria-current="page"] {
+  border-bottom-color: var(--carnegie-red, #c41230);
 }
 /* Tab panels: button tabs (role="tab") that switch content in place, in the
    link tabs' look; the template's button styles come off */
-:is(#content, #main-content) .cmu-tabs [role="tab"] {
+:is(#content, #main-content) .cmu-Tabs [role="tab"] {
   margin: 0 0 -1px;
   padding: 0.2em 0 0;
   background: none;
@@ -396,56 +405,54 @@ nav li.cmu-account-menu .cmu-profile-picture {
   border-bottom: 3px solid transparent;
   border-radius: 0;
   box-shadow: none;
-  color: var(--cmu-ink);
+  color: var(--black, #000);
   font: inherit;
   font-weight: 600;
   line-height: 2.2;
   letter-spacing: normal;
+  text-decoration: none;
   text-transform: none;
   cursor: pointer;
 }
-:is(#content, #main-content) .cmu-tabs [role="tab"]:hover {
+:is(#content, #main-content) .cmu-Tabs [role="tab"]:hover {
   background: none;
-  color: var(--cmu-red);
+  border-bottom-color: var(--black-10, rgba(0, 0, 0, 0.1));
 }
-:is(#content, #main-content) .cmu-tabs [role="tab"][aria-selected="true"] {
-  color: var(--cmu-red);
-  border-bottom-color: var(--cmu-red);
+:is(#content, #main-content) .cmu-Tabs [role="tab"][aria-selected="true"] {
+  border-bottom-color: var(--carnegie-red, #c41230);
 }
-/* Folded tabs (a cmu-more inside the tabs), like a folded list: a "2 More"
+/* Folded tabs (a cmu-More inside the tabs), like a folded list: a "2 More"
    cta at the end of the first row (the details box itself drops out of the
    layout); opened, the rest wrap onto the next line and it says Show Fewer */
-.cmu-tabs-more {
+.cmu-Tabs__more {
   display: contents;
 }
 /* Newer browsers wrap a details' contents in ::details-content, which would
    keep the folded tabs off the tabs' row; take it out of the layout too, and
    hide the folded tabs ourselves while closed */
-.cmu-tabs-more::details-content {
+.cmu-Tabs__more::details-content {
   display: contents;
 }
-.cmu-tabs-more:not([open]) > div {
+.cmu-Tabs__more:not([open]) > div {
   display: none;
 }
-.cmu-tabs-more summary {
+.cmu-Tabs__more summary {
   margin: 0;
   padding: 0.2em 0 0;
   line-height: 2.2;
 }
-.cmu-tabs-more > div {
+.cmu-Tabs__more > div {
   flex-basis: 100%;
   display: flex;
   flex-wrap: wrap;
   gap: 0 1.75em;
 }
 
-/* Small text */
+/* Small text: secondary words and hints, black in the template's small type */
 .cmu-muted,
 .cmu-hint {
-  color: var(--cmu-muted);
-}
-.cmu-hint {
-  font-size: 0.85em;
+  font: var(--text-small, 400 0.875rem / 1.5 "Open Sans", sans-serif);
+  color: var(--black, #000);
 }
 /* A hint right under its field: the template's space below the field moves
    below the hint, and the template's padding on every <p> goes */
@@ -462,86 +469,91 @@ body:is(.cmu-app, .cmu-framed) fieldset > p.cmu-hint:last-child {
 }
 /* Options that belong to one choice: inside its list item, lined up with
    its label, shown only while its radio button or checkbox is picked */
-body:is(.cmu-app, .cmu-framed) .cmu-sub-options {
+body:is(.cmu-app, .cmu-framed) .cmu-SubOptions {
   margin: 0.6em 0 0.9em 1.65em;
 }
 body:is(.cmu-app, .cmu-framed)
   li:has(> input:is([type="radio"], [type="checkbox"]):not(:checked))
-  > .cmu-sub-options {
+  > .cmu-SubOptions {
   display: none;
 }
-body:is(.cmu-app, .cmu-framed) .cmu-sub-options :is(select, input[type="text"]) {
+body:is(.cmu-app, .cmu-framed) .cmu-SubOptions :is(select, input[type="text"]) {
   margin-bottom: 0.75em;
 }
-body:is(.cmu-app, .cmu-framed) .cmu-sub-options > ul {
+body:is(.cmu-app, .cmu-framed) .cmu-SubOptions > ul {
   list-style-type: none;
   margin: 0;
 }
-body:is(.cmu-app, .cmu-framed) .cmu-sub-options > ul > li {
+body:is(.cmu-app, .cmu-framed) .cmu-SubOptions > ul > li {
   margin-left: 0;
 }
-body:is(.cmu-app, .cmu-framed) .cmu-sub-options > ul + p.cmu-hint {
+body:is(.cmu-app, .cmu-framed) .cmu-SubOptions > ul + p.cmu-hint {
   padding: 0;
   margin: 0.35rem 0 0;
 }
 /* Choice rows: each radio button or checkbox with its label in a large row,
    the whole row a target, for a question with a few answers; see Choice Rows
    in the docs (forms.html) */
-.cmu-choices ul {
+.cmu-Choices ul {
   margin: 0;
   padding: 0;
 }
-.cmu-choices li {
+.cmu-Choices li {
   list-style: none;
   margin: 0 0 0.6em;
   padding: 0;
 }
-body:is(.cmu-app, .cmu-framed) .cmu-choices label {
+body:is(.cmu-app, .cmu-framed) .cmu-Choices label {
   display: flex;
   align-items: center;
   gap: 0.75em;
   margin: 0;
   padding: 0.85em 1em;
-  border: 1px solid var(--cmu-line);
-  background: #fff;
+  border: 1px solid var(--gray-medium, #948f8f);
+  background: var(--white, #fff);
+  color: var(--black, #000);
   font-weight: 400;
   cursor: pointer;
 }
-body:is(.cmu-app, .cmu-framed) .cmu-choices input {
+body:is(.cmu-app, .cmu-framed) .cmu-Choices input {
   flex: none;
-  width: 1.25em;
-  height: 1.25em;
   margin: 0;
 }
-body:is(.cmu-app, .cmu-framed) .cmu-choices label:hover {
-  background: var(--cmu-tint);
+body:is(.cmu-app, .cmu-framed) .cmu-Choices label:hover {
+  background: var(--gray-light, #f2f2f2);
 }
-body:is(.cmu-app, .cmu-framed) .cmu-choices label:has(:checked) {
-  border-color: var(--cmu-red);
-  background: var(--cmu-red-tint);
+/* The picked row: a black border, as its radio button or checkbox is black */
+body:is(.cmu-app, .cmu-framed) .cmu-Choices label:has(:checked) {
+  border-color: var(--black, #000);
+  box-shadow: inset 0 0 0 1px var(--black, #000);
 }
-/* Inside the row, so a list or box around it doesn't clip the ring */
-body:is(.cmu-app, .cmu-framed) .cmu-choices label:has(:focus-visible) {
-  outline: 2px solid var(--cmu-red);
-  outline-offset: -3px;
+/* The focus ring goes around the whole row, as the template's ring, in place
+   of the radio button's or checkbox's own */
+body:is(.cmu-app, .cmu-framed) .cmu-Choices input:focus-visible {
+  outline: none;
 }
+body:is(.cmu-app, .cmu-framed) .cmu-Choices label:has(:focus-visible) {
+  outline: 0.25rem dashed var(--black, #000);
+  outline-offset: 0.25rem;
+}
+
 /* Choice grid: the same choices as tiles, for many short picks shown as
    pictures (icons, colors). The radio button is hidden but still takes
    focus and arrow keys; in a dialog the grid scrolls. */
-.cmu-choices--grid ul {
+.cmu-Choices--grid ul {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(6.5rem, 1fr));
   gap: 0.5em;
 }
-.cmu-dialog .cmu-choices--grid ul {
+.cmu-Dialog .cmu-Choices--grid ul {
   max-height: min(22rem, 50vh);
   overflow-y: auto;
   padding: 2px;
 }
-.cmu-choices--grid li {
+.cmu-Choices--grid li {
   margin: 0;
 }
-body:is(.cmu-app, .cmu-framed) .cmu-choices--grid label {
+body:is(.cmu-app, .cmu-framed) .cmu-Choices--grid label {
   position: relative;
   flex-direction: column;
   justify-content: center;
@@ -554,44 +566,48 @@ body:is(.cmu-app, .cmu-framed) .cmu-choices--grid label {
   text-align: center;
   overflow-wrap: anywhere;
 }
-body:is(.cmu-app, .cmu-framed) .cmu-choices--grid input {
+body:is(.cmu-app, .cmu-framed) .cmu-Choices--grid input {
   position: absolute;
   opacity: 0;
   width: 1px;
   height: 1px;
 }
-.cmu-choices--grid .bi {
+.cmu-Choices--grid .bi {
   font-size: 1.75rem;
   line-height: 1;
 }
+/* A tile's ring sits inside it, so the grid's scrolling box doesn't clip it */
+body:is(.cmu-app, .cmu-framed) .cmu-Choices--grid label:has(:focus-visible) {
+  outline-offset: -0.5rem;
+}
 /* A question card: one question and its choice rows on a white card, with a
-   rule under the question; put it in a colored band. Its buttons: back on
+   rule under the question; put it in a section with a background. Its buttons: back on
    the left, forward (Next, or Submit on the last question) on the right */
-.cmu-question {
+.cmu-Question {
   max-width: 46rem;
   margin: 0 auto;
   padding: 2em 2.5em;
-  background: #fff;
-  color: var(--cmu-ink);
+  background: var(--white, #fff);
+  color: var(--black, #000);
 }
-body:is(.cmu-app, .cmu-framed) .cmu-question legend {
+body:is(.cmu-app, .cmu-framed) .cmu-Question legend {
   width: 100%;
   margin-bottom: 1.25em;
   padding-bottom: 1em;
-  border-bottom: 1px solid var(--cmu-ink);
+  border-bottom: 1px solid var(--black-10, rgba(0, 0, 0, 0.1));
   font-size: 1.1em;
   font-weight: 400;
 }
-body:is(.cmu-app, .cmu-framed) .cmu-question fieldset {
+body:is(.cmu-app, .cmu-framed) .cmu-Question fieldset {
   margin-bottom: 0.75rem;
 }
-.cmu-question > :last-child {
+.cmu-Question > :last-child {
   margin-bottom: 0;
 }
 /* Three columns: the back arrow on the left, the forward arrow on the
    right and Submit, on the last question, centered, away from where people
    have been clicking forward */
-.cmu-question-buttons {
+.cmu-Question__buttons {
   display: grid;
   grid-template-columns: 1fr auto 1fr;
   align-items: start;
@@ -599,19 +615,19 @@ body:is(.cmu-app, .cmu-framed) .cmu-question fieldset {
   padding-top: 1.25rem;
   border-top: 1px solid var(--cmu-line);
 }
-.cmu-question-buttons > .cmu-question-back {
+.cmu-Question__buttons > .cmu-Question__back {
   grid-column: 1;
   justify-self: start;
 }
-.cmu-question-buttons > [type="submit"] {
+.cmu-Question__buttons > [type="submit"] {
   grid-column: 2;
 }
-.cmu-question-buttons > :not(.cmu-question-back, [type="submit"]) {
+.cmu-Question__buttons > :not(.cmu-Question__back, [type="submit"]) {
   grid-column: 3;
   justify-self: end;
 }
 @media (max-width: 767px) {
-  .cmu-question {
+  .cmu-Question {
     padding: 1.25em;
   }
 }
@@ -621,12 +637,12 @@ body:is(.cmu-app, .cmu-framed) .cmu-question fieldset {
    Once an answer is picked, the pieces snap together. Under 600px the menu
    goes under its item, without the puzzle shapes. See Matching in the docs
    (forms.html) */
-.cmu-match ul {
+.cmu-Match ul {
   margin: 0;
   padding: 0;
 }
-.cmu-match li {
-  --cmu-piece: #e4909c; /* the pieces' colored ends, red once matched */
+.cmu-Match li {
+  --cmu-piece: var(--gray-medium, #948f8f); /* the pieces' ends, red once matched */
   list-style: none;
   position: relative;
   display: grid;
@@ -636,21 +652,22 @@ body:is(.cmu-app, .cmu-framed) .cmu-question fieldset {
   padding: 0;
   transition: column-gap 0.2s;
 }
-.cmu-match li:has(option:checked:not([value=""])) {
-  --cmu-piece: var(--cmu-red);
+.cmu-Match li:has(option:checked:not([value=""])) {
+  --cmu-piece: var(--carnegie-red, #c41230);
   column-gap: 0;
 }
-body:is(.cmu-app, .cmu-framed) .cmu-match li > label,
-body:is(.cmu-app, .cmu-framed) .cmu-match li > select {
+body:is(.cmu-app, .cmu-framed) .cmu-Match li > label,
+body:is(.cmu-app, .cmu-framed) .cmu-Match li > select {
   box-sizing: border-box;
   width: 100%;
   max-width: none;
   min-height: 4.5em;
   margin: 0;
-  border: 1px solid var(--cmu-line);
-  background-color: #fff;
+  border: 1px solid var(--gray-medium, #948f8f);
+  background-color: var(--white, #fff);
+  color: var(--black, #000);
 }
-body:is(.cmu-app, .cmu-framed) .cmu-match li > label {
+body:is(.cmu-app, .cmu-framed) .cmu-Match li > label {
   position: relative;
   display: flex;
   align-items: center;
@@ -658,12 +675,12 @@ body:is(.cmu-app, .cmu-framed) .cmu-match li > label {
   border-left: 1.25em solid var(--cmu-piece);
   font-weight: 400;
 }
-body:is(.cmu-app, .cmu-framed) .cmu-match li > select {
-  padding: 0.75em 1em 0.75em 1.75em;
+body:is(.cmu-app, .cmu-framed) .cmu-Match li > select {
+  padding: 0.75em 2.5rem 0.75em 1.75em;
   border-right: 1.25em solid var(--cmu-piece);
 }
 /* The socket: a half circle cut into the item's right edge */
-.cmu-match label::after {
+.cmu-Match label::after {
   content: "";
   position: absolute;
   top: 50%;
@@ -672,13 +689,13 @@ body:is(.cmu-app, .cmu-framed) .cmu-match li > select {
   width: 0.9em;
   height: 1.8em;
   margin-top: -0.9em;
-  border: 1px solid var(--cmu-line);
+  border: 1px solid var(--gray-medium, #948f8f);
   border-right: 0;
   border-radius: 0.9em 0 0 0.9em;
-  background: #fff;
+  background: var(--white, #fff);
 }
 /* The tab: a half circle on the menu's left edge, into the socket */
-.cmu-match li::after {
+.cmu-Match li::after {
   content: "";
   position: absolute;
   top: 50%;
@@ -687,37 +704,37 @@ body:is(.cmu-app, .cmu-framed) .cmu-match li > select {
   width: calc(0.9em + 1px); /* over the menu's left border */
   height: 1.8em;
   margin-top: -0.9em;
-  border: 1px solid var(--cmu-line);
+  border: 1px solid var(--gray-medium, #948f8f);
   border-right: 0;
   border-radius: 0.9em 0 0 0.9em;
-  background: #fff;
+  background: var(--white, #fff);
   pointer-events: none;
   transition: left 0.2s;
 }
-.cmu-match li:has(option:checked:not([value=""]))::after {
+.cmu-Match li:has(option:checked:not([value=""]))::after {
   left: calc(50% - 0.9em);
 }
 @media (max-width: 600px) {
-  .cmu-match li,
-  .cmu-match li:has(option:checked:not([value=""])) {
+  .cmu-Match li,
+  .cmu-Match li:has(option:checked:not([value=""])) {
     grid-template-columns: minmax(0, 1fr);
     column-gap: 0;
   }
-  .cmu-match label::after,
-  .cmu-match li::after {
+  .cmu-Match label::after,
+  .cmu-Match li::after {
     display: none;
   }
-  body:is(.cmu-app, .cmu-framed) .cmu-match li > label {
+  body:is(.cmu-app, .cmu-framed) .cmu-Match li > label {
     min-height: 0;
     border-bottom: 0;
   }
-  body:is(.cmu-app, .cmu-framed) .cmu-match li > select {
+  body:is(.cmu-app, .cmu-framed) .cmu-Match li > select {
     min-height: 0;
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .cmu-match li,
-  .cmu-match li::after {
+  .cmu-Match li,
+  .cmu-Match li::after {
     transition: none;
   }
 }
@@ -726,131 +743,133 @@ body:is(.cmu-app, .cmu-framed) .cmu-match li > select {
    groups, picked from large tiles under it (radio buttons). See Card Sort
    in the docs (forms.html) */
 /* Cards up to 20rem wide, centered when they don't fill the row */
-.cmu-card-sort {
+.cmu-CardSort {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(16rem, 20rem));
   justify-content: center;
   gap: 1.5em;
 }
 /* Cards in a row are the same height, with the tiles at the bottom */
-body:is(.cmu-app, .cmu-framed) .cmu-card-sort > fieldset {
+body:is(.cmu-app, .cmu-framed) .cmu-CardSort > fieldset {
   display: flex;
   flex-direction: column;
   margin: 0;
   padding: 2em 1.5em 1.5em;
   border: 0;
-  background: #fff;
-  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.28);
+  background: var(--white, #fff);
+  box-shadow: var(--shadow, 0 0 0.75rem rgba(0, 0, 0, 0.25));
+  color: var(--black, #000);
   text-align: center;
 }
 /* The card's words: the fieldset's legend, inside the card */
-body:is(.cmu-app, .cmu-framed) .cmu-card-sort > fieldset > legend {
+body:is(.cmu-app, .cmu-framed) .cmu-CardSort > fieldset > legend {
   float: left;
   width: 100%;
   margin: 0 0 1.75em;
   font-size: 1.15em;
   line-height: 1.45;
 }
-body:is(.cmu-app, .cmu-framed) .cmu-card-sort > fieldset > ul {
+body:is(.cmu-app, .cmu-framed) .cmu-CardSort > fieldset > ul {
   clear: both;
   display: grid;
   gap: 0.75em;
   margin: auto 0 0;
   padding: 0;
 }
-body:is(.cmu-app, .cmu-framed) .cmu-card-sort > fieldset > ul > li {
+body:is(.cmu-app, .cmu-framed) .cmu-CardSort > fieldset > ul > li {
   margin: 0;
   padding: 0;
 }
-body:is(.cmu-app, .cmu-framed) .cmu-card-sort label {
+body:is(.cmu-app, .cmu-framed) .cmu-CardSort label {
   position: relative;
   display: block;
   margin: 0;
   padding: 1.5em 1em;
-  background: var(--cmu-tint);
-  color: var(--cmu-ink);
+  background: var(--gray-light, #f2f2f2);
+  color: var(--black, #000);
   font-weight: 700;
   cursor: pointer;
 }
 /* The radio button stays in the tile for keyboards, out of sight */
-body:is(.cmu-app, .cmu-framed) .cmu-card-sort input {
+body:is(.cmu-app, .cmu-framed) .cmu-CardSort input {
   position: absolute;
   opacity: 0;
 }
-body:is(.cmu-app, .cmu-framed) .cmu-card-sort label:hover {
-  background: var(--cmu-gray-tint);
+body:is(.cmu-app, .cmu-framed) .cmu-CardSort label:hover {
+  background: var(--black-10, rgba(0, 0, 0, 0.1));
 }
-body:is(.cmu-app, .cmu-framed) .cmu-card-sort label:has(:checked) {
-  background: var(--cmu-red);
-  color: #fff;
+body:is(.cmu-app, .cmu-framed) .cmu-CardSort label:has(:checked) {
+  background: var(--carnegie-red, #c41230);
+  color: var(--white, #fff);
 }
-body:is(.cmu-app, .cmu-framed) .cmu-card-sort label:has(:focus-visible) {
-  outline: 2px solid var(--cmu-ink);
-  outline-offset: 2px;
+/* The hidden radio button's focus shows on its tile, as the template's ring */
+body:is(.cmu-app, .cmu-framed) .cmu-CardSort label:has(:focus-visible) {
+  outline: 0.25rem dashed var(--black, #000);
+  outline-offset: 0.25rem;
 }
 
 /* Sorting (uses cmu-app.js): an ordered list people put in order with up and
    down arrow buttons the script adds to each item, numbered in red. See Sorting in
    the docs (forms.html) */
-ol.cmu-sort {
+ol.cmu-Sort {
   counter-reset: cmu-sort;
   list-style: none;
   margin: 0;
   padding: 0;
 }
-ol.cmu-sort > li {
+ol.cmu-Sort > li {
   counter-increment: cmu-sort;
   display: flex;
   align-items: center;
   gap: 0.75em;
   margin: 0 0 0.6em;
   padding: 0.6em 0.75em 0.6em 1em;
-  border: 1px solid var(--cmu-line);
-  background: #fff;
+  border: 1px solid var(--gray-medium, #948f8f);
+  background: var(--white, #fff);
 }
-ol.cmu-sort > li::before {
+ol.cmu-Sort > li::before {
   content: counter(cmu-sort);
   flex: none;
   min-width: 1.25em;
   color: var(--cmu-red);
   font-weight: 700;
 }
-.cmu-sort-moves {
+.cmu-Sort__moves {
   display: flex;
   flex: none;
   gap: 0.4em;
   margin-left: auto;
 }
-.cmu-sort-moves .Button {
+.cmu-Sort__moves .Button {
   margin: 0;
 }
 /* The first item can't go up, and the last can't go down */
-.cmu-sort-moves .Button:disabled {
+.cmu-Sort__moves .Button:disabled {
   opacity: 0.35;
   cursor: default;
 }
 
 /* A short note beside a button, centered on it; wraps under it when narrow */
-.cmu-button-note {
+.cmu-ButtonNote {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 0.5em 1em;
   margin: 0 0 1.5em;
 }
-.cmu-button-note > * {
+.cmu-ButtonNote > * {
   margin: 0;
 }
-.cmu-button-note > p {
+.cmu-ButtonNote > p {
   padding: 0;
 }
 /* Right under a photo, it acts on that photo: close to it, room after */
-figure.image:has(+ .cmu-button-note) {
+figure.image:has(+ .cmu-ButtonNote) {
   padding-bottom: 0.75rem;
 }
 .cmu-empty {
   text-align: center;
-  color: var(--cmu-muted);
+  color: var(--black, #000);
   padding: 1.25em;
 }
 /* Codes (departments, course numbers) kept on one line */
@@ -877,14 +896,14 @@ body.cmu-acting-as::after {
   pointer-events: none;
   z-index: 2000;
 }
-body.cmu-acting-as .cmu-acting-bar {
+body.cmu-acting-as .cmu-ActingBar {
   position: fixed;
   left: 0;
   right: 0;
   bottom: 0;
   z-index: 1999;
 }
-.cmu-acting-bar {
+.cmu-ActingBar {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -897,16 +916,16 @@ body.cmu-acting-as .cmu-acting-bar {
   font-weight: 700;
   text-align: center;
 }
-.cmu-acting-bar p {
+.cmu-ActingBar p {
   margin: 0;
   padding: 0;
 }
-.cmu-acting-bar .Button:not(.cmu-solid) {
+.cmu-ActingBar .Button:not(.Button--filled) {
   margin: 0;
   color: #fff;
   border-color: #fff;
 }
-.cmu-acting-bar .Button:not(.cmu-solid):hover {
+.cmu-ActingBar .Button:not(.Button--filled):hover {
   background: rgba(0, 0, 0, 0.25);
 }
 body.cmu-acting-as .scrolltop {
@@ -918,37 +937,62 @@ body.cmu-acting-as .scrolltop {
   }
 }
 
-/* Flash messages: the result of what someone just did, shown once. Standing
-   announcements are the template's own color bands instead. */
-.cmu-flash {
-  margin: 1em 0;
-  border-left: 4px solid;
+/* Flash messages: the result of what someone just did, shown once, on both
+   markups. A light gray box with a rule down its left side in the status's
+   color, then a cmu-label naming the status in words, with an icon before
+   it: green and the template's check for --success, gold and an info square
+   (Bootstrap Icons) for --notice, red and the template's warning for
+   --error. The text stays black. See Flash Messages in the docs
+   (messages.html) */
+.cmu-Flash {
+  --cmu-flash-color: var(--gray-medium, #948f8f);
+  margin: 0 0 1rem;
+  background: var(--gray-light, #f2f2f2);
+  border-left: 4px solid var(--cmu-flash-rule, var(--cmu-flash-color));
+  color: var(--black, #000);
 }
-/* Equal padding even on a p (see .cmu-note in cmu-cms.css) */
-:is(#content, #main-content, body) .cmu-flash {
-  padding: 0.75em 1em;
+/* Equal padding even on a p (see .cmu-Note in cmu-cms.css) */
+:is(#content, #main-content, body) .cmu-Flash {
+  padding: 1rem 1.25rem;
 }
-.cmu-flash--error {
-  background: var(--cmu-red-tint);
-  color: var(--cmu-red);
+.cmu-Flash > :last-child {
+  margin-bottom: 0;
+  padding-bottom: 0;
 }
-.cmu-flash--success {
-  background: var(--cmu-green-tint);
-  color: var(--cmu-green);
+.cmu-Flash .cmu-label {
+  display: inline-block;
+  margin: 0 0.75rem 0 0;
+  white-space: nowrap;
 }
-.cmu-flash--notice {
-  background: var(--cmu-amber-tint);
-  border-color: var(--cmu-gold);
-  color: var(--cmu-amber);
+.cmu-Flash:is(.cmu-Flash--success, .cmu-Flash--notice, .cmu-Flash--error) .cmu-label::before {
+  content: "";
+  display: inline-block;
+  width: 1.3em;
+  height: 1.3em;
+  margin-right: 0.5em;
+  vertical-align: -0.3em;
+  background: var(--cmu-flash-color);
+  -webkit-mask: var(--cmu-flash-icon) center / contain no-repeat;
+  mask: var(--cmu-flash-icon) center / contain no-repeat;
+}
+.cmu-Flash--success {
+  --cmu-flash-color: var(--cmu-green-fill);
+  --cmu-flash-icon: url("https://www.cmu.edu/themes/custom/cmu_base/dist/assets/check.svg");
+}
+/* The rule is gold, as on a warning callout; the icon takes the darker amber,
+   so it stands out on the gray */
+.cmu-Flash--notice {
+  --cmu-flash-color: var(--cmu-amber);
+  --cmu-flash-rule: var(--cmu-gold);
+  --cmu-flash-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M14 1a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H2a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1zM2 0a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V2a2 2 0 0 0-2-2z'/%3E%3Cpath d='m8.93 6.588-2.29.287-.082.38.45.083c.294.07.352.176.288.469l-.738 3.468c-.194.897.105 1.319.808 1.319.545 0 1.178-.252 1.465-.598l.088-.416c-.2.176-.492.246-.686.246-.275 0-.375-.193-.304-.533zM9 4.5a1 1 0 1 1-2 0 1 1 0 0 1 2 0'/%3E%3C/svg%3E");
+}
+.cmu-Flash--error {
+  --cmu-flash-color: var(--carnegie-red, #c41230);
+  --cmu-flash-icon: url("https://www.cmu.edu/themes/custom/cmu_base/dist/assets/warning.svg");
 }
 
-/* A <button class="Button"> where a form needs one, such as a sign-in that
-   must POST: wide fills its line, as a.Button.wide does, and in a heading
-   (<h4> on a red box) it takes the heading's type, as a link would */
-button.Button.wide {
-  display: block;
-  width: 100%;
-}
+/* A <button class="Button"> in a heading, such as a sign-in that must POST
+   (<h4> on a red box), takes the heading's type, as a link would */
 :is(h1, h2, h3, h4, h5, h6) button.Button {
   font-weight: inherit;
   letter-spacing: inherit;
@@ -956,72 +1000,70 @@ button.Button.wide {
 }
 
 /* Buttons that look like links (POST actions next to plain links): the
-   template's link color and its 1px rule, with line-height: normal so the
-   rule sits where a link's does */
-.cmu-link-button {
+   template's link, red and semibold with its underline, thicker on hover */
+.cmu-LinkButton {
   background: none;
   border: 0;
-  border-bottom: 1px solid;
-  padding: 0 0 1px;
+  padding: 0;
   margin: 0;
   font: inherit;
-  line-height: normal;
-  color: var(--cmu-link);
+  font-weight: 600;
+  color: var(--carnegie-red, #c41230);
   text-align: left;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.25rem;
   cursor: pointer;
-  transition:
-    color 0.3s,
-    border-color 0.3s;
 }
-.cmu-link-button:hover {
+.cmu-LinkButton:hover {
   background: none;
-  color: var(--cmu-link-hover);
+  text-decoration-thickness: 2px;
 }
-.invert .cmu-link-button {
+.invert .cmu-LinkButton {
   color: inherit;
 }
 
 /* Dialog (<dialog>), with a file drop zone and buttons at the bottom */
-.cmu-dialog {
+.cmu-Dialog {
   width: min(32em, calc(100vw - 2em));
   box-sizing: border-box;
   padding: 1.5em;
   border: 1px solid var(--cmu-line);
-  background: #fff;
-  color: var(--cmu-ink);
+  background: var(--white, #fff);
+  color: var(--black, #000);
 }
 /* Page rules such as "last child has no bottom margin" would pull it off center */
-.cmu-dialog:modal {
+.cmu-Dialog:modal {
   margin: auto;
 }
-.cmu-dialog::backdrop {
-  background: rgba(0, 0, 0, 0.45);
+.cmu-Dialog::backdrop {
+  background: var(--black-75, rgba(0, 0, 0, 0.75));
 }
-/* A box's closing buttons (dialog, framed panel, question card) sit under a
+/* A box's closing buttons (dialog, framed pane, question card) sit under a
    rule: it says they finish the whole box. Loose buttons in a page get none. */
-.cmu-dialog-buttons {
+.cmu-Dialog__buttons {
   display: flex;
   gap: 0.5em;
   margin: 1.25em 0 0;
   padding-top: 1rem;
   border-top: 1px solid var(--cmu-line);
 }
-.cmu-dialog-buttons .Button {
+.cmu-Dialog__buttons .Button {
   margin: 0;
 }
 /* A map, as from Leaflet, which takes its size from its box: a fixed
    height, shorter on small screens, and a border like a text box's */
-.cmu-map {
+.cmu-Map {
   height: min(24rem, 55vh);
   margin: 0 0 0.5em;
-  border: 1px solid var(--cmu-line);
+  border: 1px solid var(--gray-medium, #948f8f);
 }
 /* File drop zone / picker: a label wrapping a file input, so it works by
    click and keyboard as well as by dragging (cmu-app.js handles the drag).
    Icon: Bootstrap Icons
    file-earmark-arrow-up, MIT license, Copyright (c) 2019-2024 The Bootstrap
    Authors. */
-.cmu-drop {
+.cmu-Drop {
   position: relative;
   display: flex;
   flex-direction: column;
@@ -1032,22 +1074,21 @@ button.Button.wide {
   margin: 1em 0 0.5em;
   padding: 2.5em 1.5em;
   box-sizing: border-box;
-  border: 2px dashed var(--cmu-line);
-  border-radius: 6px;
-  background: #fff;
+  border: 2px dashed var(--gray-medium, #948f8f);
+  background: var(--white, #fff);
   text-align: center;
   cursor: pointer;
 }
-.cmu-drop::before {
+.cmu-Drop::before {
   content: "";
   width: 48px;
   height: 48px;
-  background: var(--cmu-muted);
+  background: var(--black, #000);
   mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M8.5 11.5a.5.5 0 0 1-1 0V7.707L6.354 8.854a.5.5 0 1 1-.708-.708l2-2a.5.5 0 0 1 .708 0l2 2a.5.5 0 0 1-.708.708L8.5 7.707z'/%3E%3Cpath d='M14 14V4.5L9.5 0H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2M9.5 3A1.5 1.5 0 0 0 11 4.5h2V14a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1h5.5z'/%3E%3C/svg%3E")
     center / contain no-repeat;
 }
 /* The real file input stays focusable for keyboards but out of sight */
-.cmu-drop input[type="file"] {
+.cmu-Drop input[type="file"] {
   position: absolute;
   width: 1px;
   height: 1px;
@@ -1056,31 +1097,34 @@ button.Button.wide {
   white-space: nowrap;
   opacity: 0;
 }
-.cmu-drop > span:not(.cmu-drop-file) {
-  color: var(--cmu-ink);
+.cmu-Drop > span:not(.cmu-Drop__file) {
+  color: var(--black, #000);
   font-size: 1.25rem;
   font-weight: 300;
 }
-.cmu-drop-pick {
+.cmu-Drop__pick {
   color: var(--cmu-red);
   text-decoration: underline;
 }
-.cmu-drop-over,
-.cmu-drop:focus-within {
-  border-color: var(--cmu-red);
+.cmu-Drop.is-over {
+  border-color: var(--carnegie-red, #c41230);
   border-style: solid;
 }
-.cmu-drop-over::before,
-.cmu-drop:focus-within::before {
-  background: var(--cmu-red);
+.cmu-Drop.is-over::before {
+  background: var(--carnegie-red, #c41230);
 }
-.cmu-drop-has-file {
+/* The hidden file input's focus shows on the zone, as the template's ring */
+.cmu-Drop:has(:focus-visible) {
+  outline: 0.25rem dashed var(--black, #000);
+  outline-offset: 0.25rem;
+}
+.cmu-Drop.is-filled {
   border-style: solid;
 }
-.cmu-drop-has-file::before {
+.cmu-Drop.is-filled::before {
   background: var(--cmu-green);
 }
-.cmu-drop-file {
+.cmu-Drop__file {
   display: block;
   color: var(--cmu-green);
   font-weight: 700;
@@ -1089,7 +1133,7 @@ button.Button.wide {
 /* The file's line keeps its place while empty, so choosing a file doesn't
    move the zone; a long name stays on one line, cut short with an ellipsis
    (the script puts the whole name in its title), instead of widening it */
-.cmu-drop > .cmu-drop-file {
+.cmu-Drop > .cmu-Drop__file {
   display: block;
   width: 0;
   min-width: 100%;
@@ -1099,13 +1143,13 @@ button.Button.wide {
   text-overflow: ellipsis;
   word-break: normal;
 }
-.cmu-drop > .cmu-drop-file:empty::before {
+.cmu-Drop > .cmu-Drop__file:empty::before {
   content: "\200b"; /* a zero-width space, so the empty line is a line tall */
 }
 /* Wide enough: the icon on the left, then the words and the file's name,
    left-aligned, with a line between */
 @media (min-width: 480px) {
-  .cmu-drop {
+  .cmu-Drop {
     display: grid;
     grid-template-columns: auto auto;
     grid-template-rows: 1fr auto auto 1fr;
@@ -1115,18 +1159,18 @@ button.Button.wide {
     gap: 0 1.75rem;
     text-align: left;
   }
-  .cmu-drop::before {
+  .cmu-Drop::before {
     grid-column: 1;
     grid-row: 1 / -1;
   }
-  .cmu-drop > span:not(.cmu-drop-file) {
+  .cmu-Drop > span:not(.cmu-Drop__file) {
     grid-column: 2;
     grid-row: 2;
     align-self: stretch;
     padding: 0.25rem 0 0.15rem 1.75rem;
     border-left: 1px solid var(--cmu-line);
   }
-  .cmu-drop > .cmu-drop-file {
+  .cmu-Drop > .cmu-Drop__file {
     grid-column: 2;
     grid-row: 3;
     align-self: stretch;
@@ -1136,115 +1180,125 @@ button.Button.wide {
 }
 /* The drop zone and the ID tap stay about a form's width, so their few
    words don't float in a page-wide box */
-.cmu-drop,
-.cmu-tap-target {
+.cmu-Drop,
+.cmu-Tap__target {
   max-width: 36rem;
 }
 /* In a dialog, the drop zone and the ID tap are a little shorter */
-.cmu-dialog :is(.cmu-drop, .cmu-tap-target) {
+.cmu-Dialog :is(.cmu-Drop, .cmu-Tap__target) {
   min-height: 9rem;
 }
 
-/* Progress: a headline number and bars */
-.cmu-stat {
+/* Progress: a headline number and bars. The box is drawn as the template's
+   StatPanel item is (a thick red rule on top, the number in its stat type),
+   for the Cascade markup too. */
+.cmu-Stat {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 1.25em;
+  gap: 1.25em 2em;
   margin: 1em 0;
-  padding: 1em 1.25em;
-  border: 1px solid var(--cmu-line);
+  padding: var(--gap-sm, 1.5rem);
+  border-top: 8px solid var(--carnegie-red, #c41230);
+  background: var(--white, #fff);
+  color: var(--black, #000);
 }
-.cmu-stat-value {
-  font-size: 1.5em;
-  font-weight: 700;
+.cmu-Stat__value {
+  margin: 0.5rem 0;
+  font: var(--text-stat, 700 3.3125rem / 1 "Source Serif 4", serif);
+  color: var(--carnegie-red, #c41230);
 }
-.cmu-stat-sub {
-  font-size: 0.85em;
-  color: var(--cmu-muted);
+.cmu-Stat__sub {
+  font: var(--text-small, 400 0.875rem / 1.5 "Open Sans", sans-serif);
 }
-.cmu-stat > .cmu-meter {
+.cmu-Stat > .cmu-Meter {
   flex: 1;
   height: 12px;
 }
-/* Divs, not spans: the template script strips style="" from spans */
-.cmu-meter {
+/* Divs, not spans: the template script strips style="" from spans. The fill
+   is red; a row whose percentage is low (cmu-Pct--low) fills in gold. */
+.cmu-Meter {
   display: inline-block;
   vertical-align: middle;
   width: 8em;
   height: 10px;
-  background: #e8eaec;
+  background: var(--gray-light, #f2f2f2);
 }
-.cmu-meter > div {
+.cmu-Meter > div {
   display: block;
   height: 100%;
-  background: var(--cmu-green-fill);
+  background: var(--carnegie-red, #c41230);
 }
-.cmu-pct {
+:has(> .cmu-Pct--low) > .cmu-Meter > div {
+  background: var(--cmu-gold);
+}
+.cmu-Pct {
   font-weight: 700;
   vertical-align: middle;
   margin-left: 0.5em;
 }
-.cmu-pct--high {
+/* Percentages by how far along: green when done or nearly, amber when
+   behind, black between */
+.cmu-Pct--high {
   color: var(--cmu-green);
 }
-.cmu-pct--mid {
+.cmu-Pct--mid {
+  color: var(--black, #000);
+}
+.cmu-Pct--low {
   color: var(--cmu-amber);
 }
-.cmu-pct--low {
-  color: var(--cmu-red);
-}
 /* Per-item rows under the headline */
-.cmu-breakdown {
+.cmu-Breakdown {
   flex-basis: 100%;
   list-style: none;
   margin: 0.5em 0 0;
   padding: 0.75em 0 0;
   border-top: 1px solid var(--cmu-line);
 }
-.cmu-breakdown li {
+.cmu-Breakdown li {
   display: flex;
   align-items: center;
   gap: 0.75em;
   margin: 0.35em 0;
 }
-.cmu-breakdown .cmu-code {
+.cmu-Breakdown .cmu-code {
   min-width: 4em;
 }
-.cmu-breakdown .cmu-pct {
+.cmu-Breakdown .cmu-Pct {
   margin: 0;
   min-width: 3em;
 }
-/* More rows folded under a breakdown, in a details.cmu-more; see Progress in
+/* More rows folded under a breakdown, in a details.cmu-More; see Progress in
    the docs (messages.html) */
-.cmu-breakdown-more {
+.cmu-Breakdown__more {
   flex-basis: 100%;
   margin-top: 0.5em;
   padding-top: 0.75em;
   border-top: 1px solid var(--cmu-line);
 }
-.cmu-breakdown-more .cmu-breakdown {
+.cmu-Breakdown__more .cmu-Breakdown {
   border-top: 0;
 }
 
-/* A meter across its whole box, and white on a colored box (invert) */
-.cmu-meter--full {
+/* A meter across its whole box, and white on a dark box (invert) */
+.cmu-Meter--full {
   display: block;
   width: 100%;
 }
-.invert .cmu-meter {
+.invert .cmu-Meter {
   background: rgba(255, 255, 255, 0.35);
 }
-.invert .cmu-meter > div {
+.invert .cmu-Meter > div {
   background: #fff;
 }
-/* In a sidebar box, a meter is a bar, not one of the template's padded boxes */
-.content .sidebar .cmu-meter,
-.content .sidebar .cmu-meter > div {
+/* Take the sidebar's box padding off a meter */
+:is(#content, #main-content, body) .sidebar .cmu-Meter,
+:is(#content, #main-content, body) .sidebar .cmu-Meter > div {
   margin: 0;
   padding: 0;
 }
-/* A label on a colored box takes the box's white */
+/* A label on a dark box takes the box's white */
 .invert .cmu-label {
   color: inherit;
 }
@@ -1252,13 +1306,13 @@ button.Button.wide {
 /* Course outline: the parts of a course or task in order, each done, current or not
    started, with a marker on the right; see Course Outline in the docs
    (messages.html) */
-.cmu-outline {
+.cmu-Outline {
   list-style: none;
   margin: 0 0 1.5em;
   padding: 0;
   border-top: 1px solid var(--cmu-line);
 }
-.cmu-outline > li {
+.cmu-Outline > li {
   position: relative;
   margin: 0;
   padding: 0;
@@ -1266,22 +1320,24 @@ button.Button.wide {
   border-left: 4px solid transparent;
 }
 :is(#content, #main-content, body)
-  .cmu-outline
+  .cmu-Outline
   > li
-  > a:not(.Button):not(.cta, .cmu-cta):not(.box):not(.scrolldown),
-.cmu-outline > li > span {
+  > a:not(.Button):not(.cta):not(.box):not(.scrolldown),
+.cmu-Outline > li > span {
   display: block;
   padding: 1em 3em 1em 1em;
   border: 0;
   color: var(--cmu-ink);
 }
 :is(#content, #main-content, body)
-  .cmu-outline
+  .cmu-Outline
   > li
-  > a:not(.Button):not(.cta, .cmu-cta):not(.box):not(.scrolldown):hover {
+  > a:not(.Button):not(.cta):not(.box):not(.scrolldown):hover {
   background: var(--cmu-tint);
 }
-.cmu-outline > li::after {
+/* The marker: a gray square not started, a red one current, the template's
+   check in red done */
+.cmu-Outline > li::after {
   content: "";
   position: absolute;
   top: 50%;
@@ -1290,126 +1346,118 @@ button.Button.wide {
   width: 1.15em;
   height: 1.15em;
   margin-top: -0.575em;
-  border: 2px solid #b9bfc5;
-  border-radius: 50%;
+  border: 2px solid var(--gray-medium, #948f8f);
 }
-.cmu-outline > li.cmu-outline-current {
-  border-left-color: var(--cmu-red);
+.cmu-Outline > li.is-current {
+  border-left-color: var(--carnegie-red, #c41230);
   font-weight: 700;
 }
-.cmu-outline > li.cmu-outline-current::after {
-  border-color: var(--cmu-red);
-  border-right-color: transparent;
+.cmu-Outline > li.is-current::after {
+  border-color: var(--carnegie-red, #c41230);
 }
-.cmu-outline > li.cmu-outline-done::after {
-  border-color: var(--cmu-red);
-  background: var(--cmu-red)
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 8.5l3 3 6-7' fill='none' stroke='%23fff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")
-    center / 80% no-repeat;
+.cmu-Outline > li.is-done::after {
+  border: 0;
+  background: var(--carnegie-red, #c41230);
+  mask: url("https://www.cmu.edu/themes/custom/cmu_base/dist/assets/check.svg") center / contain
+    no-repeat;
 }
 
-/* AI agent prompt (cmu-agent): a prompt for people to paste into an AI
+/* AI agent prompt (cmu-Agent): a prompt for people to paste into an AI
    coding agent. A robot before the heading, a sentence ending in a lone copy
-   button (cmu-copy, whose script copies the prompt even while it's folded)
-   and the prompt folded under it in a cmu-more, so people can read it first.
+   button (cmu-Copy, whose script copies the prompt even while it's folded)
+   and the prompt folded under it in a cmu-More, so people can read it first.
    Icon: Bootstrap Icons robot, MIT license, Copyright (c) 2019-2024 The
    Bootstrap Authors. */
-.cmu-agent > :is(h1, h2, h3):first-child::before {
+.cmu-Agent > :is(h1, h2, h3):first-child::before {
   content: "";
   display: inline-block;
   width: 1em;
   height: 1em;
   margin-right: 0.4em;
   vertical-align: -0.1em;
-  background: #6d6e71; /* the copy button's gray */
+  background: var(--black, #000);
   mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M6 12.5a.5.5 0 0 1 .5-.5h3a.5.5 0 0 1 0 1h-3a.5.5 0 0 1-.5-.5M3 8.062C3 6.76 4.235 5.765 5.53 5.886a26.6 26.6 0 0 0 4.94 0C11.765 5.765 13 6.76 13 8.062v1.157a.93.93 0 0 1-.765.935c-.845.147-2.34.346-4.235.346s-3.39-.2-4.235-.346A.93.93 0 0 1 3 9.219zm4.542-.827a.25.25 0 0 0-.217.068l-.92.9a25 25 0 0 1-1.871-.183.25.25 0 0 0-.068.495c.55.076 1.232.149 2.02.193a.25.25 0 0 0 .189-.071l.754-.736.847 1.71a.25.25 0 0 0 .404.062l.932-.97a25 25 0 0 0 1.922-.188.25.25 0 0 0-.068-.495c-.538.074-1.207.145-1.98.189a.25.25 0 0 0-.166.076l-.754.785-.842-1.7a.25.25 0 0 0-.182-.135'/%3E%3Cpath d='M8.5 1.866a1 1 0 1 0-1 0V3h-2A4.5 4.5 0 0 0 1 7.5V8a1 1 0 0 0-1 1v2a1 1 0 0 0 1 1v1a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-1a1 1 0 0 0 1-1V9a1 1 0 0 0-1-1v-.5A4.5 4.5 0 0 0 10.5 3h-2zM14 7.5V13a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V7.5A3.5 3.5 0 0 1 5.5 4h5A3.5 3.5 0 0 1 14 7.5'/%3E%3C/svg%3E")
     center / contain no-repeat;
 }
-.cmu-agent .cmu-copy {
+.cmu-Agent .cmu-Copy {
   position: static;
   display: inline-grid;
   margin-left: 0.4em;
   vertical-align: middle;
 }
-.cmu-agent .cmu-more .cmu-snippet {
+.cmu-Agent .cmu-More .cmu-Snippet {
   margin-top: 0.75rem;
 }
 
-/* Folded long lists (<details class="cmu-more">): the summary reads as a
-   line of text ending in a bold toggle, the count of what's hidden ("6
-   More") or Show Fewer (cmu-more-closed / cmu-more-open). A plain space in
-   the markup separates the text and the toggle. The toggle ends in a down
-   chevron that flips up when open, so it reads as opening here, not as a
-   cta to another page; it keeps the cta class from older markup, but its
-   look comes from here. The chevron is drawn heavy, to match the bold. */
-.cmu-more summary {
+/* Folded long lists (<details class="cmu-More">): the summary reads as a
+   line of text ending in a semibold toggle, the count of what's hidden ("6
+   More") or Show Fewer (cmu-More__closed / cmu-More__open). A plain space in
+   the markup separates the text and the toggle. The toggle ends in the
+   template's down caret, which flips up when open, so it reads as opening
+   here, not as a cta to another page; it keeps the cta class from older
+   markup, but its look comes from here. */
+.cmu-More summary {
   cursor: pointer;
   list-style: none;
-  color: var(--cmu-muted);
+  color: var(--black, #000);
 }
-.cmu-more summary::-webkit-details-marker {
+.cmu-More summary::-webkit-details-marker {
   display: none;
 }
-.cmu-more .cmu-more-link {
-  color: var(--cmu-gray);
+.cmu-More .cmu-More__link {
+  color: var(--black, #000);
   font-size: inherit;
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: normal;
   text-transform: none;
 }
-.cmu-more .cmu-more-link::after,
-.ios .cmu-more .cmu-more-link.cta::after {
+.cmu-More .cmu-More__link::after,
+.ios .cmu-More .cmu-More__link.cta::after {
   content: "";
   position: static;
   display: inline-block;
-  width: 0.7em;
-  height: 0.7em;
-  margin-left: 0.35em;
+  width: 0.75em;
+  height: 0.75em;
+  margin-left: 0.4em;
   font-size: inherit;
   vertical-align: -0.05em;
   background: currentColor;
-  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M2.5 5.5 8 11l5.5-5.5' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")
-    center / contain no-repeat;
+  mask: url("https://www.cmu.edu/themes/custom/cmu_base/dist/assets/caret-down.svg") center /
+    contain no-repeat;
   transition: transform 0.15s;
 }
-.cmu-more[open] .cmu-more-link::after {
+.cmu-More[open] .cmu-More__link::after {
   transform: rotate(180deg);
 }
-.cmu-more summary:hover .cmu-more-link {
-  color: var(--cmu-red);
+.cmu-More summary:hover .cmu-More__link {
+  color: var(--carnegie-red, #c41230);
 }
-/* The template paints a pressed or focused summary like a focused link (red
-   background, white text). A click gets none of that; the keyboard gets a
-   plain red ring. */
-:is(#content, #main-content) .cmu-more > summary:is(:active, :focus) {
+/* A pressed or focused summary keeps its look (no link highlight); the
+   keyboard gets the template's focus ring */
+:is(#content, #main-content) .cmu-More > summary:is(:active, :focus) {
   background: none !important;
-  color: var(--cmu-muted) !important;
-  outline: none !important;
-}
-:is(#content, #main-content) .cmu-more > summary:focus-visible {
-  outline: 2px solid var(--cmu-red) !important;
-  outline-offset: 2px;
+  color: var(--black, #000) !important;
 }
 @media (prefers-reduced-motion: reduce) {
-  .cmu-more .cmu-more-link::after {
+  .cmu-More .cmu-More__link::after {
     transition: none;
   }
 }
-.cmu-more .cmu-more-open,
-.cmu-more[open] .cmu-more-closed {
+.cmu-More .cmu-More__open,
+.cmu-More[open] .cmu-More__closed {
   display: none;
 }
-.cmu-more[open] .cmu-more-open {
+.cmu-More[open] .cmu-More__open {
   display: inline;
 }
 /* Opening and closing slide and fade, where the browser can animate a
    details' size (::details-content and interpolate-size); elsewhere it opens
    at once. Not folded tabs, whose contents leave the box. The clip margin
    keeps focus rings inside showing. */
-.cmu-more:not(.cmu-tabs-more) {
+.cmu-More:not(.cmu-Tabs__more) {
   interpolate-size: allow-keywords;
 }
-.cmu-more:not(.cmu-tabs-more)::details-content {
+.cmu-More:not(.cmu-Tabs__more)::details-content {
   block-size: 0;
   opacity: 0;
   overflow: clip;
@@ -1419,42 +1467,92 @@ button.Button.wide {
     opacity 0.2s ease,
     content-visibility 0.2s allow-discrete;
 }
-.cmu-more:not(.cmu-tabs-more)[open]::details-content {
+.cmu-More:not(.cmu-Tabs__more)[open]::details-content {
   block-size: auto;
   opacity: 1;
 }
 @media (prefers-reduced-motion: reduce) {
-  .cmu-more:not(.cmu-tabs-more)::details-content {
+  .cmu-More:not(.cmu-Tabs__more)::details-content {
     transition: none;
   }
+}
+
+/* A long code block shown in part (cmu-Peek): its first lines, the last two
+   fading out at the bottom, then a cmu-More toggle under it that shows the
+   whole block and folds it back. The toggle's details holds only its
+   summary, drawn as a square black-outlined label in the template's eyebrow
+   type. Works without a script; a copy icon (cmu-Copyable) copies all of
+   the block. Uses cmu-app.js to roll the code up as it folds. */
+/* --cmu-peek-lines sets how many lines show (10 unless set), in the block's
+   own line height (lh), plus its top padding; only the last two fade */
+.cmu-Peek pre {
+  max-height: calc(var(--cmu-peek-lines, 10) * 1lh + 1rem);
+  overflow: hidden;
+  mask-image: linear-gradient(#000 calc(100% - 2lh), transparent);
+}
+.cmu-Peek:has(> .cmu-More[open]) pre {
+  max-height: none;
+  overflow-x: auto;
+  mask-image: none;
+}
+.cmu-Peek > :is(pre, .cmu-Copyable) {
+  margin-bottom: 0.5rem;
+}
+.cmu-Peek {
+  margin: 0 0 1.5em;
+}
+.cmu-Peek > .cmu-More > summary {
+  display: inline-block;
+}
+.cmu-Peek > .cmu-More .cmu-More__link {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.6rem 0.9rem;
+  border: 1px solid var(--black, #000);
+  border-radius: 0;
+  background: var(--white, #fff);
+  color: var(--black, #000);
+  font: var(--text-eyebrow, 600 0.875rem / 1.1 "Open Sans", sans-serif);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+.cmu-Peek > .cmu-More summary:hover .cmu-More__link {
+  background: var(--black, #000);
+  color: var(--white, #fff);
+}
+:is(#content, #main-content) .cmu-Peek > .cmu-More > summary:focus-visible {
+  outline: 2px solid var(--black, #000) !important;
 }
 
 /* Long results: a count under the list, then either Load More or a pager.
    Load More is an outline Button half the width of the page, like the template's
    .loadmore; full width on phones. */
-.cmu-results-count {
+.cmu-ResultsCount {
   text-align: center;
-  color: var(--cmu-muted);
+  font: var(--text-small, 400 0.875rem / 1.5 "Open Sans", sans-serif);
+  color: var(--black, #000);
   margin: 1.5em 0 0;
 }
-.cmu-load-more {
+.cmu-LoadMore {
   text-align: center;
   margin: 0.75em 0 0;
 }
-.cmu-load-more .Button {
+.cmu-LoadMore .Button {
   display: block;
   width: 50%;
   margin: 0 auto;
 }
-/* Pager (<div class="cmu-pager" role="navigation">; not <nav>, whose links
-   the template strips of borders): one list of first, previous, the page
-   numbers, next and last. The current page has aria-current="page"; an
-   arrow that goes nowhere has no href and aria-disabled="true". On phones
-   the first and last arrows (cmu-pager-end) give way to the numbers. */
-.cmu-pager {
+/* Pager for the Cascade markup, which has no Pagination, drawn as the
+   template's Pagination is (<div class="cmu-Pager" role="navigation">; not
+   <nav>, whose links cascade.css strips of borders): one list of first,
+   previous, the page numbers, next and last, each a square box. The current
+   page has aria-current="page"; an arrow that goes nowhere has no href and
+   aria-disabled="true". On phones the first and last arrows (cmu-Pager__end)
+   give way to the numbers. */
+.cmu-Pager {
   margin: 0.75em 0 0;
 }
-.cmu-pager ol {
+.cmu-Pager ol {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
@@ -1462,66 +1560,64 @@ button.Button.wide {
   list-style: none;
   margin: 0;
   padding: 0;
-  gap: 0.25em;
+  gap: 0.5rem;
 }
 /* (:is(#content, #main-content): the template indents an ol's 10th item on, for two-digit numbers) */
-:is(#content, #main-content) .cmu-pager li {
+:is(#content, #main-content) .cmu-Pager li {
   margin: 0;
   padding: 0;
 }
-:is(#content, #main-content) .cmu-pager a,
-.cmu-pager span {
-  display: block;
+:is(#content, #main-content) .cmu-Pager a,
+.cmu-Pager span {
+  display: grid;
+  place-items: center;
   box-sizing: border-box;
-  min-width: 2.25em;
-  padding: 0.3em 0.35em;
-  text-align: center;
-  line-height: 1.5;
-  border: 1px solid transparent;
-  border-radius: 2px;
+  min-width: 2.5rem;
+  height: 2.5rem;
+  padding: 0 0.35rem;
+  border: 1px solid var(--black, #000);
+  background: var(--white, #fff);
+  color: var(--black, #000);
   text-decoration: none;
 }
-:is(#content, #main-content) .cmu-pager a[href]:hover {
-  border-color: var(--cmu-line);
+:is(#content, #main-content) .cmu-Pager a[href]:hover,
+:is(#content, #main-content) .cmu-Pager a[aria-current="page"] {
+  background: var(--black, #000);
+  color: var(--white, #fff);
 }
-:is(#content, #main-content) .cmu-pager a[aria-current="page"] {
-  background: var(--cmu-red);
-  border-color: var(--cmu-red);
-  color: #fff;
-  font-weight: 700;
-}
-:is(#content, #main-content) .cmu-pager a[aria-disabled="true"] {
-  color: var(--cmu-muted);
-  opacity: 0.45;
+:is(#content, #main-content) .cmu-Pager a[aria-disabled="true"] {
+  opacity: 0.35;
   cursor: default;
 }
-.cmu-pager .cmu-pager-arrow {
+.cmu-Pager .cmu-Pager__arrow {
   font-weight: 700;
 }
-.cmu-pager span {
-  color: var(--cmu-muted);
+/* The gap between ranges (an ellipsis) */
+.cmu-Pager span {
+  border-color: transparent;
+  background: transparent;
 }
 @media (max-width: 600px) {
-  .cmu-pager .cmu-pager-end {
+  .cmu-Pager .cmu-Pager__end {
     display: none;
   }
-  .cmu-pager ol {
-    gap: 0.1em;
+  .cmu-Pager ol {
+    gap: 0.25rem;
   }
-  :is(#content, #main-content) .cmu-pager a,
-  .cmu-pager span {
-    min-width: 1.9em;
-    padding: 0.3em 0.15em;
+  :is(#content, #main-content) .cmu-Pager a,
+  .cmu-Pager span {
+    min-width: 2.25rem;
+    height: 2.25rem;
+    padding: 0 0.15rem;
   }
-  .cmu-load-more .Button {
+  .cmu-LoadMore .Button {
     width: 100%;
   }
 }
 
-/* Tables: the template's table.alternate (cells centered vertically in
-   cmu-cms.css), plus numeric and fitted columns. */
-table.alternate th.num,
-table.alternate td.num {
+/* Tables: numeric and fitted columns */
+table th.num,
+table td.num {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
@@ -1530,37 +1626,38 @@ table.alternate td.num {
   white-space: nowrap;
 }
 /* Sortable headers: the header text is the button */
-th[data-sort-key] .cmu-sort {
+th[data-sort-key] .cmu-SortButton {
   all: unset;
   cursor: pointer;
   font-weight: inherit;
   white-space: nowrap;
 }
-th[data-sort-key] .cmu-sort:hover {
-  color: #c00;
+th[data-sort-key] .cmu-SortButton:hover {
+  color: var(--carnegie-red, #c41230);
 }
-th[data-sort-key] .cmu-sort:focus-visible {
-  outline: 2px solid currentColor;
-  outline-offset: 2px;
+/* The template's focus ring, which all: unset takes off */
+th[data-sort-key] .cmu-SortButton:focus-visible {
+  outline: 0.25rem dashed var(--color, var(--black, #000));
+  outline-offset: 0.25rem;
 }
-th[aria-sort] .cmu-sort {
-  color: #c00;
+th[aria-sort] .cmu-SortButton {
+  color: var(--carnegie-red, #c41230);
 }
-.cmu-sort-arrow {
+.cmu-SortButton__arrow {
   font-size: 0.7em;
   vertical-align: 0.15em;
 }
 /* Row checkbox: the whole cell is its click target. The label fills the
    cell, so it has no width of its own to hold the column open: the side
    padding plus min-width (the box) do that. */
-table .cmu-select-cell {
+table .cmu-SelectCell {
   position: relative;
   padding: 0 0.85em;
   text-align: center;
   vertical-align: top;
   min-width: 1.15em;
 }
-.cmu-select-cell label {
+.cmu-SelectCell label {
   position: absolute;
   inset: 0;
   padding-top: 0.6em;
@@ -1569,18 +1666,16 @@ table .cmu-select-cell {
   justify-content: center;
   align-items: flex-start;
 }
-.cmu-select-cell input[type="checkbox"] {
-  width: 1.15em;
-  height: 1.15em;
+.cmu-SelectCell input[type="checkbox"] {
   margin: 0;
   cursor: pointer;
 }
 /* The template gives checkboxes a right margin, which pushes this one off center */
 /* beats the app's margin-right on checkboxes */
-table .cmu-select-cell label input[type="checkbox"] {
+table .cmu-SelectCell label input[type="checkbox"] {
   margin: 0;
 }
-:is(#content, #main-content) table.alternate td.cmu-select-cell label {
+:is(#content, #main-content) table td.cmu-SelectCell label {
   padding-top: 0;
   align-items: center;
 }
@@ -1588,27 +1683,28 @@ table .cmu-select-cell label input[type="checkbox"] {
 /* Filter rows above a list */
 /* Search over a list: a sentence saying what you can search by, then a
    full-width box whose <label> is for screen readers (sr-only) */
-.cmu-search-bar {
+.cmu-SearchBar {
   margin-bottom: 0.5em;
 }
-.cmu-search-bar p {
+.cmu-SearchBar p {
   margin: 0 0 0.5em;
 }
-.cmu-search-bar input[type="text"],
-body:is(.cmu-app, .cmu-framed) .cmu-search-bar input[type="text"] {
+.cmu-SearchBar input[type="text"],
+body:is(.cmu-app, .cmu-framed) .cmu-SearchBar input[type="text"] {
   width: 100%;
   margin-bottom: 0;
 }
 
-/* People list: a small round headshot beside each name and title, as on
-   CMU's experts page. Pair it with filters for a long list. */
-:is(#content, #main-content) .cmu-people,
-.cmu-people {
+/* People list for the Cascade markup, which has no BioList: a small square
+   headshot beside each name, in bold black, and title. Pair it with filters
+   for a long list. */
+:is(#content, #main-content) .cmu-People,
+.cmu-People {
   list-style: none;
   margin: 0 0 1.5em;
   padding: 0;
 }
-:is(#content, #main-content) .cmu-people > li {
+:is(#content, #main-content) .cmu-People > li {
   display: flex;
   align-items: center;
   gap: 1em;
@@ -1616,88 +1712,94 @@ body:is(.cmu-app, .cmu-framed) .cmu-search-bar input[type="text"] {
   padding: 0.75em 0;
   border-top: 1px solid var(--cmu-line);
 }
-.cmu-people img {
+.cmu-People img {
   width: 64px;
   height: 64px;
-  border-radius: 50%;
   object-fit: cover;
   flex: 0 0 auto;
 }
-.cmu-people p + p {
-  color: var(--cmu-muted);
-  font-size: 0.9em;
+.cmu-People p {
+  margin: 0;
+  padding: 0;
+}
+.cmu-People p:first-child {
+  font: var(--h6, 700 1rem / 1.5 "Open Sans", sans-serif);
+}
+:is(#content, #main-content, body) .cmu-People p:first-child a {
+  color: var(--black, #000);
+}
+.cmu-People p + p {
+  font: var(--text-small, 400 0.875rem / 1.5 "Open Sans", sans-serif);
+  color: var(--black, #000);
 }
 
 /* Groups line up at the top, so their labels share one line; checkboxes
    sit level with a text box beside them (its height, centered) */
-.cmu-filters {
+.cmu-Filters {
   display: flex;
   flex-wrap: wrap;
   align-items: flex-start;
   gap: 1em 1.5em;
   margin-bottom: 1em;
 }
-.cmu-filter-group {
+.cmu-Filters__group {
   display: flex;
   flex-direction: column;
   gap: 0.25em;
 }
 /* A group with a text box takes the row's spare width, so the box isn't only
    as wide as its label */
-.cmu-filter-group:has(> input:is([type="text"], [type="search"])) {
+.cmu-Filters__group:has(> input:is([type="text"], [type="search"])) {
   flex: 1 1 16em;
 }
-.cmu-filter-group > input:is([type="text"], [type="search"]) {
+.cmu-Filters__group > input:is([type="text"], [type="search"]) {
   width: 100%;
   box-sizing: border-box;
 }
-body:is(.cmu-app, .cmu-framed) .cmu-filter-group > .cmu-label {
+body:is(.cmu-app, .cmu-framed) .cmu-Filters__group > .cmu-label {
   margin: 0;
 } /* beats the form label rule above */
-.cmu-filter-checks {
+.cmu-Filters__checks {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 0.75em;
   min-height: 2.2em;
 }
-.cmu-filter-checks label {
+.cmu-Filters__checks label {
   display: flex;
   align-items: center;
   gap: 0.25em;
 }
-body:is(.cmu-app, .cmu-framed) .cmu-filter-group input[type="text"] {
+body:is(.cmu-app, .cmu-framed) .cmu-Filters__group input[type="text"] {
   min-width: 15em;
   margin: 0;
 }
 
-/* Bulk bar: a tinted band on top of a table, the selection count then the
+/* Bulk bar: a light gray strip on top of a table, the selection count then the
    actions. Its height is fixed so buttons appearing don't nudge the table. */
-.cmu-bulk-bar {
+.cmu-BulkBar {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 0.5em 0.75em;
   min-height: 3.5em;
   padding: 0.5em 0.75em;
-  background: var(--cmu-tint);
-  border: 1px solid var(--cmu-line);
-  border-bottom: 0;
+  background: var(--gray-light, #f2f2f2);
 }
-.cmu-bulk-bar .cmu-selection-count {
-  color: var(--cmu-muted);
+.cmu-BulkBar .cmu-SelectionCount {
+  font: var(--text-small, 400 0.875rem / 1.5 "Open Sans", sans-serif);
   margin-right: 0.5em;
 }
-.cmu-bulk-bar .cmu-selection-count.cmu-has-selection {
-  color: var(--cmu-ink);
+.cmu-BulkBar .cmu-SelectionCount.is-active {
   font-weight: 600;
 }
-.cmu-bulk-bar .Button {
+.cmu-BulkBar .Button {
   margin: 0;
 }
 /* The template gives tables a top margin; the bar sits right on the table */
-:is(#content, #main-content) .cmu-bulk-bar + table,
-:is(#content, #main-content) .cmu-bulk-bar + * table:first-child {
+:is(#content, #main-content) .cmu-BulkBar + table,
+:is(#content, #main-content) .cmu-BulkBar + * table:first-child {
   margin-top: 0;
 }
 
@@ -1705,17 +1807,17 @@ body:is(.cmu-app, .cmu-framed) .cmu-filter-group input[type="text"] {
    width alone or in a pair, as tall as a two-line button (2 lines, padding,
    border) so rows don't change height with the label. Keep two-word
    phrases together with &nbsp;. */
-.cmu-row-buttons {
+.cmu-RowButtons {
   display: grid;
   grid-auto-flow: column;
   grid-auto-columns: 8.5em;
   justify-content: start;
   gap: 0.4em;
 }
-.cmu-row-buttons form {
+.cmu-RowButtons form {
   margin: 0;
 }
-.cmu-row-buttons .Button {
+.cmu-RowButtons .Button {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1728,7 +1830,7 @@ body:is(.cmu-app, .cmu-framed) .cmu-filter-group input[type="text"] {
 }
 /* Line height for wrapped labels (the template's is 1, with an id
    selector); slimmer sides so short labels fit on one line */
-:is(#content, #main-content) .cmu-row-buttons .Button {
+:is(#content, #main-content) .cmu-RowButtons .Button {
   line-height: 1.25;
   padding-left: 0.25em;
   padding-right: 0.25em;
@@ -1736,14 +1838,14 @@ body:is(.cmu-app, .cmu-framed) .cmu-filter-group input[type="text"] {
 /* Below 1200px a wide table has no room: pills may wrap, and a pair stacks,
    each label on one line */
 @media (max-width: 1199px) {
-  td .cmu-pill {
+  td .cmu-Pill {
     white-space: normal;
   }
-  .cmu-row-buttons {
+  .cmu-RowButtons {
     grid-auto-flow: row;
     grid-auto-columns: auto;
   }
-  td .cmu-row-buttons .Button {
+  td .cmu-RowButtons .Button {
     white-space: nowrap;
     min-height: 0;
   }
@@ -1753,18 +1855,18 @@ body:is(.cmu-app, .cmu-framed) .cmu-filter-group input[type="text"] {
    the row's one main button. cmu-app.js opens it under the button, one at a
    time; a click elsewhere or Escape closes it. Icon: Bootstrap Icons
    three-dots, MIT license, Copyright (c) 2019-2024 The Bootstrap Authors. */
-.cmu-row-menu {
+.cmu-RowMenu {
   position: relative;
 }
-.cmu-row-buttons:has(.cmu-row-menu) {
+.cmu-RowButtons:has(.cmu-RowMenu) {
   grid-auto-flow: column;
   grid-template-columns: 8.5em calc(3.2em + 4px);
   grid-auto-columns: unset;
 }
-:is(#content, #main-content) .cmu-row-buttons .cmu-row-menu > .Button {
+:is(#content, #main-content) .cmu-RowButtons .cmu-RowMenu > .Button {
   padding: 0;
 }
-.cmu-row-menu > .Button::before {
+.cmu-RowMenu > .Button::before {
   content: "";
   width: 16px;
   height: 16px;
@@ -1772,21 +1874,21 @@ body:is(.cmu-app, .cmu-framed) .cmu-filter-group input[type="text"] {
   mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 9.5a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3m5 0a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3m5 0a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3'/%3E%3C/svg%3E")
     center / contain no-repeat;
 }
-.cmu-row-menu-list {
+.cmu-RowMenu__list {
   position: absolute;
   top: calc(100% + 4px);
   right: 0;
   z-index: 20;
   min-width: 14em;
   padding: 0.3em 0;
-  background: #fff;
-  border: 1px solid var(--cmu-line);
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.14);
+  background: var(--white, #fff);
+  border: 1px solid var(--gray-medium, #948f8f);
+  box-shadow: var(--shadow, 0 0 0.75rem rgba(0, 0, 0, 0.25));
 }
-.cmu-row-menu-list form {
+.cmu-RowMenu__list form {
   margin: 0;
 }
-:is(#content, #main-content) .cmu-row-menu-list :is(button, a) {
+:is(#content, #main-content) .cmu-RowMenu__list :is(button, a) {
   display: block;
   width: 100%;
   box-sizing: border-box;
@@ -1795,7 +1897,7 @@ body:is(.cmu-app, .cmu-framed) .cmu-filter-group input[type="text"] {
   background: none;
   border: 0;
   border-radius: 0;
-  color: var(--cmu-ink);
+  color: var(--black, #000);
   font: inherit;
   font-size: 0.9rem;
   line-height: 1.3;
@@ -1805,7 +1907,7 @@ body:is(.cmu-app, .cmu-framed) .cmu-filter-group input[type="text"] {
   text-transform: none;
   cursor: pointer;
 }
-:is(#content, #main-content) .cmu-row-menu-list :is(button, a):is(:hover, :focus-visible) {
+:is(#content, #main-content) .cmu-RowMenu__list :is(button, a):is(:hover, :focus-visible) {
   background: var(--cmu-tint);
 }
 
@@ -1813,12 +1915,12 @@ body:is(.cmu-app, .cmu-framed) .cmu-filter-group input[type="text"] {
    keyboard, enters an ID card's number and a carriage return. The field inside
    is hidden but keeps focus (cmu-app.js); the target says Ready while it has
    it, and to select it when it doesn't, so a tap never goes nowhere; after a
-   tap, cmu-tap-result says who it found. All three share one spot, sized for
+   tap, cmu-Tap__result says who it found. All three share one spot, sized for
    the longest, so the target never shifts as they change. A folded search
    under it is the way in without a card.
    Icon: Bootstrap Icons person-vcard, MIT license, Copyright (c) 2019-2024
    The Bootstrap Authors. */
-.cmu-tap-target {
+.cmu-Tap__target {
   position: relative;
   display: grid;
   grid-template-areas: "picture" "label" "message";
@@ -1829,47 +1931,45 @@ body:is(.cmu-app, .cmu-framed) .cmu-filter-group input[type="text"] {
   min-height: 12rem;
   padding: 2.5em 1.5em;
   box-sizing: border-box;
-  border: 2px dashed var(--cmu-line);
-  border-radius: 6px;
-  background: #fff;
+  border: 2px dashed var(--gray-medium, #948f8f);
+  background: var(--white, #fff);
   text-align: center;
   cursor: text;
 }
 /* Listening: solid and green, like Ready */
-.cmu-tap-target:focus-within {
+.cmu-Tap__target:focus-within {
   border-color: var(--cmu-green);
   border-style: solid;
 }
-.cmu-tap-target::before {
+.cmu-Tap__target::before {
   content: "";
   grid-area: picture;
   width: 48px;
   height: 48px;
-  background: var(--cmu-muted);
+  background: var(--black, #000);
   mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M5 8a2 2 0 1 0 0-4 2 2 0 0 0 0 4m4-2.5a.5.5 0 0 1 .5-.5h4a.5.5 0 0 1 0 1h-4a.5.5 0 0 1-.5-.5M9 8a.5.5 0 0 1 .5-.5h4a.5.5 0 0 1 0 1h-4A.5.5 0 0 1 9 8m1 2.5a.5.5 0 0 1 .5-.5h3a.5.5 0 0 1 0 1h-3a.5.5 0 0 1-.5-.5'/%3E%3Cpath d='M2 2a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2zM1 4a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v8a1 1 0 0 1-1 1H8.96q.04-.245.04-.5C9 10.567 7.21 9 5 9c-2.086 0-3.8 1.398-3.984 3.181A1 1 0 0 1 1 12z'/%3E%3C/svg%3E")
     center / contain no-repeat;
 }
-.cmu-tap-target:focus-within::before {
+.cmu-Tap__target:focus-within::before {
   background: var(--cmu-green);
 }
-/* With a picture of the card (cmu-tap-card), it takes the icon's place */
-.cmu-tap-target:has(.cmu-tap-card)::before {
+/* With a picture of the card (cmu-Tap__card), it takes the icon's place */
+.cmu-Tap__target:has(.cmu-Tap__card)::before {
   display: none;
 }
-.cmu-tap-card {
+.cmu-Tap__card {
   grid-area: picture;
   display: block;
   width: 21rem;
   max-width: 100%;
   height: auto;
   margin-bottom: 0.6rem;
-  border-radius: 6px;
-  box-shadow: 0 4px 12px rgba(23, 44, 75, 0.15);
+  box-shadow: var(--shadow, 0 0 0.75rem rgba(0, 0, 0, 0.25));
 }
-body:is(.cmu-app, .cmu-framed) .cmu-tap-target > label {
+body:is(.cmu-app, .cmu-framed) .cmu-Tap__target > label {
   grid-area: label;
   margin: 0;
-  color: var(--cmu-ink);
+  color: var(--black, #000);
   font-size: 1.5rem;
   font-weight: 300;
   letter-spacing: normal;
@@ -1877,8 +1977,8 @@ body:is(.cmu-app, .cmu-framed) .cmu-tap-target > label {
 }
 /* The field is there for the reader to type into, and for screen readers,
    but never shown: the target and its Ready say whether it's listening */
-body:is(.cmu-app, .cmu-framed) .cmu-tap-target > input,
-.cmu-tap-target > input {
+body:is(.cmu-app, .cmu-framed) .cmu-Tap__target > input,
+.cmu-Tap__target > input {
   position: absolute;
   width: 1px;
   height: 1px;
@@ -1891,29 +1991,29 @@ body:is(.cmu-app, .cmu-framed) .cmu-tap-target > input,
 }
 /* The tap waves before the label: Bootstrap Icons wifi, turned on its side
    (MIT license, Copyright (c) 2019-2024 The Bootstrap Authors) */
-.cmu-tap-target > label::before {
+.cmu-Tap__target > label::before {
   content: "";
   display: inline-block;
   width: 1em;
   height: 1em;
   margin-right: 0.35em;
   vertical-align: -0.1em;
-  background: var(--cmu-muted);
+  background: var(--black, #000);
   mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cg transform='rotate(90 8 8)'%3E%3Cpath d='M15.384 6.115a.485.485 0 0 0-.047-.736A12.44 12.44 0 0 0 8 3C5.259 3 2.723 3.882.663 5.379a.485.485 0 0 0-.048.736.52.52 0 0 0 .668.05A11.45 11.45 0 0 1 8 4c2.507 0 4.827.802 6.716 2.164.205.148.49.13.668-.049'/%3E%3Cpath d='M13.229 8.271a.482.482 0 0 0-.063-.745A9.46 9.46 0 0 0 8 6c-1.905 0-3.68.56-5.166 1.526a.48.48 0 0 0-.063.745.525.525 0 0 0 .652.065A8.46 8.46 0 0 1 8 7a8.46 8.46 0 0 1 4.576 1.336c.206.132.48.108.653-.065m-2.183 2.183c.226-.226.185-.605-.1-.75A6.5 6.5 0 0 0 8 9c-1.06 0-2.062.254-2.946.704-.285.145-.326.524-.1.75l.015.015c.16.16.407.19.611.09A5.5 5.5 0 0 1 8 10c.868 0 1.69.201 2.42.56.203.1.45.07.61-.091zM9.06 12.44c.196-.196.198-.52-.04-.66A2 2 0 0 0 8 11.5a2 2 0 0 0-1.02.28c-.238.14-.236.464-.04.66l.706.706a.5.5 0 0 0 .707 0l.707-.707z'/%3E%3C/g%3E%3C/svg%3E")
     center / contain no-repeat;
 }
-.cmu-tap-target:focus-within > label::before {
+.cmu-Tap__target:focus-within > label::before {
   background: var(--cmu-green);
 }
 /* The form is the container the layout measures, so the target stacks
    wherever it's narrow (a column, a sidebar, a dialog), not only on phones */
-.cmu-tap {
+.cmu-Tap {
   container-type: inline-size;
 }
 /* Wide enough: the card or icon on the left, then the label and Ready,
    left-aligned, with a line between; the target grows to fit them */
 @container (min-width: 46rem) {
-  .cmu-tap-target {
+  .cmu-Tap__target {
     max-width: 46rem;
     grid-template-areas: "picture ." "picture label" "picture message" "picture .";
     grid-template-columns: auto auto;
@@ -1924,119 +2024,97 @@ body:is(.cmu-app, .cmu-framed) .cmu-tap-target > input,
     gap: 0 1.75rem;
     text-align: left;
   }
-  .cmu-tap-target > .cmu-tap-card {
+  .cmu-Tap__target > .cmu-Tap__card {
     width: 18rem;
     max-width: none;
     margin-bottom: 0;
   }
-  body:is(.cmu-app, .cmu-framed) .cmu-tap-target > label,
-  .cmu-tap-target > label {
+  body:is(.cmu-app, .cmu-framed) .cmu-Tap__target > label,
+  .cmu-Tap__target > label {
     align-self: stretch;
     padding: 0.25rem 0 0.15rem 1.75rem;
     border-left: 1px solid var(--cmu-line);
   }
-  .cmu-tap-target > :is(.cmu-tap-ready, .cmu-tap-paused, .cmu-tap-result) {
+  .cmu-Tap__target > :is(.cmu-Tap__ready, .cmu-Tap__paused, .cmu-Tap__result) {
     align-self: stretch;
     padding: 0 0 0.35rem 1.75rem;
     border-left: 1px solid var(--cmu-line);
   }
 }
 /* In a dialog, the target is most of it; a dialog is narrow, so it stacks */
-.cmu-dialog .cmu-tap-target {
+.cmu-Dialog .cmu-Tap__target {
   margin: 1rem 0;
 }
-body:is(.cmu-app, .cmu-framed) .cmu-dialog .cmu-tap-target > label {
+body:is(.cmu-app, .cmu-framed) .cmu-Dialog .cmu-Tap__target > label {
   font-size: 1.25rem;
   white-space: nowrap;
 }
 /* Ready, the select-here line and the result stack in one spot. Hidden ones
    keep their space (visibility, not display), so the spot is always as big
    as the select-here line; the result adds no width of its own and wraps. */
-.cmu-tap-ready,
-.cmu-tap-paused,
-.cmu-tap-result {
+.cmu-Tap__ready,
+.cmu-Tap__paused,
+.cmu-Tap__result {
   grid-area: message;
   margin: 0;
   font-size: 0.9rem;
 }
-.cmu-tap-ready,
-.cmu-tap-result {
+.cmu-Tap__ready,
+.cmu-Tap__result {
   visibility: hidden;
   color: var(--cmu-green);
   font-weight: 700;
 }
-.cmu-tap-result {
+.cmu-Tap__result {
   width: 0;
   min-width: 100%;
   box-sizing: border-box;
 }
-.cmu-tap-paused {
-  color: var(--cmu-muted);
+.cmu-Tap__paused {
+  color: var(--black, #000);
 }
 /* Listening: Ready, or who the last tap found */
-.cmu-tap-target:focus-within .cmu-tap-paused {
+.cmu-Tap__target:focus-within .cmu-Tap__paused {
   visibility: hidden;
 }
-.cmu-tap-target:focus-within .cmu-tap-result:not(:empty) {
+.cmu-Tap__target:focus-within .cmu-Tap__result:not(:empty) {
   visibility: visible;
 }
-.cmu-tap-target:focus-within:not(:has(.cmu-tap-result:not(:empty))) .cmu-tap-ready {
+.cmu-Tap__target:focus-within:not(:has(.cmu-Tap__result:not(:empty))) .cmu-Tap__ready {
   visibility: visible;
 }
-.cmu-tap-other {
+.cmu-Tap__other {
   margin-top: 0.75em;
 }
-body:is(.cmu-app, .cmu-framed) .cmu-tap-other > label {
+body:is(.cmu-app, .cmu-framed) .cmu-Tap__other > label {
   margin-top: 0.75em;
 }
-body:is(.cmu-app, .cmu-framed) .cmu-tap-other .cmu-field-button {
+body:is(.cmu-app, .cmu-framed) .cmu-Tap__other .cmu-FieldButton {
   margin: 0;
 }
-/* The 0.2.7 search row (cmu-tap-search) still works; new pages use
-   cmu-field-button */
-.cmu-tap-search {
-  display: grid;
-  grid-template-columns: 1fr auto;
-  align-items: center;
-  gap: 0.25em 0.75em;
-  margin-top: 0.5em;
-}
-body:is(.cmu-app, .cmu-framed) .cmu-tap-search > label {
-  grid-column: 1 / -1;
-  margin: 0;
-}
-body:is(.cmu-app, .cmu-framed) .cmu-tap-search > input {
-  width: 100%;
-  box-sizing: border-box;
-  margin: 0;
-}
-:is(#content, #main-content) .cmu-tap-search > .Button {
-  margin: 0;
-}
-
-/* Panels for framed pages: plain and left-aligned, since the host tool
+/* Panes for framed pages: plain and left-aligned, since the host tool
    already frames them */
-.cmu-panel {
+.cmu-Pane {
   max-width: 44rem;
 }
-.cmu-panel-header h2 {
+.cmu-Pane__header h2 {
   margin: 0 0 0.5rem;
 }
-.cmu-panel-body {
+.cmu-Pane__body {
   padding: 1.5rem 0;
 }
-.cmu-panel-body table.alternate {
+.cmu-Pane__body table {
   margin-bottom: 1.25rem;
 }
-.cmu-panel-body table.alternate td:first-child {
+.cmu-Pane__body table td:first-child {
   width: 2.5em;
   text-align: center;
 }
-.cmu-panel-body input[type="radio"] {
+.cmu-Pane__body input[type="radio"] {
   width: auto;
   margin: 0;
 }
-.cmu-panel-footer {
+.cmu-Pane__footer {
   display: flex;
   align-items: center;
   justify-content: flex-start;
@@ -2044,7 +2122,7 @@ body:is(.cmu-app, .cmu-framed) .cmu-tap-search > input {
   padding-top: 1rem;
   border-top: 1px solid var(--cmu-line);
 }
-.cmu-panel-footer .Button,
-.cmu-panel-footer button {
+.cmu-Pane__footer .Button,
+.cmu-Pane__footer button {
   margin: 0;
 }

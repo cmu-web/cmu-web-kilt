@@ -49,14 +49,14 @@
     <meta content="#9f0000" name="msapplication-TileColor" />
     <meta content="https://www.cmu.edu/favicon-144.png" name="msapplication-TileImage" />
   </head>
-  <body class="page-node-type-tertiary">
+  <body class="page-node-type-tertiary cmu-app">
     <a class="Button invis skip-link" href="#main-content">Skip to Main Content</a>
-    <div class="Alert flush Alert--alt kit-preview">
+    <div class="Alert flush Alert--primary kit-preview">
       <div class="Alert__content flush">
         <p class="Alert__heading"><span class="Alert__warning">Preview</span></p>
         <p class="Alert__text">
-          This is release line 1 of the kit, for CMU's new web template. It isn't released yet, and
-          its components and markup may change before it is.
+          This is release line 1 of the Web Kilt, for CMU's new web template. It isn't released yet,
+          and its components and markup may change before it is.
         </p>
       </div>
     </div>
@@ -104,17 +104,20 @@
           ></button>
           <nav class="Header__menu" aria-label="Main navigation">
             <ul class="Header__nav">
-              <li>
+              <li class="menu-item">
+                <a class="Header__mega-link" href="./"><span class="menu-no-wrap">Home</span></a>
+              </li>
+              <li class="menu-item">
                 <a class="Header__mega-link" href="install.html"
                   ><span class="menu-no-wrap">Install</span></a
                 >
               </li>
-              <li>
+              <li class="menu-item">
                 <a class="Header__mega-link" href="layout.html"
                   ><span class="menu-no-wrap">Page Layout</span></a
                 >
               </li>
-              <li>
+              <li class="menu-item">
                 <button
                   class="Header__mega-toggle"
                   aria-expanded="false"
@@ -166,12 +169,12 @@
                   </div>
                 </div>
               </li>
-              <li>
+              <li class="menu-item">
                 <a class="Header__mega-link" href="conventions.html"
                   ><span class="menu-no-wrap">Conventions</span></a
                 >
               </li>
-              <li>
+              <li class="menu-item">
                 <a class="Header__mega-link" href="about.html"
                   ><span class="menu-no-wrap">About</span></a
                 >
@@ -187,7 +190,7 @@
         <div class="ContentSidebar__header flush">
           <h1>People</h1>
           <nav class="Breadcrumbs" aria-label="Breadcrumbs">
-            <a href="./">Carnegie Mellon Web Kilt</a> / <a href="components.html">Components</a> /
+            <a href="./">Home</a> / <a href="components.html">Components</a> /
             <a aria-current="page">People</a>
           </nav>
         </div>
@@ -195,6 +198,11 @@
           <nav class="Subnav" aria-labelledby="kit-subnav-heading">
             <h2 class="Subnav__heading" id="kit-subnav-heading">
               <a href="./">Carnegie Mellon Web Kilt</a>
+              <button
+                class="Subnav__subtoggle"
+                aria-label="Toggle navigation"
+                aria-expanded="false"
+              ></button>
             </h2>
             <div class="Subnav__menu">
               <ul>
@@ -319,11 +327,11 @@
         <div class="ContentSidebar__content flush">
           <div class="Section kit-text">
             <div class="Common flush">
-              <p class="cmu-lead">
+              <p class="text-intro">
                 Who's who: grids of people, contact cards, stacked and short bios, a bio page, how
                 Cascade writes them and a list of people in an app.
               </p>
-              <div class="cmu-callout">
+              <div class="cmu-Callout">
                 <p class="cmu-label">Privacy</p>
                 <p>
                   On a public page, show only people who've agreed to be listed, with only the
@@ -336,7 +344,212 @@
 
           <div class="Section kit-text">
             <div class="Common flush">
-              <h2 id="team" class="rule-top">
+              <h2 id="bio-list">
+                Bio List and Bio Card
+                <span class="kit-where"
+                  ><span
+                    class="kit-where-template"
+                    title="In the template's main stylesheet and script; nothing from the kit"
+                    >Template</span
+                  ></span
+                >
+              </h2>
+              <p>
+                The new template's Drupal markup draws every group of people with one component: a
+                <code>BioList</code> of <code>BioCard</code>s. Each card has a portrait
+                (<code>BioCard__image</code>), then <code>BioCard__details</code> with the name, the
+                title and an optional <code>BioCard__contact</code> with an email address and a
+                phone number. A plain <code>BioList</code> is a grid of portrait cards;
+                <code>BioList--compact</code> fits more to a row, and
+                <code>BioList--horizontal</code> puts each portrait beside its words. The template
+                hides each card until it has <code>show</code>, which Drupal's own paging script
+                adds; in your own markup, add <code>show</code> to every card.
+              </p>
+              <p>
+                The sections after this one are its uses, each with the Cascade markup beside it: a
+                <a href="#team">team grid</a>, a <a href="#leadership">leadership grid</a>,
+                <a href="#contacts">contact cards</a>, <a href="#stacked">stacked bios</a> and a
+                <a href="#people-list">people list</a>.
+              </p>
+              <p class="kit-classes">
+                <code>BioList</code>, <code>BioList--compact</code>,
+                <code>BioList--horizontal</code>, <code>BioCard</code>, <code>show</code>,
+                <code>BioCard__image</code>, <code>BioCard__image-link</code>,
+                <code>BioCard__details</code>, <code>BioCard__name</code>,
+                <code>BioCard__link</code>, <code>BioCard__title</code>,
+                <code>BioCard__contact</code>, <code>BioCard__email</code>,
+                <code>BioCard__tel</code>
+              </p>
+              <p class="kit-markup-note">
+                <span class="cmu-label">Drupal Markup</span> In the Drupal stylesheet only;
+                <code>cascade.css</code> has no equivalent.
+              </p>
+            </div>
+          </div>
+          <div class="kit-variant" data-markup="drupal">
+            <!-- prettier-ignore -->
+            <div class="kit-demo">
+<div class="BioList BioList--horizontal">
+  <div class="BioCard show">
+    <div class="BioCard__image"><a class="BioCard__image-link" href="#bio-list" aria-hidden="true" tabindex="-1"><img src="https://placemellon.andrew.cmu.edu/400.svg?scotty=bust" width="400" height="400" alt=""></a></div>
+    <div class="BioCard__details">
+      <span class="BioCard__name"><a class="BioCard__link link-underline-swipe" href="#bio-list">Andrew Carnegie</a></span>
+      <span class="BioCard__title">Chair, Spring Carnival Sweepstakes</span>
+      <div class="BioCard__contact">
+        <span class="BioCard__email"><a class="link-underline-swipe" href="mailto:ac00@andrew.cmu.edu">ac00@andrew.cmu.edu</a></span>
+        <span class="BioCard__tel"><a class="link-underline-swipe" href="tel:+14125550100">412-555-0100</a></span>
+      </div>
+    </div>
+  </div>
+  <div class="BioCard show">
+    <div class="BioCard__image"><a class="BioCard__image-link" href="#bio-list" aria-hidden="true" tabindex="-1"><img src="https://placemellon.andrew.cmu.edu/400.svg?scotty=bust" width="400" height="400" alt=""></a></div>
+    <div class="BioCard__details">
+      <span class="BioCard__name"><a class="BioCard__link link-underline-swipe" href="#bio-list">Margaret Morrison</a></span>
+      <span class="BioCard__title">Office Coordinator</span>
+      <div class="BioCard__contact">
+        <span class="BioCard__email"><a class="link-underline-swipe" href="mailto:mm00@andrew.cmu.edu">mm00@andrew.cmu.edu</a></span>
+        <span class="BioCard__tel"><a class="link-underline-swipe" href="tel:+14125550101">412-555-0101</a></span>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+          </div>
+          <div class="Section kit-text">
+            <div class="Common flush">
+              <h3 id="bio-list-colors">On Black or Gray</h3>
+              <p>
+                <code>bg-black</code> or <code>bg-gray-light</code> on a <code>BioList</code> puts
+                its white cards on black or light gray, with each portrait half on the color:
+              </p>
+            </div>
+          </div>
+          <div class="kit-variant" data-markup="drupal">
+            <!-- prettier-ignore -->
+            <div class="kit-demo">
+<div class="BioList bg-black">
+  <div class="BioCard show">
+    <div class="BioCard__image"><a class="BioCard__image-link" href="#bio-list-colors" aria-hidden="true" tabindex="-1"><img src="https://placemellon.andrew.cmu.edu/400.svg?scotty=bust" width="400" height="400" alt=""></a></div>
+    <div class="BioCard__details">
+      <span class="BioCard__name"><a class="BioCard__link link-underline-swipe" href="#bio-list-colors">Andrew Carnegie</a></span>
+      <span class="BioCard__title">Chair, Spring Carnival Sweepstakes</span>
+      <div class="BioCard__contact">
+        <span class="BioCard__email"><a class="link-underline-swipe" href="mailto:ac00@andrew.cmu.edu">ac00@andrew.cmu.edu</a></span>
+        <span class="BioCard__tel"><a class="link-underline-swipe" href="tel:+14125550100">412-555-0100</a></span>
+      </div>
+    </div>
+  </div>
+  <div class="BioCard show">
+    <div class="BioCard__image"><a class="BioCard__image-link" href="#bio-list-colors" aria-hidden="true" tabindex="-1"><img src="https://placemellon.andrew.cmu.edu/400.svg?scotty=bust" width="400" height="400" alt=""></a></div>
+    <div class="BioCard__details">
+      <span class="BioCard__name"><a class="BioCard__link link-underline-swipe" href="#bio-list-colors">Margaret Morrison</a></span>
+      <span class="BioCard__title">Office Coordinator</span>
+      <div class="BioCard__contact">
+        <span class="BioCard__email"><a class="link-underline-swipe" href="mailto:mm00@andrew.cmu.edu">mm00@andrew.cmu.edu</a></span>
+        <span class="BioCard__tel"><a class="link-underline-swipe" href="tel:+14125550101">412-555-0101</a></span>
+      </div>
+    </div>
+  </div>
+  <div class="BioCard show">
+    <div class="BioCard__image"><a class="BioCard__image-link" href="#bio-list-colors" aria-hidden="true" tabindex="-1"><img src="https://placemellon.andrew.cmu.edu/400.svg?scotty=bust" width="400" height="400" alt=""></a></div>
+    <div class="BioCard__details">
+      <span class="BioCard__name"><a class="BioCard__link link-underline-swipe" href="#bio-list-colors">Andrew Mellon</a></span>
+      <span class="BioCard__title">Safety Chair</span>
+      <div class="BioCard__contact">
+        <span class="BioCard__email"><a class="link-underline-swipe" href="mailto:am00@andrew.cmu.edu">am00@andrew.cmu.edu</a></span>
+        <span class="BioCard__tel"><a class="link-underline-swipe" href="tel:+14125550102">412-555-0102</a></span>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+          </div>
+          <div class="Section kit-text">
+            <div class="Common flush">
+              <h3 id="bio-list-vertical">Beside a Sidebar</h3>
+              <p>
+                In a <a href="layout.html#content-sidebar">Content Sidebar</a>'s content column, a
+                <code>BioList</code> fits two cards to a row (three with
+                <code>BioList--compact</code>), and <code>BioList--horizontal</code> one.
+                <code>BioList--vertical</code> also fits one to a row, with a larger portrait on the
+                left and the name, title and contact on the right; in a narrow column each card
+                stacks as usual. It's the template's name, in its markup with no styles yet, so the
+                kit's <code>cmu-cms.css</code> supplies them until the template's stylesheet does.
+                Here on black, then on gray:
+              </p>
+              <p class="kit-classes">
+                <code>BioList--vertical</code>, <code>bg-black</code>, <code>bg-gray-light</code>
+              </p>
+            </div>
+          </div>
+          <div class="kit-variant" data-markup="drupal">
+            <!-- prettier-ignore -->
+            <div class="kit-demo" data-frame data-frame-width="1280">
+<section class="ContentSidebar">
+  <div class="ContentSidebar__subnav flush">
+    <nav class="Subnav">
+      <h2 class="Subnav__heading">In This Section</h2>
+      <div class="Subnav__menu">
+        <ul>
+          <li><span><a class="link-underline-swipe" href="#bio-list-vertical">Teams</a></span></li>
+          <li><span><a href="#bio-list-vertical" aria-current="page">Committee</a></span></li>
+          <li><span><a class="link-underline-swipe" href="#bio-list-vertical">Race Rules</a></span></li>
+        </ul>
+      </div>
+    </nav>
+  </div>
+  <div class="ContentSidebar__content flush">
+<div class="BioList BioList--vertical bg-black">
+  <div class="BioCard show">
+    <div class="BioCard__image"><a class="BioCard__image-link" href="#bio-list-vertical" aria-hidden="true" tabindex="-1"><img src="https://placemellon.andrew.cmu.edu/400.svg?scotty=bust" width="400" height="400" alt=""></a></div>
+    <div class="BioCard__details">
+      <span class="BioCard__name"><a class="BioCard__link link-underline-swipe" href="#bio-list-vertical">Andrew Carnegie</a></span>
+      <span class="BioCard__title">Chair, Spring Carnival Sweepstakes</span>
+      <div class="BioCard__contact">
+        <span class="BioCard__email"><a class="link-underline-swipe" href="mailto:ac00@andrew.cmu.edu">ac00@andrew.cmu.edu</a></span>
+        <span class="BioCard__tel"><a class="link-underline-swipe" href="tel:+14125550100">412-555-0100</a></span>
+      </div>
+    </div>
+  </div>
+  <div class="BioCard show">
+    <div class="BioCard__image"><a class="BioCard__image-link" href="#bio-list-vertical" aria-hidden="true" tabindex="-1"><img src="https://placemellon.andrew.cmu.edu/400.svg?scotty=bust" width="400" height="400" alt=""></a></div>
+    <div class="BioCard__details">
+      <span class="BioCard__name"><a class="BioCard__link link-underline-swipe" href="#bio-list-vertical">Margaret Morrison</a></span>
+      <span class="BioCard__title">Office Coordinator</span>
+      <div class="BioCard__contact">
+        <span class="BioCard__email"><a class="link-underline-swipe" href="mailto:mm00@andrew.cmu.edu">mm00@andrew.cmu.edu</a></span>
+        <span class="BioCard__tel"><a class="link-underline-swipe" href="tel:+14125550101">412-555-0101</a></span>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="BioList BioList--vertical bg-gray-light">
+  <div class="BioCard show">
+    <div class="BioCard__image"><a class="BioCard__image-link" href="#bio-list-vertical" aria-hidden="true" tabindex="-1"><img src="https://placemellon.andrew.cmu.edu/400.svg?scotty=bust" width="400" height="400" alt=""></a></div>
+    <div class="BioCard__details">
+      <span class="BioCard__name"><a class="BioCard__link link-underline-swipe" href="#bio-list-vertical">Andrew Mellon</a></span>
+      <span class="BioCard__title">Safety Chair</span>
+      <div class="BioCard__contact">
+        <span class="BioCard__email"><a class="link-underline-swipe" href="mailto:am00@andrew.cmu.edu">am00@andrew.cmu.edu</a></span>
+        <span class="BioCard__tel"><a class="link-underline-swipe" href="tel:+14125550102">412-555-0102</a></span>
+      </div>
+    </div>
+  </div>
+</div>
+  </div>
+  <div class="ContentSidebar__sidebar flush">
+    <aside class="Widget Widget--bg Common flush">
+      <h2>Join the Committee</h2>
+      <p>The Sweepstakes Committee takes new members each fall.</p>
+      <div class="Buttons"><a class="Button" href="#bio-list-vertical">Apply to Join</a></div>
+    </aside>
+  </div>
+</section>
+</div>
+          </div>
+          <div class="Section kit-text">
+            <div class="Common flush">
+              <h2 id="team">
                 Team Grid
                 <span class="kit-where"
                   ><span
@@ -355,20 +568,18 @@
                 line up; square ones keep the cards short. With no bio pages, leave out the links
                 and the call to action.
               </p>
-              <div class="cmu-callout">
+              <div class="cmu-Callout">
                 <p class="cmu-label">Style</p>
                 <p>
                   Word the link the same way on every card, such as &ldquo;Read Full Bio.&rdquo;
                 </p>
               </div>
               <p>
-                In the new template's Drupal markup, a team is a <code>BioList</code> of
-                <code>BioCard</code>s. The template hides each card until it has <code>show</code>,
-                which Drupal's own paging script adds; in your own markup, add <code>show</code> to
-                every card.
+                In the new template's Drupal markup, a team is a
+                <a href="#bio-list">Bio List</a> of Bio Cards.
               </p>
               <p class="kit-classes">
-                <code>grid column4 boxes</code>, a color, <code>cmu-cta</code>
+                <code>grid column4 boxes</code>, a color, <code>Button</code>
               </p>
             </div>
           </div>
@@ -378,7 +589,7 @@
               <div class="kit-demo">
 <div class="BioList">
   <div class="BioCard show">
-    <div class="BioCard__image"><a class="BioCard__image-link" href="#team" aria-hidden="true" tabindex="-1"><img src="https://placemellon.andrew.cmu.edu/400.svg?scotty-bust" width="400" height="400" alt=""></a></div>
+    <div class="BioCard__image"><a class="BioCard__image-link" href="#team" aria-hidden="true" tabindex="-1"><img src="https://placemellon.andrew.cmu.edu/400.svg?scotty=bust" width="400" height="400" alt=""></a></div>
     <div class="BioCard__details">
       <span class="BioCard__name"><a class="BioCard__link link-underline-swipe" href="#team">Andrew Carnegie</a></span>
       <span class="BioCard__title">Chair, Spring Carnival Sweepstakes</span>
@@ -388,7 +599,7 @@
     </div>
   </div>
   <div class="BioCard show">
-    <div class="BioCard__image"><a class="BioCard__image-link" href="#team" aria-hidden="true" tabindex="-1"><img src="https://placemellon.andrew.cmu.edu/400.svg?scotty-bust" width="400" height="400" alt=""></a></div>
+    <div class="BioCard__image"><a class="BioCard__image-link" href="#team" aria-hidden="true" tabindex="-1"><img src="https://placemellon.andrew.cmu.edu/400.svg?scotty=bust" width="400" height="400" alt=""></a></div>
     <div class="BioCard__details">
       <span class="BioCard__name"><a class="BioCard__link link-underline-swipe" href="#team">Margaret Morrison</a></span>
       <span class="BioCard__title">Office Coordinator</span>
@@ -398,7 +609,7 @@
     </div>
   </div>
   <div class="BioCard show">
-    <div class="BioCard__image"><a class="BioCard__image-link" href="#team" aria-hidden="true" tabindex="-1"><img src="https://placemellon.andrew.cmu.edu/400.svg?scotty-bust" width="400" height="400" alt=""></a></div>
+    <div class="BioCard__image"><a class="BioCard__image-link" href="#team" aria-hidden="true" tabindex="-1"><img src="https://placemellon.andrew.cmu.edu/400.svg?scotty=bust" width="400" height="400" alt=""></a></div>
     <div class="BioCard__details">
       <span class="BioCard__name"><a class="BioCard__link link-underline-swipe" href="#team">Andrew Mellon</a></span>
       <span class="BioCard__title">Media Specialist</span>
@@ -425,28 +636,28 @@
         <div class="grid column4 blue boxes">
           <h1>Our Team</h1>
           <div>
-            <p><img src="https://placemellon.andrew.cmu.edu/400.svg?scotty-bust" alt="Scotty, standing in for a portrait." width="400" height="400"></p>
+            <p><img src="https://placemellon.andrew.cmu.edu/400.svg?scotty=bust" alt="Scotty, standing in for a portrait." width="400" height="400"></p>
             <h2><a href="#bio">Andrew Carnegie</a></h2>
             <p><strong>Director of Teaching Technology</strong></p>
-            <p><a class="cmu-cta" href="#bio">Read Full Bio</a></p>
+            <div class="Buttons Buttons--alt"><a class="Button" href="#bio">Read Full Bio</a></div>
           </div>
           <div>
-            <p><img src="https://placemellon.andrew.cmu.edu/400.svg?scotty-bust" alt="Scotty, standing in for a portrait." width="400" height="400"></p>
+            <p><img src="https://placemellon.andrew.cmu.edu/400.svg?scotty=bust" alt="Scotty, standing in for a portrait." width="400" height="400"></p>
             <h2><a href="#bio">Andrew Mellon</a></h2>
             <p><strong>Teaching Consultant</strong></p>
-            <p><a class="cmu-cta" href="#bio">Read Full Bio</a></p>
+            <div class="Buttons Buttons--alt"><a class="Button" href="#bio">Read Full Bio</a></div>
           </div>
           <div>
-            <p><img src="https://placemellon.andrew.cmu.edu/400.svg?scotty-bust" alt="Scotty, standing in for a portrait." width="400" height="400"></p>
+            <p><img src="https://placemellon.andrew.cmu.edu/400.svg?scotty=bust" alt="Scotty, standing in for a portrait." width="400" height="400"></p>
             <h2><a href="#bio">Margaret Morrison</a></h2>
             <p><strong>Data Analyst</strong></p>
-            <p><a class="cmu-cta" href="#bio">Read Full Bio</a></p>
+            <div class="Buttons Buttons--alt"><a class="Button" href="#bio">Read Full Bio</a></div>
           </div>
           <div>
-            <p><img src="https://placemellon.andrew.cmu.edu/400.svg?scotty-bust" alt="Scotty, standing in for a portrait." width="400" height="400"></p>
+            <p><img src="https://placemellon.andrew.cmu.edu/400.svg?scotty=bust" alt="Scotty, standing in for a portrait." width="400" height="400"></p>
             <h2><a href="#bio">Herbert Simon</a></h2>
             <p><strong>Web Developer</strong></p>
-            <p><a class="cmu-cta" href="#bio">Read Full Bio</a></p>
+            <div class="Buttons Buttons--alt"><a class="Button" href="#bio">Read Full Bio</a></div>
           </div>
         </div>
       </div>
@@ -477,7 +688,7 @@
                   Initial Rows to Display holds the rest back behind a Load More button. For menus
                   that narrow the list, see <a href="#cascade-filters">Filters</a>.
                 </p>
-                <figure class="cmu-shot">
+                <figure class="cmu-Shot">
                   <img
                     src="images/cascade-bio-index.png"
                     alt="Cascade's Bio Index section: Grid or Stacked, Photo or Card, two to four columns, and one to three rows to show first."
@@ -487,7 +698,7 @@
                 </figure>
               </div>
 
-              <h2 id="leadership" class="rule-top">
+              <h2 id="leadership">
                 Leadership Grid
                 <span class="kit-where"
                   ><span
@@ -498,8 +709,9 @@
                 >
               </h2>
               <p>
-                Square photos with each person's name and title centered under them, on a gray band.
-                It introduces a few leaders on an overview page, without links to bios. It's a
+                Square photos with each person's name and title centered under them, in a gray
+                section. It introduces a few leaders on an overview page, without links to bios.
+                It's a
                 <code>grid column3 grey boxes</code>; center the text with the template's
                 <code>aligncenter</code> instead of inline styles.
               </p>
@@ -514,7 +726,7 @@
               <div class="kit-demo">
 <div class="BioList BioList--compact">
   <div class="BioCard show">
-    <div class="BioCard__image"><a class="BioCard__image-link" href="#team" aria-hidden="true" tabindex="-1"><img src="https://placemellon.andrew.cmu.edu/400.svg?scotty-bust" width="400" height="400" alt=""></a></div>
+    <div class="BioCard__image"><a class="BioCard__image-link" href="#team" aria-hidden="true" tabindex="-1"><img src="https://placemellon.andrew.cmu.edu/400.svg?scotty=bust" width="400" height="400" alt=""></a></div>
     <div class="BioCard__details">
       <span class="BioCard__name"><a class="BioCard__link link-underline-swipe" href="#team">Andrew Carnegie</a></span>
       <span class="BioCard__title">Chair, Spring Carnival Sweepstakes</span>
@@ -524,7 +736,7 @@
     </div>
   </div>
   <div class="BioCard show">
-    <div class="BioCard__image"><a class="BioCard__image-link" href="#team" aria-hidden="true" tabindex="-1"><img src="https://placemellon.andrew.cmu.edu/400.svg?scotty-bust" width="400" height="400" alt=""></a></div>
+    <div class="BioCard__image"><a class="BioCard__image-link" href="#team" aria-hidden="true" tabindex="-1"><img src="https://placemellon.andrew.cmu.edu/400.svg?scotty=bust" width="400" height="400" alt=""></a></div>
     <div class="BioCard__details">
       <span class="BioCard__name"><a class="BioCard__link link-underline-swipe" href="#team">Margaret Morrison</a></span>
       <span class="BioCard__title">Office Coordinator</span>
@@ -534,7 +746,7 @@
     </div>
   </div>
   <div class="BioCard show">
-    <div class="BioCard__image"><a class="BioCard__image-link" href="#team" aria-hidden="true" tabindex="-1"><img src="https://placemellon.andrew.cmu.edu/400.svg?scotty-bust" width="400" height="400" alt=""></a></div>
+    <div class="BioCard__image"><a class="BioCard__image-link" href="#team" aria-hidden="true" tabindex="-1"><img src="https://placemellon.andrew.cmu.edu/400.svg?scotty=bust" width="400" height="400" alt=""></a></div>
     <div class="BioCard__details">
       <span class="BioCard__name"><a class="BioCard__link link-underline-swipe" href="#team">Andrew Mellon</a></span>
       <span class="BioCard__title">Media Specialist</span>
@@ -581,7 +793,43 @@
           </div>
           <div class="Section kit-text">
             <div class="Common flush">
-              <h2 id="contacts" class="rule-top">
+              <h3 id="leadership-shadow">With a Shadow</h3>
+              <p>
+                In the Cascade markup, <code>boxes--shadow</code> on a
+                <code>grid ... boxes</code> draws a shadow around each card. Give each name a
+                <code>link-cover</code> link to make the whole card a link to the bio. It's the
+                template's name, in its markup with no styles yet, so the kit's
+                <code>cmu-cms.css</code> supplies them until the template's stylesheet does:
+              </p>
+              <p class="kit-classes"><code>boxes--shadow</code>, <code>link-cover</code></p>
+            </div>
+          </div>
+          <div class="kit-variant" data-markup="cascade">
+            <!-- prettier-ignore -->
+            <div class="kit-demo">
+        <div class="grid column3 boxes boxes--shadow">
+          <h2>Sweepstakes Committee</h2>
+          <div>
+            <img src="images/scotty.png" alt="Scotty, standing in for a photo." width="320" height="320">
+            <h3><a class="link-underline-show link-cover" href="#leadership-shadow">Andrew Carnegie</a></h3>
+            <div>Chair, Spring Carnival Sweepstakes</div>
+          </div>
+          <div>
+            <img src="images/scotty.png" alt="Scotty, standing in for a photo." width="320" height="320">
+            <h3><a class="link-underline-show link-cover" href="#leadership-shadow">Margaret Morrison</a></h3>
+            <div>Office Coordinator</div>
+          </div>
+          <div>
+            <img src="images/scotty.png" alt="Scotty, standing in for a photo." width="320" height="320">
+            <h3><a class="link-underline-show link-cover" href="#leadership-shadow">Andrew Mellon</a></h3>
+            <div>Safety Chair</div>
+          </div>
+        </div>
+      </div>
+          </div>
+          <div class="Section kit-text">
+            <div class="Common flush">
+              <h2 id="contacts">
                 Contact Cards
                 <span class="kit-where"
                   ><span
@@ -624,7 +872,7 @@
               <div class="kit-demo">
 <div class="BioList BioList--horizontal">
   <div class="BioCard show">
-    <div class="BioCard__image"><a class="BioCard__image-link" href="#team" aria-hidden="true" tabindex="-1"><img src="https://placemellon.andrew.cmu.edu/400.svg?scotty-bust" width="400" height="400" alt=""></a></div>
+    <div class="BioCard__image"><a class="BioCard__image-link" href="#team" aria-hidden="true" tabindex="-1"><img src="https://placemellon.andrew.cmu.edu/400.svg?scotty=bust" width="400" height="400" alt=""></a></div>
     <div class="BioCard__details">
       <span class="BioCard__name"><a class="BioCard__link link-underline-swipe" href="#team">Andrew Carnegie</a></span>
       <span class="BioCard__title">Chair, Spring Carnival Sweepstakes</span>
@@ -635,7 +883,7 @@
     </div>
   </div>
   <div class="BioCard show">
-    <div class="BioCard__image"><a class="BioCard__image-link" href="#team" aria-hidden="true" tabindex="-1"><img src="https://placemellon.andrew.cmu.edu/400.svg?scotty-bust" width="400" height="400" alt=""></a></div>
+    <div class="BioCard__image"><a class="BioCard__image-link" href="#team" aria-hidden="true" tabindex="-1"><img src="https://placemellon.andrew.cmu.edu/400.svg?scotty=bust" width="400" height="400" alt=""></a></div>
     <div class="BioCard__details">
       <span class="BioCard__name"><a class="BioCard__link link-underline-swipe" href="#team">Margaret Morrison</a></span>
       <span class="BioCard__title">Office Coordinator</span>
@@ -654,19 +902,19 @@
         <div class="grid column3 grey boxes" id="kit-team">
           <h1>Management Team</h1>
           <div>
-            <img src="https://placemellon.andrew.cmu.edu/900/600.svg?scotty-bust" alt="Scotty, standing in for a photo." width="900" height="600">
+            <img src="https://placemellon.andrew.cmu.edu/900/600.svg?scotty=bust" alt="Scotty, standing in for a photo." width="900" height="600">
             <h2 class="rule-bottom">Andrew Carnegie | Director</h2>
             <p><a data-cmu-email="ac00(through)andrew.cmu.edu">Email Andrew Carnegie</a></p>
             <p>Office: 412-555-0101</p>
           </div>
           <div>
-            <img src="https://placemellon.andrew.cmu.edu/900/600.svg?scotty-bust" alt="Scotty, standing in for a photo." width="900" height="600">
+            <img src="https://placemellon.andrew.cmu.edu/900/600.svg?scotty=bust" alt="Scotty, standing in for a photo." width="900" height="600">
             <h2 class="rule-bottom">Andrew Mellon | Associate Director</h2>
             <p><a data-cmu-email="andrewid(through)andrew.cmu.edu">Email Andrew Mellon</a></p>
             <p>Office: 412-555-0102</p>
           </div>
           <div>
-            <img src="https://placemellon.andrew.cmu.edu/900/600.svg?scotty-bust" alt="Scotty, standing in for a photo." width="900" height="600">
+            <img src="https://placemellon.andrew.cmu.edu/900/600.svg?scotty=bust" alt="Scotty, standing in for a photo." width="900" height="600">
             <h2 class="rule-bottom">Margaret Morrison | Office Coordinator</h2>
             <p><a data-cmu-email="andrewid(through)andrew.cmu.edu">Email Margaret Morrison</a></p>
             <p>Office: 412-555-0103</p>
@@ -677,7 +925,7 @@
           </div>
           <div class="Section kit-text">
             <div class="Common flush">
-              <h2 id="stacked" class="rule-top">
+              <h2 id="stacked">
                 Stacked Bios
                 <span class="kit-where"
                   ><span
@@ -694,7 +942,7 @@
                 row is the bio page's top, with a rule between rows.
               </p>
               <p class="kit-classes">
-                <code>floatleft caption thumb</code>, <code>cmu-cta</code>, <code>contact</code>,
+                <code>floatleft caption thumb</code>, <code>Button</code>, <code>contact</code>,
                 <code>rule-bottom</code>
               </p>
             </div>
@@ -705,7 +953,7 @@
               <div class="kit-demo">
 <div class="BioList BioList--horizontal">
   <div class="BioCard show">
-    <div class="BioCard__image"><a class="BioCard__image-link" href="#team" aria-hidden="true" tabindex="-1"><img src="https://placemellon.andrew.cmu.edu/400.svg?scotty-bust" width="400" height="400" alt=""></a></div>
+    <div class="BioCard__image"><a class="BioCard__image-link" href="#team" aria-hidden="true" tabindex="-1"><img src="https://placemellon.andrew.cmu.edu/400.svg?scotty=bust" width="400" height="400" alt=""></a></div>
     <div class="BioCard__details">
       <span class="BioCard__name"><a class="BioCard__link link-underline-swipe" href="#team">Andrew Carnegie</a></span>
       <span class="BioCard__title">Chair, Spring Carnival Sweepstakes</span>
@@ -715,7 +963,7 @@
     </div>
   </div>
   <div class="BioCard show">
-    <div class="BioCard__image"><a class="BioCard__image-link" href="#team" aria-hidden="true" tabindex="-1"><img src="https://placemellon.andrew.cmu.edu/400.svg?scotty-bust" width="400" height="400" alt=""></a></div>
+    <div class="BioCard__image"><a class="BioCard__image-link" href="#team" aria-hidden="true" tabindex="-1"><img src="https://placemellon.andrew.cmu.edu/400.svg?scotty=bust" width="400" height="400" alt=""></a></div>
     <div class="BioCard__details">
       <span class="BioCard__name"><a class="BioCard__link link-underline-swipe" href="#team">Margaret Morrison</a></span>
       <span class="BioCard__title">Office Coordinator</span>
@@ -729,14 +977,14 @@
             </div>
             <div class="kit-variant" data-markup="cascade">
               <!-- prettier-ignore -->
-              <div class="kit-demo">
+              <div class="kit-demo" data-kit-peek>
         <div class="content">
           <div>
-            <p class="floatleft caption thumb"><img src="https://placemellon.andrew.cmu.edu/400.svg?scotty-bust" alt="Scotty, standing in for a portrait." width="400" height="400"></p>
+            <p class="floatleft caption thumb"><img src="https://placemellon.andrew.cmu.edu/400.svg?scotty=bust" alt="Scotty, standing in for a portrait." width="400" height="400"></p>
             <h2>Andrew Mellon</h2>
             <h3>Teaching Consultant</h3>
             <p>Course design, assessment and active learning in large lectures.</p>
-            <p><a class="cmu-cta" href="#bio">Read Full Bio</a></p>
+            <div class="Buttons Buttons--alt"><a class="Button" href="#bio">Read Full Bio</a></div>
             <div class="contact rule-bottom">
               <span class="collapsed">Contact</span>
               <div class="address">
@@ -753,11 +1001,11 @@
                 </address>
               </div>
             </div>
-            <p class="floatleft caption thumb"><img src="https://placemellon.andrew.cmu.edu/400.svg?scotty-bust" alt="Scotty, standing in for a portrait." width="400" height="400"></p>
+            <p class="floatleft caption thumb"><img src="https://placemellon.andrew.cmu.edu/400.svg?scotty=bust" alt="Scotty, standing in for a portrait." width="400" height="400"></p>
             <h2>Margaret Morrison</h2>
             <h3>Data Analyst</h3>
             <p>Course evaluations, survey design and teaching-related data requests.</p>
-            <p><a class="cmu-cta" href="#bio">Read Full Bio</a></p>
+            <div class="Buttons Buttons--alt"><a class="Button" href="#bio">Read Full Bio</a></div>
             <div class="contact rule-bottom">
               <span class="collapsed">Contact</span>
               <div class="address">
@@ -784,7 +1032,7 @@
                   Yes.
                 </p>
               </div>
-              <h2 id="short-bios" class="rule-top">
+              <h2 id="short-bios">
                 Short Bios
                 <span class="kit-where"
                   ><span
@@ -796,10 +1044,10 @@
               </h2>
               <p>
                 A short bio for each person on one page, for a quick contact page or a group whose
-                bios are a paragraph or two, such as an advisory board. Each person gets a band of
-                their own, alternating gray and white, with a Contact link and their links in a box
-                beside the bio. Photos are optional; leave them out unless everyone has one. Class
-                years for alumni go after the name, in the template's <code>indicia</code>:
+                bios are a paragraph or two, such as an advisory board. Each person gets a section
+                of their own, alternating gray and white, with a Contact link and their links in a
+                box beside the bio. Photos are optional; leave them out unless everyone has one.
+                Class years for alumni go after the name, in the template's <code>indicia</code>:
                 <code>&lt;span class="indicia"&gt;(E 1990)&lt;/span&gt;</code>.
               </p>
               <p class="kit-classes">
@@ -813,7 +1061,7 @@
               <!-- prettier-ignore -->
               <div class="kit-demo">
   <div class="BioCard show">
-    <div class="BioCard__image"><a class="BioCard__image-link" href="#team" aria-hidden="true" tabindex="-1"><img src="https://placemellon.andrew.cmu.edu/400.svg?scotty-bust" width="400" height="400" alt=""></a></div>
+    <div class="BioCard__image"><a class="BioCard__image-link" href="#team" aria-hidden="true" tabindex="-1"><img src="https://placemellon.andrew.cmu.edu/400.svg?scotty=bust" width="400" height="400" alt=""></a></div>
     <div class="BioCard__details">
       <span class="BioCard__name"><a class="BioCard__link link-underline-swipe" href="#team">Andrew Carnegie</a></span>
       <span class="BioCard__title">Chair, Spring Carnival Sweepstakes</span>
@@ -826,7 +1074,7 @@
             </div>
             <div class="kit-variant" data-markup="cascade">
               <!-- prettier-ignore -->
-              <div class="kit-demo">
+              <div class="kit-demo" data-kit-peek>
         <div class="content grey">
           <div>
             <h2>Andrew Carnegie <span class="indicia">(E 1990)</span></h2>
@@ -892,7 +1140,7 @@
                   <li>Write the Intro Text, then add a section for each person.</li>
                 </ol>
               </div>
-              <h2 id="bio" class="rule-top">
+              <h2 id="bio">
                 Bio Page
                 <span class="kit-where"
                   ><span
@@ -949,7 +1197,7 @@
               <!-- prettier-ignore -->
               <div class="kit-demo">
   <div class="BioCard show">
-    <div class="BioCard__image"><a class="BioCard__image-link" href="#team" aria-hidden="true" tabindex="-1"><img src="https://placemellon.andrew.cmu.edu/400.svg?scotty-bust" width="400" height="400" alt=""></a></div>
+    <div class="BioCard__image"><a class="BioCard__image-link" href="#team" aria-hidden="true" tabindex="-1"><img src="https://placemellon.andrew.cmu.edu/400.svg?scotty=bust" width="400" height="400" alt=""></a></div>
     <div class="BioCard__details">
       <span class="BioCard__name"><a class="BioCard__link link-underline-swipe" href="#team">Andrew Carnegie</a></span>
       <span class="BioCard__title">Chair, Spring Carnival Sweepstakes</span>
@@ -970,7 +1218,7 @@
               <div class="kit-demo">
         <div class="content">
           <div>
-            <p class="floatleft caption thumb"><img src="https://placemellon.andrew.cmu.edu/400.svg?scotty-bust" alt="Scotty, standing in for a portrait." width="400" height="400"></p>
+            <p class="floatleft caption thumb"><img src="https://placemellon.andrew.cmu.edu/400.svg?scotty=bust" alt="Scotty, standing in for a portrait." width="400" height="400"></p>
             <h1>Andrew Carnegie</h1>
             <h2 style="font-size:1.15em">Director of Teaching Technology, Office of the Provost</h2>
             <div class="contact rule-bottom">
@@ -1017,7 +1265,7 @@
                   each part: the photo, name, title, contact details, each section of the bio and
                   the related links.
                 </p>
-                <figure class="cmu-shot">
+                <figure class="cmu-Shot">
                   <img
                     src="images/cascade-add-bio.png"
                     alt="Cascade's Add Content panel open to Bio, offering Bio, Bio Index and Short Bio."
@@ -1026,7 +1274,7 @@
                   />
                 </figure>
               </div>
-              <h2 id="people-list" class="rule-top">
+              <h2 id="people-list">
                 People List
                 <span class="kit-where"
                   ><span class="kit-where-app" title="Requires cmu-app.css and cmu-app on body"
@@ -1035,70 +1283,135 @@
                 >
               </h2>
               <p>
-                A list of people with a small round headshot beside each name and title, for a
-                directory, a team or the instructors of a course. With more than a screenful, put a
+                A list of people with a headshot beside each name and title, for a directory, a team
+                or the instructors of a course. In the Drupal markup it's the template's
+                <code>BioList BioList--horizontal</code> of <code>BioCard</code>s; the Cascade
+                markup has no BioList, so the kit's <code>cmu-People</code> draws a plainer list,
+                with small square headshots and bold black names. With more than a screenful, put a
                 <a href="lists.html#search">search</a> above it that matches names, titles and each
-                row's <code>data-keywords</code> as people type, and a count under it. The filter is
-                your app's script; try this one.
+                person's <code>data-keywords</code> as people type, and a count under it. The filter
+                is your app's script; try this one.
               </p>
               <p class="kit-classes">
-                <code>cmu-people</code>, <code>cmu-search-bar</code>, <code>cmu-results-count</code>
-              </p>
-              <!-- prettier-ignore -->
-              <div class="kit-demo">
-        <div class="cmu-search-bar">
-          <p>Search by name, title or topic.</p>
-          <label for="kit-find-person" class="sr-only">Find a Person</label>
-          <input type="text" id="kit-find-person" placeholder="Find a person&hellip;" data-kit-filter="kit-people" data-kit-count="kit-people-count">
-        </div>
-        <ul class="cmu-people" id="kit-people">
-          <li data-keywords="algorithms data structures">
-            <img src="images/scotty.png" alt="">
-            <div>
-              <p><a href="#people-list">Herbert Simon</a></p>
-              <p>Associate Teaching Professor, Computer Science</p>
-            </div>
-          </li>
-          <li data-keywords="organic synthesis">
-            <img src="images/scotty.png" alt="">
-            <div>
-              <p><a href="#people-list">Allen Newell</a></p>
-              <p>Assistant Professor, Chemistry</p>
-            </div>
-          </li>
-          <li data-keywords="course design assessment">
-            <img src="images/scotty.png" alt="">
-            <div>
-              <p><a href="#people-list">Arthur Hamerschlag</a></p>
-              <p>Teaching Consultant, Eberly Center</p>
-            </div>
-          </li>
-          <li data-keywords="machine learning sports analytics">
-            <img src="images/scotty.png" alt="">
-            <div>
-              <p><a href="#people-list">Henry Hornbostel</a></p>
-              <p>Associate Professor, Statistics and Data Science</p>
-            </div>
-          </li>
-          <li data-keywords="writing rhetoric">
-            <img src="images/scotty.png" alt="">
-            <div>
-              <p><a href="#people-list">Roy Hunt</a></p>
-              <p>Director of Undergraduate Studies, English</p>
-            </div>
-          </li>
-        </ul>
-        <p class="cmu-results-count" id="kit-people-count" aria-live="polite">Showing all 5 people</p>
-      </div>
-              <p>
-                Use a real photo cropped to a square; the kit makes it round. With no photo, leave
-                the image out instead of showing a blank one.
+                <code>BioList BioList--horizontal</code>, <code>BioCard show</code>; in the Cascade
+                markup, <code>cmu-People</code>; with either, <code>cmu-SearchBar</code>,
+                <code>cmu-ResultsCount</code>
               </p>
             </div>
           </div>
-          <div class="content wide grey" id="kit-cascade">
-            <div>
-              <p class="cmu-eyebrow">In Cascade</p>
+          <div class="kit-variants">
+            <div class="kit-variant" data-markup="drupal">
+              <!-- prettier-ignore -->
+              <div class="kit-demo" data-kit-peek>
+<div class="cmu-SearchBar">
+  <p>Search by name, title or topic.</p>
+  <label for="kit-find-person" class="sr-only">Find a Person</label>
+  <input type="text" id="kit-find-person" placeholder="Find a person&hellip;" data-kit-filter="kit-people" data-kit-count="kit-people-count">
+</div>
+<div class="BioList BioList--horizontal" id="kit-people">
+  <div class="BioCard show" data-keywords="algorithms data structures">
+    <div class="BioCard__image"><a class="BioCard__image-link" href="#people-list" aria-hidden="true" tabindex="-1"><img src="https://placemellon.andrew.cmu.edu/400.svg?scotty=bust" width="400" height="400" alt=""></a></div>
+    <div class="BioCard__details">
+      <span class="BioCard__name"><a class="BioCard__link link-underline-swipe" href="#people-list">Herbert Simon</a></span>
+      <span class="BioCard__title">Associate Teaching Professor, Computer Science</span>
+    </div>
+  </div>
+  <div class="BioCard show" data-keywords="organic synthesis">
+    <div class="BioCard__image"><a class="BioCard__image-link" href="#people-list" aria-hidden="true" tabindex="-1"><img src="https://placemellon.andrew.cmu.edu/400.svg?scotty=bust" width="400" height="400" alt=""></a></div>
+    <div class="BioCard__details">
+      <span class="BioCard__name"><a class="BioCard__link link-underline-swipe" href="#people-list">Allen Newell</a></span>
+      <span class="BioCard__title">Assistant Professor, Chemistry</span>
+    </div>
+  </div>
+  <div class="BioCard show" data-keywords="course design assessment">
+    <div class="BioCard__image"><a class="BioCard__image-link" href="#people-list" aria-hidden="true" tabindex="-1"><img src="https://placemellon.andrew.cmu.edu/400.svg?scotty=bust" width="400" height="400" alt=""></a></div>
+    <div class="BioCard__details">
+      <span class="BioCard__name"><a class="BioCard__link link-underline-swipe" href="#people-list">Arthur Hamerschlag</a></span>
+      <span class="BioCard__title">Teaching Consultant, Eberly Center</span>
+    </div>
+  </div>
+  <div class="BioCard show" data-keywords="machine learning sports analytics">
+    <div class="BioCard__image"><a class="BioCard__image-link" href="#people-list" aria-hidden="true" tabindex="-1"><img src="https://placemellon.andrew.cmu.edu/400.svg?scotty=bust" width="400" height="400" alt=""></a></div>
+    <div class="BioCard__details">
+      <span class="BioCard__name"><a class="BioCard__link link-underline-swipe" href="#people-list">Henry Hornbostel</a></span>
+      <span class="BioCard__title">Associate Professor, Statistics and Data Science</span>
+    </div>
+  </div>
+  <div class="BioCard show" data-keywords="writing rhetoric">
+    <div class="BioCard__image"><a class="BioCard__image-link" href="#people-list" aria-hidden="true" tabindex="-1"><img src="https://placemellon.andrew.cmu.edu/400.svg?scotty=bust" width="400" height="400" alt=""></a></div>
+    <div class="BioCard__details">
+      <span class="BioCard__name"><a class="BioCard__link link-underline-swipe" href="#people-list">Roy Hunt</a></span>
+      <span class="BioCard__title">Director of Undergraduate Studies, English</span>
+    </div>
+  </div>
+</div>
+<p class="cmu-ResultsCount" id="kit-people-count" aria-live="polite">Showing all 5 people</p>
+</div>
+            </div>
+            <div class="kit-variant" data-markup="cascade">
+              <!-- prettier-ignore -->
+              <div class="kit-demo">
+        <div class="content">
+          <div>
+            <div class="cmu-SearchBar">
+              <p>Search by name, title or topic.</p>
+              <label for="kit-find-person-cascade" class="sr-only">Find a Person</label>
+              <input type="text" id="kit-find-person-cascade" placeholder="Find a person&hellip;">
+            </div>
+            <ul class="cmu-People">
+              <li data-keywords="algorithms data structures">
+                <img src="images/scotty.png" alt="">
+                <div>
+                  <p><a href="#people-list">Herbert Simon</a></p>
+                  <p>Associate Teaching Professor, Computer Science</p>
+                </div>
+              </li>
+              <li data-keywords="organic synthesis">
+                <img src="images/scotty.png" alt="">
+                <div>
+                  <p><a href="#people-list">Allen Newell</a></p>
+                  <p>Assistant Professor, Chemistry</p>
+                </div>
+              </li>
+              <li data-keywords="course design assessment">
+                <img src="images/scotty.png" alt="">
+                <div>
+                  <p><a href="#people-list">Arthur Hamerschlag</a></p>
+                  <p>Teaching Consultant, Eberly Center</p>
+                </div>
+              </li>
+              <li data-keywords="machine learning sports analytics">
+                <img src="images/scotty.png" alt="">
+                <div>
+                  <p><a href="#people-list">Henry Hornbostel</a></p>
+                  <p>Associate Professor, Statistics and Data Science</p>
+                </div>
+              </li>
+              <li data-keywords="writing rhetoric">
+                <img src="images/scotty.png" alt="">
+                <div>
+                  <p><a href="#people-list">Roy Hunt</a></p>
+                  <p>Director of Undergraduate Studies, English</p>
+                </div>
+              </li>
+            </ul>
+            <p class="cmu-ResultsCount" aria-live="polite">Showing all 5 people</p>
+          </div>
+        </div>
+      </div>
+            </div>
+          </div>
+          <div class="Section kit-text">
+            <div class="Common flush">
+              <p>
+                Use a real photo cropped to a square. With no photo, leave the image out instead of
+                showing a blank one.
+              </p>
+            </div>
+          </div>
+          <section class="Section Section--gray kit-text" id="kit-cascade">
+            <div class="Common flush">
+              <p class="text-eyebrow">In Cascade</p>
               <h2 id="cascade-filters">Filters on an Index</h2>
 
               <p>
@@ -1124,13 +1437,14 @@
                 <a href="#people-list">People List</a>'s search instead.
               </p>
             </div>
-          </div>
+          </section>
         </div>
         <div class="ContentSidebar__sidebar flush">
           <aside class="Widget Widget--bg Common flush cmu-on-this-page">
             <div class="Widget__links flush">
               <h2>On This Page</h2>
               <ul>
+                <li><a class="link-underline" href="#bio-list">Bio List and Bio Card</a></li>
                 <li><a class="link-underline" href="#team">Team Grid</a></li>
                 <li><a class="link-underline" href="#leadership">Leadership Grid</a></li>
                 <li><a class="link-underline" href="#contacts">Contact Cards</a></li>
@@ -1145,29 +1459,36 @@
       </section>
     </main>
 
-    <section class="Section Section--full Section--gray">
-      <div class="Section__main flush">
-        <div class="PreFooter theme-dark">
-          <div class="Common flush">
-            <h2 class="h3">Carnegie Mellon Web Kilt</h2>
-            <p>
-              <a class="link-underline" href="https://github.com/cmu-web/cmu-web-kilt/issues"
-                >Ask a Question or Report a Problem</a
-              >
-            </p>
+    <footer class="Footer">
+      <div class="region region-prefooter">
+        <div class="Section Section--full">
+          <div class="Section__main flush">
+            <div class="PreFooter theme-dark">
+              <div class="Common flush">
+                <h3 class="h3">Carnegie Mellon Web Kilt</h3>
+                <p>
+                  <a
+                    class="link-underline external"
+                    href="https://github.com/cmu-web/cmu-web-kilt/issues"
+                    >Ask a Question or Report a Problem</a
+                  >
+                </p>
+              </div>
+              <ul class="Router">
+                <li><a href="./">Home</a></li>
+                <li><a href="install.html">Install</a></li>
+                <li><a href="components.html">Components</a></li>
+                <li><a href="conventions.html">Conventions</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="gallery.html">Gallery</a></li>
+                <li>
+                  <a class="external" href="https://github.com/cmu-web/cmu-web-kilt">Source Code</a>
+                </li>
+              </ul>
+            </div>
           </div>
-          <ul class="Router">
-            <li><a href="install.html">Install</a></li>
-            <li><a href="components.html">Components</a></li>
-            <li><a href="conventions.html">Conventions</a></li>
-            <li><a href="about.html">About</a></li>
-            <li><a href="gallery.html">Gallery</a></li>
-            <li><a href="https://github.com/cmu-web/cmu-web-kilt">Source Code</a></li>
-          </ul>
         </div>
       </div>
-    </section>
-    <footer class="Footer">
       <div class="Footer__main">
         <div class="Footer__brand">
           <div class="Footer__brand-main">
@@ -1198,7 +1519,7 @@
             </div>
           </div>
         </div>
-        <button class="Button Button--alt Footer__back-to-top">Back to Top</button>
+        <button class="Button Button--alt Footer__back-to-top">Back to top</button>
       </div>
       <div class="Footer__legal">
         <div class="Footer__copyright"><p>Copyright © 2026 Carnegie Mellon University</p></div>

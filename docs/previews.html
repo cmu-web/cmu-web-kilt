@@ -51,14 +51,14 @@
     <meta content="#9f0000" name="msapplication-TileColor" />
     <meta content="https://www.cmu.edu/favicon-144.png" name="msapplication-TileImage" />
   </head>
-  <body class="page-node-type-tertiary">
+  <body class="page-node-type-tertiary cmu-app">
     <a class="Button invis skip-link" href="#main-content">Skip to Main Content</a>
-    <div class="Alert flush Alert--alt kit-preview">
+    <div class="Alert flush Alert--primary kit-preview">
       <div class="Alert__content flush">
         <p class="Alert__heading"><span class="Alert__warning">Preview</span></p>
         <p class="Alert__text">
-          This is release line 1 of the kit, for CMU's new web template. It isn't released yet, and
-          its components and markup may change before it is.
+          This is release line 1 of the Web Kilt, for CMU's new web template. It isn't released yet,
+          and its components and markup may change before it is.
         </p>
       </div>
     </div>
@@ -106,17 +106,20 @@
           ></button>
           <nav class="Header__menu" aria-label="Main navigation">
             <ul class="Header__nav">
-              <li>
+              <li class="menu-item">
+                <a class="Header__mega-link" href="./"><span class="menu-no-wrap">Home</span></a>
+              </li>
+              <li class="menu-item">
                 <a class="Header__mega-link" href="install.html"
                   ><span class="menu-no-wrap">Install</span></a
                 >
               </li>
-              <li>
+              <li class="menu-item">
                 <a class="Header__mega-link" href="layout.html"
                   ><span class="menu-no-wrap">Page Layout</span></a
                 >
               </li>
-              <li>
+              <li class="menu-item">
                 <button
                   class="Header__mega-toggle"
                   aria-expanded="false"
@@ -168,12 +171,12 @@
                   </div>
                 </div>
               </li>
-              <li>
+              <li class="menu-item">
                 <a class="Header__mega-link" href="conventions.html"
                   ><span class="menu-no-wrap">Conventions</span></a
                 >
               </li>
-              <li>
+              <li class="menu-item">
                 <a class="Header__mega-link" href="about.html"
                   ><span class="menu-no-wrap">About</span></a
                 >
@@ -189,7 +192,7 @@
         <div class="ContentSidebar__header flush">
           <h1>Link Previews</h1>
           <nav class="Breadcrumbs" aria-label="Breadcrumbs">
-            <a href="./">Carnegie Mellon Web Kilt</a> / <a href="components.html">Components</a> /
+            <a href="./">Home</a> / <a href="components.html">Components</a> /
             <a aria-current="page">Link Previews</a>
           </nav>
         </div>
@@ -197,6 +200,11 @@
           <nav class="Subnav" aria-labelledby="kit-subnav-heading">
             <h2 class="Subnav__heading" id="kit-subnav-heading">
               <a href="./">Carnegie Mellon Web Kilt</a>
+              <button
+                class="Subnav__subtoggle"
+                aria-label="Toggle navigation"
+                aria-expanded="false"
+              ></button>
             </h2>
             <div class="Subnav__menu">
               <ul>
@@ -321,7 +329,7 @@
         <div class="ContentSidebar__content flush">
           <div class="Section kit-text">
             <div class="Common flush">
-              <p class="cmu-lead">
+              <p class="text-intro">
                 Give shared links a clear title, a short description and a recognizable image.
               </p>
             </div>
@@ -330,8 +338,8 @@
 
           <div class="Section kit-text">
             <div class="Common flush">
-              <h2 id="what" class="rule-top">What People See</h2>
-              <div class="cmu-split">
+              <h2 id="what">What People See</h2>
+              <div class="cmu-Split">
                 <div>
                   <p>
                     When someone shares your page in Slack, Teams or a social post, its preview
@@ -353,25 +361,25 @@
                   </p>
                   <p>
                     To show a preview on a page of your own, such as in a guide or a tool that
-                    checks links, put a <code>cmu-link-preview</code> in a
+                    checks links, put a <code>cmu-LinkPreview</code> in a
                     <a href="content.html#screenshots">screenshot</a> frame: the image, then a
-                    <code>cmu-link-preview-text</code> with the site, the title in
+                    <code>cmu-LinkPreview__text</code> with the site, the title in
                     <code>&lt;strong&gt;</code> and the description.
                   </p>
                   <p class="kit-classes">
-                    <code>cmu-link-preview</code>, <code>cmu-link-preview-text</code>
+                    <code>cmu-LinkPreview</code>, <code>cmu-LinkPreview__text</code>
                   </p>
                 </div>
                 <div>
-                  <figure class="cmu-shot">
-                    <div class="cmu-link-preview">
+                  <figure class="cmu-Shot">
+                    <div class="cmu-LinkPreview">
                       <img
                         src="images/preview.jpg"
                         width="1200"
                         height="630"
                         alt="The Web Kilt home page, with the heading Made to Measure for CMU Sites and Apps beside screenshots of three CMU sites."
                       />
-                      <div class="cmu-link-preview-text">
+                      <div class="cmu-LinkPreview__text">
                         <span>webkilt.andrew.cmu.edu</span>
                         <strong>Carnegie Mellon Web Kilt</strong>
                         <span
@@ -385,12 +393,12 @@
                 </div>
               </div>
 
-              <h2 id="image" class="rule-top">The Preview Image</h2>
+              <h2 id="image">The Preview Image</h2>
               <p>
                 Every site should have one image for its previews. Unless a page has a better
                 picture of its own, use the top of the site's home page:
               </p>
-              <ul class="cmu-checks">
+              <ul class="cmu-Checks">
                 <li>
                   <strong>What it shows:</strong> The home page at 1200 pixels wide, cropped to the
                   top 630, roof and site name included, with the menu closed and no one signed in.
@@ -423,7 +431,7 @@
                 as a JPEG. Retake it when the home page changes.
               </p>
 
-              <h2 id="tags" class="rule-top">
+              <h2 id="tags">
                 Open Graph Tags
                 <span class="kit-where"
                   ><span
@@ -434,9 +442,9 @@
                 >
               </h2>
               <p>
-                <a class="external" href="https://ogp.me/">Open Graph tags</a> describe the page for
-                apps that generate previews. Add them to the page's <code>&lt;head&gt;</code>. This
-                example is for a team registration page:
+                <a href="https://ogp.me/">Open Graph tags</a> describe the page for apps that
+                generate previews. Add them to the page's <code>&lt;head&gt;</code>. This example is
+                for a team registration page:
               </p>
               <pre
                 class="kit-code"
@@ -613,7 +621,7 @@
 &lt;meta property="og:image:alt" content="The Sweepstakes home page: Register a Team, beside a photo of a buggy team."&gt;
 &lt;meta name="twitter:card" content="summary_large_image"&gt;</code></pre>
               </div>
-              <ul class="cmu-checks">
+              <ul class="cmu-Checks">
                 <li>
                   <strong>Keep the title specific:</strong> Use the page's name followed by the
                   site's name, as in its <code>&lt;title&gt;</code>.
@@ -645,7 +653,7 @@
                 the tags in the one layout every page uses, filled in from each page, so no page
                 goes out without them.
               </p>
-              <ul class="cmu-checks">
+              <ul class="cmu-Checks">
                 <li>
                   <strong>Give every page a description:</strong> Make it part of what a page must
                   set, as a title is, and use the app's own one-sentence description as the
@@ -696,7 +704,7 @@
 &lt;meta property="article:modified_time" content="2027-01-12T14:30:00-05:00"&gt;
 &lt;meta property="article:author" content="Margaret Morrison"&gt;
 &lt;meta name="author" content="Margaret Morrison"&gt;</code></pre>
-              <ul class="cmu-checks">
+              <ul class="cmu-Checks">
                 <li>
                   <strong>Give the time and time zone:</strong> Write the date as above, with the
                   offset from UTC, <code>-05:00</code> in winter and <code>-04:00</code> in summer.
@@ -712,8 +720,8 @@
                 </li>
               </ul>
 
-              <h2 id="check" class="rule-top">Check a Preview</h2>
-              <ul class="cmu-checks">
+              <h2 id="check">Check a Preview</h2>
+              <ul class="cmu-Checks">
                 <li>
                   <strong>Check the published page, signed out:</strong> Paste its address into a
                   message to yourself in Slack or Teams. Check the title, description and image.
@@ -721,9 +729,7 @@
                 <li>
                   <strong>Allow time for updates:</strong> Apps cache previews, so changes may not
                   appear immediately. Use
-                  <a class="external" href="https://www.linkedin.com/post-inspector/"
-                    >LinkedIn's Post Inspector</a
-                  >
+                  <a href="https://www.linkedin.com/post-inspector/">LinkedIn's Post Inspector</a>
                   to check what LinkedIn sees.
                 </li>
               </ul>
@@ -746,29 +752,36 @@
       </section>
     </main>
 
-    <section class="Section Section--full Section--gray">
-      <div class="Section__main flush">
-        <div class="PreFooter theme-dark">
-          <div class="Common flush">
-            <h2 class="h3">Carnegie Mellon Web Kilt</h2>
-            <p>
-              <a class="link-underline" href="https://github.com/cmu-web/cmu-web-kilt/issues"
-                >Ask a Question or Report a Problem</a
-              >
-            </p>
+    <footer class="Footer">
+      <div class="region region-prefooter">
+        <div class="Section Section--full">
+          <div class="Section__main flush">
+            <div class="PreFooter theme-dark">
+              <div class="Common flush">
+                <h3 class="h3">Carnegie Mellon Web Kilt</h3>
+                <p>
+                  <a
+                    class="link-underline external"
+                    href="https://github.com/cmu-web/cmu-web-kilt/issues"
+                    >Ask a Question or Report a Problem</a
+                  >
+                </p>
+              </div>
+              <ul class="Router">
+                <li><a href="./">Home</a></li>
+                <li><a href="install.html">Install</a></li>
+                <li><a href="components.html">Components</a></li>
+                <li><a href="conventions.html">Conventions</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="gallery.html">Gallery</a></li>
+                <li>
+                  <a class="external" href="https://github.com/cmu-web/cmu-web-kilt">Source Code</a>
+                </li>
+              </ul>
+            </div>
           </div>
-          <ul class="Router">
-            <li><a href="install.html">Install</a></li>
-            <li><a href="components.html">Components</a></li>
-            <li><a href="conventions.html">Conventions</a></li>
-            <li><a href="about.html">About</a></li>
-            <li><a href="gallery.html">Gallery</a></li>
-            <li><a href="https://github.com/cmu-web/cmu-web-kilt">Source Code</a></li>
-          </ul>
         </div>
       </div>
-    </section>
-    <footer class="Footer">
       <div class="Footer__main">
         <div class="Footer__brand">
           <div class="Footer__brand-main">
@@ -799,7 +812,7 @@
             </div>
           </div>
         </div>
-        <button class="Button Button--alt Footer__back-to-top">Back to Top</button>
+        <button class="Button Button--alt Footer__back-to-top">Back to top</button>
       </div>
       <div class="Footer__legal">
         <div class="Footer__copyright"><p>Copyright © 2026 Carnegie Mellon University</p></div>

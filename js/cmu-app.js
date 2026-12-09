@@ -4,11 +4,11 @@
 (function () {
   "use strict";
 
-  // Copy button: <button class="Button cmu-solid" type="button" data-cmu-copy="#id">.
+  // Copy button: <button class="Button Button--filled" type="button" data-cmu-copy="#id">.
   // Copies the target's text, says "Copied" on the button for two seconds
   // and tells screen readers. Without the clipboard (an http page, an old
   // browser) it selects the text and asks for the keyboard instead. The icon
-  // version (button.cmu-copy, named by aria-label and title) shows a check
+  // version (button.cmu-Copy, named by aria-label and title) shows a check
   // and puts the message in its label and tooltip instead. A text button's
   // words change in place, in the text it already has, so a framework that
   // renders the label keeps its hold on it.
@@ -46,7 +46,7 @@
     return button.appendChild(document.createTextNode(""));
   }
   function flash(button, label, state) {
-    var icon = button.classList.contains("cmu-copy");
+    var icon = button.classList.contains("cmu-Copy");
     if (!button.hasAttribute("data-cmu-copy-label"))
       button.setAttribute(
         "data-cmu-copy-label",
@@ -140,10 +140,10 @@
     e.preventDefault();
     if (!zoom || !zoom.isConnected) {
       zoom = document.createElement("dialog");
-      zoom.className = "cmu-zoom";
+      zoom.className = "cmu-Zoom";
       zoom.innerHTML =
-        '<button type="button" class="cmu-zoom-close" aria-label="Close">&times;</button>' +
-        '<div class="cmu-zoom-frame"><img alt=""></div>';
+        '<button type="button" class="cmu-Zoom__close" aria-label="Close" title="Close"></button>' +
+        '<div class="cmu-Zoom__frame"><img alt=""></div>';
       zoom.addEventListener("click", function (ev) {
         // A click or tap, not Enter on the close button
         zoomByPointer = ev.detail > 0;
@@ -164,7 +164,7 @@
     zoomOpener = a;
     var small = a.querySelector("img"),
       big = zoom.querySelector("img"),
-      frame = zoom.querySelector(".cmu-zoom-frame");
+      frame = zoom.querySelector(".cmu-Zoom__frame");
     // Tall: at the widest it can show, the image is over a quarter taller
     // than the window, so fitting it whole would shrink it too far
     function fit() {
@@ -172,7 +172,7 @@
         tall =
           big.naturalWidth > 0 &&
           (big.naturalHeight * w) / big.naturalWidth > window.innerHeight * 0.92 * 1.25;
-      zoom.classList.toggle("cmu-zoom--tall", tall);
+      zoom.classList.toggle("cmu-Zoom--tall", tall);
       if (tall) frame.tabIndex = 0;
       else frame.removeAttribute("tabindex");
       frame.scrollTop = 0;
@@ -184,13 +184,13 @@
     zoom.showModal();
   });
 
-  // Countdown: <div class="cmu-countdown" data-cmu-countdown="2027-04-08T12:00:00-04:00">
+  // Countdown: <div class="cmu-Countdown" data-cmu-countdown="2027-04-08T12:00:00-04:00">
   // with a sentence inside that gives the same moment. Shows days, hours,
   // minutes and seconds on flip cards and stops at zero; screen readers get
   // the sentence instead of the ticking cards. An optional
-  // <div class="cmu-countdown-done" hidden> inside shows once it reaches zero,
-  // when the countdown also gets cmu-countdown-ended; with
-  // cmu-countdown--replace, the cards then go. See Countdown in the docs
+  // <div class="cmu-Countdown__done" hidden> inside shows once it reaches zero,
+  // when the countdown also gets is-ended; with
+  // cmu-Countdown--replace, the cards then go. See Countdown in the docs
   // (content.html). Adapted from a CodePen by Shaw
   // (codepen.io/shshaw/pen/vKzoLL, MIT).
   var UNITS = [
@@ -201,21 +201,21 @@
   ];
   function card(unit) {
     var el = document.createElement("div");
-    el.className = "cmu-countdown-unit";
+    el.className = "cmu-Countdown__unit";
     el.innerHTML =
-      '<b class="cmu-countdown-card"><b class="cmu-countdown-top"></b>' +
-      '<b class="cmu-countdown-bottom"></b><b class="cmu-countdown-back">' +
-      '<b class="cmu-countdown-bottom"></b></b></b>' +
-      '<span class="cmu-countdown-label">' +
+      '<b class="cmu-Countdown__card"><b class="cmu-Countdown__top"></b>' +
+      '<b class="cmu-Countdown__bottom"></b><b class="cmu-Countdown__back">' +
+      '<b class="cmu-Countdown__bottom"></b></b></b>' +
+      '<span class="cmu-Countdown__label">' +
       unit +
       "</span>";
     return el;
   }
   function flip(el, value) {
     if (el.cmuValue === value) return;
-    var top = el.querySelector(".cmu-countdown-top");
-    var bottom = el.querySelector(".cmu-countdown-bottom");
-    var back = el.querySelector(".cmu-countdown-back");
+    var top = el.querySelector(".cmu-Countdown__top");
+    var bottom = el.querySelector(".cmu-Countdown__bottom");
+    var back = el.querySelector(".cmu-Countdown__back");
     // The bottom half shows the old value until the new one flips down over
     // it; the first time there's no old value, so it starts with the new one
     var old = el.cmuValue === undefined ? value : el.cmuValue;
@@ -223,10 +223,10 @@
     bottom.setAttribute("data-value", old);
     el.cmuValue = value;
     top.textContent = value;
-    back.querySelector(".cmu-countdown-bottom").setAttribute("data-value", value);
-    el.classList.remove("cmu-countdown-flip");
+    back.querySelector(".cmu-Countdown__bottom").setAttribute("data-value", value);
+    el.classList.remove("is-flipping");
     void el.offsetWidth; // restart the animation
-    el.classList.add("cmu-countdown-flip");
+    el.classList.add("is-flipping");
     // Once the flip is done, the front catches up, so a narrower old value
     // (02 before 155) doesn't show at the edge
     clearTimeout(el.cmuSync);
@@ -239,20 +239,20 @@
     var end = new Date(root.getAttribute("data-cmu-countdown"));
     if (isNaN(end)) return;
     clearInterval(root.cmuCountdown);
-    var clock = root.querySelector(".cmu-countdown-clock");
+    var clock = root.querySelector(".cmu-Countdown__clock");
     if (!clock) {
       clock = document.createElement("div");
-      clock.className = "cmu-countdown-clock";
+      clock.className = "cmu-Countdown__clock";
       clock.setAttribute("aria-hidden", "true");
       UNITS.forEach(function (u) {
         clock.appendChild(card(u[0]));
       });
       // Before the done message, if there is one, so it shows under the cards
-      root.insertBefore(clock, root.querySelector(":scope > .cmu-countdown-done"));
-      root.classList.add("cmu-countdown-on");
+      root.insertBefore(clock, root.querySelector(":scope > .cmu-Countdown__done"));
+      root.classList.add("is-started");
     }
     var units = clock.children,
-      done = root.querySelector(":scope > .cmu-countdown-done");
+      done = root.querySelector(":scope > .cmu-Countdown__done");
     function tick() {
       var left = Math.max(end - new Date(), 0);
       UNITS.forEach(function (u, i) {
@@ -261,7 +261,7 @@
         flip(units[i], String(n).padStart(2, "0"));
       });
       if (done) done.hidden = left > 0;
-      root.classList.toggle("cmu-countdown-ended", !left);
+      root.classList.toggle("is-ended", !left);
       if (!left) clearInterval(root.cmuCountdown);
     }
     root.cmuCountdown = setInterval(tick, 1000);
@@ -312,7 +312,7 @@
     }
   });
 
-  // Sorting: <ol class="cmu-sort" data-cmu-sort> whose items people put in
+  // Sorting: <ol class="cmu-Sort" data-cmu-sort> whose items people put in
   // order. Adds up and down arrow buttons to each item (named for the item, for
   // screen readers), keeps focus on the moved item and says where it went. A
   // hidden input in each item moves with it, so a form sends the new order.
@@ -352,7 +352,7 @@
       if (li.querySelector("[data-cmu-move]")) return;
       var name = sortName(li),
         moves = document.createElement("span");
-      moves.className = "cmu-sort-moves";
+      moves.className = "cmu-Sort__moves";
       // Arrows, like the sortable table headers; the label names the item
       [
         ["-1", "up", "\u25B2"],
@@ -438,9 +438,9 @@
     announce(name + ", " + (to + 1) + " of " + items.length);
   });
 
-  // Row menu: <div class="cmu-row-menu"> holds a <button class="Button cmu-small //" data-cmu-menu aria-controls="list-id" aria-expanded="false"
+  // Row menu: <div class="cmu-RowMenu"> holds a <button class="Button cmu-small //" data-cmu-menu aria-controls="list-id" aria-expanded="false"
   // aria-label="More actions for ..."> and the list, <div
-  // class="cmu-row-menu-list" id="list-id" hidden>, of the row's other
+  // class="cmu-RowMenu__list" id="list-id" hidden>, of the row's other
   // actions. The button opens the list under it, one at a time; a click
   // elsewhere or Escape closes it. See Tables With Actions in the docs
   // (lists.html).
@@ -462,7 +462,7 @@
       if (list) list.hidden = !open;
       return;
     }
-    if (!(e.target.closest && e.target.closest(".cmu-row-menu-list"))) closeMenus();
+    if (!(e.target.closest && e.target.closest(".cmu-RowMenu__list"))) closeMenus();
   });
   document.addEventListener("keydown", function (e) {
     if (e.key !== "Escape") return;
@@ -473,7 +473,47 @@
     }
   });
 
-  // ID tap: <div class="cmu-tap-target"> holds a label and a hidden <input
+  // Long code block (cmu-Peek): when it folds back, roll the code up into its
+  // toggle and keep the toggle where it is on screen. Without the script, or
+  // with reduced motion, fold it at once. See Long Code Block in the docs
+  // (content.html).
+  document.addEventListener("click", function (e) {
+    var summary = e.target.closest && e.target.closest(".cmu-Peek > .cmu-More > summary");
+    if (!summary || !summary.parentNode.open) return;
+    var more = summary.parentNode,
+      pre = more.parentNode.querySelector("pre");
+    if (!pre) return;
+    e.preventDefault();
+    var top = summary.getBoundingClientRect().top,
+      from = pre.offsetHeight;
+    more.open = false;
+    var to = pre.offsetHeight;
+    var hold = function () {
+      window.scrollBy({ top: summary.getBoundingClientRect().top - top, behavior: "instant" });
+    };
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || from <= to) {
+      hold();
+      return;
+    }
+    var start = null,
+      time = Math.min(450, 200 + (from - to) / 10);
+    pre.style.maxHeight = from + "px";
+    hold();
+    requestAnimationFrame(function step(now) {
+      if (start === null) start = now;
+      var t = Math.min(1, (now - start) / time),
+        ease = 1 - Math.pow(1 - t, 3);
+      pre.style.maxHeight = from + (to - from) * ease + "px";
+      hold();
+      if (t < 1) requestAnimationFrame(step);
+      else {
+        pre.style.maxHeight = "";
+        hold();
+      }
+    });
+  });
+
+  // ID tap: <div class="cmu-Tap__target"> holds a label and a hidden <input
   // data-cmu-tap>, where an NFC card reader types an ID card's number and a
   // carriage return (Enter). When it's the only tap on the page, the field
   // takes focus when the page loads, so the reader is listening without a click;
@@ -518,7 +558,7 @@
       focusTap(fields[0]);
   }
   document.addEventListener("click", function (e) {
-    var target = e.target.closest && e.target.closest(".cmu-tap-target");
+    var target = e.target.closest && e.target.closest(".cmu-Tap__target");
     if (target) focusTap(target.querySelector("[data-cmu-tap]"));
   });
   document.addEventListener("submit", function (e) {
@@ -534,22 +574,22 @@
   // Turbo's page visits replace the body without a new page load
   document.addEventListener("turbo:load", startTap);
 
-  // File drop zone / picker: <label class="cmu-drop"> wrapping an <input
-  // type="file">, its words and an empty <span class="cmu-drop-file">.
+  // File drop zone / picker: <label class="cmu-Drop"> wrapping an <input
+  // type="file">, its words and an empty <span class="cmu-Drop__file">.
   // Choosing works without the script; with it, a file dragged onto the zone
-  // is chosen too, the zone gets cmu-drop-over while one is over it and
-  // cmu-drop-has-file once one is chosen, and cmu-drop-file names it. See File
+  // is chosen too, the zone gets is-over while one is over it and
+  // is-filled once one is chosen, and cmu-Drop__file names it. See File
   // Drop Zone / Picker in the docs (forms.html).
   function dropZone(e) {
-    return e.target.closest && e.target.closest("label.cmu-drop");
+    return e.target.closest && e.target.closest("label.cmu-Drop");
   }
   function showFiles(zone) {
     var input = zone.querySelector('input[type="file"]');
-    var shown = zone.querySelector(".cmu-drop-file");
+    var shown = zone.querySelector(".cmu-Drop__file");
     var names = Array.prototype.map.call(input.files || [], function (f) {
       return f.name;
     });
-    zone.classList.toggle("cmu-drop-has-file", names.length > 0);
+    zone.classList.toggle("is-filled", names.length > 0);
     if (shown) {
       shown.textContent = names.join(", ");
       shown.title = names.join(", ");
@@ -561,18 +601,18 @@
       var zone = dropZone(e);
       if (!zone) return;
       e.preventDefault();
-      zone.classList.add("cmu-drop-over");
+      zone.classList.add("is-over");
     });
   });
   document.addEventListener("dragleave", function (e) {
     var zone = dropZone(e);
-    if (zone && !zone.contains(e.relatedTarget)) zone.classList.remove("cmu-drop-over");
+    if (zone && !zone.contains(e.relatedTarget)) zone.classList.remove("is-over");
   });
   document.addEventListener("drop", function (e) {
     var zone = dropZone(e);
     if (!zone) return;
     e.preventDefault();
-    zone.classList.remove("cmu-drop-over");
+    zone.classList.remove("is-over");
     var input = zone.querySelector('input[type="file"]');
     if (!input || !e.dataTransfer || !e.dataTransfer.files.length) return;
     input.files = e.dataTransfer.files;
@@ -584,13 +624,14 @@
   });
 
   // Tab panels: tabs that switch content in place, in the same row and look as
-  // the link tabs. <div class="cmu-tabs" role="tablist" aria-label="...">
+  // the link tabs. <div class="cmu-Tabs" role="tablist" aria-label="...">
   // holds <button type="button" role="tab" aria-controls="panel-id"> tabs, and
   // each panel is a <div role="tabpanel" id="panel-id">. Mark the open tab
   // aria-selected="true" (else the first opens) and the other panels hidden.
   // Click or arrow keys switch. With data-cmu-tabs="name" on the row and
   // data-cmu-tab="value" on each tab, every row with that name switches
-  // together, and the choice is remembered in this browser across pages.
+  // together, and the choice is remembered in this browser across pages. A
+  // link to a panel, or to anything in one (page.html#id), opens that panel.
   // Without the script, every panel shows. See Tabs in the docs (layout.html).
   function tabsOf(list) {
     return Array.prototype.slice.call(list.querySelectorAll('[role="tab"]'));
@@ -606,7 +647,7 @@
   }
   function pickTabs(name, value) {
     document
-      .querySelectorAll('.cmu-tabs[role="tablist"][data-cmu-tabs="' + name + '"]')
+      .querySelectorAll('.cmu-Tabs[role="tablist"][data-cmu-tabs="' + name + '"]')
       .forEach(function (list) {
         var tabs = tabsOf(list);
         var tab =
@@ -633,7 +674,7 @@
   }
   function startTabs(root) {
     if (!root.querySelectorAll) return;
-    root.querySelectorAll('.cmu-tabs[role="tablist"]').forEach(function (list) {
+    root.querySelectorAll('.cmu-Tabs[role="tablist"]').forEach(function (list) {
       if (list.cmuTabs) return;
       list.cmuTabs = true;
       var tabs = tabsOf(list);
@@ -651,8 +692,44 @@
       if (tab) selectTab(tab);
     });
   }
+  // Open the panel a link points to, or the one holding its target, and any
+  // panels around it, and save a named row's choice, as a click does. Then
+  // move the address to the top of the outermost row. Wait for the load
+  // event, so a page's own scripts act on the original address first.
+  function tabsFromHash() {
+    var id = decodeURIComponent(location.hash.slice(1));
+    var target = id && document.getElementById(id);
+    // Look again once the page has loaded, for tab rows a page's script builds
+    if (!target && id && document.readyState !== "complete") {
+      window.addEventListener("load", tabsFromHash, { once: true });
+      return;
+    }
+    if (!target) return;
+    var row = null;
+    for (var el = target; el; el = el.parentElement) {
+      if (el.getAttribute && el.getAttribute("role") === "tabpanel") {
+        var tab = document.querySelector('[role="tab"][aria-controls="' + el.id + '"]');
+        var list = tab && tab.closest('[role="tablist"]');
+        if (!list) continue;
+        var name = list.getAttribute("data-cmu-tabs");
+        var value = tab.getAttribute("data-cmu-tab");
+        if (name && value) {
+          pickTabs(name, value);
+          storeTab(name, value);
+        } else selectTab(tab);
+        row = list;
+      }
+    }
+    if (!row) return;
+    var settle = function () {
+      if (row.id) history.replaceState(null, "", "#" + row.id);
+      row.scrollIntoView();
+    };
+    if (document.readyState === "complete") setTimeout(settle);
+    else window.addEventListener("load", settle, { once: true });
+  }
   document.addEventListener("click", function (e) {
-    var tab = e.target.closest && e.target.closest('.cmu-tabs[role="tablist"] [role="tab"]');
+    var tab = e.target.closest && e.target.closest('.cmu-Tabs[role="tablist"] [role="tab"]');
     if (!tab) return;
     var list = tab.closest('[role="tablist"]');
     var name = list.getAttribute("data-cmu-tabs");
@@ -665,7 +742,7 @@
     window.scrollBy(0, tab.getBoundingClientRect().top - before);
   });
   document.addEventListener("keydown", function (e) {
-    var list = e.target.closest && e.target.closest('.cmu-tabs[role="tablist"]');
+    var list = e.target.closest && e.target.closest('.cmu-Tabs[role="tablist"]');
     if (!list || e.target.getAttribute("role") !== "tab") return;
     var tabs = tabsOf(list);
     var i = tabs.indexOf(e.target);
@@ -677,12 +754,12 @@
     tab.click();
   });
 
-  // Scroll gallery: <div class="cmu-scroll-gallery" data-cmu-scroll-gallery>
-  // holds steps, <div class="cmu-scroll-gallery-step">, each with its text and
+  // Scroll gallery: <div class="cmu-ScrollGallery" data-cmu-scroll-gallery>
+  // holds steps, <div class="cmu-ScrollGallery__step">, each with its text and
   // one <figure>. On a wide screen, the text scrolls on the left while a sticky
   // stage on the right shows the figure of the step in the middle of the
   // window, changing as the next step arrives: fading up, or with
-  // cmu-scroll-gallery--slide, sliding in from the side in the direction of
+  // cmu-ScrollGallery--slide, sliding in from the side in the direction of
   // scrolling. The stage holds copies, hidden from screen readers; the steps
   // keep their own figures, which show in place on a narrow screen or without
   // the script. See Scroll Gallery in the docs (sections.html).
@@ -693,13 +770,13 @@
       gallery.cmuGallery = true;
       // A page restored from a cache (Turbo) has the old stage, which nothing
       // watches; start over
-      gallery.querySelectorAll(":scope > .cmu-scroll-gallery-stage").forEach(function (old) {
+      gallery.querySelectorAll(":scope > .cmu-ScrollGallery__stage").forEach(function (old) {
         old.remove();
       });
-      var steps = Array.prototype.slice.call(gallery.querySelectorAll(".cmu-scroll-gallery-step"));
+      var steps = Array.prototype.slice.call(gallery.querySelectorAll(".cmu-ScrollGallery__step"));
       if (!steps.length) return;
       var stage = document.createElement("div");
-      stage.className = "cmu-scroll-gallery-stage";
+      stage.className = "cmu-ScrollGallery__stage";
       stage.setAttribute("aria-hidden", "true");
       stage.style.gridRow = "1 / span " + steps.length;
       var shown = steps.map(function (step) {
@@ -712,14 +789,14 @@
         return copy;
       });
       gallery.appendChild(stage);
-      gallery.classList.add("cmu-scroll-gallery--on");
+      gallery.classList.add("is-active");
       // Figures before the current one wait on one side and those after it
       // on the other, so each moves the way the page is scrolling
       function show(i) {
         shown.forEach(function (fig, n) {
-          fig.classList.toggle("cmu-scroll-gallery-past", n < i);
-          fig.classList.toggle("cmu-scroll-gallery-current", n === i);
-          fig.classList.toggle("cmu-scroll-gallery-next", n > i);
+          fig.classList.toggle("is-past", n < i);
+          fig.classList.toggle("is-current", n === i);
+          fig.classList.toggle("is-next", n > i);
         });
       }
       show(0);
@@ -738,9 +815,9 @@
     });
   }
 
-  // Search suggestions: <div class="cmu-suggest"> holding the field,
+  // Search suggestions: <div class="cmu-Suggest"> holding the field,
   // <input role="combobox" aria-controls="(list id)" aria-expanded="false"
-  // aria-autocomplete="list">, and <ul class="cmu-suggest-list" id="(list id)"
+  // aria-autocomplete="list">, and <ul class="cmu-Suggest__list" id="(list id)"
   // role="listbox" hidden>. The page fills the list with <li> options as
   // people type, from its own data or a search service; this shows the list
   // under the field while it has focus and options, bolds the typed text in
@@ -749,10 +826,10 @@
   // field and fires input, change and cmu-suggest-pick (detail: the option).
   // See Search Suggestions in the docs (forms.html).
   function suggestParts(el) {
-    var box = el && el.closest && el.closest(".cmu-suggest");
+    var box = el && el.closest && el.closest(".cmu-Suggest");
     if (!box) return null;
     var input = box.querySelector("input"),
-      list = box.querySelector(".cmu-suggest-list");
+      list = box.querySelector(".cmu-Suggest__list");
     return input && list ? { input: input, list: list } : null;
   }
   function suggestOptions(list) {
@@ -804,7 +881,7 @@
   }
   document.addEventListener("keydown", function (e) {
     var parts =
-      e.target.matches && e.target.matches(".cmu-suggest input") && suggestParts(e.target);
+      e.target.matches && e.target.matches(".cmu-Suggest input") && suggestParts(e.target);
     if (!parts) return;
     var options = suggestOptions(parts.list),
       i = options.findIndex(function (option) {
@@ -827,7 +904,7 @@
   });
   // mousedown, not click, so the field keeps focus
   document.addEventListener("mousedown", function (e) {
-    var option = e.target.closest && e.target.closest(".cmu-suggest-list > li");
+    var option = e.target.closest && e.target.closest(".cmu-Suggest__list > li");
     if (!option) return;
     e.preventDefault();
     suggestPick(suggestParts(option), option);
@@ -835,7 +912,7 @@
   ["focusin", "focusout"].forEach(function (type) {
     document.addEventListener(type, function (e) {
       var parts =
-        e.target.matches && e.target.matches(".cmu-suggest input") && suggestParts(e.target);
+        e.target.matches && e.target.matches(".cmu-Suggest input") && suggestParts(e.target);
       if (parts) suggestOpen(parts, type === "focusin");
     });
   });
@@ -935,7 +1012,7 @@
   // names the button) and its data-flexscroll-title, scrolls to the chosen
   // photo, marks the shown one (aria-current), keeps the hidden ones out of
   // reach (inert) and updates the count. Without the script the photos sit
-  // in a row that scrolls sideways. See Timeline Gallery in the docs
+  // in a row that scrolls sideways. See Timeline Carousel in the docs
   // (sections.html).
   function startTimelines(scope) {
     if (templateModule || !scope.querySelectorAll || !window.IntersectionObserver) return;
@@ -1025,6 +1102,8 @@
 
   startCountdowns(document);
   startTabs(document);
+  tabsFromHash();
+  window.addEventListener("hashchange", tabsFromHash);
   startScrollGalleries(document);
   startCounts(document);
   startTimelines(document);
@@ -1036,7 +1115,7 @@
       if (c.type === "attributes") countdown(c.target);
       else {
         // A suggestion list's options changed
-        if (c.target.classList && c.target.classList.contains("cmu-suggest-list"))
+        if (c.target.classList && c.target.classList.contains("cmu-Suggest__list"))
           suggestRefresh(c.target);
         c.addedNodes.forEach(function (n) {
           startCountdowns(n);
@@ -1143,6 +1222,55 @@
         main.focus();
       }
     });
+  }
+
+  // A hero's background video (Hero with a <video> and Hero__control): its
+  // button pauses and plays it, and Hero__control--paused shows the play
+  // icon while it's paused. Start paused with reduced motion, and pause when
+  // the setting turns on. script.js does this on the template's own sites.
+  if (!templateModule) {
+    var heroVideo = function (control) {
+      var hero = control.closest(".Hero");
+      return hero && hero.querySelector("video");
+    };
+    var pauseHeroes = function () {
+      document.querySelectorAll(".Hero__control").forEach(function (control) {
+        var video = heroVideo(control);
+        if (!video) return;
+        video.pause();
+        control.classList.add("Hero__control--paused");
+      });
+    };
+    document.addEventListener("click", function (e) {
+      var control = e.target.closest && e.target.closest(".Hero__control");
+      var video = control && heroVideo(control);
+      if (!video) return;
+      if (video.paused) video.play();
+      else video.pause();
+    });
+    ["play", "pause"].forEach(function (type) {
+      // Media events don't bubble: catch them on the way down
+      document.addEventListener(
+        type,
+        function (e) {
+          var hero = e.target.closest && e.target.closest(".Hero");
+          var control = hero && hero.querySelector(".Hero__control");
+          if (control) control.classList.toggle("Hero__control--paused", type === "pause");
+        },
+        true,
+      );
+    });
+    if (reducedMotion) {
+      if (reducedMotion.matches) {
+        if (document.readyState === "loading")
+          document.addEventListener("DOMContentLoaded", pauseHeroes);
+        else pauseHeroes();
+      }
+      if (reducedMotion.addEventListener)
+        reducedMotion.addEventListener("change", function (e) {
+          if (e.matches) pauseHeroes();
+        });
+    }
   }
 
   // Accordion deep links: a link to a question (#its-id on the Accordion__item

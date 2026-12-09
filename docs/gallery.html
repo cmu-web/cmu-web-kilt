@@ -54,14 +54,14 @@
     <meta content="#9f0000" name="msapplication-TileColor" />
     <meta content="https://www.cmu.edu/favicon-144.png" name="msapplication-TileImage" />
   </head>
-  <body class="page-node-type-tertiary">
+  <body class="page-node-type-tertiary cmu-app">
     <a class="Button invis skip-link" href="#main-content">Skip to Main Content</a>
-    <div class="Alert flush Alert--alt kit-preview">
+    <div class="Alert flush Alert--primary kit-preview">
       <div class="Alert__content flush">
         <p class="Alert__heading"><span class="Alert__warning">Preview</span></p>
         <p class="Alert__text">
-          This is release line 1 of the kit, for CMU's new web template. It isn't released yet, and
-          its components and markup may change before it is.
+          This is release line 1 of the Web Kilt, for CMU's new web template. It isn't released yet,
+          and its components and markup may change before it is.
         </p>
       </div>
     </div>
@@ -109,17 +109,20 @@
           ></button>
           <nav class="Header__menu" aria-label="Main navigation">
             <ul class="Header__nav">
-              <li>
+              <li class="menu-item">
+                <a class="Header__mega-link" href="./"><span class="menu-no-wrap">Home</span></a>
+              </li>
+              <li class="menu-item">
                 <a class="Header__mega-link" href="install.html"
                   ><span class="menu-no-wrap">Install</span></a
                 >
               </li>
-              <li>
+              <li class="menu-item">
                 <a class="Header__mega-link" href="layout.html"
                   ><span class="menu-no-wrap">Page Layout</span></a
                 >
               </li>
-              <li>
+              <li class="menu-item">
                 <button
                   class="Header__mega-toggle"
                   aria-expanded="false"
@@ -171,12 +174,12 @@
                   </div>
                 </div>
               </li>
-              <li>
+              <li class="menu-item">
                 <a class="Header__mega-link" href="conventions.html"
                   ><span class="menu-no-wrap">Conventions</span></a
                 >
               </li>
-              <li>
+              <li class="menu-item">
                 <a class="Header__mega-link" href="about.html"
                   ><span class="menu-no-wrap">About</span></a
                 >
@@ -192,13 +195,18 @@
         <div class="ContentSidebar__header flush">
           <h1>Sites and Apps Built With the Kit</h1>
           <nav class="Breadcrumbs" aria-label="Breadcrumbs">
-            <a href="./">Carnegie Mellon Web Kilt</a> / <a aria-current="page">Gallery</a>
+            <a href="./">Home</a> / <a aria-current="page">Gallery</a>
           </nav>
         </div>
         <div class="ContentSidebar__subnav flush">
           <nav class="Subnav" aria-labelledby="kit-subnav-heading">
             <h2 class="Subnav__heading" id="kit-subnav-heading">
               <a href="./">Carnegie Mellon Web Kilt</a>
+              <button
+                class="Subnav__subtoggle"
+                aria-label="Toggle navigation"
+                aria-expanded="false"
+              ></button>
             </h2>
             <div class="Subnav__menu">
               <ul>
@@ -323,7 +331,7 @@
         <div class="ContentSidebar__content flush">
           <div class="Section kit-text">
             <div class="Common flush">
-              <p class="cmu-lead">
+              <p class="text-intro">
                 See how CMU sites and apps put the template and the kit’s components to use.
               </p>
               <p>
@@ -335,7 +343,7 @@
           </div>
           <div class="grid column3 grey boxes">
             <div id="canvas">
-              <figure class="cmu-shot cmu-shot--browser">
+              <figure class="cmu-Shot cmu-Shot--browser">
                 <img
                   src="https://placemellon.andrew.cmu.edu/1040/656.svg?solid&amp;text"
                   alt="Placeholder for a screenshot of the Canvas service description."
@@ -354,13 +362,11 @@
                 The Cascade site for CMU's Canvas: how to sign in, request a course and get help.
               </p>
               <p>
-                <a class="external" href="https://www.cmu.edu/canvas/"
-                  >Visit the Canvas service description</a
-                >
+                <a href="https://www.cmu.edu/canvas/">Visit the Canvas service description</a>
               </p>
             </div>
             <div id="course-requests">
-              <figure class="cmu-shot cmu-shot--browser">
+              <figure class="cmu-Shot cmu-Shot--browser">
                 <img
                   src="https://placemellon.andrew.cmu.edu/1040/656.svg?solid&amp;text"
                   alt="Placeholder for a screenshot of Canvas Course Requests."
@@ -377,14 +383,12 @@
               </h2>
               <p>Where instructors request a Canvas course site for an upcoming semester.</p>
               <p>
-                <a class="external" href="https://requests.eberly.cmu.edu/canvas/"
-                  >Visit Canvas Course Requests</a
-                >
+                <a href="https://requests.eberly.cmu.edu/canvas/">Visit Canvas Course Requests</a>
                 [login required]
               </p>
             </div>
             <div id="web-jekyll">
-              <figure class="cmu-shot cmu-shot--browser">
+              <figure class="cmu-Shot cmu-Shot--browser">
                 <a
                   href="https://themes.andrew.cmu.edu/jekyll-and-plaid/0/images/cmu-web-preview.webp"
                   data-cmu-zoom
@@ -409,13 +413,13 @@
                 code blocks and callouts, and a layout for full-width pages.
               </p>
               <p>
-                <a class="external" href="https://themes.andrew.cmu.edu/jekyll-and-plaid/"
+                <a href="https://themes.andrew.cmu.edu/jekyll-and-plaid/"
                   >Visit Jekyll &amp; Plaid's docs</a
                 >
               </p>
             </div>
             <div id="core4">
-              <figure class="cmu-shot cmu-shot--browser">
+              <figure class="cmu-Shot cmu-Shot--browser">
                 <img
                   src="https://placemellon.andrew.cmu.edu/1040/656.svg?solid&amp;text"
                   alt="Placeholder for a screenshot of Core4 Student Dashboard."
@@ -434,13 +438,11 @@
                 Competencies.
               </p>
               <p>
-                <a class="external" href="https://my.core.cmu.edu/"
-                  >Visit the Core4 Student Dashboard</a
-                >
+                <a href="https://my.core.cmu.edu/">Visit the Core4 Student Dashboard</a>
               </p>
             </div>
             <div id="eberly-seminars">
-              <figure class="cmu-shot cmu-shot--browser">
+              <figure class="cmu-Shot cmu-Shot--browser">
                 <img
                   src="https://placemellon.andrew.cmu.edu/1040/656.svg?solid&amp;text"
                   alt="Placeholder for a screenshot of Eberly Programs."
@@ -460,13 +462,11 @@
                 seminars and workshops.
               </p>
               <p>
-                <a class="external" href="https://seminars.eberly.cmu.edu/"
-                  >Visit Eberly Programs</a
-                >
+                <a href="https://seminars.eberly.cmu.edu/">Visit Eberly Programs</a>
               </p>
             </div>
             <div id="minecraft">
-              <figure class="cmu-shot cmu-shot--browser">
+              <figure class="cmu-Shot cmu-Shot--browser">
                 <a href="images/hero-mc.jpg" data-cmu-zoom
                   ><img
                     src="images/gallery-minecraft.jpg"
@@ -487,13 +487,13 @@
                 template and the kit, with no CSS of its own.
               </p>
               <p>
-                <a class="external" href="https://minecraft.alumni.cmu.edu/"
+                <a href="https://minecraft.alumni.cmu.edu/"
                   >Visit the Minecraft Multiplayer Server</a
                 >
               </p>
             </div>
             <div id="placemellon">
-              <figure class="cmu-shot cmu-shot--browser">
+              <figure class="cmu-Shot cmu-Shot--browser">
                 <a
                   href="https://placemellon.andrew.cmu.edu/images/cmu-web-preview.webp"
                   data-cmu-zoom
@@ -516,11 +516,11 @@
                 docs use only the template and the kit.
               </p>
               <p>
-                <a class="external" href="https://placemellon.andrew.cmu.edu/">Visit PlaceMellon</a>
+                <a href="https://placemellon.andrew.cmu.edu/">Visit PlaceMellon</a>
               </p>
             </div>
             <div id="binder">
-              <figure class="cmu-shot cmu-shot--browser">
+              <figure class="cmu-Shot cmu-Shot--browser">
                 <a href="images/hero-binder.jpg" data-cmu-zoom
                   ><img
                     src="images/gallery-binder.jpg"
@@ -540,10 +540,10 @@
                 Spring Carnival's booth and operations app, where organizations watch the safety
                 video and sign the waiver.
               </p>
-              <p><a class="external" href="https://binder.springcarnival.org/">Visit Binder</a></p>
+              <p><a href="https://binder.springcarnival.org/">Visit Binder</a></p>
             </div>
             <div id="syllabus-registry">
-              <figure class="cmu-shot cmu-shot--browser">
+              <figure class="cmu-Shot cmu-Shot--browser">
                 <a href="images/gallery-syllabus-registry.jpg" data-cmu-zoom
                   ><img
                     src="images/gallery-syllabus-registry.jpg"
@@ -564,13 +564,11 @@
                 a web app that match. The kit started here.
               </p>
               <p>
-                <a class="external" href="https://syllabus-registry.tli.cmu.edu/"
-                  >Visit the Syllabus Registry</a
-                >
+                <a href="https://syllabus-registry.tli.cmu.edu/">Visit the Syllabus Registry</a>
               </p>
             </div>
             <div id="syllabus-registry-info">
-              <figure class="cmu-shot cmu-shot--browser">
+              <figure class="cmu-Shot cmu-Shot--browser">
                 <a href="images/gallery-syllabus-registry-info.jpg" data-cmu-zoom
                   ><img
                     src="images/gallery-syllabus-registry-info.jpg"
@@ -591,7 +589,7 @@
                 admins, with a hero that leads into the app.
               </p>
               <p>
-                <a class="external" href="https://www.cmu.edu/syllabusregistry/"
+                <a href="https://www.cmu.edu/syllabusregistry/"
                   >Visit the Syllabus Registry service description</a
                 >
               </p>
@@ -601,9 +599,7 @@
             <div class="Common flush">
               <p>
                 Built something with the kit?
-                <a
-                  class="external"
-                  href="https://github.com/cmu-web/cmu-web-kilt/issues/new?template=gallery.yml"
+                <a href="https://github.com/cmu-web/cmu-web-kilt/issues/new?template=gallery.yml"
                   >Tell us on GitHub</a
                 >, and we'll add it here.
               </p>
@@ -613,29 +609,36 @@
       </section>
     </main>
 
-    <section class="Section Section--full Section--gray">
-      <div class="Section__main flush">
-        <div class="PreFooter theme-dark">
-          <div class="Common flush">
-            <h2 class="h3">Carnegie Mellon Web Kilt</h2>
-            <p>
-              <a class="link-underline" href="https://github.com/cmu-web/cmu-web-kilt/issues"
-                >Ask a Question or Report a Problem</a
-              >
-            </p>
+    <footer class="Footer">
+      <div class="region region-prefooter">
+        <div class="Section Section--full">
+          <div class="Section__main flush">
+            <div class="PreFooter theme-dark">
+              <div class="Common flush">
+                <h3 class="h3">Carnegie Mellon Web Kilt</h3>
+                <p>
+                  <a
+                    class="link-underline external"
+                    href="https://github.com/cmu-web/cmu-web-kilt/issues"
+                    >Ask a Question or Report a Problem</a
+                  >
+                </p>
+              </div>
+              <ul class="Router">
+                <li><a href="./">Home</a></li>
+                <li><a href="install.html">Install</a></li>
+                <li><a href="components.html">Components</a></li>
+                <li><a href="conventions.html">Conventions</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="gallery.html">Gallery</a></li>
+                <li>
+                  <a class="external" href="https://github.com/cmu-web/cmu-web-kilt">Source Code</a>
+                </li>
+              </ul>
+            </div>
           </div>
-          <ul class="Router">
-            <li><a href="install.html">Install</a></li>
-            <li><a href="components.html">Components</a></li>
-            <li><a href="conventions.html">Conventions</a></li>
-            <li><a href="about.html">About</a></li>
-            <li><a href="gallery.html">Gallery</a></li>
-            <li><a href="https://github.com/cmu-web/cmu-web-kilt">Source Code</a></li>
-          </ul>
         </div>
       </div>
-    </section>
-    <footer class="Footer">
       <div class="Footer__main">
         <div class="Footer__brand">
           <div class="Footer__brand-main">
@@ -666,7 +669,7 @@
             </div>
           </div>
         </div>
-        <button class="Button Button--alt Footer__back-to-top">Back to Top</button>
+        <button class="Button Button--alt Footer__back-to-top">Back to top</button>
       </div>
       <div class="Footer__legal">
         <div class="Footer__copyright"><p>Copyright © 2026 Carnegie Mellon University</p></div>

@@ -49,14 +49,14 @@
     <meta content="#9f0000" name="msapplication-TileColor" />
     <meta content="https://www.cmu.edu/favicon-144.png" name="msapplication-TileImage" />
   </head>
-  <body class="page-node-type-secondary">
+  <body class="page-node-type-secondary cmu-app">
     <a class="Button invis skip-link" href="#main-content">Skip to Main Content</a>
-    <div class="Alert flush Alert--alt kit-preview">
+    <div class="Alert flush Alert--primary kit-preview">
       <div class="Alert__content flush">
         <p class="Alert__heading"><span class="Alert__warning">Preview</span></p>
         <p class="Alert__text">
-          This is release line 1 of the kit, for CMU's new web template. It isn't released yet, and
-          its components and markup may change before it is.
+          This is release line 1 of the Web Kilt, for CMU's new web template. It isn't released yet,
+          and its components and markup may change before it is.
         </p>
       </div>
     </div>
@@ -104,17 +104,22 @@
           ></button>
           <nav class="Header__menu" aria-label="Main navigation">
             <ul class="Header__nav">
-              <li>
+              <li class="menu-item">
+                <a class="Header__mega-link" href="./" aria-current="page"
+                  ><span class="menu-no-wrap">Home</span></a
+                >
+              </li>
+              <li class="menu-item">
                 <a class="Header__mega-link" href="install.html"
                   ><span class="menu-no-wrap">Install</span></a
                 >
               </li>
-              <li>
+              <li class="menu-item">
                 <a class="Header__mega-link" href="layout.html"
                   ><span class="menu-no-wrap">Page Layout</span></a
                 >
               </li>
-              <li>
+              <li class="menu-item">
                 <button
                   class="Header__mega-toggle"
                   aria-expanded="false"
@@ -166,12 +171,12 @@
                   </div>
                 </div>
               </li>
-              <li>
+              <li class="menu-item">
                 <a class="Header__mega-link" href="conventions.html"
                   ><span class="menu-no-wrap">Conventions</span></a
                 >
               </li>
-              <li>
+              <li class="menu-item">
                 <a class="Header__mega-link" href="about.html"
                   ><span class="menu-no-wrap">About</span></a
                 >
@@ -185,19 +190,19 @@
     <main id="main-content">
       <div class="Section kit-text">
         <div class="Common flush">
-          <div class="cmu-hero">
+          <div class="cmu-SplitHero">
             <div>
               <h1>Made to Measure for CMU Sites and Apps</h1>
-              <p class="cmu-lead">
+              <p class="text-intro">
                 Components and working examples that fit CMU's web template, plus a few civilizing
                 conveniences for app developers.
               </p>
-              <div class="cmu-cta-row">
-                <a class="Button cmu-solid" href="install.html">Install the Kit</a>
-                <a class="cmu-cta" href="#get-started">Get Started</a>
+              <div class="Buttons">
+                <a class="Button Button--filled" href="install.html">Install the Kit</a>
+                <a class="Button Button--alt" href="#get-started">Get Started</a>
               </div>
             </div>
-            <div class="cmu-hero-art cmu-hero-art--stack">
+            <div class="cmu-SplitHero__art cmu-SplitHero__art--stack">
               <a href="images/hero-l1-components.jpg" data-cmu-zoom
                 ><img
                   src="images/hero-l1-components.jpg"
@@ -208,7 +213,7 @@
               <a href="images/hero-l1-sections.jpg" data-cmu-zoom
                 ><img
                   src="images/hero-l1-sections.jpg"
-                  alt="These docs' Page Sections page: the Cards on Gray example in the new template's Drupal markup."
+                  alt="These docs' Page Sections page: the Panel example in the new template's Drupal markup."
                   width="2400"
                   height="1800"
               /></a>
@@ -227,62 +232,63 @@
             The kit is lightweight and loads after CMU's template, with no build step. Start from
             what you're building:
           </p>
-          <div class="cmu-paths">
-            <a class="cmu-path" href="install.html#cms">
-              <span class="cmu-eyebrow">CMS site editors</span>
+          <div class="cmu-Paths">
+            <a class="cmu-Paths__item" href="install.html#cms">
+              <span class="text-eyebrow">CMS site editors</span>
               <strong>Add It to Your Site</strong>
               <span
                 >Add one line to your site's head code, in Cascade, Drupal or another CMS, then use
                 the components on any page.</span
               >
-              <span class="cmu-cta">Set Up a CMS Site</span>
+              <span class="Button Button--alt">Set Up a CMS Site</span>
             </a>
-            <a class="cmu-path" href="install.html#apps">
-              <span class="cmu-eyebrow">App developers</span>
+            <a class="cmu-Paths__item" href="install.html#apps">
+              <span class="text-eyebrow">App developers</span>
               <strong>Build an App That Matches</strong>
               <span
                 >Keep a copy of a release in your app, in Node, Django or any other stack, then use
                 the app components.</span
               >
-              <span class="cmu-cta">Set Up an App</span>
+              <span class="Button Button--alt">Set Up an App</span>
             </a>
-            <a class="cmu-path" href="install.html#prototype">
-              <span class="cmu-eyebrow">Designers</span>
+            <a class="cmu-Paths__item" href="install.html#prototype">
+              <span class="text-eyebrow">Designers</span>
               <strong>Try an Idea</strong>
               <span
                 >Link the kit straight from the CDN in a mockup or a one-off page, and see it in a
                 browser right away.</span
               >
-              <span class="cmu-cta">Start a Prototype</span>
+              <span class="Button Button--alt">Start a Prototype</span>
             </a>
           </div>
         </div>
       </div>
+      <section class="Section kit-divider"><hr /></section>
       <div class="Section kit-text">
         <div class="Common flush">
-          <div class="cmu-agent">
-            <h2 id="agent" class="rule-top">Set Up With an AI Agent</h2>
+          <div class="cmu-Agent flush">
+            <h2 id="agent">Set Up With an AI Agent</h2>
             <p>
               Copy the prompt into an AI coding agent in your editor or terminal, and it sets up the
               kit for your project.
               <button
                 type="button"
-                class="cmu-copy"
+                class="cmu-Copy"
                 data-cmu-copy="#kit-agent-prompt"
                 aria-label="Copy the Prompt"
                 title="Copy the Prompt"
               ></button>
             </p>
-            <details class="cmu-more">
+            <details class="cmu-More">
               <summary>
-                <span class="cmu-more-closed">Want to read it first?</span>
-                <span class="cmu-more-link"
-                  ><span class="cmu-more-closed">See the Prompt</span
-                  ><span class="cmu-more-open">Hide the Prompt</span></span
+                <span class="cmu-More__closed">Want to read it first?</span>
+                <span class="cmu-More__link"
+                  ><span class="cmu-More__closed">See the Prompt</span
+                  ><span class="cmu-More__open">Hide the Prompt</span></span
                 >
               </summary>
               <pre
-                class="cmu-snippet"
+                class="cmu-Snippet"
               ><code id="kit-agent-prompt">Set up the Carnegie Mellon Web Kilt in this project. Add the kit's MCP server, https://webkilt.andrew.cmu.edu/mcp, if you can, and use its tools: get_install for this kind of project, search_components and get_component for the pages you change, get_conventions for wording, and check_html on the result. Without MCP, read https://webkilt.andrew.cmu.edu/1/install.html and https://webkilt.andrew.cmu.edu/1/kit.json instead. Load CMU's template first, then the kit, then the project's own styles. Pin the kit to its current version, keep a local copy for a production app, and use the kit's classes instead of writing new CSS for what it already has.</code></pre>
             </details>
           </div>
@@ -290,29 +296,36 @@
       </div>
     </main>
 
-    <section class="Section Section--full Section--gray">
-      <div class="Section__main flush">
-        <div class="PreFooter theme-dark">
-          <div class="Common flush">
-            <h2 class="h3">Carnegie Mellon Web Kilt</h2>
-            <p>
-              <a class="link-underline" href="https://github.com/cmu-web/cmu-web-kilt/issues"
-                >Ask a Question or Report a Problem</a
-              >
-            </p>
+    <footer class="Footer">
+      <div class="region region-prefooter">
+        <div class="Section Section--full">
+          <div class="Section__main flush">
+            <div class="PreFooter theme-dark">
+              <div class="Common flush">
+                <h3 class="h3">Carnegie Mellon Web Kilt</h3>
+                <p>
+                  <a
+                    class="link-underline external"
+                    href="https://github.com/cmu-web/cmu-web-kilt/issues"
+                    >Ask a Question or Report a Problem</a
+                  >
+                </p>
+              </div>
+              <ul class="Router">
+                <li><a href="./">Home</a></li>
+                <li><a href="install.html">Install</a></li>
+                <li><a href="components.html">Components</a></li>
+                <li><a href="conventions.html">Conventions</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="gallery.html">Gallery</a></li>
+                <li>
+                  <a class="external" href="https://github.com/cmu-web/cmu-web-kilt">Source Code</a>
+                </li>
+              </ul>
+            </div>
           </div>
-          <ul class="Router">
-            <li><a href="install.html">Install</a></li>
-            <li><a href="components.html">Components</a></li>
-            <li><a href="conventions.html">Conventions</a></li>
-            <li><a href="about.html">About</a></li>
-            <li><a href="gallery.html">Gallery</a></li>
-            <li><a href="https://github.com/cmu-web/cmu-web-kilt">Source Code</a></li>
-          </ul>
         </div>
       </div>
-    </section>
-    <footer class="Footer">
       <div class="Footer__main">
         <div class="Footer__brand">
           <div class="Footer__brand-main">
@@ -343,7 +356,7 @@
             </div>
           </div>
         </div>
-        <button class="Button Button--alt Footer__back-to-top">Back to Top</button>
+        <button class="Button Button--alt Footer__back-to-top">Back to top</button>
       </div>
       <div class="Footer__legal">
         <div class="Footer__copyright"><p>Copyright © 2026 Carnegie Mellon University</p></div>

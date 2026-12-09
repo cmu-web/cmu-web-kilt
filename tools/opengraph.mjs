@@ -31,7 +31,7 @@ function tags(file, html) {
   const page = text(html.match(/<title>(.*?)<\/title>/s)[1]).split(" - ")[0];
   const title = page === SITE ? SITE : `${page} - ${SITE}`;
   const own = html.match(/<meta\s+name="description"\s+content="([^"]*)"/s);
-  const description = own ? text(own[1]) : text(html.match(/<p class="cmu-lead">(.*?)<\/p>/s)[1]);
+  const description = own ? text(own[1]) : text(html.match(/<p class="text-intro">(.*?)<\/p>/s)[1]);
   const url = BASE + (file === "index.html" ? "" : file);
   const meta = [
     !own && `<meta name="description" content="${attr(description)}" />`,

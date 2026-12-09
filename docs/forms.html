@@ -56,14 +56,14 @@
     <meta content="#9f0000" name="msapplication-TileColor" />
     <meta content="https://www.cmu.edu/favicon-144.png" name="msapplication-TileImage" />
   </head>
-  <body class="page-node-type-tertiary">
+  <body class="page-node-type-tertiary cmu-app">
     <a class="Button invis skip-link" href="#main-content">Skip to Main Content</a>
-    <div class="Alert flush Alert--alt kit-preview">
+    <div class="Alert flush Alert--primary kit-preview">
       <div class="Alert__content flush">
         <p class="Alert__heading"><span class="Alert__warning">Preview</span></p>
         <p class="Alert__text">
-          This is release line 1 of the kit, for CMU's new web template. It isn't released yet, and
-          its components and markup may change before it is.
+          This is release line 1 of the Web Kilt, for CMU's new web template. It isn't released yet,
+          and its components and markup may change before it is.
         </p>
       </div>
     </div>
@@ -111,17 +111,20 @@
           ></button>
           <nav class="Header__menu" aria-label="Main navigation">
             <ul class="Header__nav">
-              <li>
+              <li class="menu-item">
+                <a class="Header__mega-link" href="./"><span class="menu-no-wrap">Home</span></a>
+              </li>
+              <li class="menu-item">
                 <a class="Header__mega-link" href="install.html"
                   ><span class="menu-no-wrap">Install</span></a
                 >
               </li>
-              <li>
+              <li class="menu-item">
                 <a class="Header__mega-link" href="layout.html"
                   ><span class="menu-no-wrap">Page Layout</span></a
                 >
               </li>
-              <li>
+              <li class="menu-item">
                 <button
                   class="Header__mega-toggle"
                   aria-expanded="false"
@@ -173,12 +176,12 @@
                   </div>
                 </div>
               </li>
-              <li>
+              <li class="menu-item">
                 <a class="Header__mega-link" href="conventions.html"
                   ><span class="menu-no-wrap">Conventions</span></a
                 >
               </li>
-              <li>
+              <li class="menu-item">
                 <a class="Header__mega-link" href="about.html"
                   ><span class="menu-no-wrap">About</span></a
                 >
@@ -194,7 +197,7 @@
         <div class="ContentSidebar__header flush">
           <h1>Forms</h1>
           <nav class="Breadcrumbs" aria-label="Breadcrumbs">
-            <a href="./">Carnegie Mellon Web Kilt</a> / <a href="components.html">Components</a> /
+            <a href="./">Home</a> / <a href="components.html">Components</a> /
             <a aria-current="page">Forms</a>
           </nav>
         </div>
@@ -202,6 +205,11 @@
           <nav class="Subnav" aria-labelledby="kit-subnav-heading">
             <h2 class="Subnav__heading" id="kit-subnav-heading">
               <a href="./">Carnegie Mellon Web Kilt</a>
+              <button
+                class="Subnav__subtoggle"
+                aria-label="Toggle navigation"
+                aria-expanded="false"
+              ></button>
             </h2>
             <div class="Subnav__menu">
               <ul>
@@ -326,7 +334,7 @@
         <div class="ContentSidebar__content flush">
           <div class="Section kit-text">
             <div class="Common flush">
-              <p class="cmu-lead">
+              <p class="text-intro">
                 Forms and the pieces that go in them, from text boxes and choices to matching,
                 sorting and an ID tap.
               </p>
@@ -336,7 +344,7 @@
 
           <div class="Section kit-text">
             <div class="Common flush">
-              <h2 id="setup" class="rule-top">
+              <h2 id="setup">
                 Page Setup and Forms
                 <span class="kit-where"
                   ><span class="kit-where-app" title="Requires cmu-app.css and cmu-app on body"
@@ -367,8 +375,9 @@
                   <code>aria-describedby</code> at it.
                 </li>
                 <li>
-                  <strong>CMU red</strong> for checkboxes, radio buttons, sliders and progress bars,
-                  on any page with the kit.
+                  <strong>Checkboxes and radio buttons</strong> in a large white square or circle
+                  with a black check or dot, and <strong>CMU red</strong> for sliders and progress
+                  bars, on any page with the kit.
                 </li>
               </ul>
               <p class="kit-classes"><code>body.cmu-app</code>, <code>body.cmu-framed</code></p>
@@ -392,7 +401,7 @@
                   <li><input type="checkbox" id="kit-c"><label for="kit-c">Silicon Valley</label></li>
                 </ul>
               </fieldset>
-              <p><button type="submit" class="Button cmu-solid">Save</button> <a class="Button" href="#setup">Cancel</a></p>
+              <p><button type="submit" class="Button Button--filled">Save</button> <a class="Button" href="#setup">Cancel</a></p>
             </form>
           </div>
 </section>
@@ -417,7 +426,7 @@
                   <li><input type="checkbox" id="kit-c"><label for="kit-c">Silicon Valley</label></li>
                 </ul>
               </fieldset>
-              <p><button type="submit" class="Button cmu-solid">Save</button> <a class="Button" href="#setup">Cancel</a></p>
+              <p><button type="submit" class="Button Button--filled">Save</button> <a class="Button" href="#setup">Cancel</a></p>
             </form>
           </div>
         </div>
@@ -428,8 +437,10 @@
           </div>
           <div class="Section kit-text">
             <div class="Common flush">
-              <h2 id="form-panel" class="rule-top">
-                Form Panel
+              <!-- The old address, forms.html#form-panel, still lands here -->
+              <span id="form-panel"></span>
+              <h2 id="rfi-panel">
+                Request for Information Panel
                 <span class="kit-where"
                   ><span
                     class="kit-where-template"
@@ -445,8 +456,9 @@
                 page of its own; any form works there.
               </p>
               <p class="kit-classes">
-                <code>RFIPanel</code>, <code>RFIPanel__content</code>, <code>RFIPanel__form</code>,
-                <code>Form</code>
+                <code>RFIPanel</code>, <code>RFIPanel--alt</code>, <code>RFIPanel__content</code>,
+                <code>RFIPanel__form</code>, <code>Form</code>, <code>form_container</code>,
+                <code>Section--bg-image</code>
               </p>
               <p class="kit-markup-note">
                 <span class="cmu-label">Drupal Markup</span> In the Drupal stylesheet only;
@@ -463,10 +475,10 @@
     <p>New to Buggy? Tell us what you'd like to do and when, and the chair will write back within a day.</p>
   </div>
   <div class="RFIPanel__form">
-    <form class="cmu-form">
+    <form>
       <p><label for="kit-rfi-name">Name</label><input id="kit-rfi-name" type="text" autocomplete="name"></p>
       <p><label for="kit-rfi-email">Email</label><input id="kit-rfi-email" type="email" autocomplete="email"></p>
-      <p><button class="Button cmu-solid" type="submit">Send</button></p>
+      <p><button class="Button Button--filled" type="submit">Send</button></p>
     </form>
   </div>
 </div>
@@ -481,7 +493,42 @@
           </div>
           <div class="Section kit-text">
             <div class="Common flush">
-              <h2 id="field-row" class="rule-top">
+              <h3 id="rfi-panel-alt">Over a Photo</h3>
+              <p>
+                <code>RFIPanel--alt</code> in a <a href="sections.html#section">Section</a> with
+                <code>Section--bg-image</code>: the heading and the sentence side by side over the
+                section's photo, and the form across the full width under them. The template puts a
+                form in a white box with <code>form_container</code>, the class its form service's
+                embed uses; wrap your own form in it:
+              </p>
+            </div>
+          </div>
+          <div class="kit-variant" data-markup="drupal">
+            <!-- prettier-ignore -->
+            <div class="kit-demo" data-frame data-frame-width="1280">
+<section class="Section Section--bg-image">
+  <div class="Section__main flush">
+    <div class="RFIPanel RFIPanel--alt">
+      <div class="RFIPanel__content Common flush">
+        <h2>Ask About Joining a Team</h2>
+        <p>New to Buggy? Tell us what you'd like to do and when, and the chair will write back within a day.</p>
+      </div>
+      <div class="RFIPanel__form">
+        <form class="form_container">
+          <p><label for="kit-rfi-alt-name">Name</label><input id="kit-rfi-alt-name" type="text" autocomplete="name"></p>
+          <p><label for="kit-rfi-alt-email">Email</label><input id="kit-rfi-alt-email" type="email" autocomplete="email"></p>
+          <p><button class="Button Button--filled" type="submit">Send</button></p>
+        </form>
+      </div>
+    </div>
+  </div>
+  <div class="Section__background"><img src="https://placemellon.andrew.cmu.edu/1920/1080?category=campus" width="1920" height="1080" alt=""></div>
+</section>
+</div>
+          </div>
+          <div class="Section kit-text">
+            <div class="Common flush">
+              <h2 id="field-row">
                 Fields in a Row
                 <span class="kit-where"
                   ><span class="kit-where-app" title="Requires cmu-app.css and cmu-app on body"
@@ -493,40 +540,40 @@
                 Short fields that belong together on one line, each with its label above: a width
                 and a height, a date range, a first and last name. Wrap each label and its field in
                 a
-                <code>div</code> inside <code>cmu-field-row</code>; a separator such as &times; or
+                <code>div</code> inside <code>cmu-FieldRow</code>; a separator such as &times; or
                 "to" goes between them in a <code>span</code> with <code>aria-hidden="true"</code>,
                 since the labels already say what each field is. A hint under the row works as under
                 a single field; a hint for one field goes in that field&rsquo;s <code>div</code>,
                 under it, and the row lines up along the top instead of the bottom. When the row is
                 too narrow, the fields wrap onto the next line. For short values, such as numbers or
-                codes, add <code>cmu-field-row--short</code> so the boxes keep a short width instead
+                codes, add <code>cmu-FieldRow--short</code> so the boxes keep a short width instead
                 of sharing the whole row. To name the pair, such as Size for a width and a height,
                 put the row in a <code>fieldset</code> with a <code>&lt;legend&gt;</code>: the
                 legend takes the small capitals, and the fields&rsquo; own labels turn quieter, in
                 ordinary case.
               </p>
               <p class="kit-classes">
-                <code>cmu-field-row</code>, <code>cmu-field-row--short</code>, <code>cmu-hint</code>
+                <code>cmu-FieldRow</code>, <code>cmu-FieldRow--short</code>, <code>cmu-hint</code>
               </p>
               <!-- prettier-ignore -->
               <div class="kit-demo">
         <form>
           <fieldset>
             <legend>Size</legend>
-            <div class="cmu-field-row cmu-field-row--short">
+            <div class="cmu-FieldRow cmu-FieldRow--short">
               <div><label for="kit-w">Width</label><input type="text" id="kit-w" inputmode="numeric" value="400" aria-describedby="kit-size-hint"></div>
               <span aria-hidden="true">&times;</span>
               <div><label for="kit-h">Height</label><input type="text" id="kit-h" inputmode="numeric" value="300" aria-describedby="kit-size-hint"></div>
             </div>
             <p class="cmu-hint" id="kit-size-hint">In pixels, from 1 to 2048.</p>
           </fieldset>
-          <div class="cmu-field-row">
+          <div class="cmu-FieldRow">
             <div><label for="kit-paper">Paper</label><select id="kit-paper"><option>Letter</option><option>Legal</option><option>Tabloid</option></select></div>
             <div><label for="kit-copies">Copies</label><select id="kit-copies" aria-describedby="kit-copies-hint"><option>1</option><option>10</option><option>50</option></select><p class="cmu-hint" id="kit-copies-hint">Orders over 10 copies take an extra day to print.</p></div>
           </div>
           <fieldset>
             <legend>Race Days</legend>
-            <div class="cmu-field-row">
+            <div class="cmu-FieldRow">
               <div><label for="kit-from">From</label><input type="date" id="kit-from"></div>
               <span aria-hidden="true">to</span>
               <div><label for="kit-to">To</label><input type="date" id="kit-to"></div>
@@ -535,7 +582,7 @@
         </form>
       </div>
 
-              <h2 id="field-button" class="rule-top">
+              <h2 id="field-button">
                 Field With a Button
                 <span class="kit-where"
                   ><span class="kit-where-app" title="Requires cmu-app.css and cmu-app on body"
@@ -546,25 +593,25 @@
               <p>
                 One text box and the button that acts on it, side by side: adding someone by Andrew
                 ID, looking up a code or running a search that waits for a button. Put the box and a
-                <code>Button cmu-solid</code> in <code>cmu-field-button</code>, with the label right
-                before it as for any text box. The box takes the spare width and the button matches
-                its height. To filter a list as people type, with no button, use a
+                <code>Button Button--filled</code> in <code>cmu-FieldButton</code>, with the label
+                right before it as for any text box. The box takes the spare width and the button
+                matches its height. To filter a list as people type, with no button, use a
                 <a href="lists.html#search">search bar</a> instead; to show text for people to copy,
                 with a Copy button beside it, use a <a href="content.html#copy">copy row</a>.
               </p>
-              <p class="kit-classes"><code>cmu-field-button</code></p>
+              <p class="kit-classes"><code>cmu-FieldButton</code></p>
               <!-- prettier-ignore -->
               <div class="kit-demo">
         <form>
           <label for="kit-add-id">Add by Andrew ID</label>
-          <div class="cmu-field-button">
+          <div class="cmu-FieldButton">
             <input type="text" id="kit-add-id" name="andrewid" value="ac00" autocomplete="off">
-            <button class="Button cmu-solid" type="submit">Add</button>
+            <button class="Button Button--filled" type="submit">Add</button>
           </div>
         </form>
       </div>
 
-              <h2 id="suggest" class="rule-top">
+              <h2 id="suggest">
                 Search Suggestions
                 <span class="kit-where"
                   ><span class="kit-where-app" title="Requires cmu-app.css and cmu-app on body"
@@ -582,7 +629,7 @@
               <ul>
                 <li>
                   <strong>The markup:</strong> the box and an empty list in
-                  <code>cmu-suggest</code>. Give the box <code>role="combobox"</code>,
+                  <code>cmu-Suggest</code>. Give the box <code>role="combobox"</code>,
                   <code>aria-autocomplete="list"</code>, <code>aria-expanded="false"</code> and
                   <code>aria-controls</code> with the list's id, and the list
                   <code>role="listbox"</code> and <code>hidden</code>.
@@ -600,24 +647,24 @@
                   <code>detail</code> is the chosen <code>&lt;li&gt;</code>.
                 </li>
                 <li>
-                  <strong>With a button:</strong> put <code>cmu-suggest</code> inside a
+                  <strong>With a button:</strong> put <code>cmu-Suggest</code> inside a
                   <a href="#field-button">field with a button</a> in place of the box.
                 </li>
               </ul>
-              <p class="kit-classes"><code>cmu-suggest</code>, <code>cmu-suggest-list</code></p>
+              <p class="kit-classes"><code>cmu-Suggest</code>, <code>cmu-Suggest__list</code></p>
               <!-- prettier-ignore -->
               <div class="kit-demo">
         <form>
           <label for="kit-suggest">Campus Building</label>
-          <div class="cmu-suggest">
+          <div class="cmu-Suggest">
             <input type="search" id="kit-suggest" name="building" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="kit-suggest-list" autocomplete="off" data-kit-suggest>
-            <ul class="cmu-suggest-list" id="kit-suggest-list" role="listbox" aria-label="Suggestions" hidden></ul>
+            <ul class="cmu-Suggest__list" id="kit-suggest-list" role="listbox" aria-label="Suggestions" hidden></ul>
           </div>
           <p class="cmu-hint">Try &ldquo;hall&rdquo; or &ldquo;center.&rdquo;</p>
         </form>
       </div>
 
-              <h2 id="sub-options" class="rule-top">
+              <h2 id="sub-options">
                 Options Under a Choice
                 <span class="kit-where"
                   ><span class="kit-where-app" title="Requires cmu-app.css and cmu-app on body"
@@ -627,12 +674,12 @@
               </h2>
               <p>
                 Options that only apply to one choice go inside that choice's list item, lined up
-                with its label, in a <code>cmu-sub-options</code> block. The kit shows them only
+                with its label, in a <code>cmu-SubOptions</code> block. The kit shows them only
                 while that choice is picked, with no script: put the radio button or checkbox right
                 inside the list item, before its label. Menus and text boxes inside fill the block,
                 as they fill a column elsewhere. Try it: pick A Logo.
               </p>
-              <p class="kit-classes"><code>cmu-sub-options</code></p>
+              <p class="kit-classes"><code>cmu-SubOptions</code></p>
               <!-- prettier-ignore -->
               <div class="kit-demo">
         <form>
@@ -640,7 +687,7 @@
             <legend>Image</legend>
             <ul>
               <li><input type="radio" name="kit-kind" id="kit-kind-photo" checked><label for="kit-kind-photo">A Photo</label>
-                <div class="cmu-sub-options">
+                <div class="cmu-SubOptions">
                   <label for="kit-cat">Category</label>
                   <select id="kit-cat"><option>Any</option><option>Campus</option><option>Labs</option></select>
                   <ul>
@@ -650,7 +697,7 @@
                 </div>
               </li>
               <li><input type="radio" name="kit-kind" id="kit-kind-logo"><label for="kit-kind-logo">A Logo</label>
-                <div class="cmu-sub-options">
+                <div class="cmu-SubOptions">
                   <label for="kit-logo-color">Color</label>
                   <select id="kit-logo-color"><option>Red</option><option>White</option></select>
                 </div>
@@ -660,7 +707,7 @@
         </form>
       </div>
 
-              <h2 id="choices" class="rule-top">
+              <h2 id="choices">
                 Choice Rows
                 <span class="kit-where"
                   ><span class="kit-where-app" title="Requires cmu-app.css and cmu-app on body"
@@ -672,19 +719,19 @@
                 A question with a few answers, each a large row that's one target: the radio button
                 or checkbox and its words, with the box around it, so it's easy to pick on a phone.
                 Put each <code>&lt;input&gt;</code> inside its <code>&lt;label&gt;</code>, and the
-                question in the fieldset's <code>&lt;legend&gt;</code>. The picked row turns red.
-                Use checkboxes the same way when more than one answer can be picked. A question in
-                the legend is bold; when the legend only names the choices, such as Pages under a
-                heading that already asks, add <code>cmu-label</code> for the small capitals of
-                other labels.
+                question in the fieldset's <code>&lt;legend&gt;</code>. The picked row takes a black
+                border. Use checkboxes the same way when more than one answer can be picked. A
+                question in the legend is bold; when the legend only names the choices, such as
+                Pages under a heading that already asks, add <code>cmu-label</code> for the small
+                capitals of other labels.
               </p>
               <p class="kit-classes">
-                <code>cmu-choices</code>, <code>cmu-label</code> on a legend that names
+                <code>cmu-Choices</code>, <code>cmu-label</code> on a legend that names
               </p>
               <!-- prettier-ignore -->
               <div class="kit-demo">
         <form>
-          <fieldset class="cmu-choices">
+          <fieldset class="cmu-Choices">
             <legend>Which session will you attend?</legend>
             <ul>
               <li><label><input type="radio" name="kit-session">Tuesday, Jan. 19, 9-10:30 a.m.</label></li>
@@ -695,7 +742,7 @@
         </form>
       </div>
 
-              <h2 id="choice-grid" class="rule-top">
+              <h2 id="choice-grid">
                 Choice Grid
                 <span class="kit-where"
                   ><span class="kit-where-app" title="Requires cmu-app.css and cmu-app on body"
@@ -705,20 +752,20 @@
               </h2>
               <p>
                 Many short choices that read best as pictures, such as icons or colors: choice rows
-                laid out as tiles. Add <code>cmu-choices--grid</code> to the fieldset, and put a
+                laid out as tiles. Add <code>cmu-Choices--grid</code> to the fieldset, and put a
                 picture and a few words in each <code>&lt;label&gt;</code> after its
                 <code>&lt;input&gt;</code>. The radio button is hidden but still takes focus, and
-                the arrow keys move between tiles. The picked tile turns red. In a
+                the arrow keys move between tiles. The picked tile takes a black border. In a
                 <a href="messages.html#dialog">dialog</a>, the grid scrolls, so a search field above
                 it can narrow a long set.
               </p>
               <p class="kit-classes">
-                <code>cmu-choices cmu-choices--grid</code>, a <code>bi</code> icon sized for a tile
+                <code>cmu-Choices cmu-Choices--grid</code>, a <code>bi</code> icon sized for a tile
               </p>
               <!-- prettier-ignore -->
               <div class="kit-demo">
         <form>
-          <fieldset class="cmu-choices cmu-choices--grid">
+          <fieldset class="cmu-Choices cmu-Choices--grid">
             <legend class="cmu-label">Icon</legend>
             <ul>
               <li><label><input type="radio" name="kit-icon"><i class="bi bi-calendar-event" aria-hidden="true"></i>calendar-event</label></li>
@@ -732,7 +779,7 @@
         </form>
       </div>
 
-              <h2 id="question" class="rule-top">
+              <h2 id="question">
                 Question Card
                 <span class="kit-where"
                   ><span class="kit-where-app" title="Requires cmu-app.css and cmu-app on body"
@@ -741,18 +788,19 @@
                 >
               </h2>
               <p>
-                One question at a time, such as in a training, a quiz or a poll: a white card on a
-                colored band, with the question over a rule and its choice rows. The card is
-                <code>cmu-question</code> on the form; the band is the template's
+                One question at a time, such as in a training, a quiz or a poll: a white card in a
+                section with a background, with the question over a rule and its choice rows. The
+                card is
+                <code>cmu-Question</code> on the form; the section is the template's
                 <code>content wide</code> with a color, here <code>red</code>. Checking the answer,
                 and what happens next, is up to the app.
               </p>
-              <ul class="cmu-checks">
+              <ul class="cmu-Checks">
                 <li>
-                  <strong>Under the choices</strong>, <code>cmu-question-buttons</code> puts a
+                  <strong>Under the choices</strong>, <code>cmu-Question__buttons</code> puts a
                   forward arrow (&thinsp;&#9654;&thinsp;) on the right and, when people can go back,
                   a back arrow (&thinsp;&#9664;&thinsp;) on the left
-                  (<code>cmu-question-back</code>).
+                  (<code>cmu-Question__back</code>).
                 </li>
                 <li>
                   <strong>On the last question</strong>, the forward arrow gives way to Submit,
@@ -765,8 +813,8 @@
                 </li>
               </ul>
               <p class="kit-classes">
-                <code>cmu-question</code>, <code>cmu-question-buttons</code>,
-                <code>cmu-question-back</code>, <code>cmu-choices</code>
+                <code>cmu-Question</code>, <code>cmu-Question__buttons</code>,
+                <code>cmu-Question__back</code>, <code>cmu-Choices</code>
               </p>
             </div>
           </div>
@@ -776,8 +824,8 @@
               <div class="kit-demo">
 <section class="Section Section--black">
   <div class="Common flush">
-            <form class="cmu-question" data-kit-steps>
-              <fieldset class="cmu-choices" hidden>
+            <form class="cmu-Question" data-kit-steps>
+              <fieldset class="cmu-Choices" hidden>
                 <legend><strong>Scenario:</strong> An email asks you to confirm your Andrew password at a link, or lose your account by Friday. What should you&nbsp;do?</legend>
                 <ul>
                   <li><label><input type="radio" name="kit-q1">Sign in at the link to check</label></li>
@@ -785,7 +833,7 @@
                   <li><label><input type="radio" name="kit-q1">Report it as phishing and delete it</label></li>
                 </ul>
               </fieldset>
-              <fieldset class="cmu-choices">
+              <fieldset class="cmu-Choices">
                 <legend><strong>Scenario:</strong> A text says a package can't be delivered and asks you to tap a link to reschedule. What is it most likely to&nbsp;be?</legend>
                 <ul>
                   <li><label><input type="radio" name="kit-q2">A real delivery notice</label></li>
@@ -793,7 +841,7 @@
                   <li><label><input type="radio" name="kit-q2">A wrong number</label></li>
                 </ul>
               </fieldset>
-              <fieldset class="cmu-choices" hidden>
+              <fieldset class="cmu-Choices" hidden>
                 <legend><strong>Scenario:</strong> Someone you don't know follows you through a door that needs your ID card. What should you&nbsp;do?</legend>
                 <ul>
                   <li><label><input type="radio" name="kit-q3">Hold the door; it's polite</label></li>
@@ -801,7 +849,7 @@
                   <li><label><input type="radio" name="kit-q3">Say nothing and keep walking</label></li>
                 </ul>
               </fieldset>
-              <p class="cmu-question-buttons"><button type="button" class="Button cmu-question-back" aria-label="Previous question" title="Previous question">&#9664;</button> <button type="button" class="Button" aria-label="Next question" title="Next question">&#9654;</button> <button type="submit" class="Button cmu-solid" hidden>Submit</button></p>
+              <p class="cmu-Question__buttons"><button type="button" class="Button cmu-Question__back" aria-label="Previous question" title="Previous question">&#9664;</button> <button type="button" class="Button" aria-label="Next question" title="Next question">&#9654;</button> <button type="submit" class="Button Button--filled" hidden>Submit</button></p>
             </form>
           </div>
 </section>
@@ -812,8 +860,8 @@
               <div class="kit-demo">
         <div class="content wide red">
           <div>
-            <form class="cmu-question" data-kit-steps>
-              <fieldset class="cmu-choices" hidden>
+            <form class="cmu-Question" data-kit-steps>
+              <fieldset class="cmu-Choices" hidden>
                 <legend><strong>Scenario:</strong> An email asks you to confirm your Andrew password at a link, or lose your account by Friday. What should you&nbsp;do?</legend>
                 <ul>
                   <li><label><input type="radio" name="kit-q1">Sign in at the link to check</label></li>
@@ -821,7 +869,7 @@
                   <li><label><input type="radio" name="kit-q1">Report it as phishing and delete it</label></li>
                 </ul>
               </fieldset>
-              <fieldset class="cmu-choices">
+              <fieldset class="cmu-Choices">
                 <legend><strong>Scenario:</strong> A text says a package can't be delivered and asks you to tap a link to reschedule. What is it most likely to&nbsp;be?</legend>
                 <ul>
                   <li><label><input type="radio" name="kit-q2">A real delivery notice</label></li>
@@ -829,7 +877,7 @@
                   <li><label><input type="radio" name="kit-q2">A wrong number</label></li>
                 </ul>
               </fieldset>
-              <fieldset class="cmu-choices" hidden>
+              <fieldset class="cmu-Choices" hidden>
                 <legend><strong>Scenario:</strong> Someone you don't know follows you through a door that needs your ID card. What should you&nbsp;do?</legend>
                 <ul>
                   <li><label><input type="radio" name="kit-q3">Hold the door; it's polite</label></li>
@@ -837,7 +885,7 @@
                   <li><label><input type="radio" name="kit-q3">Say nothing and keep walking</label></li>
                 </ul>
               </fieldset>
-              <p class="cmu-question-buttons"><button type="button" class="Button cmu-question-back" aria-label="Previous question" title="Previous question">&#9664;</button> <button type="button" class="Button" aria-label="Next question" title="Next question">&#9654;</button> <button type="submit" class="Button cmu-solid" hidden>Submit</button></p>
+              <p class="cmu-Question__buttons"><button type="button" class="Button cmu-Question__back" aria-label="Previous question" title="Previous question">&#9664;</button> <button type="button" class="Button" aria-label="Next question" title="Next question">&#9654;</button> <button type="submit" class="Button Button--filled" hidden>Submit</button></p>
             </form>
           </div>
         </div>
@@ -846,7 +894,7 @@
           </div>
           <div class="Section kit-text">
             <div class="Common flush">
-              <h2 id="match" class="rule-top">
+              <h2 id="match">
                 Matching
                 <span class="kit-where"
                   ><span class="kit-where-app" title="Requires cmu-app.css and cmu-app on body"
@@ -863,11 +911,11 @@
                 <code>value</code>, and has a <code>&lt;label&gt;</code> naming its item. Under
                 600px the menu goes under its item, without the puzzle shapes.
               </p>
-              <p class="kit-classes"><code>cmu-match</code></p>
+              <p class="kit-classes"><code>cmu-Match</code></p>
               <!-- prettier-ignore -->
               <div class="kit-demo">
         <form>
-          <fieldset class="cmu-match">
+          <fieldset class="cmu-Match">
             <legend>Match each term to what it means.</legend>
             <ul>
               <li><label for="kit-m1">Phishing</label><select id="kit-m1"><option value="">Choose</option><option value="text">A text message that tricks you into sharing information</option><option value="door">Following someone through a locked door</option><option value="email" selected>An email that tricks you into sharing information</option></select></li>
@@ -878,7 +926,7 @@
         </form>
       </div>
 
-              <h2 id="sort" class="rule-top">
+              <h2 id="sort">
                 Sorting
                 <span class="kit-where"
                   ><span class="kit-where-app" title="Requires cmu-app.css and cmu-app on body"
@@ -896,7 +944,7 @@
                 the buttons yourself and handle the <code>cmu-sort-move</code> event.
               </p>
               <p class="kit-classes">
-                <code>cmu-sort</code>, <code>data-cmu-sort</code>, <code>cmu-sort-moves</code>,
+                <code>cmu-Sort</code>, <code>data-cmu-sort</code>, <code>cmu-Sort__moves</code>,
                 <code>data-cmu-move</code>
               </p>
               <!-- prettier-ignore -->
@@ -904,7 +952,7 @@
         <form>
           <fieldset>
             <legend>Put these steps in order for an email you think is phishing.</legend>
-            <ol class="cmu-sort" data-cmu-sort>
+            <ol class="cmu-Sort" data-cmu-sort>
               <li>Delete the email<input type="hidden" name="order" value="delete"></li>
               <li>Don't click its links or open its attachments<input type="hidden" name="order" value="dont-click"></li>
               <li>If you clicked a link, change your Andrew password<input type="hidden" name="order" value="password"></li>
@@ -940,12 +988,12 @@ export function Steps() {
     return () =&gt; list.current?.removeEventListener("cmu-sort-move", move);
   }, []);
   return (
-    &lt;ol className="cmu-sort" data-cmu-sort ref={list}&gt;
+    &lt;ol className="cmu-Sort" data-cmu-sort ref={list}&gt;
       {steps.map((step, i) =&gt; (
         &lt;li key={step}&gt;
           {step}
           &lt;input type="hidden" name="order" value={step} /&gt;
-          &lt;span className="cmu-sort-moves"&gt;
+          &lt;span className="cmu-Sort__moves"&gt;
             &lt;button type="button" className="Button cmu-small" data-cmu-move="-1"
               aria-label={`Move ${step} up`} disabled={i === 0}&gt;▲&lt;/button&gt;
             &lt;button type="button" className="Button cmu-small" data-cmu-move="1"
@@ -980,12 +1028,12 @@ export function Steps() {
   });
 &lt;/script&gt;
 
-&lt;ol class="cmu-sort" data-cmu-sort bind:this={list}&gt;
+&lt;ol class="cmu-Sort" data-cmu-sort bind:this={list}&gt;
   {#each steps as step, i (step)}
     &lt;li&gt;
       {step}
       &lt;input type="hidden" name="order" value={step} /&gt;
-      &lt;span class="cmu-sort-moves"&gt;
+      &lt;span class="cmu-Sort__moves"&gt;
         &lt;button type="button" class="Button cmu-small" data-cmu-move="-1"
           aria-label="Move {step} up" disabled={i === 0}&gt;▲&lt;/button&gt;
         &lt;button type="button" class="Button cmu-small" data-cmu-move="1"
@@ -1014,11 +1062,11 @@ function move(e) {
 &lt;/script&gt;
 
 &lt;template&gt;
-  &lt;ol class="cmu-sort" data-cmu-sort @cmu-sort-move="move"&gt;
+  &lt;ol class="cmu-Sort" data-cmu-sort @cmu-sort-move="move"&gt;
     &lt;li v-for="(step, i) in steps" :key="step"&gt;
       {{ step }}
       &lt;input type="hidden" name="order" :value="step"&gt;
-      &lt;span class="cmu-sort-moves"&gt;
+      &lt;span class="cmu-Sort__moves"&gt;
         &lt;button type="button" class="Button cmu-small" data-cmu-move="-1"
           :aria-label="`Move ${step} up`" :disabled="i === 0"&gt;▲&lt;/button&gt;
         &lt;button type="button" class="Button cmu-small" data-cmu-move="1"
@@ -1036,14 +1084,14 @@ function move(e) {
                   restored from its cache already has the buttons, and the kit doesn't add them
                   twice.
                 </p>
-                <pre class="kit-code"><code>&lt;ol class="cmu-sort" data-cmu-sort&gt;
+                <pre class="kit-code"><code>&lt;ol class="cmu-Sort" data-cmu-sort&gt;
   &lt;% @steps.each do |step| %&gt;
     &lt;li&gt;&lt;%= step.title %&gt;&lt;%= hidden_field_tag "order[]", step.id %&gt;&lt;/li&gt;
   &lt;% end %&gt;
 &lt;/ol&gt;</code></pre>
               </div>
 
-              <h2 id="card-sort" class="rule-top">
+              <h2 id="card-sort">
                 Card Sort
                 <span class="kit-where"
                   ><span class="kit-where-app" title="Requires cmu-app.css and cmu-app on body"
@@ -1057,10 +1105,10 @@ function move(e) {
                 side by side, as many as fit, and one above another on phones. Picking a tile turns
                 it red. Each card is a <code>&lt;fieldset&gt;</code> whose
                 <code>&lt;legend&gt;</code> holds its words, with a radio button in each tile, so
-                keyboards and screen readers work as with any radio buttons. Put the cards on a
-                colored band, as with the <a href="#question">question card</a>.
+                keyboards and screen readers work as with any radio buttons. Put the cards in a
+                section with a background, as with the <a href="#question">question card</a>.
               </p>
-              <p class="kit-classes"><code>cmu-card-sort</code></p>
+              <p class="kit-classes"><code>cmu-CardSort</code></p>
             </div>
           </div>
           <div class="kit-variants">
@@ -1069,7 +1117,7 @@ function move(e) {
               <div class="kit-demo">
 <section class="Section Section--black">
   <div class="Common flush">
-            <form class="cmu-card-sort">
+            <form class="cmu-CardSort">
               <fieldset>
                 <legend>Pasting unpublished research code into a free coding assistant on the&nbsp;web</legend>
                 <ul>
@@ -1101,7 +1149,7 @@ function move(e) {
               <div class="kit-demo">
         <div class="content wide red">
           <div>
-            <form class="cmu-card-sort">
+            <form class="cmu-CardSort">
               <fieldset>
                 <legend>Pasting unpublished research code into a free coding assistant on the&nbsp;web</legend>
                 <ul>
@@ -1131,7 +1179,7 @@ function move(e) {
           </div>
           <div class="Section kit-text">
             <div class="Common flush">
-              <h2 id="file-picker" class="rule-top">
+              <h2 id="file-picker">
                 File Drop Zone / Picker
                 <span class="kit-where"
                   ><span class="kit-where-app" title="Requires cmu-app.css and cmu-app on body"
@@ -1151,9 +1199,9 @@ function move(e) {
                 </li>
                 <li>
                   <strong>Say what was chosen:</strong> the script puts the file's name in
-                  <code>cmu-drop-file</code> and marks the zone <code>cmu-drop-has-file</code>, so
-                  people can catch the wrong file before they send it. Keep the empty
-                  <code>cmu-drop-file</code> in the markup: its line holds its place, so the zone
+                  <code>cmu-Drop__file</code> and marks the zone <code>is-filled</code>, so people
+                  can catch the wrong file before they send it. Keep the empty
+                  <code>cmu-Drop__file</code> in the markup: its line holds its place, so the zone
                   doesn't move when a file is chosen.
                 </li>
                 <li>
@@ -1162,29 +1210,29 @@ function move(e) {
                 </li>
               </ul>
               <p class="kit-classes">
-                <code>cmu-drop</code>, <code>cmu-drop-pick</code>, <code>cmu-drop-file</code>,
-                <code>cmu-drop-over</code>, <code>cmu-drop-has-file</code>
+                <code>cmu-Drop</code>, <code>cmu-Drop__pick</code>, <code>cmu-Drop__file</code>,
+                <code>is-over</code>, <code>is-filled</code>
               </p>
               <!-- prettier-ignore -->
               <div class="kit-demo">
         <form method="post" enctype="multipart/form-data">
-          <label class="cmu-drop">
+          <label class="cmu-Drop">
             <input type="file" name="syllabus">
-            <span>Drag the file here, or <span class="cmu-drop-pick">choose a file</span></span>
-            <span class="cmu-drop-file"></span>
+            <span>Drag the file here, or <span class="cmu-Drop__pick">choose a file</span></span>
+            <span class="cmu-Drop__file"></span>
           </label>
           <p class="cmu-hint">Any document up to 20&nbsp;MB.</p>
-          <p><button class="Button cmu-solid" type="submit">Upload File</button></p>
+          <p><button class="Button Button--filled" type="submit">Upload File</button></p>
         </form>
       </div>
               <div class="kit-framework" data-framework="React Svelte Vue">
                 <p>
-                  Use this markup in a {framework} component, with <code>cmu-drop-file</code> empty:
-                  <code>cmu-app.js</code> writes the chosen file's name there and adds
-                  <code>cmu-drop-over</code> while a file is over the zone. Keep the zone's
-                  <code>class</code> fixed rather than set from state, or a re-render takes those
-                  away. Read the file from the input's <code>change</code> event, as with any file
-                  input.
+                  Use this markup in a {framework} component, with
+                  <code>cmu-Drop__file</code> empty: <code>cmu-app.js</code> writes the chosen
+                  file's name there and adds <code>is-over</code> while a file is over the zone.
+                  Keep the zone's <code>class</code> fixed rather than set from state, or a
+                  re-render takes those away. Read the file from the input's
+                  <code>change</code> event, as with any file input.
                 </p>
               </div>
               <p>
@@ -1193,18 +1241,18 @@ function move(e) {
               </p>
               <!-- prettier-ignore -->
               <div class="kit-demo">
-        <label class="cmu-drop"><input type="file"><span>Drag the file here, or <span class="cmu-drop-pick">choose a file</span></span><span class="cmu-drop-file"></span></label>
-        <label class="cmu-drop cmu-drop-over"><input type="file"><span>Drag the file here, or <span class="cmu-drop-pick">choose a file</span></span><span class="cmu-drop-file"></span></label>
-        <label class="cmu-drop cmu-drop-has-file"><input type="file"><span>Drag a different file here, or <span class="cmu-drop-pick">choose one</span></span><span class="cmu-drop-file">15112-syllabus.pdf</span></label>
+        <label class="cmu-Drop"><input type="file"><span>Drag the file here, or <span class="cmu-Drop__pick">choose a file</span></span><span class="cmu-Drop__file"></span></label>
+        <label class="cmu-Drop is-over"><input type="file"><span>Drag the file here, or <span class="cmu-Drop__pick">choose a file</span></span><span class="cmu-Drop__file"></span></label>
+        <label class="cmu-Drop is-filled"><input type="file"><span>Drag a different file here, or <span class="cmu-Drop__pick">choose one</span></span><span class="cmu-Drop__file">15112-syllabus.pdf</span></label>
       </div>
               <div class="kit-framework" data-framework="React Svelte Vue">
                 <p>
-                  Use this markup in a {framework} component, with <code>cmu-drop-file</code> empty:
-                  <code>cmu-app.js</code> writes the chosen file's name there and adds
-                  <code>cmu-drop-over</code> while a file is over the zone. Keep the zone's
-                  <code>class</code> fixed rather than set from state, or a re-render takes those
-                  away. Read the file from the input's <code>change</code> event, as with any file
-                  input.
+                  Use this markup in a {framework} component, with
+                  <code>cmu-Drop__file</code> empty: <code>cmu-app.js</code> writes the chosen
+                  file's name there and adds <code>is-over</code> while a file is over the zone.
+                  Keep the zone's <code>class</code> fixed rather than set from state, or a
+                  re-render takes those away. Read the file from the input's
+                  <code>change</code> event, as with any file input.
                 </p>
               </div>
               <h3 id="file-picker-dialog">In a Dialog</h3>
@@ -1215,19 +1263,19 @@ function move(e) {
               </p>
               <!-- prettier-ignore -->
               <div class="kit-demo">
-        <p data-demo-skip><button type="button" class="Button cmu-solid cmu-small" data-open-dialog="kit-drop-dialog">Open the Dialog</button></p>
-        <dialog class="cmu-dialog" id="kit-drop-dialog" aria-labelledby="kit-drop-dialog-title" data-preview>
+        <p data-demo-skip><button type="button" class="Button Button--filled cmu-small" data-open-dialog="kit-drop-dialog">Open the Dialog</button></p>
+        <dialog class="cmu-Dialog" id="kit-drop-dialog" aria-labelledby="kit-drop-dialog-title" data-preview>
           <form method="dialog">
             <h2 id="kit-drop-dialog-title">Upload Syllabus</h2>
             <p>For 15-112 A and 15-112 B.</p>
-            <label class="cmu-drop">
+            <label class="cmu-Drop">
             <input type="file" name="syllabus">
-            <span>Drag the file here, or <span class="cmu-drop-pick">choose a file</span></span>
-            <span class="cmu-drop-file"></span>
+            <span>Drag the file here, or <span class="cmu-Drop__pick">choose a file</span></span>
+            <span class="cmu-Drop__file"></span>
           </label>
             <p class="cmu-hint">Any document up to 20&nbsp;MB.</p>
-            <div class="cmu-dialog-buttons">
-              <button class="Button cmu-solid" type="submit">Upload File</button>
+            <div class="cmu-Dialog__buttons">
+              <button class="Button Button--filled" type="submit">Upload File</button>
               <button class="Button" type="submit" value="cancel" formnovalidate>Cancel</button>
             </div>
           </form>
@@ -1235,15 +1283,15 @@ function move(e) {
       </div>
               <div class="kit-framework" data-framework="React Svelte Vue">
                 <p>
-                  Use this markup in a {framework} component, with <code>cmu-drop-file</code> empty:
-                  <code>cmu-app.js</code> writes the chosen file's name there and adds
-                  <code>cmu-drop-over</code> while a file is over the zone. Keep the zone's
-                  <code>class</code> fixed rather than set from state, or a re-render takes those
-                  away. Read the file from the input's <code>change</code> event, as with any file
-                  input.
+                  Use this markup in a {framework} component, with
+                  <code>cmu-Drop__file</code> empty: <code>cmu-app.js</code> writes the chosen
+                  file's name there and adds <code>is-over</code> while a file is over the zone.
+                  Keep the zone's <code>class</code> fixed rather than set from state, or a
+                  re-render takes those away. Read the file from the input's
+                  <code>change</code> event, as with any file input.
                 </p>
               </div>
-              <h2 id="tap" class="rule-top">
+              <h2 id="tap">
                 ID Tap / NFC
                 <span class="kit-where"
                   ><span class="kit-where-app" title="Requires cmu-app.css and cmu-app on body"
@@ -1274,7 +1322,7 @@ function move(e) {
                 </li>
                 <li>
                   <strong>Show the card:</strong> add
-                  <code>&lt;img class="cmu-tap-card"&gt;</code> with PlaceMellon's sample CMU ID
+                  <code>&lt;img class="cmu-Tap__card"&gt;</code> with PlaceMellon's sample CMU ID
                   card, <code>https://placemellon.andrew.cmu.edu/images/cmu-id-card.svg</code>, and
                   it takes the icon's place. Leave its <code>alt</code> empty, since the label says
                   what to do.
@@ -1292,7 +1340,7 @@ function move(e) {
                 </li>
                 <li>
                   <strong>Say who it found:</strong> after each tap, put the person's name in
-                  <code>cmu-tap-result</code>, so the person at the desk can catch a wrong card. It
+                  <code>cmu-Tap__result</code>, so the person at the desk can catch a wrong card. It
                   takes Ready's place, so the target doesn't move.
                 </li>
                 <li>
@@ -1301,28 +1349,28 @@ function move(e) {
                 </li>
               </ul>
               <p class="kit-classes">
-                <code>cmu-tap-target</code>, <code>data-cmu-tap</code>, <code>cmu-tap-card</code>,
-                <code>cmu-tap-ready</code>, <code>cmu-tap-paused</code>,
-                <code>cmu-tap-result</code>, <code>cmu-tap-other</code>,
-                <code>cmu-field-button</code>
+                <code>cmu-Tap__target</code>, <code>data-cmu-tap</code>, <code>cmu-Tap__card</code>,
+                <code>cmu-Tap__ready</code>, <code>cmu-Tap__paused</code>,
+                <code>cmu-Tap__result</code>, <code>cmu-Tap__other</code>,
+                <code>cmu-FieldButton</code>
               </p>
               <!-- prettier-ignore -->
               <div class="kit-demo">
-        <form class="cmu-tap" data-kit-tap>
-          <div class="cmu-tap-target">
-            <img class="cmu-tap-card" src="https://placemellon.andrew.cmu.edu/images/cmu-id-card.svg" alt="" width="506" height="319">
+        <form class="cmu-Tap" data-kit-tap>
+          <div class="cmu-Tap__target">
+            <img class="cmu-Tap__card" src="https://placemellon.andrew.cmu.edu/images/cmu-id-card.svg" alt="" width="506" height="319">
             <label for="kit-tap">Tap Your CMU ID</label>
-            <p class="cmu-tap-ready">Ready</p>
-            <p class="cmu-tap-paused">Select here, then tap your card on the reader.</p>
-            <p class="cmu-tap-result" role="status" data-kit-tap-result></p>
+            <p class="cmu-Tap__ready">Ready</p>
+            <p class="cmu-Tap__paused">Select here, then tap your card on the reader.</p>
+            <p class="cmu-Tap__result" role="status" data-kit-tap-result></p>
             <input type="text" id="kit-tap" name="card" autocomplete="off" inputmode="none" data-cmu-tap>
           </div>
-          <details class="cmu-more cmu-tap-other">
-            <summary><span class="cmu-more-closed">No ID card?</span> <span class="cmu-more-link cmu-cta"><span class="cmu-more-closed">Find a Person</span><span class="cmu-more-open">Hide</span></span></summary>
+          <details class="cmu-More cmu-Tap__other">
+            <summary><span class="cmu-More__closed">No ID card?</span> <span class="cmu-More__link"><span class="cmu-More__closed">Find a Person</span><span class="cmu-More__open">Hide</span></span></summary>
             <label for="kit-tap-find">Andrew ID, Name or Email</label>
-            <div class="cmu-field-button">
+            <div class="cmu-FieldButton">
               <input type="search" id="kit-tap-find" name="q">
-              <button class="Button cmu-solid" type="submit" name="find" value="1">Find</button>
+              <button class="Button Button--filled" type="submit" name="find" value="1">Find</button>
             </div>
           </details>
         </form>
@@ -1341,28 +1389,28 @@ function move(e) {
               </p>
               <!-- prettier-ignore -->
               <div class="kit-demo">
-        <p data-demo-skip><button type="button" class="Button cmu-solid cmu-small" data-open-dialog="kit-tap-dialog">Open the Dialog</button></p>
-        <dialog class="cmu-dialog" id="kit-tap-dialog" aria-labelledby="kit-tap-dialog-title" data-preview>
+        <p data-demo-skip><button type="button" class="Button Button--filled cmu-small" data-open-dialog="kit-tap-dialog">Open the Dialog</button></p>
+        <dialog class="cmu-Dialog" id="kit-tap-dialog" aria-labelledby="kit-tap-dialog-title" data-preview>
           <h2 id="kit-tap-dialog-title">Check In</h2>
-          <form class="cmu-tap" method="post" data-kit-tap>
-            <div class="cmu-tap-target">
-              <img class="cmu-tap-card" src="https://placemellon.andrew.cmu.edu/images/cmu-id-card.svg" alt="" width="506" height="319">
+          <form class="cmu-Tap" method="post" data-kit-tap>
+            <div class="cmu-Tap__target">
+              <img class="cmu-Tap__card" src="https://placemellon.andrew.cmu.edu/images/cmu-id-card.svg" alt="" width="506" height="319">
               <label for="kit-tap-dialog-card">Tap Your CMU ID</label>
-              <p class="cmu-tap-ready">Ready</p>
-              <p class="cmu-tap-paused">Select here, then tap your card on the reader.</p>
-              <p class="cmu-tap-result" role="status" data-kit-tap-result></p>
+              <p class="cmu-Tap__ready">Ready</p>
+              <p class="cmu-Tap__paused">Select here, then tap your card on the reader.</p>
+              <p class="cmu-Tap__result" role="status" data-kit-tap-result></p>
               <input type="text" id="kit-tap-dialog-card" name="card" autocomplete="off" inputmode="none" data-cmu-tap>
             </div>
-            <details class="cmu-more cmu-tap-other">
-              <summary><span class="cmu-more-closed">No ID card?</span> <span class="cmu-more-link cmu-cta"><span class="cmu-more-closed">Find a Person</span><span class="cmu-more-open">Hide</span></span></summary>
+            <details class="cmu-More cmu-Tap__other">
+              <summary><span class="cmu-More__closed">No ID card?</span> <span class="cmu-More__link"><span class="cmu-More__closed">Find a Person</span><span class="cmu-More__open">Hide</span></span></summary>
               <label for="kit-tap-dialog-find">Andrew ID, Name or Email</label>
-              <div class="cmu-field-button">
+              <div class="cmu-FieldButton">
                 <input type="search" id="kit-tap-dialog-find" name="q">
-                <button class="Button cmu-solid" type="submit" name="find" value="1">Find</button>
+                <button class="Button Button--filled" type="submit" name="find" value="1">Find</button>
               </div>
             </details>
           </form>
-          <form method="dialog" class="cmu-dialog-buttons">
+          <form method="dialog" class="cmu-Dialog__buttons">
             <button class="Button" type="submit">Done</button>
           </form>
         </dialog>
@@ -1380,7 +1428,9 @@ function move(e) {
               <h2>On This Page</h2>
               <ul>
                 <li><a class="link-underline" href="#setup">Page Setup and Forms</a></li>
-                <li><a class="link-underline" href="#form-panel">Form Panel</a></li>
+                <li>
+                  <a class="link-underline" href="#rfi-panel">Request for Information Panel</a>
+                </li>
                 <li><a class="link-underline" href="#field-row">Fields in a Row</a></li>
                 <li><a class="link-underline" href="#field-button">Field With a Button</a></li>
                 <li><a class="link-underline" href="#suggest">Search Suggestions</a></li>
@@ -1400,29 +1450,36 @@ function move(e) {
       </section>
     </main>
 
-    <section class="Section Section--full Section--gray">
-      <div class="Section__main flush">
-        <div class="PreFooter theme-dark">
-          <div class="Common flush">
-            <h2 class="h3">Carnegie Mellon Web Kilt</h2>
-            <p>
-              <a class="link-underline" href="https://github.com/cmu-web/cmu-web-kilt/issues"
-                >Ask a Question or Report a Problem</a
-              >
-            </p>
+    <footer class="Footer">
+      <div class="region region-prefooter">
+        <div class="Section Section--full">
+          <div class="Section__main flush">
+            <div class="PreFooter theme-dark">
+              <div class="Common flush">
+                <h3 class="h3">Carnegie Mellon Web Kilt</h3>
+                <p>
+                  <a
+                    class="link-underline external"
+                    href="https://github.com/cmu-web/cmu-web-kilt/issues"
+                    >Ask a Question or Report a Problem</a
+                  >
+                </p>
+              </div>
+              <ul class="Router">
+                <li><a href="./">Home</a></li>
+                <li><a href="install.html">Install</a></li>
+                <li><a href="components.html">Components</a></li>
+                <li><a href="conventions.html">Conventions</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="gallery.html">Gallery</a></li>
+                <li>
+                  <a class="external" href="https://github.com/cmu-web/cmu-web-kilt">Source Code</a>
+                </li>
+              </ul>
+            </div>
           </div>
-          <ul class="Router">
-            <li><a href="install.html">Install</a></li>
-            <li><a href="components.html">Components</a></li>
-            <li><a href="conventions.html">Conventions</a></li>
-            <li><a href="about.html">About</a></li>
-            <li><a href="gallery.html">Gallery</a></li>
-            <li><a href="https://github.com/cmu-web/cmu-web-kilt">Source Code</a></li>
-          </ul>
         </div>
       </div>
-    </section>
-    <footer class="Footer">
       <div class="Footer__main">
         <div class="Footer__brand">
           <div class="Footer__brand-main">
@@ -1453,7 +1510,7 @@ function move(e) {
             </div>
           </div>
         </div>
-        <button class="Button Button--alt Footer__back-to-top">Back to Top</button>
+        <button class="Button Button--alt Footer__back-to-top">Back to top</button>
       </div>
       <div class="Footer__legal">
         <div class="Footer__copyright"><p>Copyright © 2026 Carnegie Mellon University</p></div>

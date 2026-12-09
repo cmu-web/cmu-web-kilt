@@ -12,11 +12,14 @@
 :is(#content, #main-content) .kit-code {
   padding: 1rem 1.25rem;
 }
-/* A wide example with a background is a band too (the kit drops the line
-   after real bands) */
-:is(#content, #main-content) > .kit-demo--banded + .content > div > h2.rule-top:first-child {
-  border-top: 0;
-  padding-top: 0;
+/* A code block in its copy box: the box takes the block's space below, and
+   the code keeps room on the right for the icon */
+.kit-code-box {
+  margin: 0 0 2.5rem;
+}
+:is(#content, #main-content) .kit-code-box > .kit-code {
+  margin: 0;
+  padding-right: 3.5rem;
 }
 /* A wide example is a real section of the page: no box around it */
 .kit-demo--wide {
@@ -43,7 +46,7 @@
 }
 /* Beside a screenshot in a browser window, a figure without one drops by
    the window's bar (1.6rem), so the images' tops line up */
-.kit-demo--row:has(> .cmu-shot--browser) > figure:not(.cmu-shot--browser) {
+.kit-demo--row:has(> .cmu-Shot--browser) > figure:not(.cmu-Shot--browser) {
   margin-top: 1.6rem;
 }
 .kit-demo > :last-child:not(dialog) {
@@ -55,6 +58,7 @@
   overflow-x: auto;
   background: var(--cmu-tint);
   border: 1px solid var(--cmu-line);
+  border-radius: 0;
   font-size: 0.85rem;
   line-height: 1.5;
   white-space: pre;
@@ -71,21 +75,18 @@
 }
 .kit-classes::before {
   content: "Classes: ";
-  color: var(--cmu-muted);
 }
 .kit-classes {
   margin: 0 0 0.5rem;
-  color: var(--cmu-muted);
-  font-size: 0.9rem;
+  font: var(--text-small);
 }
-.kit-classes code {
-  color: var(--cmu-ink);
-}
-.cmu-steps .kit-code {
+.cmu-Steps .kit-code,
+.cmu-Steps .kit-code-box {
   margin: 0.5rem 0 0;
 }
 /* A screenshot right after a step's code: a gap, since they're rarely the same width */
-.cmu-steps .kit-code + .cmu-shot {
+.cmu-Steps .kit-code + .cmu-Shot,
+.cmu-Steps .kit-code-box + .cmu-Shot {
   margin-top: 1rem;
 }
 /* A chart of colors or patterns: framed like an example, with its code below */
@@ -114,11 +115,6 @@
 }
 .kit-swatches--tall > div {
   min-height: 9rem;
-}
-/* Try the Header's "Try It" eyebrow takes the section's rule (the kit gives
-   it room under the line); room above it, as for a heading */
-:is(#content, #main-content) .cmu-eyebrow.rule-top {
-  margin-top: 2rem;
 }
 /* Try the Header: a form of radio buttons and checkboxes in three groups
    side by side, at full size like any form */
@@ -162,63 +158,45 @@
 }
 
 /* What a component needs, after its heading's name: Template, CMS
-   (cmu-cms.css) or App (cmu-app.css), and Script when it needs cmu-app.js. Shaped like the kit's
-   pills (cmu-pill) */
+   (cmu-cms.css) or App (cmu-app.css), and Script when it needs cmu-app.js.
+   Square labels in the template's date badge type (meta), light gray; Script
+   in amber, the one that adds a file */
 .kit-where {
   display: inline-flex;
   flex-wrap: wrap;
   gap: 0.4rem;
   margin-left: 0.5rem;
   vertical-align: middle;
-  font-family: "Open Sans", Helvetica, sans-serif;
-  line-height: 1.4;
+  font: var(--meta);
+}
+.kit-where span,
+.kit-key {
+  padding: 0.35rem 0.5rem;
+  background: var(--gray-light);
+  color: var(--black);
+  font: var(--meta);
+  white-space: nowrap;
 }
 .kit-where span {
-  padding: 0.15rem 0.55rem;
-  border-radius: 3px;
-  font-size: 0.8rem;
-  font-weight: 700;
-  white-space: nowrap;
   cursor: help;
 }
-.kit-where-template {
-  background: var(--cmu-gray-tint);
-  color: var(--cmu-gray);
+/* On the Gallery: what a site is built with, a white label with a border */
+.kit-where .kit-where-stack,
+.kit-key.kit-where-stack {
+  background: var(--white);
+  box-shadow: none;
+  outline: 1px solid var(--gray-medium);
+  outline-offset: -1px;
 }
-.kit-where-cms {
-  background: var(--cmu-blue-tint);
-  color: var(--cmu-blue);
-}
-.kit-where-app {
-  background: var(--cmu-green-tint);
-  color: var(--cmu-green);
-}
-/* On the Gallery: what a site is built with, a plain label beside the colors */
-.kit-where-stack {
-  background: #fff;
-  color: var(--cmu-muted);
-  box-shadow: inset 0 0 0 1px var(--cmu-line);
-}
-.kit-where-script {
+.kit-where .kit-where-script,
+.kit-key.kit-where-script {
   background: var(--cmu-amber-tint);
   color: var(--cmu-amber);
-}
-.kit-where-icons {
-  background: var(--cmu-red-tint);
-  color: var(--cmu-link);
 }
 /* In the Components table, the labels fill their cell */
 td > .kit-where {
   margin-left: 0;
   flex-wrap: nowrap;
-}
-/* The same labels in running text, as a key */
-.kit-key {
-  padding: 0.1rem 0.45rem;
-  border-radius: 3px;
-  font-size: 0.8rem;
-  font-weight: 700;
-  white-space: nowrap;
 }
 /* A heading's last word and its labels, kept on one line (docs.js) */
 .kit-keep {
@@ -236,11 +214,11 @@ td > .kit-where {
 .kit-demo:has(+ .kit-how) {
   border-bottom: 1px solid var(--cmu-line);
 }
-.kit-how .cmu-tabs {
+.kit-how .cmu-Tabs {
   margin-bottom: 1rem;
 }
 .kit-how [role="tabpanel"] > .kit-code,
-.kit-how [role="tabpanel"] > .cmu-copyable {
+.kit-how [role="tabpanel"] > .cmu-Copyable {
   margin: 0;
 }
 .kit-cms {
@@ -258,9 +236,6 @@ td > .kit-where {
   width: 20rem;
   max-width: 100%;
   margin: 0;
-  padding: 0.5rem 0.75rem;
-  color: var(--cmu-ink);
-  font-size: 1.1rem;
 }
 .kit-how :is(.kit-framework-label, .kit-cms-label),
 .kit-framework-panel .kit-framework-label {
@@ -332,8 +307,8 @@ td > .kit-where {
   margin-right: 0.5rem;
 }
 .kit-markup-pick .Button[aria-pressed="true"] {
-  background-color: #000;
-  color: #fff;
+  background-color: var(--black);
+  color: var(--white);
 }
 
 /* Line 1: the docs' own text, as sections of a tertiary page */
@@ -343,12 +318,18 @@ td > .kit-where {
 .ContentSidebar__content > .kit-text:first-child {
   margin-top: 0;
 }
+/* Start each docs section (an h2 with an id) as far below the last one as
+   the template's sections sit apart */
+.ContentSidebar__content > .kit-text:not(:first-child):has(> .Common > h2[id]:first-child),
+.ContentSidebar__content > .kit-text > .Common > h2[id]:not(:first-child) {
+  margin-top: var(--panel);
+}
 .kit-split > .kit-aside {
   margin-top: 1.5rem;
 }
 
-/* A colored section in an example: the template takes the padding off
-   sections inside a ContentSidebar, so give the band room to show */
+/* A section with a background in an example: the template takes the padding
+   off sections inside a ContentSidebar, so give the section room to show */
 .kit-demo > :is(.Section--black, .Section--gray) {
   padding: var(--gutter, 2rem);
 }
@@ -356,7 +337,7 @@ td > .kit-where {
 /* Line 1: a split hero first on the page clears the template's logo, which
    hangs below the header on wide screens */
 @media (min-width: 64em) {
-  main > .kit-text:first-child .Common > .cmu-hero:first-child {
+  main > .kit-text:first-child .Common > .cmu-SplitHero:first-child {
     margin-top: 7rem;
   }
 }
@@ -382,8 +363,35 @@ td > .kit-where {
   font-weight: 600;
 }
 
-/* Edge the Preview banner with black and gold caution tape */
-.kit-preview {
+/* Make the Preview banner gold with black text, edged with black and gold
+   caution tape; outrank the primary Alert's red, which the template marks
+   !important */
+.Alert--primary.kit-preview {
+  background: #fdb515 !important;
+  color: #000;
   border-bottom: 8px solid #000;
   border-image: repeating-linear-gradient(-45deg, #000 0 10px, #fdb515 10px 20px) 8;
+}
+
+/* A divider right after the sidebar layout: drop the layout's bottom margin
+   and its last section's, and the padding above the next heading, so the
+   rule sits as far from the content on each side as the template's own
+   dividers do */
+.ContentSidebar:has(+ .kit-divider),
+.ContentSidebar:has(+ .kit-divider) .ContentSidebar__content > .Section:last-child {
+  margin-bottom: 0;
+}
+.kit-divider + .Section {
+  padding-top: 0;
+}
+
+/* A gray section among the docs' text: the template takes the padding off
+   sections inside a ContentSidebar, so give it room around its text */
+.ContentSidebar__content > .kit-text.Section--gray {
+  padding: var(--gap-sm);
+}
+
+/* Space two pagers shown in one example */
+.kit-demo .Pagination + .Pagination {
+  margin-top: 1rem;
 }

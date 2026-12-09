@@ -49,14 +49,14 @@
     <meta content="#9f0000" name="msapplication-TileColor" />
     <meta content="https://www.cmu.edu/favicon-144.png" name="msapplication-TileImage" />
   </head>
-  <body class="page-node-type-tertiary">
+  <body class="page-node-type-tertiary cmu-app">
     <a class="Button invis skip-link" href="#main-content">Skip to Main Content</a>
-    <div class="Alert flush Alert--alt kit-preview">
+    <div class="Alert flush Alert--primary kit-preview">
       <div class="Alert__content flush">
         <p class="Alert__heading"><span class="Alert__warning">Preview</span></p>
         <p class="Alert__text">
-          This is release line 1 of the kit, for CMU's new web template. It isn't released yet, and
-          its components and markup may change before it is.
+          This is release line 1 of the Web Kilt, for CMU's new web template. It isn't released yet,
+          and its components and markup may change before it is.
         </p>
       </div>
     </div>
@@ -104,17 +104,20 @@
           ></button>
           <nav class="Header__menu" aria-label="Main navigation">
             <ul class="Header__nav">
-              <li>
+              <li class="menu-item">
+                <a class="Header__mega-link" href="./"><span class="menu-no-wrap">Home</span></a>
+              </li>
+              <li class="menu-item">
                 <a class="Header__mega-link" href="install.html"
                   ><span class="menu-no-wrap">Install</span></a
                 >
               </li>
-              <li>
+              <li class="menu-item">
                 <a class="Header__mega-link" href="layout.html"
                   ><span class="menu-no-wrap">Page Layout</span></a
                 >
               </li>
-              <li>
+              <li class="menu-item">
                 <button
                   class="Header__mega-toggle"
                   aria-expanded="false"
@@ -166,12 +169,12 @@
                   </div>
                 </div>
               </li>
-              <li>
+              <li class="menu-item">
                 <a class="Header__mega-link" href="conventions.html"
                   ><span class="menu-no-wrap">Conventions</span></a
                 >
               </li>
-              <li>
+              <li class="menu-item">
                 <a class="Header__mega-link" href="about.html"
                   ><span class="menu-no-wrap">About</span></a
                 >
@@ -187,7 +190,7 @@
         <div class="ContentSidebar__header flush">
           <h1>Accounts</h1>
           <nav class="Breadcrumbs" aria-label="Breadcrumbs">
-            <a href="./">Carnegie Mellon Web Kilt</a> / <a href="components.html">Components</a> /
+            <a href="./">Home</a> / <a href="components.html">Components</a> /
             <a aria-current="page">Accounts</a>
           </nav>
         </div>
@@ -195,6 +198,11 @@
           <nav class="Subnav" aria-labelledby="kit-subnav-heading">
             <h2 class="Subnav__heading" id="kit-subnav-heading">
               <a href="./">Carnegie Mellon Web Kilt</a>
+              <button
+                class="Subnav__subtoggle"
+                aria-label="Toggle navigation"
+                aria-expanded="false"
+              ></button>
             </h2>
             <div class="Subnav__menu">
               <ul>
@@ -319,12 +327,12 @@
         <div class="ContentSidebar__content flush">
           <div class="Section kit-text">
             <div class="Common flush">
-              <p class="cmu-lead">
+              <p class="text-intro">
                 The person using an app: their name in the header, signing in, their preferences,
                 pages they can't open and acting as someone else.
               </p>
 
-              <h2 id="account" class="rule-top">
+              <h2 id="account">
                 Account Status
                 <span class="kit-where"
                   ><span class="kit-where-app" title="Requires cmu-app.css and cmu-app on body"
@@ -342,12 +350,12 @@
                 The signed-in user's name (or Sign In) in the template's roof, the strip across the
                 top, beside the menu button, and again in the menu. The roof's copy hides when the
                 menu opens and below 768px, where the menu has it instead. Signed out, it looks like
-                the template's header links. Signed in, add <code>cmu-account-open</code>: it's
-                plain text that opens the menu. If the bar also has the template's
+                the template's header links. Signed in, add <code>is-open</code>: it's plain text
+                that opens the menu. If the bar also has the template's
                 <a href="layout.html#site-search">search</a>, put the Sign In link (or your name)
                 after the search form; the kit places it between the search and the menu button.
               </p>
-              <figure class="cmu-shot">
+              <figure class="cmu-Shot">
                 <img
                   src="images/account-signed-out.png"
                   alt="The red roof signed out: the Carnegie Mellon University wordmark on the left, and Sign In beside the menu button on the right."
@@ -356,7 +364,7 @@
                 />
                 <figcaption>Signed out: Sign In, beside the menu button.</figcaption>
               </figure>
-              <figure class="cmu-shot">
+              <figure class="cmu-Shot">
                 <img
                   src="images/account-signed-in.png"
                   alt="The red roof signed in: the wordmark on the left, and the name Andrew Carnegie beside the menu button on the right."
@@ -370,19 +378,19 @@
                 red box; see <a href="#sign-in">Sign In</a> below for when to use which.
               </p>
               <p class="kit-classes">
-                <code>cmu-account</code>, <code>cmu-account-open</code>,
-                <code>cmu-account-menu</code>, <code>cmu-account-name</code>
+                <code>cmu-Account</code>, <code>is-open</code>, <code>cmu-AccountMenu</code>,
+                <code>cmu-AccountMenu__name</code>
               </p>
               <pre class="kit-code"><code>&lt;!-- In .roof, after the wordmark. Signed out: --&gt;
-&lt;a class="cmu-account" href="/login"&gt;Sign In&lt;/a&gt;
+&lt;a class="cmu-Account" href="/login"&gt;Sign In&lt;/a&gt;
 &lt;!-- Signed in: --&gt;
-&lt;a class="cmu-account cmu-account-open" href="accounts.html#nav" aria-label="Menu for Andrew Carnegie"
+&lt;a class="cmu-Account is-open" href="accounts.html#nav" aria-label="Menu for Andrew Carnegie"
    onclick="document.querySelector('.roof .menu-btn').click(); return false;"&gt;Andrew Carnegie&lt;/a&gt;
 
 &lt;!-- First item in nav#nav &gt; ul. The template shows li.secondary only in the menu.
      An &lt;a&gt; without href gets the menu's spacing but isn't a link. --&gt;
-&lt;li class="secondary cmu-account-menu"&gt;
-  &lt;a class="cmu-account-name"&gt;Andrew Carnegie&lt;/a&gt;
+&lt;li class="secondary cmu-AccountMenu"&gt;
+  &lt;a class="cmu-AccountMenu__name"&gt;Andrew Carnegie&lt;/a&gt;
   &lt;a href="/preferences"&gt;Preferences&lt;/a&gt;
   &lt;a href="/logout"&gt;Sign Out&lt;/a&gt;
 &lt;/li&gt;</code></pre>
@@ -392,7 +400,7 @@
                 under it, and a rule between them and the rest of the menu.
               </p>
 
-              <h2 id="photo" class="rule-top">
+              <h2 id="photo">
                 Profile Picture
                 <span class="kit-where"
                   ><span class="kit-where-app" title="Requires cmu-app.css and cmu-app on body"
@@ -402,27 +410,27 @@
               </h2>
               <p>
                 The signed-in user's photo, also called an avatar or account photo. When the app has
-                it, put it before their name, round: small in the roof, and larger on the right of
+                it, put it before their name, square: small in the roof, and larger on the right of
                 the menu's account block. Add
-                <code>cmu-profile-picture</code> to the image, with empty <code>alt</code> text,
+                <code>cmu-ProfilePicture</code> to the image, with empty <code>alt</code> text,
                 since their name is right beside it. With no photo, show
                 <a href="https://placemellon.andrew.cmu.edu/assets.html"
                   >PlaceMellon's default profile picture</a
                 >
                 or leave the image out, never a blank one.
               </p>
-              <p class="kit-classes"><code>cmu-profile-picture</code></p>
+              <p class="kit-classes"><code>cmu-ProfilePicture</code></p>
               <pre
                 class="kit-code"
-              ><code>&lt;a class="cmu-account cmu-account-open" href="accounts.html#nav" aria-label="Menu for Andrew Carnegie" &hellip;&gt;&lt;img class="cmu-profile-picture" src="/photos/ac00.jpg" alt=""&gt;Andrew Carnegie&lt;/a&gt;
+              ><code>&lt;a class="cmu-Account is-open" href="accounts.html#nav" aria-label="Menu for Andrew Carnegie" &hellip;&gt;&lt;img class="cmu-ProfilePicture" src="/photos/ac00.jpg" alt=""&gt;Andrew Carnegie&lt;/a&gt;
 
-&lt;li class="secondary cmu-account-menu"&gt;
-  &lt;a class="cmu-account-name"&gt;&lt;img class="cmu-profile-picture" src="/photos/ac00.jpg" alt=""&gt;Andrew Carnegie&lt;/a&gt;
+&lt;li class="secondary cmu-AccountMenu"&gt;
+  &lt;a class="cmu-AccountMenu__name"&gt;&lt;img class="cmu-ProfilePicture" src="/photos/ac00.jpg" alt=""&gt;Andrew Carnegie&lt;/a&gt;
   &lt;a href="/preferences"&gt;Preferences&lt;/a&gt;
   &lt;a href="/logout"&gt;Sign Out&lt;/a&gt;
 &lt;/li&gt;</code></pre>
 
-              <h2 id="sign-in" class="rule-top">
+              <h2 id="sign-in">
                 Sign In
                 <span class="kit-where"
                   ><span
@@ -510,7 +518,7 @@
               </p>
 
               <h3 id="sign-in-which">Which Sign In to Use</h3>
-              <ul class="cmu-checks">
+              <ul class="cmu-Checks">
                 <li>
                   <strong>The button</strong> is for a page people can use without signing in. The
                   page's own content comes first, and the button is there for the extras.
@@ -529,7 +537,7 @@
                 </li>
               </ul>
               <h3 id="signed-in">Once They're Signed In</h3>
-              <ul class="cmu-checks">
+              <ul class="cmu-Checks">
                 <li>
                   <strong>The button and the box go away,</strong> and the header shows the user's
                   name instead of Sign In (see <a href="#account">Account Status</a>).
@@ -540,7 +548,7 @@
                   to request access and where to go next.
                 </li>
               </ul>
-              <div class="cmu-callout">
+              <div class="cmu-Callout">
                 <p class="cmu-label">Style</p>
                 <p>
                   Always &ldquo;Sign In&rdquo; and &ldquo;Sign Out,&rdquo; never &ldquo;Log
@@ -551,7 +559,7 @@
           </div>
           <div class="Section kit-text">
             <div class="Common flush">
-              <h2 id="preferences" class="rule-top">
+              <h2 id="preferences">
                 Preferences
                 <span class="kit-where"
                   ><span class="kit-where-app" title="Requires cmu-app.css and cmu-app on body"
@@ -584,7 +592,7 @@
               </fieldset>
               <label for="kit-p3">Course to Show First</label>
               <select id="kit-p3"><option>15-112 Fundamentals of Programming</option><option>21-127 Concepts of Mathematics</option></select>
-              <p><button type="submit" class="Button cmu-solid">Save Preferences</button></p>
+              <p><button type="submit" class="Button Button--filled">Save Preferences</button></p>
             </form>
           </div>
 </section>
@@ -606,7 +614,7 @@
               </fieldset>
               <label for="kit-p3">Course to Show First</label>
               <select id="kit-p3"><option>15-112 Fundamentals of Programming</option><option>21-127 Concepts of Mathematics</option></select>
-              <p><button type="submit" class="Button cmu-solid">Save Preferences</button></p>
+              <p><button type="submit" class="Button Button--filled">Save Preferences</button></p>
             </form>
           </div>
         </div>
@@ -614,7 +622,7 @@
                 </div>
               </div>
 
-              <h2 id="acting-as" class="rule-top">
+              <h2 id="acting-as">
                 Acting as Another User
                 <span class="kit-where"
                   ><span class="kit-where-app" title="Requires cmu-app.css and cmu-app on body"
@@ -630,7 +638,7 @@
                 as, with a way to stop. No other kit component uses teal, so it can't be mistaken
                 for a flash or an announcement.
               </p>
-              <ul class="cmu-checks">
+              <ul class="cmu-Checks">
                 <li>
                   Add <code>cmu-acting-as</code> to <code>&lt;body&gt;</code>, and put the bar
                   anywhere inside it; the kit pins it to the bottom of the window and leaves room
@@ -645,10 +653,10 @@
                   for campus emergencies.
                 </li>
               </ul>
-              <p class="kit-classes"><code>cmu-acting-as</code>, <code>cmu-acting-bar</code></p>
+              <p class="kit-classes"><code>cmu-acting-as</code>, <code>cmu-ActingBar</code></p>
               <!-- prettier-ignore -->
               <div class="kit-demo">
-        <form class="cmu-acting-bar" method="post" action="/stop-acting">
+        <form class="cmu-ActingBar" method="post" action="/stop-acting">
           <p>You're acting as Andrew Carnegie (ac00)</p>
           <button type="submit" class="Button cmu-small">Stop Acting as Andrew Carnegie</button>
         </form>
@@ -664,29 +672,36 @@
       </section>
     </main>
 
-    <section class="Section Section--full Section--gray">
-      <div class="Section__main flush">
-        <div class="PreFooter theme-dark">
-          <div class="Common flush">
-            <h2 class="h3">Carnegie Mellon Web Kilt</h2>
-            <p>
-              <a class="link-underline" href="https://github.com/cmu-web/cmu-web-kilt/issues"
-                >Ask a Question or Report a Problem</a
-              >
-            </p>
+    <footer class="Footer">
+      <div class="region region-prefooter">
+        <div class="Section Section--full">
+          <div class="Section__main flush">
+            <div class="PreFooter theme-dark">
+              <div class="Common flush">
+                <h3 class="h3">Carnegie Mellon Web Kilt</h3>
+                <p>
+                  <a
+                    class="link-underline external"
+                    href="https://github.com/cmu-web/cmu-web-kilt/issues"
+                    >Ask a Question or Report a Problem</a
+                  >
+                </p>
+              </div>
+              <ul class="Router">
+                <li><a href="./">Home</a></li>
+                <li><a href="install.html">Install</a></li>
+                <li><a href="components.html">Components</a></li>
+                <li><a href="conventions.html">Conventions</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="gallery.html">Gallery</a></li>
+                <li>
+                  <a class="external" href="https://github.com/cmu-web/cmu-web-kilt">Source Code</a>
+                </li>
+              </ul>
+            </div>
           </div>
-          <ul class="Router">
-            <li><a href="install.html">Install</a></li>
-            <li><a href="components.html">Components</a></li>
-            <li><a href="conventions.html">Conventions</a></li>
-            <li><a href="about.html">About</a></li>
-            <li><a href="gallery.html">Gallery</a></li>
-            <li><a href="https://github.com/cmu-web/cmu-web-kilt">Source Code</a></li>
-          </ul>
         </div>
       </div>
-    </section>
-    <footer class="Footer">
       <div class="Footer__main">
         <div class="Footer__brand">
           <div class="Footer__brand-main">
@@ -717,7 +732,7 @@
             </div>
           </div>
         </div>
-        <button class="Button Button--alt Footer__back-to-top">Back to Top</button>
+        <button class="Button Button--alt Footer__back-to-top">Back to top</button>
       </div>
       <div class="Footer__legal">
         <div class="Footer__copyright"><p>Copyright © 2026 Carnegie Mellon University</p></div>

@@ -16,14 +16,14 @@
     <!-- Link previews: written by tools/opengraph.mjs -->
     <meta
       name="description"
-      content="Heats run on the Friday and Saturday mornings of Spring Carnival."
+      content="Heroes for the top of a home page or a landing page: copy beside screenshots or art, over a full-width photo or over a silent video."
     />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Carnegie Mellon Web Kilt" />
     <meta property="og:title" content="Page Tops - Carnegie Mellon Web Kilt" />
     <meta
       property="og:description"
-      content="Heats run on the Friday and Saturday mornings of Spring Carnival."
+      content="Heroes for the top of a home page or a landing page: copy beside screenshots or art, over a full-width photo or over a silent video."
     />
     <meta property="og:url" content="https://webkilt.andrew.cmu.edu/1/tops.html" />
     <meta property="og:image" content="https://webkilt.andrew.cmu.edu/1/images/preview.jpg" />
@@ -49,14 +49,14 @@
     <meta content="#9f0000" name="msapplication-TileColor" />
     <meta content="https://www.cmu.edu/favicon-144.png" name="msapplication-TileImage" />
   </head>
-  <body class="page-node-type-tertiary">
+  <body class="page-node-type-tertiary cmu-app">
     <a class="Button invis skip-link" href="#main-content">Skip to Main Content</a>
-    <div class="Alert flush Alert--alt kit-preview">
+    <div class="Alert flush Alert--primary kit-preview">
       <div class="Alert__content flush">
         <p class="Alert__heading"><span class="Alert__warning">Preview</span></p>
         <p class="Alert__text">
-          This is release line 1 of the kit, for CMU's new web template. It isn't released yet, and
-          its components and markup may change before it is.
+          This is release line 1 of the Web Kilt, for CMU's new web template. It isn't released yet,
+          and its components and markup may change before it is.
         </p>
       </div>
     </div>
@@ -104,17 +104,20 @@
           ></button>
           <nav class="Header__menu" aria-label="Main navigation">
             <ul class="Header__nav">
-              <li>
+              <li class="menu-item">
+                <a class="Header__mega-link" href="./"><span class="menu-no-wrap">Home</span></a>
+              </li>
+              <li class="menu-item">
                 <a class="Header__mega-link" href="install.html"
                   ><span class="menu-no-wrap">Install</span></a
                 >
               </li>
-              <li>
+              <li class="menu-item">
                 <a class="Header__mega-link" href="layout.html"
                   ><span class="menu-no-wrap">Page Layout</span></a
                 >
               </li>
-              <li>
+              <li class="menu-item">
                 <button
                   class="Header__mega-toggle"
                   aria-expanded="false"
@@ -166,12 +169,12 @@
                   </div>
                 </div>
               </li>
-              <li>
+              <li class="menu-item">
                 <a class="Header__mega-link" href="conventions.html"
                   ><span class="menu-no-wrap">Conventions</span></a
                 >
               </li>
-              <li>
+              <li class="menu-item">
                 <a class="Header__mega-link" href="about.html"
                   ><span class="menu-no-wrap">About</span></a
                 >
@@ -187,7 +190,7 @@
         <div class="ContentSidebar__header flush">
           <h1>Page Tops</h1>
           <nav class="Breadcrumbs" aria-label="Breadcrumbs">
-            <a href="./">Carnegie Mellon Web Kilt</a> / <a href="components.html">Components</a> /
+            <a href="./">Home</a> / <a href="components.html">Components</a> /
             <a aria-current="page">Page Tops</a>
           </nav>
         </div>
@@ -195,6 +198,11 @@
           <nav class="Subnav" aria-labelledby="kit-subnav-heading">
             <h2 class="Subnav__heading" id="kit-subnav-heading">
               <a href="./">Carnegie Mellon Web Kilt</a>
+              <button
+                class="Subnav__subtoggle"
+                aria-label="Toggle navigation"
+                aria-expanded="false"
+              ></button>
             </h2>
             <div class="Subnav__menu">
               <ul>
@@ -319,6 +327,115 @@
         <div class="ContentSidebar__content flush">
           <div class="Section kit-text">
             <div class="Common flush">
+              <p class="text-intro">
+                Heroes for the top of a home page or a landing page: copy beside screenshots or art,
+                over a full-width photo or over a silent video.
+              </p>
+
+              <h2 id="hero">
+                Split Hero
+                <span class="kit-where"
+                  ><span class="kit-where-cms" title="Requires cmu-cms.css">CMS</span
+                  ><span class="kit-where-script" title="Requires cmu-app.js">Script</span></span
+                >
+              </h2>
+              <p>
+                The top of a home page: copy on the left, art on the right. It becomes one column
+                below 820px. Use it at the top of a
+                <a href="layout.html#service-home">service description's home page</a>. Lead with a
+                tagline that says what the app does, then a button for the main action and a second,
+                outline button, "Get Started," that jumps to the first section below, headed Get
+                Started. The tagline is the page's <code>&lt;h1&gt;</code>, and so is each section's
+                heading after it (see <a href="sections.html#sections">Stacking Sections</a>). Under
+                the buttons, an optional short line in <code>cmu-muted</code> can answer the one
+                question the button raises, such as what to sign in with. Keep it to a short line,
+                and leave it out when the page answers it further down. The art can be:
+              </p>
+              <ul>
+                <li><strong>One screenshot</strong>, drawn in a browser frame.</li>
+                <li>
+                  <strong>Two or three screenshots</strong>, overlapping, with
+                  <code>cmu-SplitHero__art--stack</code>. They're cropped to the same shape from the
+                  top, and the last one is in front, so put the main one last. To let people see one
+                  up close, link it to its full-size image with <code>data-cmu-zoom</code> (see
+                  <a href="content.html#zoom">Enlarge on Click</a>).
+                </li>
+                <li>
+                  <strong>A photo</strong> with no frame, with
+                  <code>cmu-SplitHero__art--plain</code>: the place, the people or the thing the
+                  page is about.
+                </li>
+              </ul>
+              <p>
+                In the new template's way of drawing a feature, there are no gradients: the words
+                sit in a plain light gray box, and the art sits on a big solid block of color behind
+                the right side, as the template's feature panels do. The block is CMU red, the right
+                color for most sites. The template's black (<code>cmu-SplitHero--black</code>) and
+                gray (<code>cmu-SplitHero--gray</code>, which turns the words' box white) work too.
+                For a CMU Web tool or a site that wants a signature color, use one of the CMU
+                tartan's threads:
+                <code>cmu-SplitHero--blue</code>, <code>cmu-SplitHero--teal</code>,
+                <code>cmu-SplitHero--green</code> or <code>cmu-SplitHero--gold</code>. Use one color
+                across a site. Try each under the example.
+              </p>
+              <p>
+                On a dark section (<code>Section--black</code>), a black block disappears, so the
+                kit keeps it red there. At the top of a page, leave room for the header's logo,
+                which hangs below the header on wide screens.
+              </p>
+              <p class="kit-classes">
+                <code>cmu-SplitHero</code>, <code>cmu-SplitHero--black</code>,
+                <code>cmu-SplitHero--gray</code>, <code>cmu-SplitHero--blue</code>,
+                <code>cmu-SplitHero--teal</code>, <code>cmu-SplitHero--green</code>,
+                <code>cmu-SplitHero--gold</code>, <code>cmu-SplitHero__art</code>,
+                <code>cmu-SplitHero__art--stack</code>, <code>cmu-SplitHero__art--plain</code>,
+                <code>Buttons</code>
+              </p>
+              <!-- prettier-ignore -->
+              <div class="kit-demo">
+        <div class="cmu-SplitHero">
+          <div>
+            <h1>Every Heat, in One Place</h1>
+            <p class="text-intro">Find your team's heat and roll time before race day.</p>
+            <div class="Buttons">
+              <a class="Button Button--filled" href="#hero">Browse Heats</a>
+              <a class="Button Button--alt" href="#hero">Get Started</a>
+            </div>
+            <p class="cmu-muted">Anyone can browse; sign in to register a team.</p>
+          </div>
+          <div class="cmu-SplitHero__art">
+            <img src="images/hero-buggy.jpg" width="1200" height="900" alt="A page of heats: a search box over a table of teams, drivers, heats and roll times, with status pills.">
+          </div>
+        </div>
+<fieldset class="kit-swap" data-demo-skip data-kit-hero-colors>
+  <legend class="cmu-label">Block Color</legend>
+  <label><input type="radio" name="kit-hero-color" value="" checked> Red</label>
+  <label><input type="radio" name="kit-hero-color" value="cmu-SplitHero--black"> Black</label>
+  <label><input type="radio" name="kit-hero-color" value="cmu-SplitHero--gray"> Gray</label>
+  <label><input type="radio" name="kit-hero-color" value="cmu-SplitHero--blue"> Blue</label>
+  <label><input type="radio" name="kit-hero-color" value="cmu-SplitHero--teal"> Teal</label>
+  <label><input type="radio" name="kit-hero-color" value="cmu-SplitHero--green"> Green</label>
+  <label><input type="radio" name="kit-hero-color" value="cmu-SplitHero--gold"> Gold</label>
+</fieldset>
+      </div>
+              <p>Two or three screenshots, each linked to enlarge on click:</p>
+              <!-- prettier-ignore -->
+              <div class="kit-demo">
+        <div class="cmu-SplitHero__art cmu-SplitHero__art--stack">
+          <a href="images/hero-l1-sections.jpg" data-cmu-zoom><img src="images/hero-l1-sections.jpg" alt="These docs' Page Sections page: the Panel example in the new template's Drupal markup."></a>
+          <a href="images/hero-l1-layout.jpg" data-cmu-zoom><img src="images/hero-l1-layout.jpg" alt="These docs' Page Layout page: the new template's header as an example under The Header."></a>
+        </div>
+      </div>
+              <p>A photo:</p>
+              <pre
+                class="kit-code"
+              ><code>&lt;div class="cmu-SplitHero__art cmu-SplitHero__art--plain"&gt;
+  &lt;img src="images/buggy-team.jpg" alt="A buggy team at the Hill 1 start, with pushers lined up behind the buggy."&gt;
+&lt;/div&gt;</code></pre>
+            </div>
+          </div>
+          <div class="Section kit-text">
+            <div class="Common flush">
               <h3 id="hero-blocks">Block Colors</h3>
               <p>A photo on a black block, then the gray block:</p>
             </div>
@@ -326,13 +443,13 @@
           <div class="kit-variant" data-markup="drupal">
             <!-- prettier-ignore -->
             <div class="kit-demo">
-<div class="cmu-hero cmu-hero--black">
+<div class="cmu-SplitHero cmu-SplitHero--black">
   <div>
     <h1>Race Through Schenley Park</h1>
-    <p class="cmu-lead">Heats run on the Friday and Saturday mornings of Spring Carnival.</p>
-    <div class="cmu-cta-row"><a class="Button cmu-solid" href="#hero-blocks">Book a Roll</a> <a class="cmu-cta" href="#hero-blocks">Get Started</a></div>
+    <p class="text-intro">Heats run on the Friday and Saturday mornings of Spring Carnival.</p>
+    <div class="Buttons"><a class="Button Button--filled" href="#hero-blocks">Book a Roll</a> <a class="Button Button--alt" href="#hero-blocks">Get Started</a></div>
   </div>
-  <div class="cmu-hero-art cmu-hero-art--plain">
+  <div class="cmu-SplitHero__art cmu-SplitHero__art--plain">
     <img src="https://placemellon.andrew.cmu.edu/900/675?category=labs" width="900" height="675" alt="Placeholder photo of a Carnegie Mellon lab.">
   </div>
 </div>
@@ -341,13 +458,13 @@
           <div class="kit-variant" data-markup="drupal">
             <!-- prettier-ignore -->
             <div class="kit-demo">
-<div class="cmu-hero cmu-hero--gray">
+<div class="cmu-SplitHero cmu-SplitHero--gray">
   <div>
     <h1>Race Through Schenley Park</h1>
-    <p class="cmu-lead">Heats run on the Friday and Saturday mornings of Spring Carnival.</p>
-    <div class="cmu-cta-row"><a class="Button cmu-solid" href="#hero-blocks">Book a Roll</a> <a class="cmu-cta" href="#hero-blocks">Get Started</a></div>
+    <p class="text-intro">Heats run on the Friday and Saturday mornings of Spring Carnival.</p>
+    <div class="Buttons"><a class="Button Button--filled" href="#hero-blocks">Book a Roll</a> <a class="Button Button--alt" href="#hero-blocks">Get Started</a></div>
   </div>
-  <div class="cmu-hero-art cmu-hero-art--plain">
+  <div class="cmu-SplitHero__art cmu-SplitHero__art--plain">
     <img src="https://placemellon.andrew.cmu.edu/900/675?category=campus" width="900" height="675" alt="Placeholder photo of the Carnegie Mellon campus.">
   </div>
 </div>
@@ -362,13 +479,13 @@
             <!-- prettier-ignore -->
             <div class="kit-demo">
 <section class="Section Section--black">
-<div class="cmu-hero">
+<div class="cmu-SplitHero">
   <div>
     <h2>Watch Your Heat</h2>
-    <p class="cmu-lead">We film every heat and send your team a captioned video.</p>
-    <div class="cmu-cta-row"><a class="Button cmu-solid" href="#hero-blocks">Watch the Heats</a></div>
+    <p class="text-intro">We film every heat and send your team a captioned video.</p>
+    <div class="Buttons"><a class="Button Button--filled" href="#hero-blocks">Watch the Heats</a></div>
   </div>
-  <div class="cmu-hero-art cmu-hero-art--plain">
+  <div class="cmu-SplitHero__art cmu-SplitHero__art--plain">
     <img src="https://placemellon.andrew.cmu.edu/900/675?category=classrooms" width="900" height="675" alt="Placeholder photo of a Carnegie Mellon classroom.">
   </div>
 </div>
@@ -377,111 +494,8 @@
           </div>
           <div class="Section kit-text">
             <div class="Common flush">
-              <p class="cmu-lead">
-                Heroes for the top of a home page or a landing page: copy beside screenshots or art,
-                over a full-width photo or over a silent video.
-              </p>
-
-              <h2 id="hero" class="rule-top">
-                Split Hero
-                <span class="kit-where"
-                  ><span class="kit-where-cms" title="Requires cmu-cms.css">CMS</span
-                  ><span class="kit-where-script" title="Requires cmu-app.js">Script</span></span
-                >
-              </h2>
-              <p>
-                The top of a home page: copy on the left, art on the right. It becomes one column
-                below 820px. Use it at the top of a
-                <a href="layout.html#service-home">service description's home page</a>. Lead with a
-                tagline that says what the app does, then a button for the main action and a "Get
-                Started" call to action that jumps to the first section below, headed Get Started.
-                The tagline is the page's <code>&lt;h1&gt;</code>, and so is each section's heading
-                after it (see <a href="sections.html#sections">Stacking Sections</a>). Under the
-                buttons, an optional
-                <a href="content.html#cta-row">note</a> (<code>cmu-cta-note</code>) can answer the
-                one question the button raises, such as what to sign in with. Keep it to a short
-                line, and leave it out when the page answers it further down. The art can be:
-              </p>
-              <ul>
-                <li><strong>One screenshot</strong>, drawn in a browser frame.</li>
-                <li>
-                  <strong>Two or three screenshots</strong>, overlapping, with
-                  <code>cmu-hero-art--stack</code>. They're cropped to the same shape from the top,
-                  and the last one is in front, so put the main one last. To let people see one up
-                  close, link it to its full-size image with <code>data-cmu-zoom</code> (see
-                  <a href="content.html#zoom">Enlarge on Click</a>).
-                </li>
-                <li>
-                  <strong>A photo</strong> with no frame, with <code>cmu-hero-art--plain</code>: the
-                  place, the people or the thing the page is about.
-                </li>
-              </ul>
-              <p>
-                In the new template's way of drawing a feature, there are no gradients: the words
-                sit in a plain light gray box, and the art sits on a big solid block of color behind
-                the right side, as the template's feature panels do. The block is CMU red, the right
-                color for most sites. The template's black (<code>cmu-hero--black</code>) and gray
-                (<code>cmu-hero--gray</code>, which turns the words' box white) work too. For a CMU
-                Web tool or a site that wants a signature color, use one of the CMU tartan's
-                threads:
-                <code>cmu-hero--blue</code>, <code>cmu-hero--teal</code>,
-                <code>cmu-hero--green</code> or <code>cmu-hero--gold</code>. Use one color across a
-                site. Try each under the example.
-              </p>
-              <p>
-                On a dark section (<code>Section--black</code>), a black block disappears, so the
-                kit keeps it red there. At the top of a page, leave room for the header's logo,
-                which hangs below the header on wide screens.
-              </p>
-              <p class="kit-classes">
-                <code>cmu-hero</code>, <code>cmu-hero--black</code>, <code>cmu-hero--gray</code>,
-                <code>cmu-hero--blue</code>, <code>cmu-hero--teal</code>,
-                <code>cmu-hero--green</code>, <code>cmu-hero--gold</code>,
-                <code>cmu-hero-art</code>, <code>cmu-hero-art--stack</code>,
-                <code>cmu-hero-art--plain</code>, <code>cmu-cta-note</code>
-              </p>
-              <!-- prettier-ignore -->
-              <div class="kit-demo">
-        <div class="cmu-hero">
-          <div>
-            <h1>CMU Syllabi, in One Place</h1>
-            <p class="cmu-lead">Find a course's syllabus before you register.</p>
-            <div class="cmu-cta-row">
-              <a class="Button cmu-solid" href="#hero">Browse Syllabi</a>
-              <a class="cmu-cta" href="#hero">Get Started</a>
-              <p class="cmu-cta-note">Anyone can search; sign in to view a syllabus.</p>
-            </div>
-          </div>
-          <div class="cmu-hero-art">
-            <img src="images/gallery-syllabus-registry.jpg" alt="A home page with a search box over a table of course sections with status pills, and a Sign In button.">
-          </div>
-        </div>
-<fieldset class="kit-swap" data-demo-skip data-kit-hero-colors>
-  <legend class="cmu-label">Block Color</legend>
-  <label><input type="radio" name="kit-hero-color" value="" checked> Red</label>
-  <label><input type="radio" name="kit-hero-color" value="cmu-hero--black"> Black</label>
-  <label><input type="radio" name="kit-hero-color" value="cmu-hero--gray"> Gray</label>
-  <label><input type="radio" name="kit-hero-color" value="cmu-hero--blue"> Blue</label>
-  <label><input type="radio" name="kit-hero-color" value="cmu-hero--teal"> Teal</label>
-  <label><input type="radio" name="kit-hero-color" value="cmu-hero--green"> Green</label>
-  <label><input type="radio" name="kit-hero-color" value="cmu-hero--gold"> Gold</label>
-</fieldset>
-      </div>
-              <p>Two or three screenshots, each linked to enlarge on click:</p>
-              <!-- prettier-ignore -->
-              <div class="kit-demo">
-        <div class="cmu-hero-art cmu-hero-art--stack">
-          <a href="images/hero-l1-sections.jpg" data-cmu-zoom><img src="images/hero-l1-sections.jpg" alt="These docs' Page Sections page: the Cards on Gray example in the new template's Drupal markup."></a>
-          <a href="images/hero-l1-layout.jpg" data-cmu-zoom><img src="images/hero-l1-layout.jpg" alt="These docs' Page Layout page: the new template's header as an example under The Header."></a>
-        </div>
-      </div>
-              <p>A photo:</p>
-              <pre class="kit-code"><code>&lt;div class="cmu-hero-art cmu-hero-art--plain"&gt;
-  &lt;img src="images/buggy-team.jpg" alt="A buggy team at the Hill 1 start, with pushers lined up behind the buggy."&gt;
-&lt;/div&gt;</code></pre>
-
-              <h2 id="photo-hero" class="rule-top">
-                Full-Width Photo Hero
+              <h2 id="photo-hero">
+                Hero
                 <span class="kit-where"
                   ><span
                     class="kit-where-template"
@@ -491,23 +505,29 @@
                 >
               </h2>
               <p>
-                A full-width photo at the top of a page, before the breadcrumbs. It's a
-                <code>div.hero</code> with the photo as its background: a 900 &times; 600 version in
-                <code>style</code> for phones, and a 1400 &times; 700 version in
-                <code>data-img</code>, which the template's script swaps in on wider screens. Give
-                it <code>role="img"</code> and an <code>aria-label</code> describing the photo. On a
-                page with a hero, the template drops the line under the header's tabs, since the
-                photo sits right below them.
+                A full-width photo at the top of a page, before the breadcrumbs, with a title over
+                it and at most one button. In the new template's markup it's a <code>Hero</code>:
+                the photo is an <code>&lt;img&gt;</code> in <code>Hero__background</code>, with alt
+                text that describes it. On a page with a hero, the template drops the line under the
+                header's tabs, since the photo sits right below them.
               </p>
               <p>
-                Over the photo, either a line of text in a dark band (<code>div.text</code>, with an
+                In the Cascade markup it's a <code>div.hero</code> with the photo as its background:
+                a 900 &times; 600 version in <code>style</code> for phones, and a 1400 &times; 700
+                version in <code>data-img</code>, which the template's script swaps in on wider
+                screens. Give it <code>role="img"</code> and an <code>aria-label</code> describing
+                the photo.
+              </p>
+              <p>
+                Over the photo, either a line of text on a dark strip (<code>div.text</code>, with
+                an
                 <code>&lt;h1&gt;</code> and an optional <code>&lt;h2&gt;</code>), or a white box
                 that links somewhere (<code>a.box</code>, with <code>left</code> or
                 <code>right</code>).
               </p>
               <p>
                 Options: <code>tall</code> fills the window and adds an arrow down to the page, a
-                <code>p.caption</code> puts a line of text in a white band near the bottom, and
+                <code>p.caption</code> puts a line of text on a white strip near the bottom, and
                 <code>small</code> or <code>large</code> on the box sets its width.
                 <code>mask</code> lays a fine screen over a soft, low-resolution photo.
               </p>
@@ -585,7 +605,7 @@
           <a class="box left" href="#photo-hero">
             <h1>Practice Rolls Are Back for Spring</h1>
             <p>Book one for your team.</p>
-            <p class="cmu-cta">Register a Team</p>
+            <p><span class="Button">Register a Team</span></p>
           </a>
         </div>
       </div>
@@ -612,7 +632,7 @@
                   More panels make it rotate, and Silent Background Video plays a video instead of a
                   photo.
                 </p>
-                <figure class="cmu-shot">
+                <figure class="cmu-Shot">
                   <img
                     src="images/cascade-hero.png"
                     alt="The hero's fields in Cascade: Hero Fills Entire Screen, Overlay Header, Type (Rotator or Silent Background Video), then a panel's images and alt text."
@@ -624,18 +644,15 @@
               <p>
                 The previous template's hero slideshow (heroes in a
                 <code>section.js-flickityCustom</code>) isn't part of the new template; use one
-                hero, and a <a href="sections.html#carousel">carousel</a> lower on the page if you
-                have more photos. For a service description, the kit's
+                hero, and a <a href="sections.html#image-carousel">carousel</a> lower on the page if
+                you have more photos. For a service description, the kit's
                 <a href="#hero">split hero</a> with screenshots usually says more than a photo.
               </p>
             </div>
           </div>
           <div class="Section kit-text">
-            <div class="Common flush"></div>
-          </div>
-          <div class="Section kit-text">
             <div class="Common flush">
-              <h2 id="program-hero" class="rule-top">
+              <h2 id="program-hero">
                 Program Hero
                 <span class="kit-where"
                   ><span
@@ -668,7 +685,7 @@
         <div class="Hero__main-content flush">
           <h1>Video Production Certificate</h1>
           <p>Four workshops in design, driving and pushing, open to any CMU student.</p>
-          <div class="Buttons"><a class="Button" href="#program-hero">How to Apply</a></div>
+          <div class="Buttons Buttons--alt"><a class="Button" href="#program-hero">See How to Apply</a></div>
         </div>
         <div>
           <div class="columns">
@@ -689,8 +706,8 @@
           </div>
           <div class="Section kit-text">
             <div class="Common flush">
-              <h2 id="video-hero" class="rule-top">
-                Silent Video Hero
+              <h2 id="video-hero">
+                Video Hero
                 <span class="kit-where"
                   ><span
                     class="kit-where-template"
@@ -711,7 +728,18 @@
                 class="kit-code"
               ><code>&lt;script src="https://www.youtube.com/iframe_api"&gt;&lt;/script&gt;
 &lt;script src="https://www.cmu.edu/common/standard-v6/js/tubular-reload.min.js"&gt;&lt;/script&gt;</code></pre>
-              <p class="kit-classes"><code>hero tubular</code>, <code>data-vid</code></p>
+              <p>
+                In the Drupal markup, the video is a <code>&lt;video&gt;</code> with
+                <code>autoplay loop muted playsinline</code> in <code>Hero__background</code>, and a
+                <code>Hero__control</code> button ("Toggle video") pauses and plays it; while it's
+                paused, <code>Hero__control--paused</code> shows a play icon. With reduced motion
+                set, the video starts paused. The template's own script does this on its sites;
+                elsewhere the kit's <code>cmu-app.js</code> does the same.
+              </p>
+              <p class="kit-classes">
+                <code>hero tubular</code>, <code>data-vid</code>, <code>Hero__control</code>,
+                <code>Hero__control--paused</code>
+              </p>
             </div>
           </div>
           <div class="kit-variants">
@@ -757,35 +785,234 @@
                   <code>tall</code>.
                 </p>
               </div>
+              <h2 id="home-hero">
+                Home Page Hero
+                <span class="kit-where"
+                  ><span
+                    class="kit-where-template"
+                    title="In the template's main stylesheet and script; nothing from the kit"
+                    >Template</span
+                  ></span
+                >
+              </h2>
+              <p>
+                The top of a site's home page: a photo or silent video that fills the window (<code
+                  >Hero--home Hero--tall</code
+                >), a big title, one call to action and a strip of up to three headlines
+                (<code>Hero__posts</code>), each a link to a story. The strip sits on a black bar at
+                the hero's bottom right, with a red tick before each headline; on phones it runs
+                full width under the photo. With a video, add the pause button
+                (<code>Hero__control</code>) as in the <a href="#video-hero">Video Hero</a>; the
+                template then moves it to the left of the headlines.
+              </p>
+              <div class="cmu-Callout">
+                <p class="cmu-label">Style</p>
+                <p>Keep each headline to one short line, and the title to a sentence or less.</p>
+              </div>
+              <p class="kit-classes">
+                <code>Hero</code>, <code>Hero--home</code>, <code>Hero--tall</code>,
+                <code>Hero__posts</code>, <code>Hero__control</code>,
+                <code>link-underline-swipe</code>, <code>theme-dark</code>
+              </p>
+              <p class="kit-markup-note">
+                <span class="cmu-label">Drupal Markup</span> In the Drupal stylesheet only;
+                <code>cascade.css</code> has no equivalent.
+              </p>
             </div>
+          </div>
+          <div class="kit-variant" data-markup="drupal">
+            <!-- prettier-ignore -->
+            <div class="kit-demo" data-frame data-frame-width="1280">
+<section class="Hero Hero--home Hero--tall theme-dark">
+  <div class="Hero__wrapper">
+    <div class="Hero__background"><img src="https://placemellon.andrew.cmu.edu/1920/1080?category=campus" width="1920" height="1080" alt="The Carnegie Mellon campus."></div>
+    <div class="Hero__main-content Common flush">
+      <h1>Spring Carnival Sweepstakes</h1>
+      <div class="Buttons Buttons--alt"><a class="Button" href="#home-hero">Register a Team</a></div>
+    </div>
+  </div>
+  <ul class="Hero__posts">
+    <li><a class="link-underline-swipe" href="#home-hero">Heats Start at 8 a.m. Friday</a></li>
+    <li><a class="link-underline-swipe" href="#home-hero">Every Team Gets Two New Helmets</a></li>
+    <li><a class="link-underline-swipe" href="#home-hero">Practice Rolls Open in March</a></li>
+  </ul>
+</section>
+</div>
+            <div class="kit-cms" data-cms="Drupal">
+              <p class="cmu-label kit-cms-label">In Drupal</p>
+              <p>
+                Unit sites get it on the home page's own content type, with its headlines chosen
+                there.
+              </p>
+            </div>
+          </div>
+          <div class="Section kit-text">
+            <div class="Common flush">
+              <h2 id="faculty-hero">
+                Faculty Hero
+                <span class="kit-where"
+                  ><span
+                    class="kit-where-template"
+                    title="In the template's main stylesheet and script; nothing from the kit"
+                    >Template</span
+                  ></span
+                >
+              </h2>
+              <p>
+                The top of a person's bio page (<code>Hero--faculty</code>): a square portrait
+                beside their name, with a red rule under it, their title and two columns of details,
+                such as their contact information and the programs they teach in. It's light gray,
+                and <code>Hero--faculty--dark</code> makes it black; the dark one suits a short bio
+                with only a name. The contact list is a widget list (<code>Widget__list</code>) with
+                <code>Widget__list--red</code> for red icons; see
+                <a href="sidebars.html#widgets">Widgets</a>. Put the breadcrumbs right after the
+                hero, with <code>Breadcrumbs--light</code> so they sit on white. The rest of the bio
+                follows in a <a href="layout.html#content-sidebar">Content Sidebar</a>.
+              </p>
+              <p class="kit-classes">
+                <code>Hero--faculty</code>, <code>Hero--faculty--dark</code>,
+                <code>Hero__faculty-main</code>, <code>columns</code>,
+                <code>Widget__list--red</code>, <code>Breadcrumbs--light</code>
+              </p>
+              <p class="kit-markup-note">
+                <span class="cmu-label">Drupal Markup</span> In the Drupal stylesheet only;
+                <code>cascade.css</code> has no equivalent. For the Cascade markup, see
+                <a href="people.html#bio">Bio Page</a>.
+              </p>
+              <h3 id="faculty-hero-gray">Gray</h3>
+              <p>A full bio's hero, with contact details and programs:</p>
+            </div>
+          </div>
+          <div class="kit-variant" data-markup="drupal">
+            <!-- prettier-ignore -->
+            <div class="kit-demo" data-frame data-frame-width="1280">
+<section class="Hero Hero--faculty">
+  <div class="Hero__wrapper">
+    <div class="Common flush">
+      <img src="https://placemellon.andrew.cmu.edu/500.svg?scotty=bust" width="500" height="500" alt="">
+      <div class="Hero__faculty-main">
+        <h1 class="h1">Andrew Carnegie</h1>
+        <div class="flush">
+          <p class="h5">Chair, Spring Carnival Sweepstakes</p>
+          <div class="columns">
+            <div class="flush">
+              <p class="reduce-margin"><strong>Contact</strong></p>
+              <ul class="Widget__list Widget__list--red">
+                <li><span class="Widget__icon"><span class="invis">Email</span><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 18 13"> <path d="M2.106 0h13.786c.038.006.075.015.113.019.338.036.66.134.96.31.109.065.11.084.013.175l-.035.031C14.477 2.767 12.01 4.997 9.545 7.23c-.353.319-.738.319-1.091 0L2.768 2.085 1.028.512C.92.412.922.396 1.045.324c.183-.107.377-.182.577-.238.16-.045.324-.054.485-.086ZM0 11.119V1.883c.05-.34.157-.652.348-.93C.415.857.461.85.548.928c2.01 1.823 4.024 3.643 6.036 5.463.12.11.12.11 0 .219L.555 12.064c-.116.104-.12.103-.212-.027A2.092 2.092 0 0 1 0 11.119Z"/> <path d="M8.995 13H2.32a2.48 2.48 0 0 1-1.25-.307c-.157-.09-.159-.1-.024-.223l4.97-4.495c.351-.317.703-.631 1.05-.952.08-.073.135-.077.215-.002.238.223.482.437.723.655a1.458 1.458 0 0 0 1.993-.004c.235-.214.474-.423.705-.641.085-.08.145-.083.234-.002.833.759 1.67 1.513 2.505 2.27l3.496 3.162.044.04c.093.088.092.106-.011.167-.3.178-.62.28-.96.311-.17.017-.342.02-.514.02H8.995ZM18 6.495v4.416c0 .42-.115.797-.347 1.131-.085.124-.094.126-.204.025l-3.497-3.161-2.533-2.293c-.124-.112-.124-.113.001-.227L17.422.955c.143-.13.144-.129.252.034.216.325.326.687.325 1.09v4.415Z"/> </svg></span> <span><a href="mailto:ac00@andrew.cmu.edu">ac00@andrew.cmu.edu</a></span></li>
+                <li><span class="Widget__icon"><span class="invis">Phone</span><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 18 18"> <path d="M0 4.251c.049-.337.065-.677.156-1.01C.388 2.396.79 1.642 1.339.963a1.997 1.997 0 0 1 1-.675 7.862 7.862 0 0 1 1.326-.28c.298-.036.536.05.704.318.37.593.682 1.219 1.024 1.828.295.525.595 1.046.931 1.546.373.555.338.832-.116 1.325-.405.44-.906.768-1.352 1.16-.675.592-.708.8-.257 1.575.558.959 1.14 1.898 1.878 2.734.924 1.048 2.006 1.896 3.21 2.591.347.2.679.426 1.05.587.288.124.517.05.73-.146.27-.248.512-.519.731-.81.273-.365.57-.706.91-1.009.363-.323.623-.374 1.025-.109 1.081.712 2.23 1.303 3.355 1.938.25.141.483.3.512.626v.133c-.026.176-.055.35-.077.527-.13 1.038-.61 1.827-1.545 2.35-.7.39-1.418.699-2.21.828h-1.114a11.108 11.108 0 0 1-1.837-.52c-1.007-.38-2.028-.725-2.957-1.285-1.442-.87-2.679-1.987-3.867-3.171-1.938-1.932-3.279-4.209-4.054-6.83C.172 5.63.036 5.065 0 4.475v-.223Z"/> </svg></span> <span><a href="tel:+14125550100">412-555-0100</a></span></li>
+                <li><span class="Widget__icon"><span class="invis">Address</span><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 18 22"> <path d="M9 22c4.5-4.4 9-8.34 9-13.2C18 3.94 13.97 0 9 0S0 3.94 0 8.8c0 4.86 4.5 8.8 9 13.2ZM9 6.356c1.38 0 2.5 1.094 2.5 2.444 0 1.35-1.12 2.444-2.5 2.444S6.5 10.15 6.5 8.8c0-1.35 1.12-2.444 2.5-2.444Z"/> </svg></span> <span>Cohon Center, Pittsburgh, PA 15213</span></li>
+              </ul>
+            </div>
+            <div class="flush">
+              <p class="reduce-margin"><strong>Committees</strong></p>
+              <ul>
+                <li><a href="#faculty-hero">Safety Committee</a></li>
+                <li><a href="#faculty-hero">Rules Committee</a></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<nav class="Breadcrumbs Breadcrumbs--light" aria-label="Breadcrumb"><a href="#faculty-hero">Home</a> / <a href="#faculty-hero">People</a> / <a href="#faculty-hero" aria-current="page">Andrew Carnegie</a></nav>
+</div>
+          </div>
+          <div class="Section kit-text">
+            <div class="Common flush">
+              <h3 id="faculty-hero-dark">Dark</h3>
+              <p>A short bio's hero, with only a name:</p>
+            </div>
+          </div>
+          <div class="kit-variant" data-markup="drupal">
+            <!-- prettier-ignore -->
+            <div class="kit-demo" data-frame data-frame-width="1280">
+<section class="Hero Hero--faculty Hero--faculty--dark">
+  <div class="Hero__wrapper">
+    <div class="Common flush">
+      <img src="https://placemellon.andrew.cmu.edu/500.svg?scotty=bust" width="500" height="500" alt="">
+      <div class="Hero__faculty-main">
+        <h1 class="h1">Margaret Morrison</h1>
+      </div>
+    </div>
+  </div>
+</section>
+<nav class="Breadcrumbs Breadcrumbs--light" aria-label="Breadcrumb"><a href="#faculty-hero">Home</a> / <a href="#faculty-hero">People</a> / <a href="#faculty-hero" aria-current="page">Margaret Morrison</a></nav>
+</div>
+          </div>
+          <div class="Section kit-text">
+            <div class="Common flush">
+              <h2 id="news-hero">
+                News Hero
+                <span class="kit-where"
+                  ><span
+                    class="kit-where-template"
+                    title="In the template's main stylesheet and script; nothing from the kit"
+                    >Template</span
+                  ></span
+                >
+              </h2>
+              <p>
+                The top of a news story: a wide photo, twice as wide as it is tall, with no dark
+                layer and no words over it (<code>Hero--news Hero--hidden</code>). The story's title
+                stays in the hero for screen readers, hidden with <code>invis</code>, and shows in
+                the story's <a href="news.html#article-header">article header</a> below.
+              </p>
+              <p class="kit-classes">
+                <code>Hero--news</code>, <code>Hero--hidden</code>, <code>invis</code>
+              </p>
+              <p class="kit-markup-note">
+                <span class="cmu-label">Drupal Markup</span> In the Drupal stylesheet only;
+                <code>cascade.css</code> has no equivalent.
+              </p>
+            </div>
+          </div>
+          <div class="kit-variant" data-markup="drupal">
+            <!-- prettier-ignore -->
+            <div class="kit-demo" data-frame data-frame-width="1280">
+<section class="Hero Hero--news Hero--hidden theme-dark">
+  <div class="Hero__wrapper">
+    <div class="Hero__background"><img src="https://placemellon.andrew.cmu.edu/2000/1000?category=campus" width="2000" height="1000" alt="Placeholder photo of the Carnegie Mellon campus."></div>
+    <div class="Hero__main-content Common flush invis"><h1>Every Team Now Gets Two New Helmets</h1></div>
+  </div>
+</section>
+</div>
           </div>
         </div>
       </section>
     </main>
 
-    <section class="Section Section--full Section--gray">
-      <div class="Section__main flush">
-        <div class="PreFooter theme-dark">
-          <div class="Common flush">
-            <h2 class="h3">Carnegie Mellon Web Kilt</h2>
-            <p>
-              <a class="link-underline" href="https://github.com/cmu-web/cmu-web-kilt/issues"
-                >Ask a Question or Report a Problem</a
-              >
-            </p>
+    <footer class="Footer">
+      <div class="region region-prefooter">
+        <div class="Section Section--full">
+          <div class="Section__main flush">
+            <div class="PreFooter theme-dark">
+              <div class="Common flush">
+                <h3 class="h3">Carnegie Mellon Web Kilt</h3>
+                <p>
+                  <a
+                    class="link-underline external"
+                    href="https://github.com/cmu-web/cmu-web-kilt/issues"
+                    >Ask a Question or Report a Problem</a
+                  >
+                </p>
+              </div>
+              <ul class="Router">
+                <li><a href="./">Home</a></li>
+                <li><a href="install.html">Install</a></li>
+                <li><a href="components.html">Components</a></li>
+                <li><a href="conventions.html">Conventions</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="gallery.html">Gallery</a></li>
+                <li>
+                  <a class="external" href="https://github.com/cmu-web/cmu-web-kilt">Source Code</a>
+                </li>
+              </ul>
+            </div>
           </div>
-          <ul class="Router">
-            <li><a href="install.html">Install</a></li>
-            <li><a href="components.html">Components</a></li>
-            <li><a href="conventions.html">Conventions</a></li>
-            <li><a href="about.html">About</a></li>
-            <li><a href="gallery.html">Gallery</a></li>
-            <li><a href="https://github.com/cmu-web/cmu-web-kilt">Source Code</a></li>
-          </ul>
         </div>
       </div>
-    </section>
-    <footer class="Footer">
       <div class="Footer__main">
         <div class="Footer__brand">
           <div class="Footer__brand-main">
@@ -816,7 +1043,7 @@
             </div>
           </div>
         </div>
-        <button class="Button Button--alt Footer__back-to-top">Back to Top</button>
+        <button class="Button Button--alt Footer__back-to-top">Back to top</button>
       </div>
       <div class="Footer__legal">
         <div class="Footer__copyright"><p>Copyright © 2026 Carnegie Mellon University</p></div>

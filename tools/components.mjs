@@ -38,9 +38,9 @@ const rows = [];
 for (const file of PAGES) {
   const html = read(file);
   const page = pageTitle(html);
-  // Each docs section starts with <h2 id="…" class="rule-top">; headings
-  // inside examples have neither
-  const parts = html.split(/<h2 id="(?=[\w-]+" class="rule-top")/).slice(1);
+  // Each docs section starts with <h2 id="…">; headings inside examples
+  // have no id or one that starts with kit-
+  const parts = html.split(/<h2 id="(?=(?!kit-)[\w-]+">)/).slice(1);
   for (const part of parts) {
     const [, id, heading] = part.match(/^([\w-]+)"[^>]*>(.*?)<\/h2\s*>/s);
     // Where it works: the labels after the heading's name. Page Layout's own
@@ -70,18 +70,20 @@ for (const file of PAGES) {
 
 const esc = (s) => s.replace(/&(?!\w+;)/g, "&amp;");
 const table = `<!-- components:start (written by tools/components.mjs) -->
-      <table class="alternate cmu-full" id="kit-components" data-kit-sortable>
-        <thead><tr><th scope="col" data-sort-key="name" aria-sort="ascending"><button class="cmu-sort" type="button">Component<span class="cmu-sort-arrow"> ▲</span></button></th><th scope="col" data-sort-key="set"><button class="cmu-sort" type="button">Requires<span class="cmu-sort-arrow"></span></button></th><th scope="col" data-sort-key="page"><button class="cmu-sort" type="button">Page<span class="cmu-sort-arrow"></span></button></th><th scope="col">Classes</th></tr></thead>
+      <div class="Table__stack">
+      <table id="kit-components" data-kit-sortable>
+        <thead><tr><th scope="col" data-sort-key="name" aria-sort="ascending"><button class="cmu-SortButton" type="button">Component<span class="cmu-SortButton__arrow"> ▲</span></button></th><th scope="col" data-sort-key="set"><button class="cmu-SortButton" type="button">Requires<span class="cmu-SortButton__arrow"></span></button></th><th scope="col" data-sort-key="page"><button class="cmu-SortButton" type="button">Page<span class="cmu-SortButton__arrow"></span></button></th><th scope="col">Classes</th></tr></thead>
         <tbody>
 ${rows
   .sort((a, b) => a.name.localeCompare(b.name))
   .map(
     (r) =>
-      `          <tr><td><a href="${r.href}">${esc(r.name)}</a></td><td class="cmu-fit">${r.pills}</td><td>${esc(r.page)}</td><td>${r.classes ? `<code>${r.classes.split(", ").join("</code>, <code>")}</code>` : ""}</td></tr>`,
+      `          <tr><td data-label="Component"><a href="${r.href}">${esc(r.name)}</a></td><td class="cmu-fit" data-label="Requires">${r.pills}</td><td data-label="Page">${esc(r.page)}</td><td data-label="Classes">${r.classes ? `<code>${r.classes.split(", ").join("</code>, <code>")}</code>` : ""}</td></tr>`,
   )
   .join("\n")}
         </tbody>
       </table>
+      </div>
       <!-- components:end -->`;
 
 const file = new URL("components.html", docs);

@@ -49,14 +49,14 @@
     <meta content="#9f0000" name="msapplication-TileColor" />
     <meta content="https://www.cmu.edu/favicon-144.png" name="msapplication-TileImage" />
   </head>
-  <body class="page-node-type-tertiary">
+  <body class="page-node-type-tertiary cmu-app">
     <a class="Button invis skip-link" href="#main-content">Skip to Main Content</a>
-    <div class="Alert flush Alert--alt kit-preview">
+    <div class="Alert flush Alert--primary kit-preview">
       <div class="Alert__content flush">
         <p class="Alert__heading"><span class="Alert__warning">Preview</span></p>
         <p class="Alert__text">
-          This is release line 1 of the kit, for CMU's new web template. It isn't released yet, and
-          its components and markup may change before it is.
+          This is release line 1 of the Web Kilt, for CMU's new web template. It isn't released yet,
+          and its components and markup may change before it is.
         </p>
       </div>
     </div>
@@ -104,17 +104,20 @@
           ></button>
           <nav class="Header__menu" aria-label="Main navigation">
             <ul class="Header__nav">
-              <li>
+              <li class="menu-item">
+                <a class="Header__mega-link" href="./"><span class="menu-no-wrap">Home</span></a>
+              </li>
+              <li class="menu-item">
                 <a class="Header__mega-link" href="install.html"
                   ><span class="menu-no-wrap">Install</span></a
                 >
               </li>
-              <li>
+              <li class="menu-item">
                 <a class="Header__mega-link" href="layout.html"
                   ><span class="menu-no-wrap">Page Layout</span></a
                 >
               </li>
-              <li>
+              <li class="menu-item">
                 <button
                   class="Header__mega-toggle"
                   aria-expanded="false"
@@ -166,12 +169,12 @@
                   </div>
                 </div>
               </li>
-              <li>
+              <li class="menu-item">
                 <a class="Header__mega-link" href="conventions.html" aria-current="page"
                   ><span class="menu-no-wrap">Conventions</span></a
                 >
               </li>
-              <li>
+              <li class="menu-item">
                 <a class="Header__mega-link" href="about.html"
                   ><span class="menu-no-wrap">About</span></a
                 >
@@ -187,13 +190,18 @@
         <div class="ContentSidebar__header flush">
           <h1>Conventions</h1>
           <nav class="Breadcrumbs" aria-label="Breadcrumbs">
-            <a href="./">Carnegie Mellon Web Kilt</a> / <a aria-current="page">Conventions</a>
+            <a href="./">Home</a> / <a aria-current="page">Conventions</a>
           </nav>
         </div>
         <div class="ContentSidebar__subnav flush">
           <nav class="Subnav" aria-labelledby="kit-subnav-heading">
             <h2 class="Subnav__heading" id="kit-subnav-heading">
               <a href="./">Carnegie Mellon Web Kilt</a>
+              <button
+                class="Subnav__subtoggle"
+                aria-label="Toggle navigation"
+                aria-expanded="false"
+              ></button>
             </h2>
             <div class="Subnav__menu">
               <ul>
@@ -322,44 +330,56 @@
           <!-- prettier-ignore -->
           <div class="Section kit-text kit-split">
           <div class="Common flush">
-            <p class="cmu-lead">
+            <p class="text-intro">
               How to write and structure pages built on CMU's template and the kit: classes,
               wording, headings, links, images and accessibility.
             </p>
 
-            <h2 id="classes" class="rule-top">Classes</h2>
-            <ul class="cmu-checks">
+            <h2 id="classes">Classes</h2>
+            <ul class="cmu-Checks">
               <li>
                 <strong>The template comes first.</strong> See what it already has on the
                 <a href="components.html">Components</a> page (the ones labeled Template), and use
                 its classes as they are: <code>Button</code>, <code>Button--alt</code>,
-                <code>cmu-cta</code>, <code>table.alternate</code>, <code>sidebar</code>,
+                <code>Buttons</code>, <code>Buttons--alt</code>, <code>Table__stack</code>, <code>sidebar</code>,
                 <code>Subnav</code>, <code>Widget</code>, <code>Accordion</code>. The new template
                 names its own blocks in BEM style (<code>Block__part--variant</code>); keep them as
                 they are. The kit never copies the template's rules or values, and adds a class only
-                for what the template doesn't already do, such as <code>cmu-solid</code> on a
-                <code>Button</code>. A few have quirks worth knowing before you build; see
+                for what the template doesn't already do, such as <code>cmu-small</code> on a
+                <code>Button</code>. A few template names the kit draws itself,
+                because the template's markup or its other sites use them before its stylesheet
+                does: <code>Button--filled</code>, <code>BioList--vertical</code>,
+                <code>boxes--shadow</code>, <code>text-eyebrow</code> in the Cascade markup, and
+                the <a href="sections.html#section-colors">section colors</a>
+                (<code>Section--yellow</code>, <code>Section--green</code>,
+                <code>Section--blue</code>, <code>Section--red</code>). The kit drops its rules for
+                each once the template has its own. A few have quirks worth knowing before you build; see
                 <a href="quirks.html">Template Quirks</a>.
               </li>
               <li>
                 <strong>Everything in the kit starts with <code>cmu-</code></strong
                 >: classes, custom properties (<code>--cmu-red</code>) and JavaScript hooks
-                (<code>data-cmu-copy</code>). Variations use a double hyphen
-                (<code>cmu-pill--green</code>). Give your own classes your own prefix, never
-                <code>cmu-</code>.
+                (<code>data-cmu-copy</code>). Components are named the template's way, in SUIT
+                CSS style: the component in PascalCase (<code>cmu-ScrollGallery</code>), a part
+                after two underscores (<code>cmu-Countdown__clock</code>), a variation after two
+                hyphens (<code>cmu-Pill--green</code>) and a state the script sets with
+                <code>is-</code> (<code>cmu-Drop is-over</code>). Utilities, which each do one
+                thing to whatever they're on, stay lowercase: <code>cmu-small</code>,
+                <code>cmu-hint</code>, <code>cmu-label</code>. Give your own classes your own
+                prefix, never <code>cmu-</code>.
               </li>
             </ul>
 
-            <h2 id="ap" class="rule-top">AP Style</h2>
+            <h2 id="ap">AP Style</h2>
             <p>
               Follow
-              <a class="external" href="https://www.apstylebook.com/">The Associated Press Stylebook</a>
+              <a href="https://www.apstylebook.com/">The Associated Press Stylebook</a>
               for grammar, punctuation, numbers and dates. CMU names AP style as its preferred
               standard in its
-              <a class="external" href="https://brand.cmu.edu/applying-brand/writing">Brand Standards writing guide</a>.
+              <a href="https://brand.cmu.edu/applying-brand/writing">Brand Standards writing guide</a>.
               The kit's docs follow it too. The rules that come up most on web pages:
             </p>
-            <ul class="cmu-checks">
+            <ul class="cmu-Checks">
               <li>
                 <strong>No comma before the last item in a simple series:</strong> "red, white and
                 blue." Add one only when the sentence would be unclear without it.
@@ -384,56 +404,65 @@
               </li>
             </ul>
 
-            <h2 id="names" class="rule-top">CMU Names and Terms</h2>
+            <h2 id="names">CMU Names and Terms</h2>
             <p>
               Follow the university's
-              <a class="external" href="https://brand.cmu.edu/applying-brand/writing">naming and capitalization guidance</a>:
+              <a href="https://brand.cmu.edu/applying-brand/writing">naming and capitalization guidance</a>:
             </p>
-            <table class="alternate cmu-full">
-              <thead>
-                <tr>
-                  <th scope="col">When You're Writing About&hellip;</th>
-                  <th scope="col">Use This Pattern</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <th scope="row">The university</th>
-                  <td>
-                    Carnegie Mellon University on first reference; Carnegie Mellon or CMU after
-                    that.
-                  </td>
-                </tr>
-                <tr>
-                  <th scope="row">An unfamiliar acronym</th>
-                  <td>Environmental Health and Safety (EHS) on first reference; EHS after that.</td>
-                </tr>
-                <tr>
-                  <th scope="row">Students and semesters</th>
-                  <td>
-                    "First-year students can register in the fall semester." Keep both terms
-                    lowercase in prose.
-                  </td>
-                </tr>
-                <tr>
-                  <th scope="row">Departments and subjects</th>
-                  <td>
-                    "The Department of Physics offers courses for physics majors." Capitalize the
-                    formal name; lowercase the subject.
-                  </td>
-                </tr>
-                <tr>
-                  <th scope="row">Signing in</th>
-                  <td>
-                    "Sign In" on buttons and links, never "Log In"; in a sentence, "Sign in with
-                    your Andrew ID."
-                  </td>
-                </tr>
-              </tbody>
-            </table>
+            <div class="Table__stack">
+              <table>
+                <thead>
+                  <tr>
+                    <th scope="col">When You're Writing About&hellip;</th>
+                    <th scope="col">Use This Pattern</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row">The university</th>
+                    <td data-label="Use This Pattern">
+                      Carnegie Mellon University on first reference; Carnegie Mellon or CMU after
+                      that.
+                    </td>
+                  </tr>
+                  <tr>
+                    <th scope="row">An unfamiliar acronym</th>
+                    <td data-label="Use This Pattern">Environmental Health and Safety (EHS) on first reference; EHS after that.</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Students and semesters</th>
+                    <td data-label="Use This Pattern">
+                      "First-year students can register in the fall semester." Keep both terms
+                      lowercase in prose.
+                    </td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Departments and subjects</th>
+                    <td data-label="Use This Pattern">
+                      "The Department of Physics offers courses for physics majors." Capitalize the
+                      formal name; lowercase the subject.
+                    </td>
+                  </tr>
+                  <tr>
+                    <th scope="row">The template's own labels</th>
+                    <td data-label="Use This Pattern">
+                      Leave them as the template writes them, ampersands included ("Faculty &amp;
+                      Staff"). In your own copy, write "and."
+                    </td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Signing in</th>
+                    <td data-label="Use This Pattern">
+                      "Sign In" on buttons and links, never "Log In"; in a sentence, "Sign in with
+                      your Andrew ID."
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
 
-            <h2 id="headings" class="rule-top">Headings</h2>
-            <ul class="cmu-checks">
+            <h2 id="headings">Headings</h2>
+            <ul class="cmu-Checks">
               <li>
                 <strong>Capitalize the principal words,</strong> as AP does for the titles of
                 works: headings, buttons, navigation and labels. That includes every word of four
@@ -468,12 +497,12 @@
               </li>
             </ul>
 
-            <h2 id="links" class="rule-top">Buttons and Links</h2>
+            <h2 id="links">Buttons and Links</h2>
             <p>
               The template gives buttons, calls to action and ordinary links different visual
               weight. Match that weight with words that say what happens next: start with a verb and name the task.
             </p>
-            <div class="cmu-split">
+            <div class="cmu-Split">
               <div>
                 <p class="cmu-label">Too Vague</p>
                 <p>"Options," "Syllabus Upload" or "Learn More" makes people guess what comes next.</p>
@@ -488,42 +517,50 @@
               even when it looks like a button, and a <code>&lt;button&gt;</code> for an action
               even when it looks like a link: screen readers and keyboards treat them differently. These examples lead to real kit pages:
             </p>
-            <div class="cmu-split">
+            <div class="cmu-Split">
               <div>
-                <p><a class="Button cmu-solid" href="install.html">Install the Kit</a></p>
+                <p><a class="Button Button--filled" href="install.html">Install the Kit</a></p>
               </div>
               <div>
                 <p>
-                  <strong>The main action:</strong> a <code>Button cmu-solid</code> link, in Title Case. It can lead to a page on this site, your app, its sign-in or a request form in another system.
+                  <strong>The main action:</strong> a <code>Button Button--filled</code> link, in Title Case. It can lead to a page on this site, your app, its sign-in or a request form in another system.
                 </p>
               </div>
             </div>
-            <div class="cmu-split">
+            <div class="cmu-Split">
               <div>
-                <p><a class="cmu-cta" href="content.html">Explore the Content Blocks</a></p>
+                <div class="Buttons Buttons--alt"><a class="Button" href="content.html">Explore the Content Blocks</a></div>
               </div>
               <div>
                 <p>
-                  <strong>A next step on this site:</strong> a call to action (<code>cmu-cta</code>), in Title Case.
-                  Put one at the end of the section, after the information that supports it.
+                  <strong>A next step:</strong> the template's Call to Action, in Title Case. It goes
+                  to a page on this site, or to one of the site's own forms, even when the form is on
+                  another service, such as a sign-up form. Any other site is an ordinary link. Put
+                  one at the end of the section, after the information that supports it.
                 </p>
               </div>
             </div>
-            <div class="cmu-split">
+            <pre
+              class="kit-code"
+            ><code>&lt;div class="Buttons Buttons--alt"&gt;&lt;a class="Button" href="content.html"&gt;Explore the Content Blocks&lt;/a&gt;&lt;/div&gt;</code></pre>
+            <div class="cmu-Split">
               <div>
                 <p><a class="external" href="https://github.com/cmu-web/cmu-web-kilt">Browse the code on GitHub</a></p>
               </div>
               <div>
                 <p>
-                  <strong>Another site:</strong> an ordinary <code>external</code> link, in sentence
-                  case. A link gets <code>cmu-cta</code> or <code>external</code>, never both.
+                  <strong>A link in a sentence:</strong> an ordinary link, in sentence case, that
+                  opens in the same tab. A link to another site gets <code>external</code>, which
+                  adds a small box-and-arrow after it; see
+                  <a href="content.html#external">Links to Other Sites</a>.
                 </p>
               </div>
             </div>
-            <ul class="cmu-checks">
+            <ul class="cmu-Checks">
               <li>
-                <strong>A button and a call to action side by side</strong> go in one paragraph,
-                button first; the kit spaces them as in a hero.
+                <strong>Two buttons side by side</strong> go in one <code>Buttons</code> row, the
+                main one first. A call to action beside the main action, as in a hero, is a
+                <code>Button Button--alt</code> in the same row.
               </li>
               <li>
                 <strong>Buttons line up on the left</strong>, under what they act on, with the main
@@ -534,9 +571,9 @@
               <li>
                 <strong>A thin rule goes over buttons that finish a whole box:</strong> a
                 <a href="messages.html#dialog">dialog</a>, a
-                <a href="layout.html#panels">framed panel</a> or a
+                <a href="layout.html#panes">framed pane</a> or a
                 <a href="forms.html#question">question card</a>. The kit draws it. Buttons loose in a
-                page, such as a form's Submit or a call-to-action row, get no rule.
+                page, such as a form's Submit or a row of buttons, get no rule.
               </li>
               <li>
                 <strong>Link a home page by its folder, never <code>index.html</code>:</strong> A
@@ -562,13 +599,34 @@
                 it clear, as in "Sign In to See Your Courses." Use only one label: a PDF that also requires sign-in gets <code>[login required]</code> for people who aren't signed in, and <code>[PDF]</code> once they are.
               </li>
             </ul>
-            <h2 id="hero" class="rule-top">Heroes</h2>
+            <h2 id="site-name">Site Name</h2>
             <p>
-              Say what the site or app does, then give it two next steps: a button for the main
-              action and a "Get Started" call to action. That second link jumps to the first section
-              below, also headed Get Started. Here's the pattern from the kit's home page:
+              The header names one site: its name in <code>Header__college-title</code>, linked to
+              the site's home page. The template has no subtitle. A parent office goes in the
+              breadcrumbs or the footer.
             </p>
-            <figure class="cmu-shot">
+
+            <h2 id="navigation">Navigation</h2>
+            <p>
+              The main navigation starts with Home, linked to the site's home page by its folder
+              (<code>./</code> or <code>../</code>), then the site's main pages. The template's wordmark
+              links to cmu.edu (see <a href="quirks.html#markup">Template Quirks</a>), so Home is
+              the plain way back to the site. On the home page, give
+              Home <code>aria-current="page"</code>. Home goes first in the header and, when the
+              PreFooter has links, first among them, where the bottom of the page has no other way
+              home; never in the
+              Subnav, whose heading already links to the home page.
+            </p>
+
+            <h2 id="hero">Heroes</h2>
+            <p>
+              Most heroes are a title alone, or a title and one button for the main action. A
+              service description's home page says what the site or app does and gives it two next
+              steps: a button for the main action and a second, outline button, "Get Started," that
+              jumps to the first section below, also headed Get Started. Here's the pattern from the
+              kit's home page:
+            </p>
+            <figure class="cmu-Shot">
               <img
                 src="images/conventions-hero.jpg"
                 alt="The kit's home page hero: the title Made to Measure for CMU Sites and Apps, a one-sentence lead, an Install the Kit button and a Get Started link, beside stacked screenshots of three CMU sites."
@@ -582,13 +640,13 @@
               <a href="tops.html#hero">hero component</a> to build your own.
             </p>
 
-            <h2 id="instructions" class="rule-top">Instructions</h2>
+            <h2 id="instructions">Instructions</h2>
             <p>
               Write to the person doing the task, in the active voice: "Upload your syllabus," not
               "Syllabi may be uploaded by instructors." Name each control exactly as it appears on
               screen, and put steps in the order people follow them, one main action in each.
             </p>
-            <div class="cmu-split">
+            <div class="cmu-Split">
               <div>
                 <p class="cmu-label">Hard to Follow</p>
                 <p>
@@ -598,7 +656,7 @@
               </div>
               <div>
                 <p class="cmu-label">Easy to Follow</p>
-                <ol class="cmu-steps">
+                <ol class="cmu-Steps">
                   <li>Sign in and select <strong>My Courses</strong>.</li>
                   <li>Choose the course you need help with.</li>
                   <li>Select <strong>Join the Queue</strong> and describe your question.</li>
@@ -617,28 +675,42 @@
               with each name as it appears on screen. It's the same mark the template puts between breadcrumbs.
             </p>
 
-            <h2 id="messages" class="rule-top">Messages</h2>
+            <h2 id="messages">Messages</h2>
             <p>
               "An error occurred" leaves the reader stuck. An error message names the problem and
               offers a way forward; a success message confirms what changed. Say it in words, not color alone. Each of these sample <a href="messages.html#flash">flash messages</a>
-              starts with what happened and reads the same without the red or green.
+              names its status in words, then says what happened, and reads the same without the
+              color.
             </p>
-            <p class="cmu-flash cmu-flash--error">
-              <strong>Your syllabus wasn't uploaded.</strong> Choose a PDF file and try again.
-            </p>
-            <p class="cmu-flash cmu-flash--success">
-              <strong>Your syllabus was uploaded.</strong> Students can now find it in the course
-              list.
+            <div class="cmu-Flash cmu-Flash--error">
+              <strong class="cmu-label">Error</strong> Your team photo wasn't uploaded. Choose a JPEG
+              file and try again.
+            </div>
+            <div class="cmu-Flash cmu-Flash--success">
+              <strong class="cmu-label">Done</strong> Your team photo was uploaded. It now shows
+              beside your team in the heat schedule.
+            </div>
+            <p>
+              A notice for everyone who comes to the site, such as a closing or a deadline, goes in
+              the template's <a href="sections.html#timely-update">Update</a>, which people can close.
             </p>
 
-            <h2 id="colors" class="rule-top">Colors</h2>
+            <h2 id="colors">Colors</h2>
             <p>
               Keep a site to one or two colors, and use each for the same job everywhere, such as
-              red for every sign-in box. Color goes on whole bands and boxes, not on text, and the
+              red for every sign-in box. Color goes on whole sections and boxes, not on text, and the
               template sets its text color to match. Two tools do it: the template's color classes
-              for bands and boxes, and the kit's color variables for your own stylesheet. A band can
+              for sections and boxes, and the kit's color variables for your own stylesheet. A section can
               also take a <a href="sections.html#backgrounds">background pattern</a>, the globe or
               the plaid.
+            </p>
+            <p>
+              <strong>Use one colored section on a page at most.</strong> A yellow, green, blue or
+              red section is an accent: CMU's brand treats the Tartan Palette's secondary colors as
+              accents, not as a page's main colors (see its
+              <a class="external" href="https://brand.cmu.edu/visual-identity/colors">colors
+              page</a>). Black and gray sections aren't colored sections, and this rule doesn't
+              limit them.
             </p>
             <h3 id="color-classes">Color Classes</h3>
             <p>
@@ -662,7 +734,7 @@
               <div class="green invert">green<br /><small>template, near Green Thread</small></div>
               <div class="darkgreen invert">darkgreen<br /><small>Hornbostel Teal</small></div>
               <div class="gold">gold<br /><small>Gold Thread</small></div>
-              <div class="cmu-lightgrey">cmu-lightgrey<br /><small>kit, the code snippet gray</small></div>
+              <div class="cmu-lightgrey">cmu-lightgrey<br /><small>kit, the template's light gray</small></div>
             </div>
             <pre class="kit-code"><code>&lt;div class="sidebar"&gt;
   &lt;div class="teal invert"&gt; &hellip; &lt;/div&gt;
@@ -672,7 +744,10 @@
             <h3 id="color-tokens">Color Variables</h3>
             <p>
               Use these custom properties in your own stylesheet instead of copying the values, so
-              every site moves together if they change. Each comes from one of three places:
+              every site moves together if they change. Where the template has a variable for a
+              color, the kit's points at it (<code>--cmu-red</code> is the template's
+              <code>--carnegie-red</code>), and you can use the template's directly. Each comes from
+              one of three places:
             </p>
             <ul>
               <li>
@@ -681,118 +756,108 @@
                 Carnegie Red and the Tartan palette's threads.
               </li>
               <li>
-                <strong>Template:</strong> the colors cmu.edu's template draws on the web. Some are
+                <strong>Template:</strong> the colors cmu.edu's template draws on the web, in its
+                variables such as <code>--black</code>, <code>--gray-light</code> and
+                <code>--gray-medium</code>. Some are
                 brand colors exactly; others are a shade darker so text on them stays readable, such
                 as its green, close to Green Thread. The template's own color classes are on
                 <a href="#color-classes">the color classes</a>.
               </li>
               <li>
-                <strong>Kit:</strong> pale tints for backgrounds and dark shades for small text on
-                them, such as the green of a "Syllabus Available" pill. They aren't brand colors: no
+                <strong>Kit:</strong> green and amber for status, which the template doesn't have:
+                pale tints for backgrounds and dark shades for small text on them, such as the green
+                of a "Syllabus Available" pill. They aren't brand colors: no
                 brand color is pale enough for a background behind text, or dark enough for small
                 text on a tint, in every hue. Use them only for those jobs, and a brand or template
-                color for anything large, such as a band or a bar.
+                color for anything large, such as a section or a bar.
               </li>
             </ul>
-            <table class="alternate cmu-full">
-              <thead>
-                <tr>
-                  <th scope="col">Property</th>
-                  <th scope="col">Value</th>
-                  <th scope="col">Used for</th>
-                  <th scope="col">Source</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td><code>--cmu-red</code></td>
-                  <td>#c41230</td>
-                  <td>Carnegie Red: accents, step numbers, active tabs, errors</td>
-                  <td>Brand</td>
-                </tr>
-                <tr>
-                  <td><code>--cmu-ink</code></td>
-                  <td>#22262a</td>
-                  <td>Body text on tinted backgrounds</td>
-                  <td>Kit</td>
-                </tr>
-                <tr>
-                  <td><code>--cmu-muted</code></td>
-                  <td>#5b6670</td>
-                  <td>Secondary text, labels, captions</td>
-                  <td>Kit</td>
-                </tr>
-                <tr>
-                  <td><code>--cmu-line</code></td>
-                  <td>#d9dde1</td>
-                  <td>Borders and rules</td>
-                  <td>Kit</td>
-                </tr>
-                <tr>
-                  <td><code>--cmu-tint</code></td>
-                  <td>#f4f5f6</td>
-                  <td>Tinted panels: callouts, notes, the bulk bar</td>
-                  <td>Kit</td>
-                </tr>
-                <tr>
-                  <td><code>--cmu-green</code>, <code>--cmu-green-tint</code></td>
-                  <td>#1d5a3a, #e3f1ea</td>
-                  <td>
-                    Done, available, success: text on its tint. Darker than any brand green, so
-                    small text stays readable
-                  </td>
-                  <td>Kit</td>
-                </tr>
-                <tr>
-                  <td><code>--cmu-green-fill</code></td>
-                  <td>#00853e</td>
-                  <td>
-                    Progress bars: the template's own green (its <code>green</code> bands), close to
-                    CMU's Green Thread
-                  </td>
-                  <td>Template</td>
-                </tr>
-                <tr>
-                  <td><code>--cmu-amber</code>, <code>--cmu-amber-tint</code></td>
-                  <td>#6b4d00, #fff4d6</td>
-                  <td>Waiting, missing (amber, not red: not an error)</td>
-                  <td>Kit</td>
-                </tr>
-                <tr>
-                  <td><code>--cmu-gold</code></td>
-                  <td>#fdb515</td>
-                  <td>CMU's Gold Thread: the rule on a notice flash</td>
-                  <td>Brand</td>
-                </tr>
-                <tr>
-                  <td><code>--cmu-gray</code>, <code>--cmu-gray-tint</code></td>
-                  <td>#4a535b, #eceef0</td>
-                  <td>Neutral, not applicable</td>
-                  <td>Kit</td>
-                </tr>
-                <tr>
-                  <td><code>--cmu-red-tint</code></td>
-                  <td>#fdf2f3</td>
-                  <td>Error flash background</td>
-                  <td>Kit</td>
-                </tr>
-                <tr>
-                  <td><code>--cmu-blue</code>, <code>--cmu-blue-tint</code></td>
-                  <td>#043673, #e9eff7</td>
-                  <td>Note callouts: the template's blue, on a kit tint</td>
-                  <td>Template, Kit</td>
-                </tr>
-                <tr>
-                  <td><code>--cmu-link</code>, <code>--cmu-link-hover</code></td>
-                  <td>#941120, #f00</td>
-                  <td>Buttons that look like links: the template's link colors</td>
-                  <td>Template</td>
-                </tr>
-              </tbody>
-            </table>
+            <div class="Table__stack">
+              <table>
+                <thead>
+                  <tr>
+                    <th scope="col">Property</th>
+                    <th scope="col">Value</th>
+                    <th scope="col">Used for</th>
+                    <th scope="col">Source</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td data-label="Property"><code>--cmu-red</code></td>
+                    <td data-label="Value">var(--carnegie-red)</td>
+                    <td data-label="Used for">Carnegie Red: accents, step numbers, the current tab</td>
+                    <td data-label="Source">Template</td>
+                  </tr>
+                  <tr>
+                    <td data-label="Property"><code>--cmu-ink</code></td>
+                    <td data-label="Value">var(--black)</td>
+                    <td data-label="Used for">Text on light gray and white boxes</td>
+                    <td data-label="Source">Template</td>
+                  </tr>
+                  <tr>
+                    <td data-label="Property"><code>--cmu-muted</code></td>
+                    <td data-label="Value">var(--black)</td>
+                    <td data-label="Used for">Secondary text, which the template sets in black at its small size</td>
+                    <td data-label="Source">Template</td>
+                  </tr>
+                  <tr>
+                    <td data-label="Property"><code>--cmu-line</code></td>
+                    <td data-label="Value">var(--black-10)</td>
+                    <td data-label="Used for">Rules and frames; control borders use the template's <code>--gray-medium</code></td>
+                    <td data-label="Source">Template</td>
+                  </tr>
+                  <tr>
+                    <td data-label="Property"><code>--cmu-tint</code></td>
+                    <td data-label="Value">var(--gray-light)</td>
+                    <td data-label="Used for">Light gray boxes: callouts, notes, the bulk bar</td>
+                    <td data-label="Source">Template</td>
+                  </tr>
+                  <tr>
+                    <td data-label="Property"><code>--cmu-green</code>, <code>--cmu-green-tint</code></td>
+                    <td data-label="Value">#1d5a3a, #e3f1ea</td>
+                    <td data-label="Used for">Done, available: text on its tint. Darker than any brand green, so small text stays readable</td>
+                    <td data-label="Source">Kit</td>
+                  </tr>
+                  <tr>
+                    <td data-label="Property"><code>--cmu-green-fill</code></td>
+                    <td data-label="Value">#00853e</td>
+                    <td data-label="Used for">The rule on a tip callout: the template's own green (its <code>green</code> sections), close to CMU's Green Thread</td>
+                    <td data-label="Source">Template</td>
+                  </tr>
+                  <tr>
+                    <td data-label="Property"><code>--cmu-amber</code>, <code>--cmu-amber-tint</code></td>
+                    <td data-label="Value">#6b4d00, #fff4d6</td>
+                    <td data-label="Used for">Waiting, missing, unavailable, overdue, behind (amber, not red: not an error)</td>
+                    <td data-label="Source">Kit</td>
+                  </tr>
+                  <tr>
+                    <td data-label="Property"><code>--cmu-gold</code></td>
+                    <td data-label="Value">#fdb515</td>
+                    <td data-label="Used for">CMU's Gold Thread: the rule on a warning callout, a low progress bar</td>
+                    <td data-label="Source">Brand</td>
+                  </tr>
+                  <tr>
+                    <td data-label="Property"><code>--cmu-gray</code>, <code>--cmu-gray-tint</code></td>
+                    <td data-label="Value">var(--black), var(--gray-light)</td>
+                    <td data-label="Used for">Neutral, not applicable</td>
+                    <td data-label="Source">Template</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
 
-            <h2 id="images" class="rule-top">Images</h2>
-            <ul class="cmu-checks">
+            <h3 id="charts">Charts</h3>
+            <p>
+              Charts and graphs follow CMU's
+              <a class="external" href="https://www.cmu.edu/brand/brand-guidelines/data-viz.html"
+                >data visualization guidelines</a
+              >. Color the data with that page's chart colors, which differ slightly from the brand
+              colors for sections.
+            </p>
+
+            <h2 id="images">Images</h2>
+            <ul class="cmu-Checks">
               <li>
                 <strong>Alt text describes what the picture shows,</strong> in a sentence or less,
                 without "Image of" or "Photo of": screen readers already say it's an image. For a
@@ -805,12 +870,12 @@
               <li>
                 <strong>Captions add what alt text doesn't:</strong> who's in the photo, where and
                 when, and the credit. Don't repeat the caption in the alt text. See
-                <a href="content.html#captions">Photo Captions and Credits</a>.
+                <a href="content.html#image">Image</a>.
               </li>
               <li>
-                <strong>A photo set as a background</strong>, such as the template's
-                <a href="tops.html#photo-hero">hero</a>, gets <code>role="img"</code> and an
-                <code>aria-label</code> describing it, since it has no <code>alt</code>.
+                <strong>A hero's photo is an ordinary image.</strong> The template's
+                <a href="tops.html#photo-hero">hero</a> puts it in an <code>&lt;img&gt;</code>, so it
+                gets alt text. A decorative tartan gets <code>alt=""</code>.
               </li>
               <li>
                 <strong>Keep words out of images.</strong> Put them in the page, where they can be
@@ -822,14 +887,14 @@
               </li>
             </ul>
 
-            <h2 id="accessibility" class="rule-top">Accessibility</h2>
+            <h2 id="accessibility">Accessibility</h2>
             <p>
               Under the university's
-              <a class="external" href="https://www.cmu.edu/policies/information-technology/digital-accessibility.html">Digital Accessibility Policy</a>,
+              <a href="https://www.cmu.edu/policies/information-technology/digital-accessibility.html">Digital Accessibility Policy</a>,
               CMU websites and web apps must meet WCAG 2.1 Level AA. The template and the kit's
               components give you a start; the words, headings, images and links are yours. The
-              <a class="external" href="https://www.cmu.edu/computing/dao/">Digital Accessibility Office</a>
-              has guidance, training and help. Cascade sites also have their own <a class="external" href="https://www.cmu.edu/web/best-practices/accessibility/index.html">accessibility best practices</a>.
+              <a href="https://www.cmu.edu/computing/dao/">Digital Accessibility Office</a>
+              has guidance, training and help. Cascade sites also have their own <a href="https://www.cmu.edu/web/best-practices/accessibility/index.html">accessibility best practices</a>.
             </p>
           </div><div class="Common flush kit-aside">
             <div class="list simple">
@@ -839,6 +904,8 @@
                 <li><a href="#names">CMU Names and Terms</a></li>
                 <li><a href="#headings">Headings</a></li>
                 <li><a href="#links">Buttons and Links</a></li>
+                <li><a href="#site-name">Site Name</a></li>
+                <li><a href="#navigation">Navigation</a></li>
                 <li><a href="#hero">Heroes</a></li>
                 <li><a href="#instructions">Instructions</a></li>
                 <li><a href="#messages">Messages</a></li>
@@ -853,29 +920,36 @@
       </section>
     </main>
 
-    <section class="Section Section--full Section--gray">
-      <div class="Section__main flush">
-        <div class="PreFooter theme-dark">
-          <div class="Common flush">
-            <h2 class="h3">Carnegie Mellon Web Kilt</h2>
-            <p>
-              <a class="link-underline" href="https://github.com/cmu-web/cmu-web-kilt/issues"
-                >Ask a Question or Report a Problem</a
-              >
-            </p>
+    <footer class="Footer">
+      <div class="region region-prefooter">
+        <div class="Section Section--full">
+          <div class="Section__main flush">
+            <div class="PreFooter theme-dark">
+              <div class="Common flush">
+                <h3 class="h3">Carnegie Mellon Web Kilt</h3>
+                <p>
+                  <a
+                    class="link-underline external"
+                    href="https://github.com/cmu-web/cmu-web-kilt/issues"
+                    >Ask a Question or Report a Problem</a
+                  >
+                </p>
+              </div>
+              <ul class="Router">
+                <li><a href="./">Home</a></li>
+                <li><a href="install.html">Install</a></li>
+                <li><a href="components.html">Components</a></li>
+                <li><a href="conventions.html">Conventions</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="gallery.html">Gallery</a></li>
+                <li>
+                  <a class="external" href="https://github.com/cmu-web/cmu-web-kilt">Source Code</a>
+                </li>
+              </ul>
+            </div>
           </div>
-          <ul class="Router">
-            <li><a href="install.html">Install</a></li>
-            <li><a href="components.html">Components</a></li>
-            <li><a href="conventions.html">Conventions</a></li>
-            <li><a href="about.html">About</a></li>
-            <li><a href="gallery.html">Gallery</a></li>
-            <li><a href="https://github.com/cmu-web/cmu-web-kilt">Source Code</a></li>
-          </ul>
         </div>
       </div>
-    </section>
-    <footer class="Footer">
       <div class="Footer__main">
         <div class="Footer__brand">
           <div class="Footer__brand-main">
@@ -906,7 +980,7 @@
             </div>
           </div>
         </div>
-        <button class="Button Button--alt Footer__back-to-top">Back to Top</button>
+        <button class="Button Button--alt Footer__back-to-top">Back to top</button>
       </div>
       <div class="Footer__legal">
         <div class="Footer__copyright"><p>Copyright © 2026 Carnegie Mellon University</p></div>

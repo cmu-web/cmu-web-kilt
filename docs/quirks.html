@@ -49,14 +49,14 @@
     <meta content="#9f0000" name="msapplication-TileColor" />
     <meta content="https://www.cmu.edu/favicon-144.png" name="msapplication-TileImage" />
   </head>
-  <body class="page-node-type-tertiary">
+  <body class="page-node-type-tertiary cmu-app">
     <a class="Button invis skip-link" href="#main-content">Skip to Main Content</a>
-    <div class="Alert flush Alert--alt kit-preview">
+    <div class="Alert flush Alert--primary kit-preview">
       <div class="Alert__content flush">
         <p class="Alert__heading"><span class="Alert__warning">Preview</span></p>
         <p class="Alert__text">
-          This is release line 1 of the kit, for CMU's new web template. It isn't released yet, and
-          its components and markup may change before it is.
+          This is release line 1 of the Web Kilt, for CMU's new web template. It isn't released yet,
+          and its components and markup may change before it is.
         </p>
       </div>
     </div>
@@ -104,17 +104,20 @@
           ></button>
           <nav class="Header__menu" aria-label="Main navigation">
             <ul class="Header__nav">
-              <li>
+              <li class="menu-item">
+                <a class="Header__mega-link" href="./"><span class="menu-no-wrap">Home</span></a>
+              </li>
+              <li class="menu-item">
                 <a class="Header__mega-link" href="install.html"
                   ><span class="menu-no-wrap">Install</span></a
                 >
               </li>
-              <li>
+              <li class="menu-item">
                 <a class="Header__mega-link" href="layout.html"
                   ><span class="menu-no-wrap">Page Layout</span></a
                 >
               </li>
-              <li>
+              <li class="menu-item">
                 <button
                   class="Header__mega-toggle"
                   aria-expanded="false"
@@ -166,12 +169,12 @@
                   </div>
                 </div>
               </li>
-              <li>
+              <li class="menu-item">
                 <a class="Header__mega-link" href="conventions.html"
                   ><span class="menu-no-wrap">Conventions</span></a
                 >
               </li>
-              <li>
+              <li class="menu-item">
                 <a class="Header__mega-link" href="about.html"
                   ><span class="menu-no-wrap">About</span></a
                 >
@@ -187,7 +190,7 @@
         <div class="ContentSidebar__header flush">
           <h1>Template Quirks</h1>
           <nav class="Breadcrumbs" aria-label="Breadcrumbs">
-            <a href="./">Carnegie Mellon Web Kilt</a> / <a href="install.html">Install</a> /
+            <a href="./">Home</a> / <a href="install.html">Install</a> /
             <a aria-current="page">Template Quirks</a>
           </nav>
         </div>
@@ -195,6 +198,11 @@
           <nav class="Subnav" aria-labelledby="kit-subnav-heading">
             <h2 class="Subnav__heading" id="kit-subnav-heading">
               <a href="./">Carnegie Mellon Web Kilt</a>
+              <button
+                class="Subnav__subtoggle"
+                aria-label="Toggle navigation"
+                aria-expanded="false"
+              ></button>
             </h2>
             <div class="Subnav__menu">
               <ul>
@@ -321,11 +329,11 @@
           <!-- prettier-ignore -->
           <div class="Section kit-text kit-split">
           <div class="Common flush">
-            <p class="cmu-lead">
+            <p class="text-intro">
               Things CMU's template does that can surprise you, and how to work with them. The kit
               fixes some of them itself.
             </p>
-            <div class="cmu-callout">
+            <div class="cmu-Callout">
               <p class="cmu-label">Note</p>
               <p>
                 The template belongs to University Communications &amp; Marketing, and sites load it
@@ -334,7 +342,7 @@
               </p>
             </div>
 
-            <h2 id="scripts" class="rule-top">The Template's Scripts</h2>
+            <h2 id="scripts">The Template's Scripts</h2>
             <ul>
               <li>
                 <strong><code>script.js</code> runs only on the template's own sites.</strong> It's
@@ -375,8 +383,16 @@
               </li>
             </ul>
 
-            <h2 id="markup" class="rule-top">Markup</h2>
+            <h2 id="markup">Markup</h2>
             <ul>
+              <li>
+                <strong>The wordmark links off the site.</strong> The CMU wordmark
+                (<code>Header__logo</code>) links to cmu.edu, and the site name
+                (<code>Header__college-title</code>) is the only link to the site's home page.
+                Someone who clicks the wordmark to go home leaves the site: the wordmark trap. Put
+                Home first in <code>Header__nav</code> (see
+                <a href="conventions.html#navigation">Navigation</a>).
+              </li>
               <li>
                 <strong>The logo hangs below the header on wide screens.</strong> From 1,024 pixels
                 wide, it overlaps whatever comes first on the page. Leave about 7rem above a kit
@@ -394,7 +410,7 @@
               </li>
             </ul>
 
-            <h2 id="styles" class="rule-top">Styles</h2>
+            <h2 id="styles">Styles</h2>
             <ul>
               <li>
                 <strong>The fonts load only on CMU's domains.</strong> The template names its fonts
@@ -407,9 +423,15 @@
                 button of your own that shouldn't change.
               </li>
               <li>
-                <strong>Tables don't stretch.</strong> They're <code>display: block</code> so they
-                scroll on phones. Add <code>cmu-full</code> to stretch one to full width from 768px
-                up.
+                <strong>Its stacking table right-aligns every cell on wide screens.</strong> From
+                1,024 pixels wide, <code>Table__stack</code> aligns its headings and cells right;
+                only the stacked cards on narrower screens align left. The kit aligns them left and
+                to the top at every width.
+              </li>
+              <li>
+                <strong>With the Cascade markup, tables don't stretch.</strong> They're
+                <code>display: block</code> so they scroll on phones. Add <code>cmu-full</code> to
+                stretch one to full width from 768px up.
               </li>
               <li>
                 <strong>Text boxes stick out past their column.</strong> The template caps them just
@@ -421,7 +443,7 @@
                 height only once, so a page that narrows leaves space below it. The kit fixes both.
               </li>
               <li>
-                <strong>In the short footer, Back to Top stretches.</strong> Without the link
+                <strong>In the short footer, Back to top stretches.</strong> Without the link
                 columns, it grows to the footer's height. The kit keeps it at the bottom.
               </li>
               <li>
@@ -449,29 +471,36 @@
       </section>
     </main>
 
-    <section class="Section Section--full Section--gray">
-      <div class="Section__main flush">
-        <div class="PreFooter theme-dark">
-          <div class="Common flush">
-            <h2 class="h3">Carnegie Mellon Web Kilt</h2>
-            <p>
-              <a class="link-underline" href="https://github.com/cmu-web/cmu-web-kilt/issues"
-                >Ask a Question or Report a Problem</a
-              >
-            </p>
+    <footer class="Footer">
+      <div class="region region-prefooter">
+        <div class="Section Section--full">
+          <div class="Section__main flush">
+            <div class="PreFooter theme-dark">
+              <div class="Common flush">
+                <h3 class="h3">Carnegie Mellon Web Kilt</h3>
+                <p>
+                  <a
+                    class="link-underline external"
+                    href="https://github.com/cmu-web/cmu-web-kilt/issues"
+                    >Ask a Question or Report a Problem</a
+                  >
+                </p>
+              </div>
+              <ul class="Router">
+                <li><a href="./">Home</a></li>
+                <li><a href="install.html">Install</a></li>
+                <li><a href="components.html">Components</a></li>
+                <li><a href="conventions.html">Conventions</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="gallery.html">Gallery</a></li>
+                <li>
+                  <a class="external" href="https://github.com/cmu-web/cmu-web-kilt">Source Code</a>
+                </li>
+              </ul>
+            </div>
           </div>
-          <ul class="Router">
-            <li><a href="install.html">Install</a></li>
-            <li><a href="components.html">Components</a></li>
-            <li><a href="conventions.html">Conventions</a></li>
-            <li><a href="about.html">About</a></li>
-            <li><a href="gallery.html">Gallery</a></li>
-            <li><a href="https://github.com/cmu-web/cmu-web-kilt">Source Code</a></li>
-          </ul>
         </div>
       </div>
-    </section>
-    <footer class="Footer">
       <div class="Footer__main">
         <div class="Footer__brand">
           <div class="Footer__brand-main">
@@ -502,7 +531,7 @@
             </div>
           </div>
         </div>
-        <button class="Button Button--alt Footer__back-to-top">Back to Top</button>
+        <button class="Button Button--alt Footer__back-to-top">Back to top</button>
       </div>
       <div class="Footer__legal">
         <div class="Footer__copyright"><p>Copyright © 2026 Carnegie Mellon University</p></div>

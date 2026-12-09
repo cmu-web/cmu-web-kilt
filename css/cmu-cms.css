@@ -4,7 +4,7 @@
    and apps alike; apps add cmu-app.css on top.
 
    Rules: link the template's own CSS and use its classes as they are
-   (Button, Button--alt, table.alternate, Subnav, Widget, Accordion).
+   (Button, Button--alt, Table__stack, Subnav, Widget, Accordion).
    Never copy its rules or values. Add a cmu-* class only where the template
    has nothing. */
 
@@ -14,27 +14,24 @@
   display: none !important;
 }
 
+/* Kit colors: the template's own variables where it has one (fallbacks for
+   pages without the template), plus green and amber for status, which the
+   template doesn't have */
 :root {
-  --cmu-red: #c41230;
-  --cmu-ink: #22262a;
-  --cmu-muted: #5b6670;
-  --cmu-line: #d9dde1;
-  --cmu-tint: #f4f5f6;
+  --cmu-red: var(--carnegie-red, #c41230);
+  --cmu-ink: var(--black, #000);
+  --cmu-muted: var(--black, #000);
+  --cmu-line: var(--black-10, rgba(0, 0, 0, 0.1));
+  --cmu-tint: var(--gray-light, #f2f2f2);
   --cmu-green: #1d5a3a;
   --cmu-green-fill: #00853e;
   --cmu-green-tint: #e3f1ea;
   --cmu-amber: #6b4d00;
   --cmu-amber-tint: #fff4d6;
   --cmu-gold: #fdb515;
-  --cmu-gray: #4a535b;
-  --cmu-gray-tint: #eceef0;
-  --cmu-red-tint: #fdf2f3;
-  --cmu-blue: #043673; /* the template's blue */
-  --cmu-link: #941120; /* the template's link color */
-  --cmu-link-hover: #f00;
-  --cmu-blue-tint: #e9eff7;
-  /* Checkboxes, radio buttons, sliders and progress bars in CMU red instead
-     of the browser's blue */
+  --cmu-gray: var(--black, #000);
+  --cmu-gray-tint: var(--gray-light, #f2f2f2);
+  /* Sliders and progress bars in CMU red instead of the browser's blue */
   accent-color: var(--cmu-red);
 }
 
@@ -73,48 +70,13 @@
   height: auto;
 }
 
-/* Call to action (cmu-cta): a link that should stand out from the text, with
-   an arrow after it. The previous template's cta; the new template's Drupal
-   stylesheet (all.css) has none, so the kit's works on both markups. */
-.cmu-cta {
-  border-bottom: 0;
-  color: inherit;
-  font-weight: 700;
-  text-decoration: none;
-}
-/* The template's own arrow (dist/assets/arrow.svg), as on its links */
-.cmu-cta::after {
-  content: "";
-  display: inline-block;
-  width: 1em;
-  height: 1em;
-  margin-inline-start: 0.35em;
-  vertical-align: -0.15em;
-  background-color: currentColor;
-  -webkit-mask: url("https://www.cmu.edu/themes/custom/cmu_base/dist/assets/arrow.svg") center / 90%
-    no-repeat;
-  mask: url("https://www.cmu.edu/themes/custom/cmu_base/dist/assets/arrow.svg") center / 90%
-    no-repeat;
-}
-.cmu-cta:hover {
-  text-decoration: underline;
-  text-underline-offset: 0.25rem;
-}
-
-/* Striped tables (table.alternate): the previous template's, kept in
-   cascade.css; the new template's Drupal stylesheet has none, so the kit
-   stripes them there. */
-body:not(:has(#container)) table.alternate tbody tr:nth-child(2n) {
-  background-color: var(--cmu-tint);
-}
-
 /* Language Switcher: the page's languages, each named in itself, the
-   current one marked with aria-current="page". cmu-language is the kit's
-   markup (<nav class="cmu-language" aria-label="Language"> with a list of
+   current one marked with aria-current="page". cmu-Language is the kit's
+   markup (<nav class="cmu-Language" aria-label="Language"> with a list of
    links); Drupal core's Language switcher block (.block-language, a ul.links
    of a.language-link) gets the same look as it comes, so a unit site that
    places the block needs nothing else. */
-:is(.cmu-language, .block-language) ul {
+:is(.cmu-Language, .block-language) ul {
   display: flex;
   flex-wrap: wrap;
   gap: 0.25rem 1.5rem;
@@ -122,20 +84,20 @@ body:not(:has(#container)) table.alternate tbody tr:nth-child(2n) {
   padding: 0;
   list-style: none;
 }
-:is(.cmu-language, .block-language) li {
+:is(.cmu-Language, .block-language) li {
   margin: 0;
   padding: 0;
 }
-:is(.cmu-language, .block-language) a {
+:is(.cmu-Language, .block-language) a {
   border-bottom: 0;
   color: inherit;
   text-decoration: none;
 }
-:is(.cmu-language, .block-language) a:hover {
+:is(.cmu-Language, .block-language) a:hover {
   text-decoration: underline;
   text-underline-offset: 0.3rem;
 }
-:is(.cmu-language, .block-language) a[aria-current="page"] {
+:is(.cmu-Language, .block-language) a[aria-current="page"] {
   font-weight: 700;
   text-decoration: underline;
   text-decoration-thickness: 2px;
@@ -143,12 +105,12 @@ body:not(:has(#container)) table.alternate tbody tr:nth-child(2n) {
 }
 /* In the header's utility bar: white on its black, the size of the
    audience links beside it */
-.Header__utility :is(.cmu-language, .block-language) {
+.Header__utility :is(.cmu-Language, .block-language) {
   color: #fff;
   font-size: 0.875rem;
 }
 /* In the menu on phones: centered, like the rest of the utility links */
-.Header__utility--mobile :is(.cmu-language, .block-language) ul {
+.Header__utility--mobile :is(.cmu-Language, .block-language) ul {
   justify-content: center;
 }
 
@@ -167,11 +129,13 @@ body:not(:has(#container)) table.alternate tbody tr:nth-child(2n) {
 }
 
 /* The short footer (the university footer without its link columns): Back
-   to Top sits straight in Footer__main, so the template's own rules put it
-   on the right; this keeps it at the bottom instead of stretched to the
-   footer's height */
+   to top sits straight in Footer__main, so the template's own rules put it
+   on the right. Keep it at the bottom instead of stretched to the footer's
+   height, with the space below it that Footer__nav gives it on a full
+   footer. */
 .Footer__main > .Footer__back-to-top {
   align-self: flex-end;
+  margin-bottom: var(--gap-sm);
 }
 
 /* Text for screen readers only. The previous template had sr-only and many
@@ -187,20 +151,22 @@ body:not(:has(#container)) table.alternate tbody tr:nth-child(2n) {
 
 /* Buttons: the template's Button is an outline that fills on hover, and it
    styles nothing else (a plain <button> is the browser's own). The kit adds:
-   cmu-solid, filled, for a page's main action (the Button's hover look,
+   Button--filled, filled, for a page's main action (the Button's hover look,
    held); cmu-small, for row and toolbar actions; cmu-wide, filling its line. */
-/* In the template's colors: --theme is the Button's color, --background the
-   band's (white unless a dark section sets it), so a solid Button reads on
-   any band */
-.Button.cmu-solid {
+/* Button--filled: the template's own name for a filled Button, in its markup
+   with no rule yet. One class, as specific as the template's .Button: this
+   follows .Button, and a more specific template rule for it takes over. In
+   the template's colors: --theme is the Button's color, --background the
+   section's (white unless a dark section sets it). */
+.Button--filled {
   background-color: var(--theme, #000);
   color: var(--background, #fff);
 }
-.Button.cmu-solid:hover {
+.Button--filled:hover {
   background-color: var(--background, #fff);
   color: var(--theme, #000);
 }
-.Button.cmu-solid:hover::before {
+.Button--filled:hover::before {
   transform: translateY(100%);
 }
 .Button.cmu-small {
@@ -211,16 +177,17 @@ body:not(:has(#container)) table.alternate tbody tr:nth-child(2n) {
   display: block;
   width: 100%;
 }
-/* On a dark band (invert), Buttons are white: the template takes their color
-   from --color, which only its own dark sections set */
-.invert .Button:not(.Button--alt) {
+/* In a dark section (invert), Buttons are white: the template takes their color
+   from --color, which only its own dark sections set. Calls to action
+   (Buttons--alt, Button--alt) keep the template's red. */
+.invert .Button:not(.Button--alt, .Buttons--alt .Button) {
   --theme: #fff;
 }
 /* :is(#content, #main-content, body) outranks the template's long .invert link rule */
-:is(#content, #main-content, body) .invert .Button.cmu-solid {
+:is(#content, #main-content, body) .invert .Button.Button--filled {
   color: var(--cmu-ink);
 }
-:is(#content, #main-content, body) .invert .Button.cmu-solid:hover {
+:is(#content, #main-content, body) .invert .Button.Button--filled:hover {
   background-color: transparent;
   color: #fff;
 }
@@ -230,65 +197,26 @@ button.Button {
   cursor: pointer;
 }
 
-/* A section heading with the template's line over it (rule-top): the
-   template zeroes the top padding of a section's first heading, which puts
-   the words right against the line; keep the room between them */
-:is(h1, h2, h3, h4).rule-top:first-child {
-  padding-top: 1em;
-}
-/* Mid-section, room above the line, so it doesn't crowd a table, code block
-   or callout just before it */
-:is(h1, h2, h3, h4).rule-top:not(:first-child) {
-  margin-top: 2rem;
-}
-/* Right after a band with a background color, the change of color already
-   marks the new section, so the next section's line is redundant */
-:is(.content, .grid):is(
-    .grey,
-    .cmu-lightgrey,
-    .darkgrey,
-    .red,
-    .gold,
-    .blue,
-    .teal,
-    .green,
-    .darkgreen
-  )
-  + :is(.content, .grid)
-  > div
-  > :is(h1, h2, h3, h4, .cmu-eyebrow).rule-top:first-child {
-  border-top: 0;
-  padding-top: 0;
-}
-/* An eyebrow can take the line instead of its heading; its small text has
-   no line height to spare, so give it room under the line */
-.cmu-eyebrow.rule-top {
-  padding-top: 0.9rem;
-}
-
-/* Small capitals: eyebrow (red, above a heading), label (gray) */
-.cmu-eyebrow {
+/* Small capitals in the template's eyebrow type. text-eyebrow, above a
+   heading, is a template fill-in for the Cascade markup (#container): all.css
+   has it, cascade.css doesn't. cmu-label names a field, a list or a block. */
+:where(#container) .text-eyebrow {
   margin: 0 0 0.5rem;
   /* The template pads paragraphs; an eyebrow sits right on its heading. */
   padding-bottom: 0;
-  font-size: 0.8rem;
-  font-weight: 700;
-  letter-spacing: 0.12em;
+  font: var(--text-eyebrow, 600 0.875rem / 1.1 "Open Sans", sans-serif);
+  letter-spacing: 2px;
   text-transform: uppercase;
-  color: var(--cmu-red);
 }
-.cmu-eyebrow + h1,
-.cmu-eyebrow + h2,
-.cmu-eyebrow + h3 {
+:where(#container) .text-eyebrow + :is(h1, h2, h3, h4) {
   margin-top: 0;
   padding-top: 0;
 }
 .cmu-label {
-  font-size: 0.8rem;
-  font-weight: 700;
-  letter-spacing: 0.12em;
+  font: var(--text-eyebrow, 600 0.875rem / 1.1 "Open Sans", sans-serif);
+  letter-spacing: 2px;
   text-transform: uppercase;
-  color: var(--cmu-muted);
+  color: var(--black, #000);
 }
 /* A block label sits just above what it labels, whatever that is: a
    paragraph, a list, a field or a code block. The template pads both. (A
@@ -301,33 +229,91 @@ button.Button {
   margin-top: 0;
   padding-top: 0;
 }
-.cmu-lead {
-  font-size: 1.2rem;
-  line-height: 1.55;
-  max-width: 44em;
-  margin: 0 0 1.75rem;
+/* Text boxes and menus: the template's thin gray border, with room inside.
+   Skip the template's own fields (Search__input, Header__input), and keep
+   zero specificity so any class wins. */
+:where(#main-content, #content, .cmu-app, .cmu-framed)
+  :where(
+    textarea:not([class*="__"]),
+    select:not([class*="__"]),
+    input:not(
+      [class*="__"],
+      [type="checkbox"],
+      [type="radio"],
+      [type="range"],
+      [type="color"],
+      [type="file"],
+      [type="submit"],
+      [type="button"],
+      [type="reset"],
+      [type="image"],
+      [type="hidden"]
+    )
+  ) {
+  box-sizing: border-box;
+  max-width: 100%;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--gray-medium, #948f8f);
+  border-radius: 0;
+  background-color: var(--white, #fff);
+  font: inherit;
 }
-/* A button with a call to action beside it: a cmu-cta-row, or any paragraph
-   that holds a button and then a call to action. (Not any div: a card's div
-   holds its heading and text too.) */
-.cmu-cta-row,
-p:has(> .Button + :is(.cta, .cmu-cta)) {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 1rem 1.75rem;
+/* A menu draws the template's caret on the right, with room for it */
+:where(#main-content, #content, .cmu-app, .cmu-framed)
+  :where(select:not([class*="__"], [multiple], [size])) {
+  appearance: none;
+  padding-right: 2.5rem;
+  background-image: url("https://www.cmu.edu/themes/custom/cmu_base/dist/assets/caret-down.svg");
+  background-position: right 1rem center;
+  background-size: 0.75rem;
+  background-repeat: no-repeat;
 }
-.cmu-cta-row {
-  margin: 0 0 2.5rem;
+/* Checkboxes and radio buttons: a large white square or circle with a thin
+   border, and a black check or dot when chosen. */
+:where(#main-content, #content, .cmu-app, .cmu-framed)
+  :where(input[type="checkbox"], input[type="radio"]):not([class*="__"]) {
+  appearance: none;
+  display: inline-grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 1.375em;
+  height: 1.375em;
+  margin: 0 0.5em 0 0;
+  padding: 0;
+  vertical-align: -0.3em;
+  border: 1px solid var(--gray-medium, #948f8f);
+  background: var(--white, #fff);
 }
-.cmu-cta-row .Button,
-p:has(> .Button + :is(.cta, .cmu-cta)) > .Button {
-  margin: 0;
+:where(#main-content, #content, .cmu-app, .cmu-framed) input[type="radio"]:not([class*="__"]) {
+  border-radius: 50%;
 }
-.cmu-cta-note {
-  margin: 0;
-  color: var(--cmu-muted);
-  font-size: 0.95rem;
+:where(#main-content, #content, .cmu-app, .cmu-framed)
+  input[type="checkbox"]:not([class*="__"]):checked::before {
+  content: "";
+  width: 75%;
+  height: 75%;
+  background: var(--black, #000);
+  mask: url("https://www.cmu.edu/themes/custom/cmu_base/dist/assets/check.svg") center / contain
+    no-repeat;
+}
+:where(#main-content, #content, .cmu-app, .cmu-framed)
+  input[type="checkbox"]:not([class*="__"]):indeterminate::before {
+  content: "";
+  width: 60%;
+  height: 2px;
+  background: var(--black, #000);
+}
+:where(#main-content, #content, .cmu-app, .cmu-framed)
+  input[type="radio"]:not([class*="__"]):checked::before {
+  content: "";
+  width: 55%;
+  height: 55%;
+  border-radius: 50%;
+  background: var(--black, #000);
+}
+:where(#main-content, #content, .cmu-app, .cmu-framed)
+  :where(input[type="checkbox"], input[type="radio"]):not([class*="__"]):disabled {
+  opacity: 0.5;
 }
 
 /* Split hero (line 1): words in a plain box, the art on a big solid block
@@ -336,7 +322,7 @@ p:has(> .Button + :is(.cta, .cmu-cta)) > .Button {
    it reaches in under the words' box. Words and art wrap to one column when
    the hero itself is narrow (under about 44rem), wherever it sits. The block
    is CMU red unless a modifier picks another of the template's colors. */
-.cmu-hero {
+.cmu-SplitHero {
   --cmu-hero-block: var(--carnegie-red, #c41230);
   --cmu-hero-box: var(--gray-light, #f2f2f2);
   container-type: inline-size;
@@ -347,14 +333,14 @@ p:has(> .Button + :is(.cta, .cmu-cta)) > .Button {
   background: none;
   border: 0;
 }
-.cmu-hero > :first-child {
+.cmu-SplitHero > :first-child {
   position: relative;
   z-index: 1;
   flex: 1 1 20rem;
   padding: 2rem 1.5rem;
   background-color: var(--cmu-hero-box);
 }
-.cmu-hero > .cmu-hero-art {
+.cmu-SplitHero > .cmu-SplitHero__art {
   flex: 1.1 1 24rem;
   align-self: stretch;
   align-content: center;
@@ -362,117 +348,117 @@ p:has(> .Button + :is(.cta, .cmu-cta)) > .Button {
   background-color: var(--cmu-hero-block);
 }
 @container (min-width: 44rem) {
-  .cmu-hero > :first-child {
+  .cmu-SplitHero > :first-child {
     padding: 2.5rem;
   }
-  .cmu-hero > .cmu-hero-art {
+  .cmu-SplitHero > .cmu-SplitHero__art {
     margin-left: -3rem;
     padding: 3.5rem 2.5rem 3.5rem 5.5rem;
   }
 }
 /* The template's other colors: black, or its light gray (then the words'
    box turns white) */
-.cmu-hero--black {
+.cmu-SplitHero--black {
   --cmu-hero-block: var(--black, #000);
 }
-.cmu-hero--gray {
+.cmu-SplitHero--gray {
   --cmu-hero-block: var(--gray-light, #f2f2f2);
   --cmu-hero-box: var(--white, #fff);
 }
 /* The CMU tartan's threads, the same colors as line 0's accents, for the CMU
    Web tools and sites that want a signature color. The block only holds the
    art, so every one of them reads, gold included. */
-.cmu-hero--blue {
+.cmu-SplitHero--blue {
   --cmu-hero-block: #043673;
 }
-.cmu-hero--teal {
+.cmu-SplitHero--teal {
   --cmu-hero-block: #008f91;
 }
-.cmu-hero--green {
+.cmu-SplitHero--green {
   --cmu-hero-block: #009647;
 }
-.cmu-hero--gold {
+.cmu-SplitHero--gold {
   --cmu-hero-block: #fdb515;
 }
 /* On a dark section, a black block disappears: keep it red there */
-.Section--black .cmu-hero--black {
+.Section--black .cmu-SplitHero--black {
   --cmu-hero-block: var(--carnegie-red, #c41230);
 }
-.Section--black .cmu-hero > :first-child {
+.Section--black .cmu-SplitHero > :first-child {
   color: var(--black, #000);
 }
-.cmu-hero h1 {
-  font-size: clamp(2.2rem, 4.6vw, 3.3rem);
-  letter-spacing: -0.01em;
+/* The hero's title in the template's own h1 type */
+.cmu-SplitHero h1 {
+  font: var(--h1);
 }
 /* A heading right after a hero, in the same block, starts a new section:
    leave what two sections' padding would (as when the hero is its own
    section), not the hero's margin plus the template's heading padding */
-:is(#content, #main-content, body) .cmu-hero:has(+ :is(h1, h2)) {
+:is(#content, #main-content, body) .cmu-SplitHero:has(+ :is(h1, h2)) {
   margin-bottom: 4rem;
 }
-:is(#content, #main-content, body) .cmu-hero + :is(h1, h2) {
+:is(#content, #main-content, body) .cmu-SplitHero + :is(h1, h2) {
   padding-top: 0;
 }
-.cmu-hero .cmu-cta-row {
+.cmu-SplitHero .Buttons {
   margin-bottom: 0.9rem;
 }
-.cmu-hero .cmu-cta-row:last-child {
+.cmu-SplitHero .Buttons:last-child {
   margin-bottom: 0;
 }
-.cmu-hero-art {
+.cmu-SplitHero__art {
   position: relative;
   min-width: 0;
 }
-.cmu-hero-art img {
+.cmu-SplitHero__art img {
   display: block;
   box-sizing: border-box; /* the border fits inside the window's width */
   border: 1px solid var(--cmu-line);
   border-top: 0;
-  box-shadow: 0 18px 40px rgba(23, 44, 75, 0.16);
+  box-shadow: var(--shadow, 0 0 0.75rem rgba(0, 0, 0, 0.25));
 }
-.cmu-hero-art::before,
-.cmu-shot--browser::before {
+.cmu-SplitHero__art::before,
+.cmu-Shot--browser::before {
   /* browser-window bar with three dots */
   content: "";
   display: block;
   height: 1.6rem;
   background:
-    radial-gradient(circle, #b9bfc5 0.28rem, transparent 0.3rem) 0.7rem 50% / 0.9rem 0.9rem
-      no-repeat,
-    radial-gradient(circle, #b9bfc5 0.28rem, transparent 0.3rem) 1.6rem 50% / 0.9rem 0.9rem
-      no-repeat,
-    radial-gradient(circle, #b9bfc5 0.28rem, transparent 0.3rem) 2.5rem 50% / 0.9rem 0.9rem
-      no-repeat,
-    #e4e7ea;
+    radial-gradient(circle, var(--gray-medium, #948f8f) 0.28rem, transparent 0.3rem) 0.7rem 50% /
+      0.9rem 0.9rem no-repeat,
+    radial-gradient(circle, var(--gray-medium, #948f8f) 0.28rem, transparent 0.3rem) 1.6rem 50% /
+      0.9rem 0.9rem no-repeat,
+    radial-gradient(circle, var(--gray-medium, #948f8f) 0.28rem, transparent 0.3rem) 2.5rem 50% /
+      0.9rem 0.9rem no-repeat,
+    var(--gray-light, #f2f2f2);
   border: 1px solid var(--cmu-line);
   border-bottom: 0;
 }
 /* Two or three screenshots, overlapping down and to the right, cropped to
    one shape from the top; the last is in front */
-.cmu-hero-art--stack {
+.cmu-SplitHero__art--stack {
   display: grid;
 }
-.cmu-hero-art--stack::before {
+.cmu-SplitHero__art--stack::before {
   display: none;
 }
 /* Each image, or a link around it (such as to enlarge it), is one window */
-.cmu-hero-art--stack > * {
+.cmu-SplitHero__art--stack > * {
   grid-area: 1 / 1;
   width: 66%;
 }
 :is(#content, #main-content, body)
-  .cmu-hero-art--stack
-  > a:not(.Button):not(.cta, .cmu-cta):not(.box):not(.scrolldown) {
+  .cmu-SplitHero__art--stack
+  > a:not(.Button):not(.cta):not(.box):not(.scrolldown) {
   display: block;
   padding: 0;
   border: 0;
 }
-.cmu-hero-art--stack > a img {
+.cmu-SplitHero__art--stack > a img {
   width: 100%;
 }
 /* Each window draws its own bar, with the dots, in its top padding */
-.cmu-hero-art--stack img {
+.cmu-SplitHero__art--stack img {
   box-sizing: content-box;
   aspect-ratio: 4 / 3;
   object-fit: cover;
@@ -480,88 +466,79 @@ p:has(> .Button + :is(.cta, .cmu-cta)) > .Button {
   padding-top: 1.6rem;
   border-top: 1px solid var(--cmu-line);
   background:
-    radial-gradient(circle, #b9bfc5 0.28rem, transparent 0.3rem) 0.7rem 0.35rem / 0.9rem 0.9rem
-      no-repeat,
-    radial-gradient(circle, #b9bfc5 0.28rem, transparent 0.3rem) 1.6rem 0.35rem / 0.9rem 0.9rem
-      no-repeat,
-    radial-gradient(circle, #b9bfc5 0.28rem, transparent 0.3rem) 2.5rem 0.35rem / 0.9rem 0.9rem
-      no-repeat,
-    #e4e7ea;
+    radial-gradient(circle, var(--gray-medium, #948f8f) 0.28rem, transparent 0.3rem) 0.7rem
+      0.35rem / 0.9rem 0.9rem no-repeat,
+    radial-gradient(circle, var(--gray-medium, #948f8f) 0.28rem, transparent 0.3rem) 1.6rem
+      0.35rem / 0.9rem 0.9rem no-repeat,
+    radial-gradient(circle, var(--gray-medium, #948f8f) 0.28rem, transparent 0.3rem) 2.5rem
+      0.35rem / 0.9rem 0.9rem no-repeat,
+    var(--gray-light, #f2f2f2);
 }
-.cmu-hero-art--stack > :nth-child(2) {
+.cmu-SplitHero__art--stack > :nth-child(2) {
   margin: 17% 0 0 17%;
 }
 /* The third, or the second of two, goes all the way to the right */
-.cmu-hero-art--stack > :nth-child(3),
-.cmu-hero-art--stack > :nth-child(2):last-child {
+.cmu-SplitHero__art--stack > :nth-child(3),
+.cmu-SplitHero__art--stack > :nth-child(2):last-child {
   margin: 34% 0 0 34%;
 }
 /* A photo or a tartan pattern file, with no browser frame */
-.cmu-hero-art--plain::before {
+.cmu-SplitHero__art--plain::before {
   display: none;
 }
-.cmu-hero-art--plain img {
+.cmu-SplitHero__art--plain img {
   border: 0;
   box-shadow: none;
   width: 100%;
 }
 
 /* Card links: one per audience or option */
-.cmu-paths {
+.cmu-Paths {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
   gap: 1.25rem;
   margin: 0 0 3.5rem;
 }
-.cmu-paths--two {
+.cmu-Paths--two {
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
   margin-bottom: 2.75rem;
 }
-a.cmu-path,
-a.cmu-path:link,
-a.cmu-path:visited {
+a.cmu-Paths__item,
+a.cmu-Paths__item:link,
+a.cmu-Paths__item:visited {
   display: flex;
   flex-direction: column;
   gap: 0.55rem;
   padding: 1.6rem 1.5rem 1.9rem !important; /* beats :is(#content, #main-content) a { padding-bottom: 1px } */
-  background: #fff;
+  background: var(--white, #fff);
   border: 1px solid var(--cmu-line) !important;
   color: var(--cmu-ink) !important;
   text-decoration: none !important;
-  transition:
-    border-color 0.15s,
-    box-shadow 0.15s,
-    transform 0.15s;
+  transition: box-shadow 0.15s;
 }
-a.cmu-path strong {
+a.cmu-Paths__item strong {
   font-size: 1.4rem;
   font-weight: 400;
   line-height: 1.25;
 }
-a.cmu-path .cmu-eyebrow {
+a.cmu-Paths__item .text-eyebrow {
   margin: 0;
-  color: var(--cmu-muted);
 }
-a.cmu-path :is(.cta, .cmu-cta) {
+a.cmu-Paths__item .Button {
   margin-top: auto;
 }
-a.cmu-path:hover,
-a.cmu-path:focus-visible {
-  border-color: var(--cmu-red) !important;
-  box-shadow: 0 8px 22px rgba(23, 44, 75, 0.12);
-  transform: translateY(-2px);
+/* On hover, a red bar along the bottom, as on the template's visual router */
+a.cmu-Paths__item:hover {
+  box-shadow: inset 0 -4px 0 var(--carnegie-red, #c41230);
 }
 @media (prefers-reduced-motion: reduce) {
-  a.cmu-path {
+  a.cmu-Paths__item {
     transition: none;
-  }
-  a.cmu-path:hover {
-    transform: none;
   }
 }
 
-/* How it works: numbered columns */
-ol.cmu-flow {
+/* How it works: numbered columns, each number on a square red tile */
+ol.cmu-Flow {
   counter-reset: cmu-flow;
   list-style: none;
   display: grid;
@@ -570,13 +547,13 @@ ol.cmu-flow {
   margin: 0 0 3.5rem;
   padding: 0;
 }
-ol.cmu-flow > li {
+ol.cmu-Flow > li {
   counter-increment: cmu-flow;
   position: relative;
   padding-top: 3.4rem;
   line-height: 1.55;
 }
-ol.cmu-flow > li::before {
+ol.cmu-Flow > li::before {
   content: counter(cmu-flow);
   position: absolute;
   left: 0;
@@ -586,21 +563,20 @@ ol.cmu-flow > li::before {
   display: flex;
   align-items: center;
   justify-content: center;
-  border: 2px solid var(--cmu-red);
-  border-radius: 50%;
-  color: var(--cmu-red);
+  background: var(--carnegie-red, #c41230);
+  color: var(--white, #fff);
   font-weight: 700;
   font-size: 1.1rem;
 }
-ol.cmu-flow > li > strong {
+ol.cmu-Flow > li > strong {
   display: block;
   font-size: 1.15rem;
   margin-bottom: 0.25rem;
 }
 
-/* A link bank with no band color (grid ... nav on white): the template pads a
+/* A link bank with no background color (grid ... nav on white): the template pads a
    link bank to give its color room, but on white that padding is only empty
-   space, so it goes. Colored link banks keep theirs. */
+   space, so it goes. Link banks with a color keep theirs. */
 .grid.nav:not(.red, .blue, .grey, .darkgrey, .teal, .green, .darkgreen, .gold) {
   padding-top: 0;
   padding-bottom: 0;
@@ -610,7 +586,7 @@ ol.cmu-flow > li > strong {
    cmu-on-this-page and a label first, for long pages whose content uses the
    full width. The label takes a row of its own, over all the columns, and the
    link bank drops the template's top and bottom padding, which gives a
-   colored band room; other link banks keep it. */
+   section with a background room; other link banks keep it. */
 .cmu-on-this-page {
   padding-top: 0;
   padding-bottom: 0;
@@ -630,66 +606,49 @@ img.cmu-transparent,
     0 / 16px 16px;
 }
 
-/* Callout: a labeled aside on a page (cmu-label, then text beside it) */
-.cmu-callout {
+/* Callout: a labeled aside on a page (cmu-label, then text beside it), in a
+   light gray box with a rule down its left side */
+.cmu-Callout {
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
   gap: 0.4rem 1.5rem;
   margin: 0 0 3.5rem;
   padding: 1.4rem 1.75rem;
-  background: var(--cmu-tint);
-  border-left: 4px solid var(--cmu-line);
+  background: var(--gray-light, #f2f2f2);
+  border-left: 4px solid var(--gray-medium, #948f8f);
 }
-.cmu-callout p {
+.cmu-Callout p {
   margin: 0;
   padding: 0;
 }
-/* Colors, for what kind of aside it is: blue for a note, green for a tip,
-   gold for a warning, red for a caution. The label takes the color too. */
-.cmu-callout--blue {
-  background: var(--cmu-blue-tint);
-  border-left-color: var(--cmu-blue);
-}
-.cmu-callout--green {
-  background: var(--cmu-green-tint);
+/* Kinds of aside, by the rule's color: green for a tip, red for a caution;
+   a warning also takes an amber box, so it stands out */
+.cmu-Callout--green {
   border-left-color: var(--cmu-green-fill);
 }
-.cmu-callout--gold {
+.cmu-Callout--gold {
   background: var(--cmu-amber-tint);
   border-left-color: var(--cmu-gold);
 }
-.cmu-callout--red {
-  background: var(--cmu-red-tint);
-  border-left-color: var(--cmu-red);
-}
-.cmu-callout--blue .cmu-label {
-  color: var(--cmu-blue);
-}
-.cmu-callout--green .cmu-label {
-  color: var(--cmu-green);
-}
-.cmu-callout--gold .cmu-label {
-  color: var(--cmu-amber);
-}
-.cmu-callout--red .cmu-label {
-  color: var(--cmu-red);
+.cmu-Callout--red {
+  border-left-color: var(--carnegie-red, #c41230);
 }
 
-/* Note: a plain tinted message among other content */
-.cmu-note {
+/* Note: a plain light gray message among other content */
+.cmu-Note {
   margin: 0 0 1.25em;
-  background: var(--cmu-tint);
-  border-left: 4px solid var(--cmu-line);
+  background: var(--gray-light, #f2f2f2);
+  border-left: 4px solid var(--gray-medium, #948f8f);
 }
 /* Equal padding even on a p: the template zeroes a p's top padding when
    it's first (p:first-child) and its bottom padding when it's last in a
    grid (.grid p:last-child). The id in :is() only adds weight; body keeps
    it working on pages without :is(#content, #main-content). */
-:is(#content, #main-content, body) .cmu-note {
+:is(#content, #main-content, body) .cmu-Note {
   padding: 0.85em 1.1em;
 }
-.cmu-note p {
+.cmu-Note p {
   margin: 0;
   padding: 0;
 }
@@ -704,29 +663,29 @@ img.cmu-transparent,
 }
 
 /* FAQ teaser: a few questions and answers in columns, before a link to the FAQ */
-.cmu-faq-teaser {
+.cmu-FaqTeaser {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
   gap: 1.25rem 2rem;
   margin: 0 0 1.25rem;
 }
-.cmu-faq-teaser > div {
+.cmu-FaqTeaser > div {
   padding-top: 1rem;
-  border-top: 2px solid var(--cmu-line);
+  border-top: 1px solid var(--cmu-line);
 }
-.cmu-faq-teaser h3 {
+.cmu-FaqTeaser h3 {
   margin: 0 0 0.35rem;
   padding: 0;
   font-size: 1rem;
   font-weight: 700;
 }
-.cmu-faq-teaser p {
+.cmu-FaqTeaser p {
   margin: 0;
   line-height: 1.55;
 }
 
 /* Two columns: text, then a screenshot; one column on phones */
-.cmu-split {
+.cmu-Split {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
   gap: 2rem;
@@ -734,7 +693,7 @@ img.cmu-transparent,
   margin: 0 0 2.75rem;
 }
 @media (max-width: 760px) {
-  .cmu-split {
+  .cmu-Split {
     grid-template-columns: minmax(0, 1fr);
   }
 }
@@ -771,43 +730,43 @@ img.cmu-transparent,
    its edge. Where the component is narrower than 50rem (70rem with --wide),
    the text, the callouts and the image stack. See Annotated Image in the
    docs (sections.html). */
-.cmu-annotated {
+.cmu-Annotated {
   --cmu-annotated-bar: 0px;
   container-type: inline-size;
   position: relative;
   margin: 0 0 1.5rem;
   padding-bottom: 2.25rem; /* room for the caption, which hangs below */
 }
-.cmu-annotated:has(> .cmu-shot--browser) {
+.cmu-Annotated:has(> .cmu-Shot--browser) {
   --cmu-annotated-bar: 1.6rem; /* the browser window's bar, above the image */
 }
-.cmu-annotated-notes {
+.cmu-Annotated__notes {
   list-style: none;
   margin: 0 0 1.5rem;
   padding: 0;
 }
-.cmu-annotated-notes > li.cmu-callout {
+.cmu-Annotated__notes > li.cmu-Callout {
   margin: 0 0 0.75rem;
   padding: 1rem 1.25rem;
-  box-shadow: 0 6px 18px rgba(23, 44, 75, 0.12);
+  box-shadow: var(--shadow, 0 0 0.75rem rgba(0, 0, 0, 0.25));
 }
 /* Title, words and call to action, one above another in every callout */
-.cmu-annotated-notes > li.cmu-callout > p {
+.cmu-Annotated__notes > li.cmu-Callout > p {
   flex-basis: 100%;
 }
 @container (min-width: 50rem) {
-  .cmu-annotated:not(.cmu-annotated--wide) > figure {
+  .cmu-Annotated:not(.cmu-Annotated--wide) > figure {
     position: relative;
     width: 56%;
     margin: 0 0 0 auto;
   }
   /* The caption hangs below the screenshot, so the callouts line up with
      the image alone */
-  .cmu-annotated:not(.cmu-annotated--wide) > figure > figcaption {
+  .cmu-Annotated:not(.cmu-Annotated--wide) > figure > figcaption {
     position: absolute;
     top: 100%;
   }
-  .cmu-annotated:not(.cmu-annotated--wide) .cmu-annotated-text {
+  .cmu-Annotated:not(.cmu-Annotated--wide) .cmu-Annotated__text {
     position: absolute;
     top: 0;
     bottom: 2.25rem; /* the image alone, not the caption\'s room */
@@ -816,13 +775,13 @@ img.cmu-transparent,
     z-index: 1;
   }
   /* Text above the callouts stays clear of the screenshot */
-  .cmu-annotated:not(.cmu-annotated--wide) .cmu-annotated-text > p {
+  .cmu-Annotated:not(.cmu-Annotated--wide) .cmu-Annotated__text > p {
     margin-right: 13%;
   }
-  .cmu-annotated:not(.cmu-annotated--wide) .cmu-annotated-notes {
+  .cmu-Annotated:not(.cmu-Annotated--wide) .cmu-Annotated__notes {
     margin: 0;
   }
-  .cmu-annotated:not(.cmu-annotated--wide) .cmu-annotated-notes > li.cmu-callout {
+  .cmu-Annotated:not(.cmu-Annotated--wide) .cmu-Annotated__notes > li.cmu-Callout {
     position: absolute;
     left: 0;
     right: 0;
@@ -833,18 +792,18 @@ img.cmu-transparent,
 }
 /* --wide, for long text or callouts: side by side only from 70rem */
 @container (min-width: 70rem) {
-  .cmu-annotated--wide > figure {
+  .cmu-Annotated--wide > figure {
     position: relative;
     width: 56%;
     margin: 0 0 0 auto;
   }
   /* The caption hangs below the screenshot, so the callouts line up with
      the image alone */
-  .cmu-annotated--wide > figure > figcaption {
+  .cmu-Annotated--wide > figure > figcaption {
     position: absolute;
     top: 100%;
   }
-  .cmu-annotated--wide .cmu-annotated-text {
+  .cmu-Annotated--wide .cmu-Annotated__text {
     position: absolute;
     top: 0;
     bottom: 2.25rem; /* the image alone, not the caption\'s room */
@@ -853,13 +812,13 @@ img.cmu-transparent,
     z-index: 1;
   }
   /* Text above the callouts stays clear of the screenshot */
-  .cmu-annotated--wide .cmu-annotated-text > p {
+  .cmu-Annotated--wide .cmu-Annotated__text > p {
     margin-right: 13%;
   }
-  .cmu-annotated--wide .cmu-annotated-notes {
+  .cmu-Annotated--wide .cmu-Annotated__notes {
     margin: 0;
   }
-  .cmu-annotated--wide .cmu-annotated-notes > li.cmu-callout {
+  .cmu-Annotated--wide .cmu-Annotated__notes > li.cmu-Callout {
     position: absolute;
     left: 0;
     right: 0;
@@ -869,63 +828,109 @@ img.cmu-transparent,
   }
 }
 
+/* Link to another site (a.external): a small box-and-arrow after the text
+   (Bootstrap Icons' box-arrow-up-right), drawn in the link's own color so it
+   shows on white, gray and dark sections. Screen readers skip it. Replace
+   the Cascade markup's older image mark with the same one. See Links to
+   Other Sites in the docs (content.html). */
+:is(#container, body) a.external::after {
+  content: "";
+  display: inline-block;
+  position: static;
+  width: 0.75em;
+  height: 0.75em;
+  margin-left: 0.3em;
+  padding: 0;
+  border: 0;
+  vertical-align: baseline;
+  background-color: currentColor;
+  opacity: 1;
+  filter: none;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill-rule='evenodd' d='M8.636 3.5a.5.5 0 0 0-.5-.5H1.5A1.5 1.5 0 0 0 0 4.5v10A1.5 1.5 0 0 0 1.5 16h10a1.5 1.5 0 0 0 1.5-1.5V7.864a.5.5 0 0 0-1 0V14.5a.5.5 0 0 1-.5.5h-10a.5.5 0 0 1-.5-.5v-10a.5.5 0 0 1 .5-.5h6.636a.5.5 0 0 0 .5-.5'/%3E%3Cpath fill-rule='evenodd' d='M16 .5a.5.5 0 0 0-.5-.5h-5a.5.5 0 0 0 0 1h3.793L6.146 9.146a.5.5 0 1 0 .708.708L15 1.707V5.5a.5.5 0 0 0 1 0z'/%3E%3C/svg%3E")
+    center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill-rule='evenodd' d='M8.636 3.5a.5.5 0 0 0-.5-.5H1.5A1.5 1.5 0 0 0 0 4.5v10A1.5 1.5 0 0 0 1.5 16h10a1.5 1.5 0 0 0 1.5-1.5V7.864a.5.5 0 0 0-1 0V14.5a.5.5 0 0 1-.5.5h-10a.5.5 0 0 1-.5-.5v-10a.5.5 0 0 1 .5-.5h6.636a.5.5 0 0 0 .5-.5'/%3E%3Cpath fill-rule='evenodd' d='M16 .5a.5.5 0 0 0-.5-.5h-5a.5.5 0 0 0 0 1h3.793L6.146 9.146a.5.5 0 1 0 .708.708L15 1.707V5.5a.5.5 0 0 0 1 0z'/%3E%3C/svg%3E")
+    center / contain no-repeat;
+}
+/* One that also opens in a new tab: the same mark in place of the
+   template's, with the template's words for screen readers */
+:is(#container, body) a.external[target="_blank"]::after {
+  content: "" / "Link opens in new tab";
+}
+/* Underline it like the template's links in running text, which skip links
+   with a class. The Cascade markup underlines every link already. */
+a.external {
+  text-decoration: underline;
+  text-decoration-thickness: 0.0625rem;
+  text-underline-offset: 0.25rem;
+}
+a.external:hover {
+  text-decoration-thickness: 0.125rem;
+}
+#container a.external {
+  text-decoration: none;
+}
+/* In a Router list, keep the mark beside the text, where the template puts
+   a spacer before its arrow */
+.Router a.external::after {
+  flex-grow: 0;
+  margin-right: auto;
+}
+
 /* A screenshot with a border and an optional caption. --browser draws it in
    a browser window; its bar is shared with the hero's, above */
-.cmu-shot {
+.cmu-Shot {
   margin: 0 0 1.75rem;
 }
-.cmu-shot img {
+.cmu-Shot img {
   display: block;
   box-sizing: border-box;
   border: 1px solid var(--cmu-line);
-  box-shadow: 0 6px 18px rgba(23, 44, 75, 0.1);
+  box-shadow: var(--shadow, 0 0 0.75rem rgba(0, 0, 0, 0.25));
 }
 /* The window is as wide as its screenshot, never wider than the column */
-.cmu-shot--browser {
+.cmu-Shot--browser {
   width: fit-content;
   max-width: 100%;
 }
-.cmu-shot--browser img {
+.cmu-Shot--browser img {
   border-top: 0;
 }
 /* A linked screenshot: the link wraps the image exactly, with no underline.
    The template pads and underlines every link in :is(#content, #main-content) with
-   :is(#content, #main-content) a:not(.Button):not(.cta, .cmu-cta):not(.box):not(.scrolldown), so this
+   :is(#content, #main-content) a:not(.Button):not(.cta):not(.box):not(.scrolldown), so this
    matches its weight. */
-:is(#content, #main-content, body)
-  .cmu-shot
-  a:not(.Button):not(.cta, .cmu-cta):not(.box):not(.scrolldown) {
+:is(#content, #main-content, body) .cmu-Shot a:not(.Button):not(.cta):not(.box):not(.scrolldown) {
   display: block;
   padding: 0;
   border: 0;
 }
 /* Captioned like the template's own photos (figure.image) */
-.cmu-shot figcaption {
+.cmu-Shot figcaption {
   margin-top: 0.5rem;
   font-style: italic;
 }
 
 /* Link preview: a page as a shared link shows it, with its preview image over
-   its site, title and description. Put it in a screenshot frame (cmu-shot).
+   its site, title and description. Put it in a screenshot frame (cmu-Shot).
    See What People See in the docs (previews.html). */
-.cmu-link-preview {
+.cmu-LinkPreview {
   border: 1px solid var(--cmu-line);
   background: #fff;
 }
-.cmu-link-preview img {
+.cmu-LinkPreview img {
   display: block;
   width: 100%;
   height: auto;
   border: 0;
   box-shadow: none;
 }
-.cmu-link-preview-text {
+.cmu-LinkPreview__text {
   padding: 1rem 1.25rem;
 }
-.cmu-link-preview-text > * {
+.cmu-LinkPreview__text > * {
   display: block;
 }
-.cmu-link-preview strong {
+.cmu-LinkPreview strong {
   margin: 0.35rem 0;
   color: var(--cmu-ink);
 }
@@ -934,20 +939,20 @@ img.cmu-transparent,
    with a small-caps label (cmu-label) at its top, so it reads apart from the
    thing itself; the picture is centered on the mat. See Examples in the docs
    (content.html). */
-.cmu-example {
+.cmu-Example {
   margin: 0 0 1.75rem;
   padding: 1rem 1.25rem 1.5rem;
   background: var(--cmu-tint);
 }
-.cmu-example > .cmu-label {
+.cmu-Example > .cmu-label {
   margin: 0 0 1rem;
 }
-.cmu-example > :is(figure, img) {
+.cmu-Example > :is(figure, img) {
   width: fit-content;
   max-width: 100%;
   margin: 0 auto;
 }
-.cmu-example img {
+.cmu-Example img {
   max-width: 100%;
   height: auto;
 }
@@ -972,36 +977,30 @@ a[data-cmu-zoom] {
 :is(#content, #main-content, body) a[data-cmu-zoom] img {
   display: block;
 }
-/* The template marks a focused or pressed link with a red background and
-   an important 3px outline. On a zoom link: no box while it's pressed (the
-   click opens the image), and the ring covers a screenshot's 1px border
-   instead of leaving it as a light gap inside the ring */
+/* No box while a zoom link is pressed: the click opens the image */
 :is(#content, #main-content, body) a[data-cmu-zoom]:active:not(:focus-visible) {
   outline: none !important;
   background: none !important;
 }
-:is(#content, #main-content, body) .cmu-shot > a[data-cmu-zoom]:focus-visible {
-  outline-offset: -1px;
-}
-/* In a browser-window screenshot, the ring goes around the whole window: the
-   link's overlay reaches up over the bar, the figure's ::before (1.6rem plus
-   its 1px top border) */
-:is(#content, #main-content, body) .cmu-shot--browser > a[data-cmu-zoom] {
+/* In a browser-window screenshot, the template's focus ring goes around the
+   whole window: the link's overlay reaches up over the bar, the figure's
+   ::before (1.6rem plus its 1px top border) */
+:is(#content, #main-content, body) .cmu-Shot--browser > a[data-cmu-zoom] {
   position: relative;
   overflow: visible !important;
 }
-:is(#content, #main-content, body) .cmu-shot--browser > a[data-cmu-zoom]:focus-visible {
+:is(#content, #main-content, body) .cmu-Shot--browser > a[data-cmu-zoom]:focus-visible {
   outline: none !important;
 }
-:is(#content, #main-content, body) .cmu-shot--browser > a[data-cmu-zoom]:focus-visible::after {
+:is(#content, #main-content, body) .cmu-Shot--browser > a[data-cmu-zoom]:focus-visible::after {
   content: "";
   position: absolute;
   inset: calc(-1.6rem - 1px) 0 0;
-  outline: 3px solid var(--cmu-red);
-  outline-offset: -1px;
+  outline: 0.25rem dashed var(--color, var(--black, #000));
+  outline-offset: 0.25rem;
   pointer-events: none;
 }
-.cmu-zoom {
+.cmu-Zoom {
   max-width: min(92vw, 1400px);
   max-height: 92vh;
   padding: 0;
@@ -1009,15 +1008,15 @@ a[data-cmu-zoom] {
   border: 0;
   background: none;
 }
-.cmu-zoom::backdrop {
-  background: rgba(0, 0, 0, 0.6);
+.cmu-Zoom::backdrop {
+  background: var(--black-75, rgba(0, 0, 0, 0.75));
 }
-.cmu-zoom-frame {
+.cmu-Zoom__frame {
   max-height: 92vh;
   overflow: auto;
-  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+  box-shadow: var(--shadow, 0 0 0.75rem rgba(0, 0, 0, 0.25));
 }
-.cmu-zoom img {
+.cmu-Zoom img {
   display: block;
   max-width: 100%;
   max-height: 92vh;
@@ -1025,22 +1024,65 @@ a[data-cmu-zoom] {
 }
 /* An image much taller than the window: full width, scrolling (the script
    decides) */
-.cmu-zoom--tall img {
+.cmu-Zoom--tall img {
   max-height: none;
 }
-/* The template darkens every button on hover; this one stays a plain white x */
-.cmu-zoom .cmu-zoom-close,
-.cmu-zoom .cmu-zoom-close:hover {
+/* Close: the template's close icon in white, over the image's top right
+   corner; the button's text is for screen readers */
+.cmu-Zoom .cmu-Zoom__close,
+.cmu-Zoom .cmu-Zoom__close:hover {
   position: absolute;
   top: -2.75rem;
   right: 0;
+  width: 2.25rem;
+  height: 2.25rem;
   margin: 0;
-  padding: 0 0.25rem;
+  padding: 0;
+  overflow: hidden;
   border: 0;
   background: none;
-  color: #fff;
-  font-size: 2.25rem;
-  line-height: 1;
+  color: transparent;
+  font-size: 0;
+  cursor: pointer;
+}
+.cmu-Zoom .cmu-Zoom__close::before {
+  content: "";
+  position: absolute;
+  inset: 0.375rem;
+  background: var(--white, #fff);
+  mask: url("https://www.cmu.edu/themes/custom/cmu_base/dist/assets/close.svg") center / contain
+    no-repeat;
+}
+.cmu-Zoom .cmu-Zoom__close:focus-visible {
+  outline-color: var(--white, #fff);
+}
+
+/* On-screen QR code (img.cmu-Scan): a code for people to scan from another
+   screen, such as a laptop or a projector; see On-Screen QR Code in the docs
+   (content.html). Put it on its own row above its link, in a white square
+   with a quiet zone and a thin rule, so it scans on any section. Fit it to
+   the column and hide it on phones, with its paragraph when it's alone
+   there. Make its paragraph as wide as the code. */
+.cmu-Scan {
+  display: block;
+  box-sizing: content-box;
+  max-width: calc(100% - 1rem - 2px);
+  height: auto;
+  margin: 0;
+  padding: 0.5rem;
+  border: 1px solid var(--black-10, rgba(0, 0, 0, 0.1));
+  border-radius: var(--radius, 0);
+  background: var(--white, #fff);
+}
+p:has(> .cmu-Scan) {
+  width: fit-content;
+  max-width: 100%;
+}
+@media (max-width: 767px) {
+  .cmu-Scan,
+  p:has(> .cmu-Scan:only-child) {
+    display: none;
+  }
 }
 
 /* Scroll gallery (uses cmu-app.js): steps of text, each with a figure. On a
@@ -1049,22 +1091,22 @@ a[data-cmu-zoom] {
    with --slide, sliding in from the side; on a narrow one, or without the
    script, each step shows its own figure. See
    Scroll Gallery in the docs (sections.html) */
-.cmu-scroll-gallery-step + .cmu-scroll-gallery-step {
+.cmu-ScrollGallery__step + .cmu-ScrollGallery__step {
   margin-top: 2.5rem;
 }
-.cmu-scroll-gallery-step > figure {
+.cmu-ScrollGallery__step > figure {
   margin-top: 1.25rem;
 }
-.cmu-scroll-gallery-stage {
+.cmu-ScrollGallery__stage {
   display: none;
 }
 @media (min-width: 768px) {
-  .cmu-scroll-gallery--on {
+  .cmu-ScrollGallery.is-active {
     display: grid;
     grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
     column-gap: 3rem;
   }
-  .cmu-scroll-gallery--on > .cmu-scroll-gallery-step {
+  .cmu-ScrollGallery.is-active > .cmu-ScrollGallery__step {
     grid-column: 1;
     display: flex;
     flex-direction: column;
@@ -1072,61 +1114,61 @@ a[data-cmu-zoom] {
     min-height: 70vh;
     margin: 0;
   }
-  .cmu-scroll-gallery--on > .cmu-scroll-gallery-step > figure {
+  .cmu-ScrollGallery.is-active > .cmu-ScrollGallery__step > figure {
     display: none;
   }
-  .cmu-scroll-gallery--on > .cmu-scroll-gallery-stage {
+  .cmu-ScrollGallery.is-active > .cmu-ScrollGallery__stage {
     grid-column: 2;
     position: sticky;
     top: 15vh;
     align-self: start;
     display: grid;
   }
-  .cmu-scroll-gallery-stage > figure {
+  .cmu-ScrollGallery__stage > figure {
     grid-area: 1 / 1;
     margin: 0;
     transition:
       opacity 0.45s ease,
       transform 0.45s ease;
   }
-  .cmu-scroll-gallery-stage > .cmu-scroll-gallery-past {
+  .cmu-ScrollGallery__stage > .is-past {
     opacity: 0;
     transform: translateY(-1.5rem);
   }
-  .cmu-scroll-gallery-stage > .cmu-scroll-gallery-next {
+  .cmu-ScrollGallery__stage > .is-next {
     opacity: 0;
     transform: translateY(1.5rem);
   }
   /* --slide: in from the side. The stage clips the pictures waiting either
      side, with room for the screenshot's shadow */
-  .cmu-scroll-gallery--slide > .cmu-scroll-gallery-stage {
+  .cmu-ScrollGallery--slide > .cmu-ScrollGallery__stage {
     overflow: hidden;
     padding: 0.5rem 1.25rem 1.75rem;
     margin: -0.5rem -1.25rem -1.75rem;
   }
-  .cmu-scroll-gallery--slide .cmu-scroll-gallery-stage > figure {
+  .cmu-ScrollGallery--slide .cmu-ScrollGallery__stage > figure {
     transition: transform 0.6s ease;
   }
-  .cmu-scroll-gallery--slide .cmu-scroll-gallery-stage > .cmu-scroll-gallery-past {
+  .cmu-ScrollGallery--slide .cmu-ScrollGallery__stage > .is-past {
     opacity: 1;
     transform: translateX(calc(-100% - 3rem));
   }
-  .cmu-scroll-gallery--slide .cmu-scroll-gallery-stage > .cmu-scroll-gallery-next {
+  .cmu-ScrollGallery--slide .cmu-ScrollGallery__stage > .is-next {
     opacity: 1;
     transform: translateX(calc(100% + 3rem));
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .cmu-scroll-gallery-stage > figure,
-  .cmu-scroll-gallery--slide .cmu-scroll-gallery-stage > figure {
+  .cmu-ScrollGallery__stage > figure,
+  .cmu-ScrollGallery--slide .cmu-ScrollGallery__stage > figure {
     transition: none;
   }
-  .cmu-scroll-gallery--slide .cmu-scroll-gallery-stage > :not(.cmu-scroll-gallery-current) {
+  .cmu-ScrollGallery--slide .cmu-ScrollGallery__stage > :not(.is-current) {
     opacity: 0;
   }
 }
 
-/* A line across a grid band's full width, above or below its cards, such as
+/* A line across a grid section's full width, above or below its cards, such as
    an introduction or a link to see more (the template spans only a first h1) */
 .grid > .cmu-grid-full {
   flex: 0 0 100%;
@@ -1139,123 +1181,140 @@ a[data-cmu-zoom] {
   margin-bottom: 0;
 }
 
-/* Table cells centered vertically, so one-line cells sit level with wrapped
-   ones and with images (the template sets top or baseline) */
-:is(#content, #main-content) table.alternate td {
-  vertical-align: middle;
+/* Tables (Table__stack): align every cell left and to the top at all widths,
+   and keep each code in a cell on one line */
+.Table__stack :is(th, td) {
+  text-align: left;
+  vertical-align: top;
 }
-/* In a gray or gold section, a striped table keeps its white rows: the
-   template leaves them clear, so they'd take on the section's color */
-:is(#content, #main-content) :is(.grey, .cmu-lightgrey, .gold) table.alternate {
+.Table__stack td code {
+  white-space: nowrap;
+}
+/* In a gray or gold section, give a table white rows between its stripes */
+:is(#content, #main-content) :is(.grey, .cmu-lightgrey, .gold) .Table__stack table {
   background-color: #fff;
 }
 
-/* A light gray section, the gray of the kit's code snippets: lighter than
-   the template's grey, for a testimonial or a quiet band. Text stays dark. */
+/* A light gray section for the Cascade markup, such as for a testimonial:
+   the gray of the template's Section--gray, which cascade.css doesn't have.
+   Text stays dark. */
 .cmu-lightgrey {
-  background-color: var(--cmu-tint);
+  background-color: var(--gray-light, #f2f2f2);
 }
 
 /* Testimonial: a quote from a person, with their name, role and square
    photo beside it. Put it in a section such as content wide cmu-lightgrey.
    Stacks on phones, photo first. See Testimonial in the docs
    (sections.html). */
-.cmu-testimonial {
+.cmu-Testimonial {
   display: grid;
   grid-template-columns: minmax(0, 1.8fr) minmax(0, 1fr);
   gap: 3rem;
   align-items: center;
 }
-.cmu-testimonial > img {
+.cmu-Testimonial > img {
   grid-column: 2;
   grid-row: 1;
   width: 100%;
   aspect-ratio: 1;
   object-fit: cover;
 }
-.cmu-testimonial > figure {
+.cmu-Testimonial > figure {
   margin: 0;
 }
-/* The red quotation-mark tile; decoration, so screen readers skip it */
-.cmu-testimonial > figure::before {
-  content: "\201C" / "";
+/* The red quotation-mark tile: the template's quote icon */
+.cmu-Testimonial > figure::before {
+  content: "";
   display: block;
   width: 4.5rem;
   height: 4.5rem;
-  background: var(--cmu-red);
-  color: #fff;
-  font:
-    700 5rem/1.15 Georgia,
-    "Times New Roman",
-    serif;
-  text-align: center;
-  overflow: hidden;
+  background: url("https://www.cmu.edu/themes/custom/cmu_base/dist/assets/quote.svg") center /
+    contain no-repeat;
 }
-/* The template's blockquote is 2.35em and light; here the quote is set at
-   about lead size, semibold, with a thin rule beside it at 30% black (the
-   template's 15% fades on gray) */
-:is(#content, #main-content) .cmu-testimonial blockquote {
+/* The quote in the template's quote type, with a thin rule beside it at
+   30% black (the template's 15% fades on gray) */
+:is(#content, #main-content) .cmu-Testimonial blockquote {
   margin: 1.75rem 0 0;
   padding: 0 0 0 2rem;
   border-left: 1px solid rgba(0, 0, 0, 0.3);
-  font-size: 1.6rem;
-  font-weight: 600;
-  line-height: 1.5;
-  color: var(--cmu-ink);
+  font: var(--text-quote, 600 1.75rem / 1.5 "Source Serif 4", serif);
+  color: var(--black, #000);
 }
-:is(#content, #main-content) .cmu-testimonial blockquote p {
+:is(#content, #main-content) .cmu-Testimonial blockquote p {
   margin: 0;
   padding: 0;
 }
-.cmu-testimonial cite {
+.cmu-Testimonial cite {
   display: block;
   margin-top: 2rem;
   font-style: normal;
   font-weight: 700;
   line-height: 1.5;
 }
-.cmu-testimonial cite strong {
+.cmu-Testimonial cite strong {
   color: var(--cmu-red);
   font-size: 1.25rem;
 }
 @media (max-width: 760px) {
-  .cmu-testimonial {
+  .cmu-Testimonial {
     grid-template-columns: minmax(0, 1fr);
     gap: 1.5rem;
   }
-  .cmu-testimonial > img {
+  .cmu-Testimonial > img {
     grid-column: 1;
     max-width: 16rem;
   }
-  .cmu-testimonial > figure {
+  .cmu-Testimonial > figure {
     grid-row: 2;
-  }
-  :is(#content, #main-content) .cmu-testimonial blockquote {
-    font-size: 1.3rem;
   }
 }
 
+/* The template's Testimonial in a black or white section, and its quote tile
+   at every width: rules CMU's Drupal sites have that the template's dist
+   stylesheet lacks, until it has them. :where() leaves each the specificity
+   of the template's own .Testimonial rules or less, so a template rule for
+   the same thing takes over. */
+:where(.Section--black) .Testimonial {
+  background-color: var(--black, #000);
+  --accent: var(--carnegie-red, #c41230);
+}
+:where(.Section--black) .Testimonial__text p {
+  border-left-color: var(--white-20, rgb(255 255 255 / 20%));
+}
+:where(.Section--white) .Testimonial {
+  background-color: var(--white, #fff);
+}
+:where(.Testimonial__text)::before {
+  content: "";
+  position: relative;
+  display: block;
+  width: 72px;
+  height: 72px;
+  margin-bottom: var(--gap-sm, 1.5rem);
+  background: url("https://www.cmu.edu/themes/custom/cmu_base/dist/assets/quote.svg") no-repeat;
+}
 /* A page from another site in a frame (a dashboard, a form): the width of
    its column at any screen size; set its height with the height attribute.
    The template sizes only video iframes. */
-.cmu-embed {
+.cmu-Embed {
   display: block;
   width: 100%;
   border: 1px solid var(--cmu-line);
 }
 
-/* A block of code to read or copy: scrolls sideways by default; --wrap
-   wraps long lines (URLs, HTML) so all of it stays in view. It belongs to
+/* A block of code to read or copy, its long lines (URLs, HTML) wrapped so
+   all of it stays in view. It belongs to
    the sentence that introduces it, so it sits close under it (like a line
    break), then a paragraph's space before what follows. */
-p:not(.cmu-label):has(+ :is(.cmu-snippet, .cmu-copyable)) {
+p:not(.cmu-label):has(+ :is(.cmu-Snippet, .cmu-Copyable)) {
   padding-bottom: 0.5em;
 }
-.cmu-snippet {
+.cmu-Snippet {
   margin: 0 0 1em;
   overflow-x: auto;
   background: var(--cmu-tint);
   border: 1px solid var(--cmu-line);
+  border-radius: 0;
   font-size: 0.85rem;
   line-height: 1.5;
   /* Long lines wrap rather than scroll; copying still gives them as written */
@@ -1263,41 +1322,36 @@ p:not(.cmu-label):has(+ :is(.cmu-snippet, .cmu-copyable)) {
   overflow-wrap: anywhere;
 }
 /* Keep the inset when the template zeroes a pre's first/last-child padding. */
-:is(#content, #main-content, body) .cmu-snippet {
+:is(#content, #main-content, body) .cmu-Snippet {
   padding: 1rem 1.25rem;
 }
-.cmu-snippet code {
+.cmu-Snippet code {
   font-family: Menlo, Consolas, monospace;
 }
-/* On a dark band (invert), the template turns text white; the snippet keeps
+/* In a dark section (invert), the template turns text white; the snippet keeps
    its light box, so its code (and anything marked up inside it) stays dark */
-.invert .cmu-snippet,
-.invert .cmu-snippet * {
+.invert .cmu-Snippet,
+.invert .cmu-Snippet * {
   color: var(--cmu-ink);
 }
-/* Wrapping is the default now; the old name still works */
-.cmu-snippet--wrap {
-  white-space: pre-wrap;
-  overflow-wrap: anywhere;
-}
 /* A named copy button beside its block, on the right; under it on phones */
-.cmu-copy-row {
+.cmu-CopyRow {
   display: flex;
   flex-wrap: wrap;
   align-items: stretch;
   gap: 0.5rem;
   margin: 0 0 1em;
 }
-.cmu-copy-row > .cmu-snippet {
+.cmu-CopyRow > .cmu-Snippet {
   flex: 1 1 18rem;
   min-width: 0;
   margin: 0;
 }
-.cmu-copy-row > .Button {
+.cmu-CopyRow > .Button {
   margin: 0;
 }
 /* In a copy box, room on the right so the text never runs under the icon */
-.cmu-copyable > .cmu-snippet {
+.cmu-Copyable > .cmu-Snippet {
   padding-right: 3rem;
 }
 
@@ -1306,56 +1360,56 @@ p:not(.cmu-label):has(+ :is(.cmu-snippet, .cmu-copyable)) {
    sideways under it.
    Uses cmu-app.js. Icons: Bootstrap Icons copy and check-lg, MIT license,
    Copyright (c) 2019-2024 The Bootstrap Authors. */
-.cmu-copyable {
+.cmu-Copyable {
   position: relative;
   margin: 0 0 1em;
 }
 /* The template zeroes a first and last child's padding; keep the block's */
-:is(#content, #main-content, body) .cmu-copyable > .cmu-snippet {
+:is(#content, #main-content, body) .cmu-Copyable > .cmu-Snippet {
   margin: 0;
   padding: 1rem 3.25rem 1rem 1.25rem;
 }
-.cmu-copy {
+.cmu-Copy {
   position: absolute;
   top: 0.5rem;
   right: 0.5rem;
   display: grid;
   place-items: center;
-  width: 2rem;
-  height: 2rem;
+  width: 2.25rem;
+  height: 2.25rem;
   margin: 0;
   padding: 0;
-  background: #fff;
-  border: 1px solid var(--cmu-line);
-  border-radius: 6px;
-  color: #6d6e71;
+  background: var(--white, #fff);
+  border: 1px solid var(--black, #000);
+  border-radius: 0;
+  color: var(--black, #000);
   cursor: pointer;
 }
-/* The template darkens every button on hover (and a tap leaves it there) */
-.cmu-copy:hover {
-  background: #fff;
-  color: #222;
-  border-color: #6d6e71;
+.cmu-Copy:hover {
+  background: var(--black, #000);
+  color: var(--white, #fff);
+  border-color: var(--black, #000);
 }
-.cmu-copy::before {
+.cmu-Copy::before {
   content: "";
-  width: 16px;
-  height: 16px;
+  width: 18px;
+  height: 18px;
   background: currentColor;
   mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill-rule='evenodd' d='M4 2a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2zm2-1a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1V2a1 1 0 0 0-1-1zM2 5a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1v-1h1v1a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h1v1z'/%3E%3C/svg%3E")
     center / contain no-repeat;
 }
-.cmu-copy[data-cmu-copy-state="copied"] {
+.cmu-Copy[data-cmu-copy-state="copied"] {
+  background: var(--white, #fff);
   color: var(--cmu-green);
   border-color: currentColor;
 }
-.cmu-copy[data-cmu-copy-state="copied"]::before {
+.cmu-Copy[data-cmu-copy-state="copied"]::before {
   mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M12.736 3.97a.733.733 0 0 1 1.047 0c.286.289.29.756.01 1.05L7.88 12.01a.733.733 0 0 1-1.065.02L3.217 8.384a.757.757 0 0 1 0-1.06.733.733 0 0 1 1.047 0l3.052 3.093 5.4-6.425z'/%3E%3C/svg%3E");
 }
 /* Countdown (uses cmu-app.js): days, hours, minutes and seconds on flip
    cards; see Countdown in the docs (content.html). The sentence inside is
    the fallback and what screen readers get; the script hides it visually. */
-.cmu-countdown-on > :not(.cmu-countdown-clock, .cmu-countdown-done) {
+.cmu-Countdown.is-started > :not(.cmu-Countdown__clock, .cmu-Countdown__done) {
   position: absolute;
   width: 1px;
   height: 1px;
@@ -1364,31 +1418,32 @@ p:not(.cmu-label):has(+ :is(.cmu-snippet, .cmu-copyable)) {
   white-space: nowrap;
 }
 /* --replace: once it's done, the done message takes the cards' place */
-.cmu-countdown--replace.cmu-countdown-ended > .cmu-countdown-clock {
+.cmu-Countdown--replace.is-ended > .cmu-Countdown__clock {
   display: none;
 }
-.cmu-countdown-clock {
+.cmu-Countdown__clock {
   display: flex;
   flex-wrap: wrap;
   gap: 0.6rem;
   margin: 1rem 0 2rem;
   perspective: 400px;
 }
-.cmu-countdown-clock *,
-.cmu-countdown-clock *::before,
-.cmu-countdown-clock *::after {
+.cmu-Countdown__clock *,
+.cmu-Countdown__clock *::before,
+.cmu-Countdown__clock *::after {
   box-sizing: border-box;
 }
-.cmu-countdown-unit {
+.cmu-Countdown__unit {
   text-align: center;
 }
-.cmu-countdown-label {
+.cmu-Countdown__label {
   display: block;
-  margin-top: 0.4rem;
-  font-size: 1.1rem;
-  color: var(--cmu-muted);
+  margin-top: 0.75rem;
+  font: var(--text-eyebrow, 600 0.875rem / 1.1 "Open Sans", sans-serif);
+  letter-spacing: 2px;
+  text-transform: uppercase;
 }
-.cmu-countdown-card {
+.cmu-Countdown__card {
   display: block;
   position: relative;
   padding-bottom: 0.72em;
@@ -1396,14 +1451,14 @@ p:not(.cmu-label):has(+ :is(.cmu-snippet, .cmu-copyable)) {
   line-height: 1.25;
 }
 @media (max-width: 767px) {
-  .cmu-countdown-card {
+  .cmu-Countdown__card {
     font-size: 2.25rem;
   }
 }
-.cmu-countdown-top,
-.cmu-countdown-bottom,
-.cmu-countdown-back::before,
-.cmu-countdown-back::after {
+.cmu-Countdown__top,
+.cmu-Countdown__bottom,
+.cmu-Countdown__back::before,
+.cmu-Countdown__back::after {
   display: block;
   /* Whole-pixel widths: each half is drawn on its own layer, and halves of a
      fractional width can land a pixel apart */
@@ -1413,53 +1468,51 @@ p:not(.cmu-label):has(+ :is(.cmu-snippet, .cmu-copyable)) {
   min-width: round(up, 1.8em, 1px);
   height: 0.72em;
   padding: 0 0.25em;
-  border-radius: 0.15em 0.15em 0 0;
-  background: #222;
-  color: #ccc;
+  background: var(--gray-dark, #222);
+  color: var(--white, #fff);
   backface-visibility: hidden;
   transform: translateZ(0);
   transform-style: preserve-3d;
 }
-.cmu-countdown-bottom {
+.cmu-Countdown__bottom {
   position: absolute;
   top: 50%;
   left: 0;
   overflow: hidden;
-  border-top: 1px solid #000;
-  border-radius: 0 0 0.15em 0.15em;
-  background: #393939;
-  color: #fff;
+  border-top: 1px solid var(--black, #000);
+  background: var(--black, #000);
+  color: var(--white, #fff);
   pointer-events: none;
 }
-.cmu-countdown-bottom::after {
+.cmu-Countdown__bottom::after {
   content: attr(data-value);
   display: block;
   margin-top: -0.72em;
 }
-.cmu-countdown-back {
+.cmu-Countdown__back {
   position: absolute;
   top: 0;
   left: 0;
   height: 100%;
   pointer-events: none;
 }
-.cmu-countdown-back::before {
+.cmu-Countdown__back::before {
   content: attr(data-value);
   position: relative;
   z-index: -1;
   overflow: hidden;
 }
-.cmu-countdown-flip .cmu-countdown-back::before {
+.cmu-Countdown__unit.is-flipping .cmu-Countdown__back::before {
   animation: cmu-countdown-top 0.3s cubic-bezier(0.37, 0.01, 0.94, 0.35) both;
   transform-origin: center bottom;
 }
-.cmu-countdown-flip .cmu-countdown-back .cmu-countdown-bottom {
+.cmu-Countdown__unit.is-flipping .cmu-Countdown__back .cmu-Countdown__bottom {
   animation: cmu-countdown-bottom 0.6s cubic-bezier(0.15, 0.45, 0.28, 1) both;
   transform-origin: center top;
 }
 @media (prefers-reduced-motion: reduce) {
-  .cmu-countdown-flip .cmu-countdown-back::before,
-  .cmu-countdown-flip .cmu-countdown-back .cmu-countdown-bottom {
+  .cmu-Countdown__unit.is-flipping .cmu-Countdown__back::before,
+  .cmu-Countdown__unit.is-flipping .cmu-Countdown__back .cmu-Countdown__bottom {
     animation: none;
   }
 }
@@ -1554,21 +1607,21 @@ ul.cmu-plain {
 }
 /* Replace the template's list indent, including its extra indent from the
    tenth ordered item onward. Nested ordinary lists keep their own indent. */
-:is(#content, #main-content, body) :is(.cmu-flow, .cmu-steps, .cmu-checks) > li {
+:is(#content, #main-content, body) :is(.cmu-Flow, .cmu-Steps, .cmu-Checks) > li {
   margin-left: 0;
 }
-.cmu-checks {
+.cmu-Checks {
   list-style: none;
   margin: 0 0 1rem;
   padding: 0;
 }
-.cmu-checks > li {
+.cmu-Checks > li {
   position: relative;
   padding: 0 0 0.7rem 1.7rem;
   line-height: 1.5;
 }
 /* The template's own check (dist/assets/check.svg), in CMU red */
-.cmu-checks > li::before {
+.cmu-Checks > li::before {
   content: "";
   position: absolute;
   left: 0;
@@ -1582,20 +1635,20 @@ ul.cmu-plain {
     no-repeat;
 }
 
-ol.cmu-steps {
+ol.cmu-Steps {
   counter-reset: cmu-step;
   list-style: none;
   margin: 0 0 1.5rem;
   padding: 0;
 }
-ol.cmu-steps > li {
+ol.cmu-Steps > li {
   counter-increment: cmu-step;
   position: relative;
   padding: 0 0 1rem 2.4rem;
   line-height: 1.55;
   min-height: 1.6rem;
 }
-ol.cmu-steps > li::before {
+ol.cmu-Steps > li::before {
   content: counter(cmu-step);
   position: absolute;
   left: 0;
@@ -1606,9 +1659,8 @@ ol.cmu-steps > li::before {
   display: flex;
   align-items: center;
   justify-content: center;
-  border: 2px solid var(--cmu-red);
-  border-radius: 50%;
-  color: var(--cmu-red);
+  background: var(--carnegie-red, #c41230);
+  color: var(--white, #fff);
   font-weight: 700;
   font-size: 0.85rem;
 }
@@ -1628,71 +1680,64 @@ table.cmu-full {
     display: table;
   }
 }
-table.cmu-compare {
+table.cmu-Compare {
   table-layout: fixed;
 }
-.cmu-compare th,
-.cmu-compare td {
+.cmu-Compare th,
+.cmu-Compare td {
   width: 50%;
 }
 
-/* Pills: gray unless given a tone */
-.cmu-pill {
+/* Pills: a square label in the type of the template's date badge (meta),
+   light gray unless given a status color */
+.cmu-Pill {
   display: inline-block;
-  padding: 0.15rem 0.55rem;
-  font-size: 0.8rem;
-  font-weight: 700;
+  padding: 0.35rem 0.5rem;
+  font: var(--meta, 700 0.875rem / 1.1 "Open Sans", sans-serif);
   white-space: nowrap;
-  border-radius: 3px;
-  background: var(--cmu-gray-tint);
-  color: var(--cmu-gray);
+  border-radius: 0;
+  background: var(--gray-light, #f2f2f2);
+  color: var(--black, #000);
 }
-.cmu-pill--green {
+.cmu-Pill--green {
   background: var(--cmu-green-tint);
   color: var(--cmu-green);
 }
-.cmu-pill--amber {
+.cmu-Pill--amber {
   background: var(--cmu-amber-tint);
   color: var(--cmu-amber);
 }
 
-/* Dates: a month-and-day block in the style of the events.cmu.edu (LiveWhale)
-   widgets, for a date on its own or over a photo. A list of dates is the
-   template's .events. Markup: <time class="cmu-date" datetime="2026-10-28">
-   <span class="cmu-date-month">Oct</span> <span class="cmu-date-day">28</span></time> */
-.cmu-date {
-  display: inline-flex;
-  flex-direction: column;
-  align-items: stretch;
-  flex: 0 0 auto;
-  min-width: 3.25em;
-  border: 1px solid var(--cmu-gray);
-  background: #fff;
-  font-weight: 700;
-  line-height: 1.5;
-  text-transform: uppercase;
-  text-align: center;
+/* Update (the template's announcement strip): on a wide screen the template
+   pads its buttons on the right to leave room for the strip's close button.
+   Without one, give that room to the buttons, so a button's label stays on
+   one line. */
+@media (min-width: 1024px) {
+  .Update:not(:has(.Update__close)) .Buttons {
+    padding-inline-end: 0;
+  }
 }
-.cmu-date-month {
-  background: var(--cmu-gray);
-  color: #fff;
-  padding: 0 0.5em;
-  letter-spacing: 0.05em;
+
+/* Event list in a sidebar: stack the template's two columns into one, with a
+   rule between items and none under the last. See Events in the docs
+   (news.html). */
+.ContentSidebar__sidebar .Events {
+  grid-template-columns: 100%;
+  gap: var(--gap-sm, 1.5rem);
 }
-.cmu-date-day {
-  color: var(--cmu-ink);
-  font-size: 1.25em;
-  padding: 0 0.4em;
+.ContentSidebar__sidebar .Events__item:nth-last-child(2) {
+  border-bottom: 1px solid var(--black-10, rgba(0, 0, 0, 0.1));
+  padding-bottom: var(--gap-sm, 1.5rem);
 }
-.cmu-date--red {
-  border-color: var(--cmu-red);
+.ContentSidebar__sidebar .Events__item:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
 }
-.cmu-date--red .cmu-date-month {
-  background: var(--cmu-red);
-}
-/* Event cards: a photo with the date over its corner and a red rule under it */
-:is(#content, #main-content) .cmu-event-cards,
-.cmu-event-cards {
+
+/* Event cards: a photo with the date over its corner and a red rule under it.
+   The date is the template's date tag (meta meta--alt). */
+:is(#content, #main-content) .cmu-EventCards,
+.cmu-EventCards {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 13rem), 1fr));
   gap: 1.5rem;
@@ -1700,12 +1745,12 @@ table.cmu-compare {
   margin: 0 0 1.5em;
   padding: 0;
 }
-:is(#content, #main-content) .cmu-event-cards > li {
+:is(#content, #main-content) .cmu-EventCards > li {
   position: relative;
   margin: 0;
   padding: 0;
 }
-.cmu-event-cards img {
+.cmu-EventCards img {
   display: block;
   width: 100%;
   aspect-ratio: 3 / 2;
@@ -1713,20 +1758,235 @@ table.cmu-compare {
   border-bottom: 4px solid var(--cmu-red);
   margin: 0 0 0.5em;
 }
-.cmu-event-cards .cmu-date {
+.cmu-EventCards .meta {
   position: absolute;
   top: 0.5rem;
   left: 0.5rem;
 }
-.cmu-event-cards h3 {
+.cmu-EventCards h3 {
   margin: 0;
   padding: 0;
   font-size: 1.05em;
   font-weight: 700;
 }
-.cmu-event-cards p {
+.cmu-EventCards p {
   margin: 0.25em 0 0;
   padding: 0;
-  color: var(--cmu-muted);
-  font-size: 0.9em;
+  font: var(--text-small, 400 0.875rem / 1.5 "Open Sans", sans-serif);
+}
+
+/* Template fill-ins: classes in the template's own markup with no rule in its
+   stylesheets yet. Each keeps the template's name and adds no specificity
+   (:where()) where that still works, so a template rule for it takes over.
+   tools/check-template.mjs fails once the template defines one: then delete
+   ours. */
+/* BioList--vertical: one card to a row, its portrait on the left and the
+   name, title and contact on the right; on a narrow column, the template's
+   portrait card. One class, as specific as the template's .BioList, which
+   sets the columns. */
+.BioList--vertical {
+  grid-template-columns: minmax(0, 1fr);
+}
+@container (width >= 30em) {
+  :where(.BioList--vertical) .BioCard {
+    --image-bg: linear-gradient(to right, var(--background) 0 50%, var(--white, #fff) 50%);
+    flex-flow: row;
+  }
+  :where(.BioList--vertical) .BioCard .BioCard__image {
+    flex-shrink: 0;
+    width: min(40%, 12rem);
+    padding: 1.5rem 0;
+  }
+  :where(.BioList--vertical) .BioCard .BioCard__details {
+    justify-content: center;
+    padding: 1.5rem 2rem 1.5rem 1.5rem;
+  }
+  :where(.BioList--vertical) .BioCard .BioCard__title {
+    flex-grow: 0;
+    padding: 0 0 1rem;
+  }
+}
+/* boxes--shadow: the Cascade markup's white cards (grid ... boxes) with the
+   template's shadow around each */
+:where(.boxes--shadow) > div {
+  box-shadow: var(--shadow, 0 0 0.75rem rgb(0 0 0 / 25%));
+}
+
+/* Section colors: Section--yellow, --green, --blue and --red, the Tartan
+   Palette's Gold Thread, Green Thread, Blue Thread and Carnegie Red. Each sets
+   the template's --background, --color and --accent, as its Section--black
+   does: black words on yellow and green, white on blue and red. */
+:where(.Section--yellow) {
+  --accent: var(--black, #000);
+  --background: #fdb515;
+  --color: var(--black, #000);
+}
+:where(.Section--green) {
+  --accent: var(--black, #000);
+  --background: #009647;
+  --color: var(--black, #000);
+}
+:where(.Section--blue) {
+  --accent: var(--white, #fff);
+  --background: #043673;
+  --color: var(--white, #fff);
+}
+:where(.Section--red) {
+  --accent: var(--white, #fff);
+  --background: var(--carnegie-red, #c41230);
+  --color: var(--white, #fff);
+}
+:where(.Section--yellow, .Section--green, .Section--blue, .Section--red) {
+  background: var(--background);
+  color: var(--color);
+}
+/* Links in running text take the words' color, as on Section--black. The
+   template's red link rule names every section it skips; the ID in :is()
+   outranks it. */
+:is(#content, #main-content, body)
+  :where(.Section--yellow, .Section--green, .Section--blue, .Section--red)
+  .Common
+  a:not([class]) {
+  color: inherit;
+}
+/* Keep the top padding between a colored section and a white one: the
+   template drops it between two sections that aren't black, gray or split,
+   in a rule the ID in :is() outranks */
+:is(#content, #main-content, body)
+  :is(
+    .Section + :is(.Section--yellow, .Section--green, .Section--blue, .Section--red),
+    :is(.Section--yellow, .Section--green, .Section--blue, .Section--red) + .Section
+  ):not(.ContentSidebar *) {
+  padding-block-start: var(--panel);
+}
+/* A call to action's red tile turns black on green and red, where red
+   doesn't stand out */
+:where(.Section--green, .Section--red) :is(.Buttons--alt .Button, .Button--alt) {
+  border-color: var(--black, #000);
+  background-image: linear-gradient(var(--black, #000));
+}
+/* The red date tag (meta) takes the words' color; meta--alt keeps its own
+   gray box */
+:where(.Section--yellow, .Section--green, .Section--blue, .Section--red) .meta:not(.meta--alt) {
+  color: inherit;
+}
+/* A callout or a note keeps black words on its light gray box */
+:where(.Section--blue, .Section--red) :is(.cmu-Callout, .cmu-Note) {
+  color: var(--black, #000);
+}
+/* A testimonial keeps its light gray box, black words and red name */
+:where(.Section--yellow, .Section--green, .Section--blue, .Section--red) .Testimonial {
+  --accent: var(--carnegie-red, #c41230);
+  --background: var(--gray-light, #f2f2f2);
+  --color: var(--black, #000);
+  color: var(--color);
+}
+
+/* Style guide helpers: the layout helpers on the template's style guide page,
+   with the template's spacing variables. */
+/* Masonry: a row of pictures of different shapes at one height, filling the
+   row's width; in a column narrower than 30rem, one picture to a line. Give
+   each item its picture's shape as width / height in --cmu-ratio. */
+.cmu-Masonry {
+  /* Huge below 30rem wide (each item takes the whole line), below zero above */
+  --cmu-masonry-basis: calc(29970rem - 99900%);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+.cmu-Masonry__item {
+  aspect-ratio: var(--cmu-ratio, 1);
+  flex-basis: max(var(--cmu-masonry-basis), 0px);
+  flex-grow: calc(var(--cmu-ratio, 1));
+}
+.cmu-Masonry__item > img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+/* Gradient: a dark gradient over the bottom of a picture, for white words on
+   it. The picture goes under the gradient and everything else over it. */
+.cmu-gradient {
+  position: relative;
+  isolation: isolate;
+}
+.cmu-gradient::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: linear-gradient(180deg, transparent, var(--black, #000));
+  opacity: 0.85;
+}
+.cmu-gradient > * {
+  position: relative;
+}
+.cmu-gradient > :is(img, picture, video) {
+  z-index: -1;
+}
+/* Ratio: a box of a fixed shape, 16:9 unless data-cmu-ratio names another; a
+   picture in it fills it, cropped. Words in it are white and centered, or at
+   the bottom left with cmu-gradient. */
+.cmu-ratio {
+  --cmu-ratio-w: 16;
+  --cmu-ratio-h: 9;
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  aspect-ratio: var(--cmu-ratio-w) / var(--cmu-ratio-h);
+  color: var(--white, #fff);
+}
+.cmu-ratio[data-cmu-ratio="1:1"] {
+  --cmu-ratio-w: 1;
+  --cmu-ratio-h: 1;
+}
+.cmu-ratio[data-cmu-ratio="2:3"] {
+  --cmu-ratio-w: 2;
+  --cmu-ratio-h: 3;
+}
+.cmu-ratio[data-cmu-ratio="3:2"] {
+  --cmu-ratio-w: 3;
+  --cmu-ratio-h: 2;
+}
+.cmu-ratio[data-cmu-ratio="4:3"] {
+  --cmu-ratio-w: 4;
+  --cmu-ratio-h: 3;
+}
+.cmu-ratio[data-cmu-ratio="3:4"] {
+  --cmu-ratio-w: 3;
+  --cmu-ratio-h: 4;
+}
+.cmu-ratio[data-cmu-ratio="5:4"] {
+  --cmu-ratio-w: 5;
+  --cmu-ratio-h: 4;
+}
+.cmu-ratio > :is(img, picture, video, iframe) {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.cmu-ratio.cmu-gradient {
+  align-items: flex-end;
+  justify-content: flex-start;
+  padding: 1rem 1.5rem;
+}
+/* Cluster: items in a row that wraps, with a gap between them. Set
+   --cmu-cluster-gap, --cmu-cluster-align (across) and --cmu-cluster-justify
+   (along) to change them. */
+.cmu-cluster {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--cmu-cluster-gap, var(--gap-sm, 1.5rem));
+  align-items: var(--cmu-cluster-align, center);
+  justify-content: var(--cmu-cluster-justify, flex-start);
+}
+/* Flow: the same space between stacked items, 1em unless --cmu-flow-space
+   sets another */
+.cmu-flow > * + * {
+  margin-top: var(--cmu-flow-space, 1em);
 }

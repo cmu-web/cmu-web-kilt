@@ -143,7 +143,7 @@ const components = [];
 for (const file of PAGES) {
   const html = read(file);
   const page = text(html.match(/<h1>(.*?)<\/h1>/s)[1]);
-  const parts = html.split(/<h2 id="(?=[\w-]+" class="rule-top")/).slice(1);
+  const parts = html.split(/<h2 id="(?=(?!kit-)[\w-]+">)/).slice(1);
   for (const part of parts) {
     const [whole, id, heading] = part.match(/^([\w-]+)"[^>]*>(.*?)<\/h2\s*>/s);
     const where = heading.match(/<span class="kit-where"\s*>([\s\S]*)<\/span\s*>/);
@@ -213,7 +213,7 @@ function snippets(html) {
 function sections(html) {
   const main = html.match(/<main[^>]*>([\s\S]*?)<\/main>/)[1];
   return main
-    .split(/<h2 id="(?=[\w-]+" class="rule-top")/)
+    .split(/<h2 id="(?=(?!kit-)[\w-]+">)/)
     .slice(1)
     .map((part) => {
       const [whole, id, heading] = part.match(/^([\w-]+)"[^>]*>(.*?)<\/h2\s*>/s);

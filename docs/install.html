@@ -49,14 +49,14 @@
     <meta content="#9f0000" name="msapplication-TileColor" />
     <meta content="https://www.cmu.edu/favicon-144.png" name="msapplication-TileImage" />
   </head>
-  <body class="page-node-type-tertiary">
+  <body class="page-node-type-tertiary cmu-app">
     <a class="Button invis skip-link" href="#main-content">Skip to Main Content</a>
-    <div class="Alert flush Alert--alt kit-preview">
+    <div class="Alert flush Alert--primary kit-preview">
       <div class="Alert__content flush">
         <p class="Alert__heading"><span class="Alert__warning">Preview</span></p>
         <p class="Alert__text">
-          This is release line 1 of the kit, for CMU's new web template. It isn't released yet, and
-          its components and markup may change before it is.
+          This is release line 1 of the Web Kilt, for CMU's new web template. It isn't released yet,
+          and its components and markup may change before it is.
         </p>
       </div>
     </div>
@@ -104,17 +104,20 @@
           ></button>
           <nav class="Header__menu" aria-label="Main navigation">
             <ul class="Header__nav">
-              <li>
+              <li class="menu-item">
+                <a class="Header__mega-link" href="./"><span class="menu-no-wrap">Home</span></a>
+              </li>
+              <li class="menu-item">
                 <a class="Header__mega-link" href="install.html" aria-current="page"
                   ><span class="menu-no-wrap">Install</span></a
                 >
               </li>
-              <li>
+              <li class="menu-item">
                 <a class="Header__mega-link" href="layout.html"
                   ><span class="menu-no-wrap">Page Layout</span></a
                 >
               </li>
-              <li>
+              <li class="menu-item">
                 <button
                   class="Header__mega-toggle"
                   aria-expanded="false"
@@ -166,12 +169,12 @@
                   </div>
                 </div>
               </li>
-              <li>
+              <li class="menu-item">
                 <a class="Header__mega-link" href="conventions.html"
                   ><span class="menu-no-wrap">Conventions</span></a
                 >
               </li>
-              <li>
+              <li class="menu-item">
                 <a class="Header__mega-link" href="about.html"
                   ><span class="menu-no-wrap">About</span></a
                 >
@@ -187,13 +190,18 @@
         <div class="ContentSidebar__header flush">
           <h1>Install the Kit</h1>
           <nav class="Breadcrumbs" aria-label="Breadcrumbs">
-            <a href="./">Carnegie Mellon Web Kilt</a> / <a aria-current="page">Install</a>
+            <a href="./">Home</a> / <a aria-current="page">Install</a>
           </nav>
         </div>
         <div class="ContentSidebar__subnav flush">
           <nav class="Subnav" aria-labelledby="kit-subnav-heading">
             <h2 class="Subnav__heading" id="kit-subnav-heading">
               <a href="./">Carnegie Mellon Web Kilt</a>
+              <button
+                class="Subnav__subtoggle"
+                aria-label="Toggle navigation"
+                aria-expanded="false"
+              ></button>
             </h2>
             <div class="Subnav__menu">
               <ul>
@@ -322,35 +330,35 @@
         <div class="ContentSidebar__content flush">
           <div class="Section kit-text">
             <div class="Common flush">
-              <p class="cmu-lead">
+              <p class="text-intro">
                 Add the kit to a site in a CMS or to a web app. Either way you pin one exact
                 version, and nothing changes until you move to a newer one.
               </p>
-              <div class="cmu-paths">
-                <a class="cmu-path" href="#cms">
+              <div class="cmu-Paths">
+                <a class="cmu-Paths__item" href="#cms">
                   <strong>On a CMS Site</strong>
                   <span
                     >In Cascade, Drupal or another CMS on CMU's template: add the kit's lines to
                     every page, then paste components into any page.</span
                   >
-                  <span class="cmu-cta">Set Up a CMS Site</span>
+                  <span class="Button Button--alt">Set Up a CMS Site</span>
                 </a>
-                <a class="cmu-path" href="#apps">
+                <a class="cmu-Paths__item" href="#apps">
                   <strong>In a Web App</strong>
                   <span
                     >Keep a copy of a release in your app, in React, Svelte, Vue, Rails, Django,
                     Node or any other stack.</span
                   >
-                  <span class="cmu-cta">Set Up an App</span>
+                  <span class="Button Button--alt">Set Up an App</span>
                 </a>
-                <a class="cmu-path" href="#prototype">
+                <a class="cmu-Paths__item" href="#prototype">
                   <strong>In a Prototype</strong>
                   <span>Link everything from the CDN for a mockup or a one-off page.</span>
-                  <span class="cmu-cta">Start a Prototype</span>
+                  <span class="Button Button--alt">Start a Prototype</span>
                 </a>
               </div>
 
-              <h2 id="cms" class="rule-top">CMS Sites</h2>
+              <h2 id="cms">CMS Sites</h2>
               <p>
                 A university-provided CMS site already has CMU's template, so you only have to add
                 the kit's files. This line of the kit is for sites on the new template: unit sites
@@ -410,7 +418,7 @@
                       Head or Before Closing Body. Keep one block for each location, holding
                       everything the site adds there: the kit, the site's own stylesheet, analytics.
                     </p>
-                    <ol class="cmu-steps">
+                    <ol class="cmu-Steps">
                       <li>
                         In the site's top folder, choose <strong>Add Content</strong> &rsaquo;
                         <strong>Block</strong> &rsaquo; <strong>Text Block</strong>. Name it
@@ -420,7 +428,7 @@
 &lt;link href="https://cdn.jsdelivr.net/gh/cmu-web/cmu-web-kilt@1.0.0/css/cmu-cms.css" integrity="sha384-qi5t9Ub1bJISr+YD3TObq1BpmBi6wtu47sVCsG8UZs40QcQ3dIl/UKHrAS7l9UoK" crossorigin="anonymous" media="screen" rel="stylesheet" type="text/css"/&gt;
 &lt;!-- Optional: Bootstrap Icons, for components labeled Icons --&gt;
 &lt;link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css" integrity="sha384-CK2SzKma4jA5H/MXDUU7i1TqZlCFaD4T01vtyDFvPlD97JQyS+IsSh1nI2EFbpyk" crossorigin="anonymous" rel="stylesheet" type="text/css"/&gt;</code></pre>
-                        <figure class="cmu-shot">
+                        <figure class="cmu-Shot">
                           <img
                             src="images/install-cascade-head.png"
                             alt="Cascade's head-includes text block, with Advanced editor checked and the kit's comment and link in it."
@@ -434,7 +442,7 @@
                         <code>body-end-includes</code>, the same way:
                         <pre class="kit-code"><code>&lt;!-- Carnegie Mellon Web Kilt --&gt;
 &lt;script src="https://cdn.jsdelivr.net/gh/cmu-web/cmu-web-kilt@1.0.0/js/cmu-app.js" integrity="sha384-giY6nOYJbQwnf9/6+EarABjxykpXa6MS4YEKk2xZWeOeBkUhCNL4KRr/NFMRrZ9R" crossorigin="anonymous"&gt;&lt;/script&gt;</code></pre>
-                        <figure class="cmu-shot">
+                        <figure class="cmu-Shot">
                           <img
                             src="images/install-cascade-end.png"
                             alt="Cascade's body-end-includes text block, with the kit's comment and script line in it."
@@ -450,7 +458,7 @@
                         <code>head-includes</code> at <strong>In Head</strong>, and
                         <code>body-end-includes</code> at <strong>Before Closing Body</strong>. Save
                         it.
-                        <figure class="cmu-shot">
+                        <figure class="cmu-Shot">
                           <img
                             src="images/install-cascade-setup.png"
                             alt="The setup block's Additional Code: Yes, with two Code items, head-includes In Head and body-end-includes Before Closing Body."
@@ -466,14 +474,14 @@
                       <li>
                         From then on, paste components into any page's content section, in its
                         Source code view.
-                        <a class="cmu-cta" href="components.html">Find a Component</a>
+                        <a href="components.html">Find a component</a>.
                       </li>
                     </ol>
                   </div>
                 </div>
               </div>
 
-              <h2 id="apps" class="rule-top">Web Apps</h2>
+              <h2 id="apps">Web Apps</h2>
               <p>
                 A web app builds its own pages on CMU's template: it loads the template's font,
                 stylesheets and scripts, both of the kit's stylesheets and the kit's script, and
@@ -546,7 +554,7 @@ mkdir -p $D/css $D/js
 for f in css/cmu-cms.css css/cmu-app.css js/cmu-app.js; do
   curl -fsSL "https://cdn.jsdelivr.net/gh/cmu-web/cmu-web-kilt@$V/$f" -o "$D/$f"
 done</code></pre>
-              <ul class="cmu-checks">
+              <ul class="cmu-Checks">
                 <li>
                   <strong>Don't edit the copied files.</strong> A newer release replaces them.
                 </li>
@@ -758,7 +766,7 @@ app.use("/vendor/cmu-web-kilt-1.0.0/js", express.static(path.join(kit, "js")));<
                 </div>
               </div>
 
-              <h2 id="prototype" class="rule-top">Prototypes</h2>
+              <h2 id="prototype">Prototypes</h2>
               <p>
                 For a mockup or a one-off page, link everything from the CDN. It's the quickest way
                 to start, but the page depends on jsDelivr. Copy the header and footer from
@@ -785,13 +793,13 @@ app.use("/vendor/cmu-web-kilt-1.0.0/js", express.static(path.join(kit, "js")));<
   &lt;script src="https://cdn.jsdelivr.net/gh/cmu-web/cmu-web-kilt@1.0.0/js/cmu-app.js" integrity="sha384-giY6nOYJbQwnf9/6+EarABjxykpXa6MS4YEKk2xZWeOeBkUhCNL4KRr/NFMRrZ9R" crossorigin="anonymous"&gt;&lt;/script&gt;
 &lt;/body&gt;</code></pre>
 
-              <h2 id="versions" class="rule-top">Versions</h2>
+              <h2 id="versions">Versions</h2>
               <p>
                 Each release is a git tag, such as <code>0.2.7</code>, listed on the
                 <a href="https://github.com/cmu-web/cmu-web-kilt/releases">releases page</a>, and
                 jsDelivr serves every tag's files at a fixed address.
               </p>
-              <ul class="cmu-checks">
+              <ul class="cmu-Checks">
                 <li>
                   <strong>Always pin an exact version.</strong> An address with a version range
                   (<code>@0</code>) or none at all changes under you when a new release comes out.
@@ -810,7 +818,7 @@ app.use("/vendor/cmu-web-kilt-1.0.0/js", express.static(path.join(kit, "js")));<
               </ul>
 
               <h3 id="upgrade">Moving to a New Version</h3>
-              <ol class="cmu-steps">
+              <ol class="cmu-Steps">
                 <li>
                   Read the release notes on the
                   <a href="https://github.com/cmu-web/cmu-web-kilt/releases">releases page</a>. For
@@ -828,93 +836,112 @@ app.use("/vendor/cmu-web-kilt-1.0.0/js", express.static(path.join(kit, "js")));<
               </ol>
             </div>
           </div>
-          <div class="content wide cmu-lightgrey">
-            <div>
+          <section class="Section Section--gray kit-text">
+            <div class="Common flush">
               <h2 id="files">File Inventory</h2>
               <p>
                 Each component's labels on the <a href="components.html">Components</a> page say
                 which of these it uses.
               </p>
-              <table class="alternate cmu-full">
-                <thead>
-                  <tr>
-                    <th scope="col">File</th>
-                    <th scope="col">Load It On</th>
-                    <th scope="col">What It Does</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td>
-                      CMU's template: <code>all.css</code> (or <code>cascade.css</code>),
-                      <code>script2.js</code> and the fonts
-                    </td>
-                    <td>
-                      Every page, first. A university-provided CMS site already has it; an app adds
-                      it (see <a href="#apps">Web Apps</a>)
-                    </td>
-                    <td>
-                      Page structure, type, buttons, links and the components labeled Template
-                    </td>
-                  </tr>
-                  <tr>
-                    <td class="cmu-fit"><code>cmu-cms.css</code></td>
-                    <td>CMS sites and apps, after the template's stylesheet</td>
-                    <td>Styles for components labeled CMS, and the kit's colors</td>
-                  </tr>
-                  <tr>
-                    <td class="cmu-fit"><code>cmu-app.css</code></td>
-                    <td>Apps, after <code>cmu-cms.css</code></td>
-                    <td>
-                      Styles for components labeled App: forms, tables with actions, dialogs and
-                      other controls
-                    </td>
-                  </tr>
-                  <tr>
-                    <td class="cmu-fit"><code>cmu-app.js</code></td>
-                    <td>Pages with components labeled Script, after the template's scripts</td>
-                    <td>Behavior for components labeled Script</td>
-                  </tr>
-                  <tr id="icons">
-                    <td class="cmu-fit"><code>bootstrap-icons.min.css</code></td>
-                    <td>Pages with components labeled Icons, after the kit's stylesheets</td>
-                    <td>
-                      The icons, from
-                      <a class="external" href="https://icons.getbootstrap.com/">Bootstrap Icons</a
-                      >, an optional library that isn't part of the kit
-                    </td>
-                  </tr>
-                </tbody>
-              </table>
+              <div class="Table__stack">
+                <table>
+                  <thead>
+                    <tr>
+                      <th scope="col">File</th>
+                      <th scope="col">Load It On</th>
+                      <th scope="col">What It Does</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td data-label="File">
+                        CMU's template: <code>all.css</code> (or <code>cascade.css</code>),
+                        <code>script2.js</code> and the fonts
+                      </td>
+                      <td data-label="Load It On">
+                        Every page, first. A university-provided CMS site already has it; an app
+                        adds it (see <a href="#apps">Web Apps</a>)
+                      </td>
+                      <td data-label="What It Does">
+                        Page structure, type, buttons, links and the components labeled Template
+                      </td>
+                    </tr>
+                    <tr>
+                      <td class="cmu-fit" data-label="File"><code>cmu-cms.css</code></td>
+                      <td data-label="Load It On">
+                        CMS sites and apps, after the template's stylesheet
+                      </td>
+                      <td data-label="What It Does">
+                        Styles for components labeled CMS, and the kit's colors
+                      </td>
+                    </tr>
+                    <tr>
+                      <td class="cmu-fit" data-label="File"><code>cmu-app.css</code></td>
+                      <td data-label="Load It On">Apps, after <code>cmu-cms.css</code></td>
+                      <td data-label="What It Does">
+                        Styles for components labeled App: forms, tables with actions, dialogs and
+                        other controls
+                      </td>
+                    </tr>
+                    <tr>
+                      <td class="cmu-fit" data-label="File"><code>cmu-app.js</code></td>
+                      <td data-label="Load It On">
+                        Pages with components labeled Script, after the template's scripts
+                      </td>
+                      <td data-label="What It Does">Behavior for components labeled Script</td>
+                    </tr>
+                    <tr id="icons">
+                      <td class="cmu-fit" data-label="File">
+                        <code>bootstrap-icons.min.css</code>
+                      </td>
+                      <td data-label="Load It On">
+                        Pages with components labeled Icons, after the kit's stylesheets
+                      </td>
+                      <td data-label="What It Does">
+                        The icons, from
+                        <a href="https://icons.getbootstrap.com/">Bootstrap Icons</a>, an optional
+                        library that isn't part of the kit
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
             </div>
-          </div>
+          </section>
         </div>
       </section>
     </main>
 
-    <section class="Section Section--full Section--gray">
-      <div class="Section__main flush">
-        <div class="PreFooter theme-dark">
-          <div class="Common flush">
-            <h2 class="h3">Carnegie Mellon Web Kilt</h2>
-            <p>
-              <a class="link-underline" href="https://github.com/cmu-web/cmu-web-kilt/issues"
-                >Ask a Question or Report a Problem</a
-              >
-            </p>
+    <footer class="Footer">
+      <div class="region region-prefooter">
+        <div class="Section Section--full">
+          <div class="Section__main flush">
+            <div class="PreFooter theme-dark">
+              <div class="Common flush">
+                <h3 class="h3">Carnegie Mellon Web Kilt</h3>
+                <p>
+                  <a
+                    class="link-underline external"
+                    href="https://github.com/cmu-web/cmu-web-kilt/issues"
+                    >Ask a Question or Report a Problem</a
+                  >
+                </p>
+              </div>
+              <ul class="Router">
+                <li><a href="./">Home</a></li>
+                <li><a href="install.html">Install</a></li>
+                <li><a href="components.html">Components</a></li>
+                <li><a href="conventions.html">Conventions</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="gallery.html">Gallery</a></li>
+                <li>
+                  <a class="external" href="https://github.com/cmu-web/cmu-web-kilt">Source Code</a>
+                </li>
+              </ul>
+            </div>
           </div>
-          <ul class="Router">
-            <li><a href="install.html">Install</a></li>
-            <li><a href="components.html">Components</a></li>
-            <li><a href="conventions.html">Conventions</a></li>
-            <li><a href="about.html">About</a></li>
-            <li><a href="gallery.html">Gallery</a></li>
-            <li><a href="https://github.com/cmu-web/cmu-web-kilt">Source Code</a></li>
-          </ul>
         </div>
       </div>
-    </section>
-    <footer class="Footer">
       <div class="Footer__main">
         <div class="Footer__brand">
           <div class="Footer__brand-main">
@@ -945,7 +972,7 @@ app.use("/vendor/cmu-web-kilt-1.0.0/js", express.static(path.join(kit, "js")));<
             </div>
           </div>
         </div>
-        <button class="Button Button--alt Footer__back-to-top">Back to Top</button>
+        <button class="Button Button--alt Footer__back-to-top">Back to top</button>
       </div>
       <div class="Footer__legal">
         <div class="Footer__copyright"><p>Copyright © 2026 Carnegie Mellon University</p></div>
