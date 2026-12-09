@@ -110,8 +110,8 @@ body:is(.cmu-app, .cmu-framed)
   box-sizing: border-box;
   max-width: 100%;
 }
-body:is(.cmu-app, .cmu-framed) select.inline,
-body:is(.cmu-app, .cmu-framed) input[type="text"].inline {
+body:is(.cmu-app, .cmu-framed) select.cmu-inline,
+body:is(.cmu-app, .cmu-framed) input[type="text"].cmu-inline {
   width: auto;
   margin-bottom: 0;
 }
@@ -864,7 +864,7 @@ ol.cmu-Sort > li::before {
   padding: 0;
 }
 /* Right under a photo, it acts on that photo: close to it, room after */
-figure.image:has(+ .cmu-ButtonNote) {
+figure.Image:has(+ .cmu-ButtonNote) {
   padding-bottom: 0.75rem;
 }
 .cmu-empty {
@@ -1319,20 +1319,14 @@ body.cmu-acting-as .scrolltop {
   border-bottom: 1px solid var(--cmu-line);
   border-left: 4px solid transparent;
 }
-:is(#content, #main-content, body)
-  .cmu-Outline
-  > li
-  > a:not(.Button):not(.cta):not(.box):not(.scrolldown),
+:is(#content, #main-content, body) .cmu-Outline > li > a:not(.Button):not(.cta):not(.box),
 .cmu-Outline > li > span {
   display: block;
   padding: 1em 3em 1em 1em;
   border: 0;
   color: var(--cmu-ink);
 }
-:is(#content, #main-content, body)
-  .cmu-Outline
-  > li
-  > a:not(.Button):not(.cta):not(.box):not(.scrolldown):hover {
+:is(#content, #main-content, body) .cmu-Outline > li > a:not(.Button):not(.cta):not(.box):hover {
   background: var(--cmu-tint);
 }
 /* The marker: a gray square not started, a red one current, the template's
@@ -1616,8 +1610,8 @@ body.cmu-acting-as .scrolltop {
 }
 
 /* Tables: numeric and fitted columns */
-table th.num,
-table td.num {
+table th.cmu-num,
+table td.cmu-num {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
@@ -2111,7 +2105,6 @@ body:is(.cmu-app, .cmu-framed) .cmu-Tap__other .cmu-FieldButton {
   text-align: center;
 }
 .cmu-Pane__body input[type="radio"] {
-  width: auto;
   margin: 0;
 }
 .cmu-Pane__footer {

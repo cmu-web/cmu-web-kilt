@@ -194,136 +194,6 @@
             <a aria-current="page">People</a>
           </nav>
         </div>
-        <div class="ContentSidebar__subnav flush">
-          <nav class="Subnav" aria-labelledby="kit-subnav-heading">
-            <h2 class="Subnav__heading" id="kit-subnav-heading">
-              <a href="./">Carnegie Mellon Web Kilt</a>
-              <button
-                class="Subnav__subtoggle"
-                aria-label="Toggle navigation"
-                aria-expanded="false"
-              ></button>
-            </h2>
-            <div class="Subnav__menu">
-              <ul>
-                <li>
-                  <span><a class="link-underline-swipe" href="install.html">Install</a></span>
-                  <button
-                    class="Subnav__subtoggle"
-                    aria-label="Toggle submenu"
-                    aria-expanded="false"
-                  ></button>
-                  <div class="Subnav__nested">
-                    <ul>
-                      <li>
-                        <a class="link-underline-swipe" href="quirks.html"
-                          ><span class="link">Template Quirks</span></a
-                        >
-                      </li>
-                    </ul>
-                  </div>
-                </li>
-                <li>
-                  <span><a class="link-underline-swipe" href="layout.html">Page Layout</a></span>
-                </li>
-                <li>
-                  <span><a class="link-underline-swipe" href="components.html">Components</a></span
-                  ><button
-                    class="Subnav__subtoggle"
-                    aria-label="Toggle submenu"
-                    aria-expanded="true"
-                  ></button>
-                  <div class="Subnav__nested">
-                    <ul>
-                      <li>
-                        <a class="link-underline-swipe" href="tops.html"
-                          ><span class="link">Page Tops</span></a
-                        >
-                      </li>
-                      <li>
-                        <a class="link-underline-swipe" href="sections.html"
-                          ><span class="link">Page Sections</span></a
-                        >
-                      </li>
-                      <li>
-                        <a class="link-underline-swipe" href="content.html"
-                          ><span class="link">Content</span></a
-                        >
-                      </li>
-                      <li>
-                        <a class="link-underline-swipe" href="sidebars.html"
-                          ><span class="link">Sidebars</span></a
-                        >
-                      </li>
-                      <li>
-                        <a class="link-underline-swipe" href="previews.html"
-                          ><span class="link">Link Previews</span></a
-                        >
-                      </li>
-                      <li>
-                        <a class="link-underline-swipe" href="people.html" aria-current="page"
-                          ><span class="link">People</span></a
-                        >
-                      </li>
-                      <li>
-                        <a class="link-underline-swipe" href="news.html"
-                          ><span class="link">News and Events</span></a
-                        >
-                      </li>
-                      <li>
-                        <a class="link-underline-swipe" href="lists.html"
-                          ><span class="link">Lists and Tables</span></a
-                        >
-                      </li>
-                      <li>
-                        <a class="link-underline-swipe" href="forms.html"
-                          ><span class="link">Forms</span></a
-                        >
-                      </li>
-                      <li>
-                        <a class="link-underline-swipe" href="messages.html"
-                          ><span class="link">Messages and Progress</span></a
-                        >
-                      </li>
-                      <li>
-                        <a class="link-underline-swipe" href="accounts.html"
-                          ><span class="link">Accounts</span></a
-                        >
-                      </li>
-                    </ul>
-                  </div>
-                </li>
-                <li>
-                  <span
-                    ><a class="link-underline-swipe" href="conventions.html">Conventions</a></span
-                  >
-                </li>
-                <li>
-                  <span><a class="link-underline-swipe" href="about.html">About</a></span
-                  ><button
-                    class="Subnav__subtoggle"
-                    aria-label="Toggle submenu"
-                    aria-expanded="false"
-                  ></button>
-                  <div class="Subnav__nested">
-                    <ul>
-                      <li>
-                        <a class="link-underline-swipe" href="gallery.html"
-                          ><span class="link">Gallery</span></a
-                        >
-                      </li>
-                      <li>
-                        <a class="link-underline-swipe" href="partner.html"
-                          ><span class="link">Partner With Us</span></a
-                        >
-                      </li>
-                    </ul>
-                  </div>
-                </li>
-              </ul>
-            </div>
-          </nav>
-        </div>
         <div class="ContentSidebar__content flush">
           <div class="Section kit-text">
             <div class="Common flush">
@@ -331,6 +201,19 @@
                 Who's who: grids of people, contact cards, stacked and short bios, a bio page, how
                 Cascade writes them and a list of people in an app.
               </p>
+              <nav class="RouterList cmu-OnThisPage" aria-labelledby="kit-on-this-page">
+                <p class="cmu-label" id="kit-on-this-page">On This Page</p>
+                <ul class="Router">
+                  <li><a href="#bio-list">Bio List and Bio Card</a></li>
+                  <li><a href="#team">Team Grid</a></li>
+                  <li><a href="#leadership">Leadership Grid</a></li>
+                  <li><a href="#contacts">Contact Cards</a></li>
+                  <li><a href="#stacked">Stacked Bios</a></li>
+                  <li><a href="#short-bios">Short Bios</a></li>
+                  <li><a href="#bio">Bio Page</a></li>
+                  <li><a href="#people-list">People List</a></li>
+                </ul>
+              </nav>
               <div class="cmu-Callout">
                 <p class="cmu-label">Privacy</p>
                 <p>
@@ -560,13 +443,10 @@
                 >
               </h2>
               <p>
-                A grid of the people in an office, each in a white card with a portrait, their name,
-                their title in bold and a link to their full bio. Put the cards on a color, such as
-                <code>blue</code>, to set the group apart as one section of the page. It's a
-                <code>grid column4 boxes</code> (or <code>column3</code>) with an
-                <code>&lt;h1&gt;</code> for the group. Use portraits of the same shape so the names
-                line up; square ones keep the cards short. With no bio pages, leave out the links
-                and the call to action.
+                A grid of the people in an office, each with a portrait, their name, their title and
+                a link to their full bio: a <code>BioList</code> of <code>BioCard</code>s (see
+                <a href="#bio-list">Bio List</a>). Use portraits of the same shape so the names line
+                up; square ones keep the cards short. With no bio pages, leave out the links.
               </p>
               <div class="cmu-Callout">
                 <p class="cmu-label">Style</p>
@@ -574,12 +454,12 @@
                   Word the link the same way on every card, such as &ldquo;Read Full Bio.&rdquo;
                 </p>
               </div>
-              <p>
-                In the new template's Drupal markup, a team is a
-                <a href="#bio-list">Bio List</a> of Bio Cards.
-              </p>
-              <p class="kit-classes">
-                <code>grid column4 boxes</code>, a color, <code>Button</code>
+              <p class="kit-classes"><code>BioList</code>, <code>BioCard</code></p>
+              <p class="kit-markup-note">
+                <span class="cmu-label">Cascade Markup</span> A <code>grid column4 boxes</code> (or
+                <code>column3</code>) with an <code>&lt;h1&gt;</code> for the group, each person in
+                a white card with their title in bold and a <code>Button</code> to their bio. Put
+                the cards on a color, such as <code>blue</code>, to set the group apart.
               </p>
             </div>
           </div>
@@ -709,14 +589,15 @@
                 >
               </h2>
               <p>
-                Square photos with each person's name and title centered under them, in a gray
-                section. It introduces a few leaders on an overview page, without links to bios.
-                It's a
+                Square photos with each person's name and title under them. It introduces a few
+                leaders on an overview page, without links to bios: a
+                <code>BioList--compact</code> of <code>BioCard</code>s.
+              </p>
+              <p class="kit-classes"><code>BioList BioList--compact</code>, <code>BioCard</code></p>
+              <p class="kit-markup-note">
+                <span class="cmu-label">Cascade Markup</span> A
                 <code>grid column3 grey boxes</code>; center the text with the template's
                 <code>aligncenter</code> instead of inline styles.
-              </p>
-              <p class="kit-classes">
-                <code>grid column3 grey boxes</code>, <code>aligncenter</code>
               </p>
             </div>
           </div>
@@ -841,9 +722,9 @@
               </h2>
               <p>
                 A card for each person with their photo, name, title and how to reach them, grouped
-                by team. Each team is its own
-                <code>grid column3 grey boxes</code> (or <code>column4</code>) with an
-                <code>&lt;h1&gt;</code> and an <code>id</code>, so a sidebar link or the
+                by team: a <code>BioList--horizontal</code> of <code>BioCard</code>s, with the email
+                address and phone number in <code>BioCard__contact</code>. Give each team a heading
+                with an <code>id</code>, so a sidebar link or the
                 <a href="sidebars.html#on-this-page">On This Page</a> box can jump to it.
               </p>
               <ul>
@@ -861,8 +742,16 @@
                 </li>
               </ul>
               <p class="kit-classes">
-                <code>grid column3 grey boxes</code>, <code>rule-bottom</code>,
-                <code>data-cmu-email</code>
+                <code>BioList BioList--horizontal</code>, <code>BioCard</code>,
+                <code>BioCard__contact</code>, <code>BioCard__email</code>,
+                <code>BioCard__tel</code>
+              </p>
+              <p class="kit-markup-note">
+                <span class="cmu-label">Cascade Markup</span> Each team is a
+                <code>grid column3 grey boxes</code> (or <code>column4</code>) with an
+                <code>&lt;h1&gt;</code>, each card's name and title in a
+                <code>rule-bottom</code> heading, and the email address as an
+                <a href="content.html#email">email link</a> with <code>data-cmu-email</code>.
               </p>
             </div>
           </div>
@@ -942,8 +831,13 @@
                 row is the bio page's top, with a rule between rows.
               </p>
               <p class="kit-classes">
-                <code>floatleft caption thumb</code>, <code>Button</code>, <code>contact</code>,
-                <code>rule-bottom</code>
+                <code>BioList BioList--horizontal</code>, <code>BioCard</code>
+              </p>
+              <p class="kit-markup-note">
+                <span class="cmu-label">Cascade Markup</span> Each row is
+                <code>floatleft caption thumb</code> around the portrait, then the name and title in
+                a <code>rule-bottom</code> heading, a Read Full Bio <code>Button</code> and a
+                <code>contact</code> heading.
               </p>
             </div>
           </div>
@@ -1044,15 +938,18 @@
               </h2>
               <p>
                 A short bio for each person on one page, for a quick contact page or a group whose
-                bios are a paragraph or two, such as an advisory board. Each person gets a section
-                of their own, alternating gray and white, with a Contact link and their links in a
-                box beside the bio. Photos are optional; leave them out unless everyone has one.
-                Class years for alumni go after the name, in the template's <code>indicia</code>:
-                <code>&lt;span class="indicia"&gt;(E 1990)&lt;/span&gt;</code>.
+                bios are a paragraph or two, such as an advisory board. Each person gets a
+                <code>BioCard</code> and their bio after it. Photos are optional; leave them out
+                unless everyone has one.
               </p>
-              <p class="kit-classes">
-                <code>content</code>, <code>grey</code>, <code>contact</code>, <code>sidebar</code>,
-                <code>darkgrey invert</code>, <code>list</code>, <code>indicia</code>
+              <p class="kit-classes"><code>BioCard</code>, <code>Common flush</code></p>
+              <p class="kit-markup-note">
+                <span class="cmu-label">Cascade Markup</span> Each person gets a
+                <code>content</code> section of their own, alternating with <code>grey</code>, with
+                a <code>contact</code> heading and their links in a
+                <code>darkgrey invert list</code> box in a <code>sidebar</code>. Class years for
+                alumni go after the name, in the template's <code>indicia</code>:
+                <code>&lt;span class="indicia"&gt;(E 1990)&lt;/span&gt;</code>.
               </p>
             </div>
           </div>
@@ -1151,44 +1048,42 @@
                 >
               </h2>
               <p>
-                One person's page: their portrait beside their name and title, a Contact link that
-                opens to show how to reach them, their bio in short sections and a box of related
-                links in the sidebar. In a CMS, the page type writes all of this; the markup is here
-                to show the parts.
+                One person's page: their portrait, name and title and how to reach them, their bio
+                in short sections and a box of related links in the sidebar. In a CMS, the page type
+                writes all of this; the markup is here to show the parts.
               </p>
               <ul>
                 <li>
-                  <strong>The portrait</strong> is <code>p.floatleft.caption.thumb</code> around the
-                  image, about a third of the column. It sits beside the name only when both are
-                  directly in the page's <code>.content</code> column, as here; anywhere else, the
-                  heading drops below it.
+                  <strong>The top</strong> is a <code>BioCard</code>: the portrait, then the name,
+                  the title and the email address and phone number in <code>BioCard__contact</code>.
                 </li>
                 <li>
                   <strong>The title</strong> names the office or department after the job, such as
                   &ldquo;Director of Teaching Technology, Office of the Provost.&rdquo;
                 </li>
                 <li>
-                  <strong>Contact</strong> is a <code>collapsed</code> heading, like the
-                  <a href="content.html#faq">FAQ</a>'s. Inside, an
-                  <code>&lt;address&gt;</code> lists the email address as an
-                  <a href="content.html#email">email link</a> with the class <code>icon</code>, and
-                  the phone and fax numbers with <code>icon tel</code> and <code>icon fax</code>.
-                  The template draws an icon beside each. A second
-                  <code>&lt;address&gt;</code> beside it gives the office.
+                  <strong>The bio</strong> follows in <code>Common flush</code>, with an
+                  <code>&lt;h2&gt;</code> for each part that has something to say, such as Bio,
+                  Education, Research, Projects and Publications. Leave out the empty ones.
                 </li>
                 <li>
-                  <strong>The bio</strong> gets an <code>&lt;h2&gt;</code> for each part that has
-                  something to say, such as Bio, Education, Research, Projects and Publications.
-                  Leave out the empty ones.
-                </li>
-                <li>
-                  <strong>Related links,</strong> such as a personal site or lab, go in a gray
-                  <code>list</code> box in the <a href="sidebars.html#sidebar">sidebar</a>.
+                  <strong>Related links,</strong> such as a personal site or lab, go in a
+                  <a href="sidebars.html#sidebar">sidebar box</a>.
                 </li>
               </ul>
               <p class="kit-classes">
-                <code>floatleft caption thumb</code>, <code>contact</code>, <code>address</code>,
-                <code>icon</code>, <code>sidebar</code>, <code>list grey</code>
+                <code>BioCard</code>, <code>BioCard__contact</code>, <code>Common flush</code>
+              </p>
+              <p class="kit-markup-note">
+                <span class="cmu-label">Cascade Markup</span> The portrait is
+                <code>p.floatleft.caption.thumb</code> around the image, about a third of the
+                column; it sits beside the name only when both are directly in the page's
+                <code>.content</code> column. Contact is a <code>collapsed</code> heading, like the
+                <a href="content.html#faq">FAQ</a>'s: inside, an <code>&lt;address&gt;</code> lists
+                the email address as an email link with the class <code>icon</code> and the phone
+                and fax numbers with <code>icon tel</code> and <code>icon fax</code>, and a second
+                <code>&lt;address&gt;</code> beside it gives the office. Related links go in a
+                <code>list grey</code> box in the <code>sidebar</code>.
               </p>
             </div>
           </div>
@@ -1439,23 +1334,6 @@
             </div>
           </section>
         </div>
-        <div class="ContentSidebar__sidebar flush">
-          <aside class="Widget Widget--bg Common flush cmu-on-this-page">
-            <div class="Widget__links flush">
-              <h2>On This Page</h2>
-              <ul>
-                <li><a class="link-underline" href="#bio-list">Bio List and Bio Card</a></li>
-                <li><a class="link-underline" href="#team">Team Grid</a></li>
-                <li><a class="link-underline" href="#leadership">Leadership Grid</a></li>
-                <li><a class="link-underline" href="#contacts">Contact Cards</a></li>
-                <li><a class="link-underline" href="#stacked">Stacked Bios</a></li>
-                <li><a class="link-underline" href="#short-bios">Short Bios</a></li>
-                <li><a class="link-underline" href="#bio">Bio Page</a></li>
-                <li><a class="link-underline" href="#people-list">People List</a></li>
-              </ul>
-            </div>
-          </aside>
-        </div>
       </section>
     </main>
 
@@ -1465,7 +1343,7 @@
           <div class="Section__main flush">
             <div class="PreFooter theme-dark">
               <div class="Common flush">
-                <h3 class="h3">Carnegie Mellon Web Kilt</h3>
+                <h3 class="h3">Carnegie&nbsp;Mellon Web&nbsp;Kilt</h3>
                 <p>
                   <a
                     class="link-underline external"

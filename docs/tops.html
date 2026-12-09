@@ -194,136 +194,6 @@
             <a aria-current="page">Page Tops</a>
           </nav>
         </div>
-        <div class="ContentSidebar__subnav flush">
-          <nav class="Subnav" aria-labelledby="kit-subnav-heading">
-            <h2 class="Subnav__heading" id="kit-subnav-heading">
-              <a href="./">Carnegie Mellon Web Kilt</a>
-              <button
-                class="Subnav__subtoggle"
-                aria-label="Toggle navigation"
-                aria-expanded="false"
-              ></button>
-            </h2>
-            <div class="Subnav__menu">
-              <ul>
-                <li>
-                  <span><a class="link-underline-swipe" href="install.html">Install</a></span>
-                  <button
-                    class="Subnav__subtoggle"
-                    aria-label="Toggle submenu"
-                    aria-expanded="false"
-                  ></button>
-                  <div class="Subnav__nested">
-                    <ul>
-                      <li>
-                        <a class="link-underline-swipe" href="quirks.html"
-                          ><span class="link">Template Quirks</span></a
-                        >
-                      </li>
-                    </ul>
-                  </div>
-                </li>
-                <li>
-                  <span><a class="link-underline-swipe" href="layout.html">Page Layout</a></span>
-                </li>
-                <li>
-                  <span><a class="link-underline-swipe" href="components.html">Components</a></span
-                  ><button
-                    class="Subnav__subtoggle"
-                    aria-label="Toggle submenu"
-                    aria-expanded="true"
-                  ></button>
-                  <div class="Subnav__nested">
-                    <ul>
-                      <li>
-                        <a class="link-underline-swipe" href="tops.html" aria-current="page"
-                          ><span class="link">Page Tops</span></a
-                        >
-                      </li>
-                      <li>
-                        <a class="link-underline-swipe" href="sections.html"
-                          ><span class="link">Page Sections</span></a
-                        >
-                      </li>
-                      <li>
-                        <a class="link-underline-swipe" href="content.html"
-                          ><span class="link">Content</span></a
-                        >
-                      </li>
-                      <li>
-                        <a class="link-underline-swipe" href="sidebars.html"
-                          ><span class="link">Sidebars</span></a
-                        >
-                      </li>
-                      <li>
-                        <a class="link-underline-swipe" href="previews.html"
-                          ><span class="link">Link Previews</span></a
-                        >
-                      </li>
-                      <li>
-                        <a class="link-underline-swipe" href="people.html"
-                          ><span class="link">People</span></a
-                        >
-                      </li>
-                      <li>
-                        <a class="link-underline-swipe" href="news.html"
-                          ><span class="link">News and Events</span></a
-                        >
-                      </li>
-                      <li>
-                        <a class="link-underline-swipe" href="lists.html"
-                          ><span class="link">Lists and Tables</span></a
-                        >
-                      </li>
-                      <li>
-                        <a class="link-underline-swipe" href="forms.html"
-                          ><span class="link">Forms</span></a
-                        >
-                      </li>
-                      <li>
-                        <a class="link-underline-swipe" href="messages.html"
-                          ><span class="link">Messages and Progress</span></a
-                        >
-                      </li>
-                      <li>
-                        <a class="link-underline-swipe" href="accounts.html"
-                          ><span class="link">Accounts</span></a
-                        >
-                      </li>
-                    </ul>
-                  </div>
-                </li>
-                <li>
-                  <span
-                    ><a class="link-underline-swipe" href="conventions.html">Conventions</a></span
-                  >
-                </li>
-                <li>
-                  <span><a class="link-underline-swipe" href="about.html">About</a></span
-                  ><button
-                    class="Subnav__subtoggle"
-                    aria-label="Toggle submenu"
-                    aria-expanded="false"
-                  ></button>
-                  <div class="Subnav__nested">
-                    <ul>
-                      <li>
-                        <a class="link-underline-swipe" href="gallery.html"
-                          ><span class="link">Gallery</span></a
-                        >
-                      </li>
-                      <li>
-                        <a class="link-underline-swipe" href="partner.html"
-                          ><span class="link">Partner With Us</span></a
-                        >
-                      </li>
-                    </ul>
-                  </div>
-                </li>
-              </ul>
-            </div>
-          </nav>
-        </div>
         <div class="ContentSidebar__content flush">
           <div class="Section kit-text">
             <div class="Common flush">
@@ -331,6 +201,18 @@
                 Heroes for the top of a home page or a landing page: copy beside screenshots or art,
                 over a full-width photo or over a silent video.
               </p>
+              <nav class="RouterList cmu-OnThisPage" aria-labelledby="kit-on-this-page">
+                <p class="cmu-label" id="kit-on-this-page">On This Page</p>
+                <ul class="Router">
+                  <li><a href="#hero">Split Hero</a></li>
+                  <li><a href="#photo-hero">Hero</a></li>
+                  <li><a href="#program-hero">Program Hero</a></li>
+                  <li><a href="#video-hero">Video Hero</a></li>
+                  <li><a href="#home-hero">Home Page Hero</a></li>
+                  <li><a href="#faculty-hero">Faculty Hero</a></li>
+                  <li><a href="#news-hero">News Hero</a></li>
+                </ul>
+              </nav>
 
               <h2 id="hero">
                 Split Hero
@@ -508,33 +390,26 @@
                 A full-width photo at the top of a page, before the breadcrumbs, with a title over
                 it and at most one button. In the new template's markup it's a <code>Hero</code>:
                 the photo is an <code>&lt;img&gt;</code> in <code>Hero__background</code>, with alt
-                text that describes it. On a page with a hero, the template drops the line under the
-                header's tabs, since the photo sits right below them.
-              </p>
-              <p>
-                In the Cascade markup it's a <code>div.hero</code> with the photo as its background:
-                a 900 &times; 600 version in <code>style</code> for phones, and a 1400 &times; 700
-                version in <code>data-img</code>, which the template's script swaps in on wider
-                screens. Give it <code>role="img"</code> and an <code>aria-label</code> describing
-                the photo.
-              </p>
-              <p>
-                Over the photo, either a line of text on a dark strip (<code>div.text</code>, with
-                an
-                <code>&lt;h1&gt;</code> and an optional <code>&lt;h2&gt;</code>), or a white box
-                that links somewhere (<code>a.box</code>, with <code>left</code> or
-                <code>right</code>).
-              </p>
-              <p>
-                Options: <code>tall</code> fills the window and adds an arrow down to the page, a
-                <code>p.caption</code> puts a line of text on a white strip near the bottom, and
-                <code>small</code> or <code>large</code> on the box sets its width.
-                <code>mask</code> lays a fine screen over a soft, low-resolution photo.
+                text that describes it, and the title is in <code>Hero__main-content</code>.
               </p>
               <p class="kit-classes">
-                <code>hero</code>, <code>text</code>, <code>box left</code>, <code>box right</code>,
-                <code>small</code>, <code>large</code>, <code>caption</code>, <code>tall</code>,
-                <code>mask</code>
+                <code>Hero</code>, <code>theme-dark</code>, <code>Hero__wrapper</code>,
+                <code>Hero__background</code>, <code>Hero__main-content</code>
+              </p>
+              <p class="kit-markup-note">
+                <span class="cmu-label">Cascade Markup</span> A <code>div.hero</code> with the photo
+                as its background: a 900 &times; 600 version in <code>style</code> for phones and a
+                1400 &times; 700 version in <code>data-img</code>, which the template's script swaps
+                in on wider screens; give it <code>role="img"</code> and an
+                <code>aria-label</code> describing the photo. Over the photo goes a line of text on
+                a dark strip (<code>div.text</code>, with an <code>&lt;h1&gt;</code> and an optional
+                <code>&lt;h2&gt;</code>) or a white box that links somewhere (<code>a.box</code>,
+                with <code>left</code> or <code>right</code>, and <code>small</code> or
+                <code>large</code> for its width). <code>tall</code> fills the window and adds an
+                arrow down to the page, a <code>p.caption</code> puts a line of text on a white
+                strip near the bottom and <code>mask</code> lays a fine screen over a soft,
+                low-resolution photo. On a page with a hero, the template drops the line under the
+                header's tabs.
               </p>
             </div>
           </div>
@@ -989,7 +864,7 @@
           <div class="Section__main flush">
             <div class="PreFooter theme-dark">
               <div class="Common flush">
-                <h3 class="h3">Carnegie Mellon Web Kilt</h3>
+                <h3 class="h3">Carnegie&nbsp;Mellon Web&nbsp;Kilt</h3>
                 <p>
                   <a
                     class="link-underline external"

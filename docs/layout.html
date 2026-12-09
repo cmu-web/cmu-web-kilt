@@ -193,140 +193,6 @@
             <a href="./">Home</a> / <a aria-current="page">Page Layout</a>
           </nav>
         </div>
-        <div class="ContentSidebar__subnav flush">
-          <nav class="Subnav" aria-labelledby="kit-subnav-heading">
-            <h2 class="Subnav__heading" id="kit-subnav-heading">
-              <a href="./">Carnegie Mellon Web Kilt</a>
-              <button
-                class="Subnav__subtoggle"
-                aria-label="Toggle navigation"
-                aria-expanded="false"
-              ></button>
-            </h2>
-            <div class="Subnav__menu">
-              <ul>
-                <li>
-                  <span><a class="link-underline-swipe" href="install.html">Install</a></span>
-                  <button
-                    class="Subnav__subtoggle"
-                    aria-label="Toggle submenu"
-                    aria-expanded="false"
-                  ></button>
-                  <div class="Subnav__nested">
-                    <ul>
-                      <li>
-                        <a class="link-underline-swipe" href="quirks.html"
-                          ><span class="link">Template Quirks</span></a
-                        >
-                      </li>
-                    </ul>
-                  </div>
-                </li>
-                <li>
-                  <span
-                    ><a class="link-underline-swipe" href="layout.html" aria-current="page"
-                      >Page Layout</a
-                    ></span
-                  >
-                </li>
-                <li>
-                  <span><a class="link-underline-swipe" href="components.html">Components</a></span
-                  ><button
-                    class="Subnav__subtoggle"
-                    aria-label="Toggle submenu"
-                    aria-expanded="false"
-                  ></button>
-                  <div class="Subnav__nested">
-                    <ul>
-                      <li>
-                        <a class="link-underline-swipe" href="tops.html"
-                          ><span class="link">Page Tops</span></a
-                        >
-                      </li>
-                      <li>
-                        <a class="link-underline-swipe" href="sections.html"
-                          ><span class="link">Page Sections</span></a
-                        >
-                      </li>
-                      <li>
-                        <a class="link-underline-swipe" href="content.html"
-                          ><span class="link">Content</span></a
-                        >
-                      </li>
-                      <li>
-                        <a class="link-underline-swipe" href="sidebars.html"
-                          ><span class="link">Sidebars</span></a
-                        >
-                      </li>
-                      <li>
-                        <a class="link-underline-swipe" href="previews.html"
-                          ><span class="link">Link Previews</span></a
-                        >
-                      </li>
-                      <li>
-                        <a class="link-underline-swipe" href="people.html"
-                          ><span class="link">People</span></a
-                        >
-                      </li>
-                      <li>
-                        <a class="link-underline-swipe" href="news.html"
-                          ><span class="link">News and Events</span></a
-                        >
-                      </li>
-                      <li>
-                        <a class="link-underline-swipe" href="lists.html"
-                          ><span class="link">Lists and Tables</span></a
-                        >
-                      </li>
-                      <li>
-                        <a class="link-underline-swipe" href="forms.html"
-                          ><span class="link">Forms</span></a
-                        >
-                      </li>
-                      <li>
-                        <a class="link-underline-swipe" href="messages.html"
-                          ><span class="link">Messages and Progress</span></a
-                        >
-                      </li>
-                      <li>
-                        <a class="link-underline-swipe" href="accounts.html"
-                          ><span class="link">Accounts</span></a
-                        >
-                      </li>
-                    </ul>
-                  </div>
-                </li>
-                <li>
-                  <span
-                    ><a class="link-underline-swipe" href="conventions.html">Conventions</a></span
-                  >
-                </li>
-                <li>
-                  <span><a class="link-underline-swipe" href="about.html">About</a></span
-                  ><button
-                    class="Subnav__subtoggle"
-                    aria-label="Toggle submenu"
-                    aria-expanded="false"
-                  ></button>
-                  <div class="Subnav__nested">
-                    <ul>
-                      <li>
-                        <a class="link-underline-swipe" href="gallery.html"
-                          ><span class="link">Gallery</span></a
-                        >
-                      </li>
-                      <li>
-                        <a class="link-underline-swipe" href="partner.html"
-                          ><span class="link">Partner With Us</span></a
-                        >
-                      </li>
-                    </ul>
-                  </div>
-                </li>
-              </ul>
-            </div>
-          </nav>
-        </div>
         <div class="ContentSidebar__content flush">
           <div class="Section kit-text">
             <div class="Common flush">
@@ -335,6 +201,28 @@
                 this page, in the new template's Drupal markup. A unit's Drupal site builds them
                 from its settings; an app writes them itself, using this markup.
               </p>
+              <nav class="RouterList cmu-OnThisPage" aria-labelledby="kit-on-this-page">
+                <p class="cmu-label" id="kit-on-this-page">On This Page</p>
+                <ul class="Router">
+                  <li><a href="#header">The Header</a></li>
+                  <li><a href="#utility-bar">Utility Bar</a></li>
+                  <li><a href="#language">Language Switcher</a></li>
+                  <li><a href="#site-name">Site Name</a></li>
+                  <li><a href="#site-search">Site Search</a></li>
+                  <li><a href="#navigation">Navigation</a></li>
+                  <li><a href="#which-nav">Navigation, Tabs or Sidebar?</a></li>
+                  <li><a href="#tabs">Tabs</a></li>
+                  <li><a href="#breadcrumbs">Breadcrumbs</a></li>
+                  <li><a href="#content-sidebar">Content Sidebar</a></li>
+                  <li><a href="#page-types">Page Types</a></li>
+                  <li><a href="#subnav">Subnav</a></li>
+                  <li><a href="#footer">Footer</a></li>
+                  <li><a href="#service-home">Home Page for a Service Description</a></li>
+                  <li><a href="#panes">Panes for Framed Pages</a></li>
+                  <li><a href="#scripts">Scripts</a></li>
+                  <li><a href="#skeleton">The Whole Page</a></li>
+                </ul>
+              </nav>
             </div>
           </div>
           <div class="Section kit-text">
@@ -438,6 +326,74 @@
           </div>
           <div class="Section kit-text">
             <div class="Common flush">
+              <h3 id="try-header">Try It on This Page</h3>
+              <p>
+                Change this site's own header to see the options, then narrow the window to see what
+                moves into the menu. Your choices stay as you browse these pages, until you reset
+                them.
+              </p>
+              <form class="kit-try">
+                <fieldset class="cmu-Choices">
+                  <legend class="cmu-label">Utility Bar</legend>
+                  <ul>
+                    <li>
+                      <label
+                        ><input
+                          type="radio"
+                          name="kit-try-utility"
+                          value="none"
+                          data-kit-key="utility"
+                        />
+                        Nothing</label
+                      >
+                    </li>
+                    <li>
+                      <label
+                        ><input
+                          type="radio"
+                          name="kit-try-utility"
+                          value="link"
+                          data-kit-key="utility"
+                        />
+                        One Site Link</label
+                      >
+                    </li>
+                    <li>
+                      <label
+                        ><input
+                          type="radio"
+                          name="kit-try-utility"
+                          value="audience"
+                          data-kit-key="utility"
+                        />
+                        Audience Links With Visit and Give</label
+                      >
+                    </li>
+                  </ul>
+                </fieldset>
+                <fieldset class="cmu-Choices">
+                  <legend class="cmu-label">Add to the Header</legend>
+                  <ul>
+                    <li>
+                      <label
+                        ><input type="checkbox" data-kit-key="language" /> Language Switcher</label
+                      >
+                    </li>
+                    <li>
+                      <label><input type="checkbox" data-kit-key="search" /> Site Search</label>
+                    </li>
+                    <li>
+                      <label
+                        ><input type="checkbox" data-kit-key="acting" /> Acting as Another
+                        User</label
+                      >
+                    </li>
+                  </ul>
+                </fieldset>
+                <p>
+                  <button type="button" class="Button" data-kit-reset>Reset the Header</button>
+                </p>
+              </form>
               <p class="kit-markup-note">
                 <span class="cmu-label">Cascade Markup</span> The previous template's header,
                 restyled by <code>cascade.css</code>: the same utility bar over the old roof and
@@ -976,16 +932,17 @@
               </figure>
               <p>
                 <strong>Sections of one long page</strong> go in an
-                <a href="sidebars.html#on-this-page">On This Page</a> box in the sidebar, under the
-                side navigation, as on <a href="conventions.html">Conventions</a>. Leave it off
-                pages short enough to see at a glance.
+                <a href="sections.html#on-this-page-bank">On This Page link bank</a> under the
+                page's intro, as on <a href="conventions.html">Conventions</a>, or, on a page with a
+                sidebar, in an <a href="sidebars.html#on-this-page">On This Page</a> box at the top
+                of the sidebar. Leave it off pages short enough to see at a glance.
               </p>
               <figure class="cmu-Shot">
                 <img
-                  src="images/layout-tabs-sidebar.png"
-                  alt="The top of these docs' Conventions page: the content on the left, and on the right the side navigation with an On This Page box under it."
-                  width="1290"
-                  height="700"
+                  src="images/layout-on-this-page.png"
+                  alt="The top of these docs' Conventions page: the heading and intro, then an On This Page link bank in four columns."
+                  width="1275"
+                  height="790"
                 />
               </figure>
               <p>
@@ -1607,45 +1564,46 @@
                 </details>
               </div>
               <h2 id="service-home">Home Page for a Service Description</h2>
-              <div class="cmu-Annotated cmu-Annotated--wide">
+              <p>
+                A service description is a site that explains an app or service and sends people to
+                it, built in Cascade, another CMS or plain HTML. Nothing about its home page is
+                required, but if you're not sure where to start, this order works well for most
+                services. Use the sections your service needs. Skip path cards if everyone follows
+                the same route, and explain how it works only if people need that context. Let
+                recurring questions guide what you add.
+              </p>
+              <div class="cmu-Annotated">
                 <div class="cmu-Annotated__text">
-                  <p>
-                    A service description is a site that explains an app or service and sends people
-                    to it, built in Cascade, another CMS or plain HTML. Nothing about its home page
-                    is required, but if you're not sure where to start, this order works well for
-                    most services. Use the sections your service needs. Skip path cards if everyone
-                    follows the same route, and explain how it works only if people need that
-                    context. Let recurring questions guide what you add.
-                  </p>
                   <ol class="cmu-Annotated__notes">
-                    <li class="cmu-Callout" style="--cmu-at: 0.3">
+                    <li class="cmu-Callout" style="--cmu-at: 0.26">
                       <p class="cmu-label">1. Hero</p>
                       <p>
                         A tagline, a sentence about the service, a button into it and a screenshot.
+                        See <a href="tops.html#hero">Hero</a>.
                       </p>
-                      <p>See <a href="tops.html#hero">Hero</a>.</p>
                     </li>
-                    <li class="cmu-Callout" style="--cmu-at: 0.49">
+                    <li class="cmu-Callout" style="--cmu-at: 0.51">
                       <p class="cmu-label">2. Path Cards</p>
                       <p>
                         One for each kind of person who uses it (students, instructors,
-                        administrators), each leading to a page of its own.
+                        administrators), each leading to a page of its own. See
+                        <a href="sections.html#paths">Path Cards</a>.
                       </p>
-                      <p>See <a href="sections.html#paths">Path Cards</a>.</p>
                     </li>
                     <li class="cmu-Callout" style="--cmu-at: 0.7">
                       <p class="cmu-label">3. How It Works</p>
                       <p>
                         Three or four short steps, with a
                         <a href="content.html#callout">callout</a> under them for the one thing
-                        people most need to know.
+                        people most need to know. See <a href="sections.html#flow">How It Works</a>.
                       </p>
-                      <p>See <a href="sections.html#flow">How It Works</a>.</p>
                     </li>
-                    <li class="cmu-Callout" style="--cmu-at: 0.89">
+                    <li class="cmu-Callout" style="--cmu-at: 0.88">
                       <p class="cmu-label">4. FAQ Teaser</p>
-                      <p>A few common questions, with a link to the full FAQ.</p>
-                      <p>See <a href="sections.html#qa">FAQ Teaser</a>.</p>
+                      <p>
+                        A few common questions, with a link to the full FAQ. See
+                        <a href="sections.html#qa">FAQ Teaser</a>.
+                      </p>
                     </li>
                   </ol>
                 </div>
@@ -1653,9 +1611,9 @@
                   <a href="images/layout-service-home-full.jpg" data-cmu-zoom
                     ><img
                       src="images/layout-service-home.jpg"
-                      alt="A service description's home page, top to bottom: a hero with a sign-in button and a screenshot, three path cards, three numbered steps over a callout, and four common questions."
+                      alt="A service description's home page, top to bottom: a hero with a sign-in button and a screenshot, three path cards, three numbered steps over a callout and four common questions."
                       width="900"
-                      height="1368"
+                      height="1355"
                       loading="lazy"
                   /></a>
                   <figcaption>Select the screenshot to enlarge it.</figcaption>
@@ -1819,38 +1777,6 @@
             </div>
           </div>
         </div>
-        <div class="ContentSidebar__sidebar flush">
-          <aside class="Widget Widget--bg Common flush cmu-on-this-page">
-            <div class="Widget__links flush">
-              <h2>On This Page</h2>
-              <ul>
-                <li><a class="link-underline" href="#header">The Header</a></li>
-                <li><a class="link-underline" href="#utility-bar">Utility Bar</a></li>
-                <li><a class="link-underline" href="#language">Language Switcher</a></li>
-                <li><a class="link-underline" href="#site-name">Site Name</a></li>
-                <li><a class="link-underline" href="#site-search">Site Search</a></li>
-                <li><a class="link-underline" href="#navigation">Navigation</a></li>
-                <li>
-                  <a class="link-underline" href="#which-nav">Navigation, Tabs or Sidebar?</a>
-                </li>
-                <li><a class="link-underline" href="#tabs">Tabs</a></li>
-                <li><a class="link-underline" href="#breadcrumbs">Breadcrumbs</a></li>
-                <li><a class="link-underline" href="#content-sidebar">Content Sidebar</a></li>
-                <li><a class="link-underline" href="#page-types">Page Types</a></li>
-                <li><a class="link-underline" href="#subnav">Subnav</a></li>
-                <li><a class="link-underline" href="#footer">Footer</a></li>
-                <li>
-                  <a class="link-underline" href="#service-home"
-                    >Home Page for a Service Description</a
-                  >
-                </li>
-                <li><a class="link-underline" href="#panes">Panes for Framed Pages</a></li>
-                <li><a class="link-underline" href="#scripts">Scripts</a></li>
-                <li><a class="link-underline" href="#skeleton">The Whole Page</a></li>
-              </ul>
-            </div>
-          </aside>
-        </div>
       </section>
     </main>
 
@@ -1860,7 +1786,7 @@
           <div class="Section__main flush">
             <div class="PreFooter theme-dark">
               <div class="Common flush">
-                <h3 class="h3">Carnegie Mellon Web Kilt</h3>
+                <h3 class="h3">Carnegie&nbsp;Mellon Web&nbsp;Kilt</h3>
                 <p>
                   <a
                     class="link-underline external"

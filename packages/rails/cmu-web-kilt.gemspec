@@ -18,7 +18,7 @@ Gem::Specification.new do |spec|
   spec.require_paths = ['lib']
   spec.metadata = {
     'source_code_uri' => 'https://github.com/cmu-web/cmu-web-kilt',
-    'documentation_uri' => 'https://github.com/cmu-web/cmu-web-kilt/tree/main/packages/rails#readme',
+    'documentation_uri' => 'https://github.com/cmu-web/cmu-web-kilt/tree/1.x/packages/rails#readme',
     'bug_tracker_uri' => 'https://github.com/cmu-web/cmu-web-kilt/issues',
     'rubygems_mfa_required' => 'true'
   }

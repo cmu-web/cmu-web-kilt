@@ -14,10 +14,12 @@ gem at the same version, with the same files the CDN serves.
 Add the gem to your application's `Gemfile`:
 
 ```ruby
-gem 'cmu-web-kilt', '~> 0.6'
+gem 'cmu-web-kilt', '1.0.0.pre.rc.2'
 ```
 
-Run `bundle install` and restart Rails. Keep `Gemfile.lock` with your
+Line 1 is in release candidates, which RubyGems spells `1.0.0.pre.rc.2`;
+Bundler installs a prerelease only when the `Gemfile` names it. Run
+`bundle install` and restart Rails. Keep `Gemfile.lock` with your
 application; `bundle update cmu-web-kilt` moves to a newer release.
 
 To work on the kit and an app together, point the app at a checkout instead:
@@ -89,7 +91,7 @@ kit and check that the stylesheets and script load from Rails asset URLs,
 that the template still loads first and that a component interaction works.
 Test both a full page load and Turbo navigation if your app uses Turbo.
 The kit's script handles Turbo visits and pages Turbo restores from its
-cache (0.5.0 and later).
+cache.
 
 | Symptom                               | Check                                                                                           |
 | ------------------------------------- | ----------------------------------------------------------------------------------------------- |
@@ -111,4 +113,4 @@ the integration suite. Run your application's own precompilation and browser
 checks when adopting the gem.
 
 To change or build the package itself, follow
-[Work on the Rails Package](https://github.com/cmu-web/cmu-web-kilt/blob/main/DEVELOPMENT.md#work-on-the-rails-package).
+[Work on the Rails Package](https://github.com/cmu-web/cmu-web-kilt/blob/1.x/DEVELOPMENT.md#work-on-the-rails-package).

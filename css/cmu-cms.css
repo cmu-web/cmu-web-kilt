@@ -118,10 +118,10 @@
 }
 
 /* Pagination: the template's (.Pagination) draws every link and span as a
-   box. The kit adds a gap between ranges (cmu-pagination-gap, an ellipsis)
+   box. The kit adds a gap between ranges (cmu-PaginationGap, an ellipsis)
    and an arrow that goes nowhere (aria-disabled="true", no href). */
-.Pagination .cmu-pagination-gap,
-.Pagination .cmu-pagination-gap:hover {
+.Pagination .cmu-PaginationGap,
+.Pagination .cmu-PaginationGap:hover {
   border-color: transparent;
   background: transparent;
   color: inherit;
@@ -464,9 +464,7 @@ button.Button {
   grid-area: 1 / 1;
   width: 66%;
 }
-:is(#content, #main-content, body)
-  .cmu-SplitHero__art--stack
-  > a:not(.Button):not(.cta):not(.box):not(.scrolldown) {
+:is(#content, #main-content, body) .cmu-SplitHero__art--stack > a:not(.Button):not(.cta):not(.box) {
   display: block;
   padding: 0;
   border: 0;
@@ -599,16 +597,59 @@ ol.cmu-Flow > li > strong {
   padding-bottom: 0;
 }
 
-/* On This Page as a link bank: the template's link bank (grid ... nav) with
-   cmu-on-this-page and a label first, for long pages whose content uses the
-   full width. The label takes a row of its own, over all the columns, and the
-   link bank drops the template's top and bottom padding, which gives a
-   section with a background room; other link banks keep it. */
-.cmu-on-this-page {
+/* A sidebar layout with no subnav or sidebar: the content takes the full
+   width, where the template keeps the sidebar's column empty */
+@media (width >= 64em) {
+  .ContentSidebar:not(:has(> .ContentSidebar__subnav, > .ContentSidebar__sidebar)) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Pre-footer: the site's name in even lines, so a long name doesn't leave
+   one word on a line of its own */
+.PreFooter :is(h2, h3) {
+  text-wrap: balance;
+}
+
+/* On This Page as a link bank: links to the sections of a long page whose
+   content uses the full width, in columns under its intro, with a label
+   first. Drupal markup: the template's RouterList with cmu-OnThisPage, its
+   links in the compact style of the PreFooter's, with no arrow, as they stay
+   on the page. Cascade markup: the template's link bank (grid ... nav) with
+   cmu-OnThisPage, where the label takes a row of its own and the link bank
+   drops the padding that gives a section with a background room. */
+.RouterList.cmu-OnThisPage {
+  margin: 1.5rem 0 2.5rem;
+}
+.RouterList.cmu-OnThisPage > .cmu-label {
+  margin: 0 0 0.5rem;
+}
+.RouterList.cmu-OnThisPage .Router {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
+  gap: 0 var(--gap-sm, 1.5rem);
+  font: inherit;
+}
+.RouterList.cmu-OnThisPage .Router a {
+  display: block;
+  padding: 0.5rem 0;
+  font-weight: 600;
+}
+/* In a Common block too: black, no underline, as the template draws a Router
+   link anywhere else (the id outranks the template's Common link color) */
+:is(#content, #main-content, body) .RouterList.cmu-OnThisPage .Router a,
+:is(#content, #main-content, body) .RouterList.cmu-OnThisPage .Router a:hover {
+  color: inherit;
+  text-decoration: none;
+}
+.RouterList.cmu-OnThisPage .Router a::before,
+.RouterList.cmu-OnThisPage .Router a::after {
+  display: none;
+}
+.grid.cmu-OnThisPage {
   padding-top: 0;
   padding-bottom: 0;
 }
-.cmu-on-this-page > .cmu-label {
+.grid.cmu-OnThisPage > .cmu-label {
   flex-basis: 100%;
   width: 100%;
   margin: 0;
@@ -744,7 +785,7 @@ img.cmu-transparent,
 /* Annotated image: a tall image, such as a screenshot or a diagram, on the
    right, with numbered callouts on the left, each pinned beside its part of
    the image (--cmu-at on the callout: how far down, 0 to 1) and overlapping
-   its edge. Where the component is narrower than 50rem (70rem with --wide),
+   its edge. Where the component is narrower than 40rem (70rem with --wide),
    the text, the callouts and the image stack. See Annotated Image in the
    docs (sections.html). */
 .cmu-Annotated {
@@ -771,7 +812,7 @@ img.cmu-transparent,
 .cmu-Annotated__notes > li.cmu-Callout > p {
   flex-basis: 100%;
 }
-@container (min-width: 50rem) {
+@container (min-width: 40rem) {
   .cmu-Annotated:not(.cmu-Annotated--wide) > figure {
     position: relative;
     width: 56%;
@@ -805,6 +846,15 @@ img.cmu-transparent,
     top: calc(var(--cmu-annotated-bar) + (100% - var(--cmu-annotated-bar)) * var(--cmu-at, 0));
     margin: 0;
     transform: translateY(-50%);
+  }
+}
+/* Side by side in a narrow column (40-56rem): smaller callouts, so each
+   fits beside its part of the image */
+@container (40rem <= width < 56rem) {
+  .cmu-Annotated:not(.cmu-Annotated--wide) .cmu-Annotated__notes > li.cmu-Callout {
+    padding: 0.625rem 0.875rem;
+    font-size: 0.875rem;
+    line-height: 1.45;
   }
 }
 /* --wide, for long text or callouts: side by side only from 70rem */
@@ -880,6 +930,16 @@ a.external {
   text-decoration-thickness: 0.0625rem;
   text-underline-offset: 0.25rem;
 }
+/* In a Common block, color and weight it like the template's links in
+   running text too: red and semibold, except in a heading, a Router list or
+   a dark section */
+.Common
+  a.external:not(:is(h1, h2, h3, h4, h5, h6) a):not(.Router *):not(.Section--black *):not(
+    .Section--bg-image *
+  ):not(.theme-dark *) {
+  color: var(--carnegie-red, #c41230);
+  font-weight: 600;
+}
 a.external:hover {
   text-decoration-thickness: 0.125rem;
 }
@@ -913,15 +973,13 @@ a.external:hover {
   border-top: 0;
 }
 /* A linked screenshot: the link wraps the image exactly, with no underline.
-   The template pads and underlines every link in :is(#content, #main-content) with
-   :is(#content, #main-content) a:not(.Button):not(.cta):not(.box):not(.scrolldown), so this
-   matches its weight. */
-:is(#content, #main-content, body) .cmu-Shot a:not(.Button):not(.cta):not(.box):not(.scrolldown) {
+   The id outranks the template's underline on links in a Common block. */
+:is(#content, #main-content, body) .cmu-Shot a:not(.Button):not(.cta):not(.box) {
   display: block;
   padding: 0;
   border: 0;
 }
-/* Captioned like the template's own photos (figure.image) */
+/* Captioned like the template's own photos (figure.Image) */
 .cmu-Shot figcaption {
   margin-top: 0.5rem;
   font-style: italic;
@@ -1183,12 +1241,6 @@ p:has(> .cmu-Scan) {
   .cmu-ScrollGallery--slide .cmu-ScrollGallery__stage > :not(.is-current) {
     opacity: 0;
   }
-}
-
-/* A line across a grid section's full width, above or below its cards, such as
-   an introduction or a link to see more (the template spans only a first h1) */
-.grid > .cmu-grid-full {
-  flex: 0 0 100%;
 }
 
 /* A kit block that ends its content section (as each does in Cascade, one
@@ -1564,8 +1616,16 @@ p:not(.cmu-label):has(+ :is(.cmu-Snippet, .cmu-Copyable)) {
   }
 }
 
-/* A Bootstrap Icon (an optional extra; see Install) floated in a card, as
-   timeline cards float an icon image: the size of one, in CMU red */
+/* A Bootstrap Icon (an optional extra; see Install) in a card, in CMU red at
+   the size of a timeline card's icon image: first in a Panel item, above the
+   heading, or floated in a Cascade card */
+.Panel__item > .bi:first-child {
+  display: block;
+  margin-bottom: 1rem;
+  font-size: 3.5rem;
+  line-height: 1;
+  color: var(--cmu-red);
+}
 .grid.boxes .bi.floatright {
   font-size: 3.5rem;
   line-height: 1;
@@ -1591,29 +1651,6 @@ p:not(.cmu-label):has(+ :is(.cmu-Snippet, .cmu-Copyable)) {
 /* Space above the rule when nothing stretches the card (stacked on phones) */
 .grid.boxes > div:has(> hr) > :first-child {
   margin-bottom: 1rem;
-}
-
-/* Cards with the words at the bottom (cmu-cards-bottom): each card's
-   heading, words and link sit at its bottom, so they line up across a row
-   whose pictures differ in height; the picture is centered in the space
-   above. Without a picture, the words still sit at the bottom */
-.grid.boxes.cmu-cards-bottom > div {
-  display: flex;
-  flex-direction: column;
-}
-.grid.boxes.cmu-cards-bottom > div > :is(img, figure):first-child {
-  float: none;
-  align-self: center;
-  max-width: 100%;
-  height: auto;
-  margin-top: auto;
-  margin-bottom: auto;
-}
-.grid.boxes.cmu-cards-bottom > div > :is(img, figure):first-child + * {
-  margin-top: 1.5rem;
-}
-.grid.boxes.cmu-cards-bottom > div:not(:has(> :is(img, figure):first-child)) > :first-child {
-  margin-top: auto;
 }
 
 /* Lists: check marks, numbered steps */
@@ -1756,6 +1793,27 @@ table.cmu-Compare {
   }
 }
 
+/* Panel: columns of equal width at every size, so a wide image in an item
+   shrinks to fit */
+@media (width < 48em) {
+  .Panel__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (width >= 64em) {
+  .Panel__grid--3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+/* A screenshot in a Panel item fills the item's width */
+.Panel__item > .cmu-Shot--browser {
+  width: auto;
+}
+.Panel__item > .cmu-Shot img {
+  width: 100%;
+  height: auto;
+}
+
 /* Event list in a sidebar: stack the template's two columns into one, with a
    rule between items and none under the last. See Events in the docs
    (news.html). */
@@ -1770,6 +1828,79 @@ table.cmu-Compare {
 .ContentSidebar__sidebar .Events__item:last-child {
   border-bottom: 0;
   padding-bottom: 0;
+}
+
+/* Date blocks: a month-and-day block in the style of the events.cmu.edu
+   widgets, on its own or in a date list. Markup: <time class="cmu-Date"
+   datetime="2027-05-24"><span class="cmu-Date__month">May</span>
+   <span class="cmu-Date__day">24</span></time> */
+.cmu-Date {
+  display: inline-flex;
+  flex: 0 0 auto;
+  flex-direction: column;
+  min-width: 3.5em;
+  border: 1px solid var(--cmu-gray);
+  background: #fff;
+  font-weight: 700;
+  line-height: 1.5;
+  text-align: center;
+  text-transform: uppercase;
+}
+.cmu-Date__month {
+  padding: 0 0.5em;
+  background: var(--cmu-gray);
+  color: #fff;
+  font-size: 0.875em;
+  letter-spacing: 0.05em;
+}
+.cmu-Date__day {
+  padding: 0 0.4em;
+  color: var(--cmu-ink);
+  font-size: 1.375em;
+}
+.cmu-Date--red {
+  border-color: var(--cmu-red);
+}
+.cmu-Date--red .cmu-Date__month {
+  background: var(--cmu-red);
+}
+/* Date list: each block beside its details, centered on it; an item that
+   links is a link around both, so the whole row is the link */
+:is(#content, #main-content) .cmu-DateList,
+.cmu-DateList {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+:is(#content, #main-content) .cmu-DateList > li,
+.cmu-DateList > li {
+  margin: 0;
+  padding: 0;
+}
+.cmu-DateList > li,
+:is(#content, #main-content, body) .cmu-DateList > li > a:not(.Button):not(.cta):not(.box) {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+/* The row's link underlines its words, not the date */
+:is(#content, #main-content, body) .cmu-DateList > li > a:not(.Button):not(.cta):not(.box) {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  text-decoration: none;
+}
+.cmu-DateList > li > a > :not(.cmu-Date) {
+  color: var(--cmu-red);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.cmu-DateList > li > a:hover > :not(.cmu-Date) {
+  text-decoration-thickness: 2px;
 }
 
 /* Event cards: a photo with the date over its corner and a red rule under it.

@@ -135,7 +135,7 @@
         "Name each part. Use a callout with a cmu-label title. If a part has its own page, add a call to action linking to it.",
         "Position each callout. Set --cmu-at to the middle of the part it describes: 0 is the top of the image, 0.5 is halfway down, and 1 is the bottom.",
         "Keep the introduction short. Put it in the same column as the callouts, with enough room to end above the first one.",
-        "Give longer text more room. Below 50rem (800px), the component stacks the introduction, callouts and image. Add cmu-Annotated--wide for longer introductions or callouts; it keeps them stacked until the component has 70rem (1120px) of space."
+        "Give longer text more room. Below 40rem (640px), the component stacks the introduction, callouts and image. Add cmu-Annotated--wide for longer introductions or callouts; it keeps them stacked until the component has 70rem (1120px) of space."
       ],
       "classes": [
         "cmu-Annotated",
@@ -181,48 +181,7 @@
       "url": "https://webkilt.andrew.cmu.edu/1/sections.html#backgrounds",
       "labels": ["Template"],
       "description": "Two background patterns that go with a color: globe, a faint map, and plaid, the university tartan. Both come from the template's own image files and follow the brand rules; never draw your own tartan. Use one for a section bar or a feature section, not behind long text. The template shows them only from 768px up; on phones the color is plain, and grey plaid has no gray at all, so don't count on the pattern to set a section apart. In Cascade, it's a section's Background Image: Globe or Plaid.\n\nAsk a Question or Report a Problem\n\n5000 Forbes Avenue Pittsburgh, PA 15213 (412) 268-2000\n\nCopyright © 2026 Carnegie Mellon University",
-      "notes": [
-        "Stacking Sections",
-        "Section Headings With a Line",
-        "Section",
-        "Section Colors",
-        "Panel",
-        "Path Cards",
-        "How It Works",
-        "I Want To…",
-        "Router Panel",
-        "Feature Panel",
-        "Image Carousel",
-        "Scroll Gallery",
-        "Circle Photos",
-        "Timeline Cards",
-        "Photo Grid",
-        "Testimonial",
-        "Stat Panel",
-        "Call-to-Action Panel",
-        "Research Panels",
-        "Testimonial With Stats",
-        "Text With a Screenshot",
-        "Annotated Image",
-        "FAQ Teaser",
-        "Big Buttons",
-        "Section Bar",
-        "Timely Update",
-        "Alerts",
-        "Link Bank",
-        "Router List",
-        "PreFooter",
-        "Section Divider",
-        "On This Page Link Bank",
-        "Background Patterns",
-        "Home",
-        "Install",
-        "Components",
-        "Conventions",
-        "About",
-        "Gallery",
-        "Source Code"
-      ],
+      "notes": ["Home", "Install", "Components", "Conventions", "About", "Gallery", "Source Code"],
       "classes": ["globe", "plaid"],
       "examples": [
         "<div class=\"content wide red invert globe\"> … </div>\n<div class=\"grid column3 darkgrey invert plaid\"> … </div>"
@@ -235,9 +194,9 @@
       "page": "Page Sections",
       "url": "https://webkilt.andrew.cmu.edu/1/sections.html#big-buttons",
       "labels": ["Template"],
-      "description": "Two wide buttons side by side for the two things most people come to do. Each is a Button Button--filled cmu-wide inside an <h2>, which makes its text large.",
+      "description": "Large buttons for the two or three things most people come to do: a Buttons--stack of Buttons, one to a line.",
       "notes": [],
-      "classes": ["grid column2", "Button Button--filled cmu-wide", "aligncenter"],
+      "classes": ["Buttons Buttons--stack", "Button"],
       "examples": [
         "<div class=\"Buttons Buttons--stack\">\n  <a class=\"Button\" href=\"#big-buttons\">Register a Team</a>\n  <a class=\"Button\" href=\"#big-buttons\">Book a Practice Roll</a>\n  <a class=\"Button\" href=\"#big-buttons\">See the Roll Times</a>\n</div>",
         "<div class=\"grid column2\">\n  <div>\n    <h2 class=\"aligncenter\"><a class=\"Button Button--filled cmu-wide\" href=\"#big-buttons\">Have a Question? Join the Queue</a></h2>\n  </div><div>\n    <h2 class=\"aligncenter\"><a class=\"Button Button--filled cmu-wide\" href=\"#big-buttons\">Course Staff? Open Office Hours</a></h2>\n  </div>\n</div>"
@@ -281,15 +240,14 @@
       "page": "People",
       "url": "https://webkilt.andrew.cmu.edu/1/people.html#bio",
       "labels": ["Template"],
-      "description": "One person's page: their portrait beside their name and title, a Contact link that opens to show how to reach them, their bio in short sections and a box of related links in the sidebar. In a CMS, the page type writes all of this; the markup is here to show the parts.",
+      "description": "One person's page: their portrait, name and title and how to reach them, their bio in short sections and a box of related links in the sidebar. In a CMS, the page type writes all of this; the markup is here to show the parts.",
       "notes": [
-        "The portrait is p.floatleft.caption.thumb around the image, about a third of the column. It sits beside the name only when both are directly in the page's .content column, as here; anywhere else, the heading drops below it.",
+        "The top is a BioCard: the portrait, then the name, the title and the email address and phone number in BioCard__contact.",
         "The title names the office or department after the job, such as “Director of Teaching Technology, Office of the Provost.”",
-        "Contact is a collapsed heading, like the FAQ's. Inside, an <address> lists the email address as an email link with the class icon, and the phone and fax numbers with icon tel and icon fax. The template draws an icon beside each. A second <address> beside it gives the office.",
-        "The bio gets an <h2> for each part that has something to say, such as Bio, Education, Research, Projects and Publications. Leave out the empty ones.",
-        "Related links, such as a personal site or lab, go in a gray list box in the sidebar."
+        "The bio follows in Common flush, with an <h2> for each part that has something to say, such as Bio, Education, Research, Projects and Publications. Leave out the empty ones.",
+        "Related links, such as a personal site or lab, go in a sidebar box."
       ],
-      "classes": ["floatleft caption thumb", "contact", "address", "icon", "sidebar", "list grey"],
+      "classes": ["BioCard", "BioCard__contact", "Common flush"],
       "examples": [
         "  <div class=\"BioCard show\">\n    <div class=\"BioCard__image\"><a class=\"BioCard__image-link\" href=\"#team\" aria-hidden=\"true\" tabindex=\"-1\"><img src=\"https://placemellon.andrew.cmu.edu/400.svg?scotty=bust\" width=\"400\" height=\"400\" alt=\"\"></a></div>\n    <div class=\"BioCard__details\">\n      <span class=\"BioCard__name\"><a class=\"BioCard__link link-underline-swipe\" href=\"#team\">Andrew Carnegie</a></span>\n      <span class=\"BioCard__title\">Chair, Spring Carnival Sweepstakes</span>\n      <div class=\"BioCard__contact\">\n        <span class=\"BioCard__email\"><a class=\"link-underline-swipe\" href=\"mailto:ac00@andrew.cmu.edu\">ac00@andrew.cmu.edu</a></span>\n        <span class=\"BioCard__tel\"><a class=\"link-underline-swipe\" href=\"tel:4122680000\">412-268-0000</a></span>\n      </div>\n    </div>\n  </div>\n<div class=\"Common flush\">\n  <h2>Bio</h2>\n  <p>Andrew Carnegie chairs the Spring Carnival Sweepstakes, which runs the Buggy races every spring.</p>\n</div>",
         "<div class=\"content\">\n  <div>\n    <p class=\"floatleft caption thumb\"><img src=\"https://placemellon.andrew.cmu.edu/400.svg?scotty=bust\" alt=\"Scotty, standing in for a portrait.\" width=\"400\" height=\"400\"></p>\n    <h1>Andrew Carnegie</h1>\n    <h2 style=\"font-size:1.15em\">Director of Teaching Technology, Office of the Provost</h2>\n    <div class=\"contact rule-bottom\">\n      <span class=\"collapsed floatright\">Contact</span>\n      <div class=\"address\">\n        <address>\n          <ul>\n            <li><a class=\"icon\" data-cmu-email=\"ac00(through)andrew.cmu.edu\">Email Andrew Carnegie</a></li>\n            <li><a class=\"icon tel\" href=\"tel:+14125550101\">412-555-0101</a></li>\n            <li><a class=\"icon fax\" href=\"tel:+14125550199\">412-555-0199</a></li>\n          </ul>\n        </address><address>\n          <strong>Office</strong><br>\n          Hunt Library, Room A10<br>\n          4909 Frew Street<br>\n          Pittsburgh, PA 15213\n        </address>\n      </div>\n    </div>\n    <h2>Bio</h2>\n    <p>Carnegie leads Teaching Technology, the office behind the course tools faculty use every day, and chairs the Spring Carnival Sweepstakes. Before coming to the university, he ran the Keystone Bridge Company's drafting room.</p>\n    <h2>Education</h2>\n    <p>Self-taught, with a library card from Colonel James Anderson's library in Allegheny.</p>\n    <h2>Projects</h2>\n    <p>Online roll times for the Sweepstakes, and a guide to captioning heat video.</p>\n  </div><div class=\"sidebar\">\n    <div class=\"list grey\">\n      <ul>\n        <li><a href=\"#bio\">Teaching Technology</a></li>\n        <li><a href=\"#bio\">Spring Carnival Sweepstakes</a></li>\n      </ul>\n    </div>\n  </div>\n</div>"
@@ -334,13 +292,13 @@
       "labels": ["Template"],
       "description": "One wide button at the top of the sidebar, for the one thing to do or take away from the page. Two ways:\n\nSay what the button does and, for a file, what kind it is.",
       "notes": [
-        "In a brand-color box, with an outline Button, which offers the guidelines as a PDF.",
-        "On its own, a solid button in a simple box (no background), where each section's sidebar has a Request button for that service."
+        "In a gray box (Widget--bg), with an outline Button, which offers the guidelines as a PDF.",
+        "On its own, a solid button in a Widget with no background, where each section's sidebar has a Request button for that service."
       ],
       "classes": [
-        "sidebar",
-        "red invert",
-        "simple",
+        "Widget",
+        "Widget--bg",
+        "Buttons",
         "Button Button--filled cmu-wide",
         "Button cmu-wide"
       ],
@@ -358,7 +316,7 @@
       "page": "Content",
       "url": "https://webkilt.andrew.cmu.edu/1/content.html#button-note",
       "labels": ["App"],
-      "description": "A short note beside a button, centered on it top to bottom, saying what the button does or what to expect. On a narrow screen the note wraps under the button. Keep it to a sentence; anything longer goes above the button. Right under a photo (figure.image), it sits close to the photo it acts on, as with a Show Another Photo button; the note is optional.",
+      "description": "A short note beside a button, centered on it top to bottom, saying what the button does or what to expect. On a narrow screen the note wraps under the button. Keep it to a sentence; anything longer goes above the button. Right under a photo (figure.Image), it sits close to the photo it acts on, as with a Show Another Photo button; the note is optional.",
       "notes": [],
       "classes": ["cmu-ButtonNote", "cmu-hint"],
       "examples": [
@@ -546,13 +504,19 @@
       "page": "People",
       "url": "https://webkilt.andrew.cmu.edu/1/people.html#contacts",
       "labels": ["Template"],
-      "description": "A card for each person with their photo, name, title and how to reach them, grouped by team. Each team is its own grid column3 grey boxes (or column4) with an <h1> and an id, so a sidebar link or the On This Page box can jump to it.",
+      "description": "A card for each person with their photo, name, title and how to reach them, grouped by team: a BioList--horizontal of BioCards, with the email address and phone number in BioCard__contact. Give each team a heading with an id, so a sidebar link or the On This Page box can jump to it.",
       "notes": [
         "Photos all the same shape, such as 3:2, before the heading rather than inside it, so screen readers don't read the photo as part of the name.",
         "Name | title in a rule-bottom heading, then the contact details.",
         "Email as an email link that names the person, such as \"Email Andrew Carnegie.\""
       ],
-      "classes": ["grid column3 grey boxes", "rule-bottom", "data-cmu-email"],
+      "classes": [
+        "BioList BioList--horizontal",
+        "BioCard",
+        "BioCard__contact",
+        "BioCard__email",
+        "BioCard__tel"
+      ],
       "examples": [
         "<div class=\"BioList BioList--horizontal\">\n  <div class=\"BioCard show\">\n    <div class=\"BioCard__image\"><a class=\"BioCard__image-link\" href=\"#team\" aria-hidden=\"true\" tabindex=\"-1\"><img src=\"https://placemellon.andrew.cmu.edu/400.svg?scotty=bust\" width=\"400\" height=\"400\" alt=\"\"></a></div>\n    <div class=\"BioCard__details\">\n      <span class=\"BioCard__name\"><a class=\"BioCard__link link-underline-swipe\" href=\"#team\">Andrew Carnegie</a></span>\n      <span class=\"BioCard__title\">Chair, Spring Carnival Sweepstakes</span>\n      <div class=\"BioCard__contact\">\n        <span class=\"BioCard__email\"><a class=\"link-underline-swipe\" href=\"mailto:ac00@andrew.cmu.edu\">ac00@andrew.cmu.edu</a></span>\n        <span class=\"BioCard__tel\"><a class=\"link-underline-swipe\" href=\"tel:4122680000\">412-268-0000</a></span>\n      </div>\n    </div>\n  </div>\n  <div class=\"BioCard show\">\n    <div class=\"BioCard__image\"><a class=\"BioCard__image-link\" href=\"#team\" aria-hidden=\"true\" tabindex=\"-1\"><img src=\"https://placemellon.andrew.cmu.edu/400.svg?scotty=bust\" width=\"400\" height=\"400\" alt=\"\"></a></div>\n    <div class=\"BioCard__details\">\n      <span class=\"BioCard__name\"><a class=\"BioCard__link link-underline-swipe\" href=\"#team\">Margaret Morrison</a></span>\n      <span class=\"BioCard__title\">Office Coordinator</span>\n      <div class=\"BioCard__contact\">\n        <span class=\"BioCard__email\"><a class=\"link-underline-swipe\" href=\"mailto:mm00@andrew.cmu.edu\">mm00@andrew.cmu.edu</a></span>\n        <span class=\"BioCard__tel\"><a class=\"link-underline-swipe\" href=\"tel:4122680000\">412-268-0000</a></span>\n      </div>\n    </div>\n  </div>\n</div>",
         "<div class=\"grid column3 grey boxes\" id=\"kit-team\">\n  <h1>Management Team</h1>\n  <div>\n    <img src=\"https://placemellon.andrew.cmu.edu/900/600.svg?scotty=bust\" alt=\"Scotty, standing in for a photo.\" width=\"900\" height=\"600\">\n    <h2 class=\"rule-bottom\">Andrew Carnegie | Director</h2>\n    <p><a data-cmu-email=\"ac00(through)andrew.cmu.edu\">Email Andrew Carnegie</a></p>\n    <p>Office: 412-555-0101</p>\n  </div>\n  <div>\n    <img src=\"https://placemellon.andrew.cmu.edu/900/600.svg?scotty=bust\" alt=\"Scotty, standing in for a photo.\" width=\"900\" height=\"600\">\n    <h2 class=\"rule-bottom\">Andrew Mellon | Associate Director</h2>\n    <p><a data-cmu-email=\"andrewid(through)andrew.cmu.edu\">Email Andrew Mellon</a></p>\n    <p>Office: 412-555-0102</p>\n  </div>\n  <div>\n    <img src=\"https://placemellon.andrew.cmu.edu/900/600.svg?scotty=bust\" alt=\"Scotty, standing in for a photo.\" width=\"900\" height=\"600\">\n    <h2 class=\"rule-bottom\">Margaret Morrison | Office Coordinator</h2>\n    <p><a data-cmu-email=\"andrewid(through)andrew.cmu.edu\">Email Margaret Morrison</a></p>\n    <p>Office: 412-555-0103</p>\n  </div>\n</div>"
@@ -651,6 +615,20 @@
       }
     },
     {
+      "id": "date-blocks",
+      "name": "Date Blocks",
+      "page": "News and Events",
+      "url": "https://webkilt.andrew.cmu.edu/1/news.html#date-blocks",
+      "labels": ["CMS"],
+      "description": "From the kit (cmu-cms.css): a month-and-day block in the style of the events.cmu.edu widgets, for a few dates that matter more than their details, such as a conference's days. Put each on a <time> with a datetime, the month in cmu-Date__month and the day in cmu-Date__day. Add cmu-Date--red for red. In a cmu-DateList, each block sits beside its details; for a row that links, wrap the block and its details in one <a>. For more dates, or dates with words in them, use the template's events.\n\nThe block abbreviates the month to three letters (“Jan,” “Sep”) with no period, as a calendar does; everywhere else, write dates as AP does.",
+      "notes": [],
+      "classes": ["cmu-Date", "cmu-Date--red", "cmu-DateList"],
+      "examples": [
+        "<ul class=\"cmu-DateList\">\n  <li><time class=\"cmu-Date cmu-Date--red\" datetime=\"2027-04-15\"><span class=\"cmu-Date__month\">Apr</span> <span class=\"cmu-Date__day\">15</span></time> <span>Sweepstakes heats</span></li>\n  <li><time class=\"cmu-Date cmu-Date--red\" datetime=\"2027-04-16\"><span class=\"cmu-Date__month\">Apr</span> <span class=\"cmu-Date__day\">16</span></time> <span>Sweepstakes finals</span></li>\n  <li><a href=\"#date-blocks\"><time class=\"cmu-Date\" datetime=\"2027-05-01\"><span class=\"cmu-Date__month\">May</span> <span class=\"cmu-Date__day\">1</span></time> <span>Roll times posted</span></a></li>\n</ul>"
+      ],
+      "frameworks": {}
+    },
+    {
       "id": "dialog",
       "name": "Dialog",
       "page": "Messages and Progress",
@@ -715,7 +693,7 @@
       "notes": [],
       "classes": ["data-cmu-zoom", "cmu-Zoom"],
       "examples": [
-        "<figure class=\"cmu-Shot cmu-Shot--browser\">\n  <a href=\"images/hero-l1-sections.jpg\" data-cmu-zoom><img src=\"images/hero-l1-sections.jpg\" alt=\"These docs' Page Sections page: the Panel example in the new template's Drupal markup.\" width=\"480\"></a>\n  <figcaption>Select the screenshot to enlarge it.</figcaption>\n</figure>\n<figure class=\"image\">\n  <a href=\"https://placemellon.andrew.cmu.edu/1200/900?category=campus\" data-cmu-zoom><img src=\"https://placemellon.andrew.cmu.edu/1200/900?category=campus\" alt=\"Placeholder photo of the Carnegie Mellon campus.\" width=\"480\"></a>\n  <figcaption>Select the photo to enlarge it.</figcaption>\n</figure>"
+        "<figure class=\"cmu-Shot cmu-Shot--browser\">\n  <a href=\"images/hero-l1-sections.jpg\" data-cmu-zoom><img src=\"images/hero-l1-sections.jpg\" alt=\"These docs' Page Sections page: the Panel example in the new template's Drupal markup.\" width=\"480\"></a>\n  <figcaption>Select the screenshot to enlarge it.</figcaption>\n</figure>\n<figure class=\"Image\">\n  <a href=\"https://placemellon.andrew.cmu.edu/1200/900?category=campus\" data-cmu-zoom><img src=\"https://placemellon.andrew.cmu.edu/1200/900?category=campus\" alt=\"Placeholder photo of the Carnegie Mellon campus.\" width=\"480\"></a>\n  <figcaption>Select the photo to enlarge it.</figcaption>\n</figure>"
       ],
       "frameworks": {}
     },
@@ -802,9 +780,9 @@
       "page": "News and Events",
       "url": "https://webkilt.andrew.cmu.edu/1/news.html#event-list",
       "labels": ["Template"],
-      "description": "A short list of dates, each with a month-and-day block beside it. Each item is a link whose first span holds the month (in its own span) and the day; the whole row is the link. For an item with nothing to link to, use <i> instead of <a>. It fits a sidebar box; add simple for no gray.\n\nIn the Drupal markup, each event is an Events__item: its date in a gray box (meta meta--alt) above its title, which links to the event. The list runs in two columns on wide screens. In a sidebar box (ContentSidebar__sidebar), cmu-cms.css stacks it in one column.\n\nWrite dates as AP does: abbreviate Jan., Feb., Aug., Sept., Oct., Nov. and Dec. with a day, spell out March through July, and add the year only when it isn't this year (“Dec. 2,” “Jan. 13, 2027”).",
+      "description": "A short list of dates. Each event is an Events__item: its date in a gray box (meta meta--alt) above its title, which links to the event. The list runs in two columns on wide screens. In a sidebar box (ContentSidebar__sidebar), cmu-cms.css stacks it in one column. For month-and-day blocks beside each title, use the kit's Date Blocks.\n\nWrite dates as AP does: abbreviate Jan., Feb., Aug., Sept., Oct., Nov. and Dec. with a day, spell out March through July, and add the year only when it isn't this year (“Dec. 2,” “Jan. 13, 2027”).",
       "notes": [],
-      "classes": ["events", "Events", "Events__item"],
+      "classes": ["Events", "Events__item", "meta meta--alt", "link-cover"],
       "examples": [
         "<div class=\"Events\">\n  <div class=\"Events__item\"><div class=\"flush\"><p class=\"meta meta--alt\">Dec. 2</p><h3 class=\"h4\"><a class=\"link-underline-show link-cover\" href=\"#event-list\">Driving a Buggy: A Hands-On Workshop</a></h3></div></div>\n  <div class=\"Events__item\"><div class=\"flush\"><p class=\"meta meta--alt\">Dec. 9</p><h3 class=\"h4\"><a class=\"link-underline-show link-cover\" href=\"#event-list\">Buggy Showcase</a></h3></div></div>\n  <div class=\"Events__item\"><div class=\"flush\"><p class=\"meta meta--alt\">Jan. 13, 2027</p><h3 class=\"h4\"><a class=\"link-underline-show link-cover\" href=\"#event-list\">Spring Pusher Orientation</a></h3></div></div>\n</div>",
         "<div class=\"content\">\n  <div>\n    <h2>Office Hours Queue</h2>\n    <p>The page's own content goes here, beside the dates.</p>\n  </div><div class=\"sidebar\">\n    <div class=\"events simple\">\n      <h1>Upcoming Dates</h1>\n      <ul>\n        <li><a href=\"#event-list\"><span><span>Jan </span>11</span> Queues open for spring courses</a></li>\n        <li><a href=\"#event-list\"><span><span>Jan </span>20</span> Training for course staff, 2-3 p.m., Zoom</a></li>\n        <li><i><span><span>Feb </span>3</span> Last day to add a course</i></li>\n      </ul>\n    </div>\n  </div>\n</div>"
@@ -903,9 +881,16 @@
       "page": "Content",
       "url": "https://webkilt.andrew.cmu.edu/1/content.html#faq",
       "labels": ["Template"],
-      "description": "Questions that open to show their answers. A heading with collapsed hides everything after it, up to the next collapsed heading, until it's selected; it depends on the template's script.\n\nIt's FAQ, never \"FAQs\": the Q already means questions. Title the page Frequently Asked Questions, and use FAQ in links and running text (“see the FAQ”). Phrase each heading as the question someone would ask, ending in a question mark.",
+      "description": "Questions that open to show their answers: an Accordion with an Accordion__item for each question. Its Accordion__heading holds a button (Accordion__toggle) that opens the Accordion__collapse under it, with the answer in Accordion__content. It depends on the template's script.\n\nIt's FAQ, never \"FAQs\": the Q already means questions. Title the page Frequently Asked Questions, and use FAQ in links and running text (“see the FAQ”). Phrase each heading as the question someone would ask, ending in a question mark.",
       "notes": [],
-      "classes": ["collapsed"],
+      "classes": [
+        "Accordion",
+        "Accordion__item",
+        "Accordion__heading",
+        "Accordion__toggle",
+        "Accordion__collapse",
+        "Accordion__content"
+      ],
       "examples": [
         "<div class=\"Accordion\">\n  <div class=\"Accordion__item\">\n    <h2 class=\"Accordion__heading\"><button class=\"Accordion__toggle\" aria-expanded=\"false\"><span class=\"link\">Can I Join More Than One Queue?</span></button></h2>\n    <div class=\"Accordion__collapse\"><div class=\"Accordion__content\"><div class=\"Common flush\"><p>Yes: you can hold one place in line for each of your courses.</p></div></div></div>\n  </div>\n  <div class=\"Accordion__item\">\n    <h2 class=\"Accordion__heading\"><button class=\"Accordion__toggle\" aria-expanded=\"false\"><span class=\"link\">What If I Miss My Turn?</span></button></h2>\n    <div class=\"Accordion__collapse\"><div class=\"Accordion__content\"><div class=\"Common flush\"><p>Course staff can move you back to the front of the line once.</p></div></div></div>\n  </div>\n</div>",
         "<h2 class=\"collapsed\">Can I Join More Than One Queue?</h2>\n<div>\n  <p>Yes: you can hold one place in line for each of your courses.</p>\n</div>\n<h2 class=\"collapsed\">What If I Miss My Turn?</h2>\n<div>\n  <p>Course staff can move you back to the front of the line once.</p>\n</div>",
@@ -1166,19 +1151,9 @@
       "page": "Page Tops",
       "url": "https://webkilt.andrew.cmu.edu/1/tops.html#photo-hero",
       "labels": ["Template"],
-      "description": "A full-width photo at the top of a page, before the breadcrumbs, with a title over it and at most one button. In the new template's markup it's a Hero: the photo is an <img> in Hero__background, with alt text that describes it. On a page with a hero, the template drops the line under the header's tabs, since the photo sits right below them.\n\nIn the Cascade markup it's a div.hero with the photo as its background: a 900 × 600 version in style for phones, and a 1400 × 700 version in data-img, which the template's script swaps in on wider screens. Give it role=\"img\" and an aria-label describing the photo.\n\nOver the photo, either a line of text on a dark strip (div.text, with an <h1> and an optional <h2>), or a white box that links somewhere (a.box, with left or right).\n\nOptions: tall fills the window and adds an arrow down to the page, a p.caption puts a line of text on a white strip near the bottom, and small or large on the box sets its width. mask lays a fine screen over a soft, low-resolution photo.",
+      "description": "A full-width photo at the top of a page, before the breadcrumbs, with a title over it and at most one button. In the new template's markup it's a Hero: the photo is an <img> in Hero__background, with alt text that describes it, and the title is in Hero__main-content.",
       "notes": [],
-      "classes": [
-        "hero",
-        "text",
-        "box left",
-        "box right",
-        "small",
-        "large",
-        "caption",
-        "tall",
-        "mask"
-      ],
+      "classes": ["Hero", "theme-dark", "Hero__wrapper", "Hero__background", "Hero__main-content"],
       "examples": [
         "<section class=\"Hero theme-dark\">\n  <div class=\"Hero__wrapper\">\n    <div class=\"Hero__background\"><img src=\"https://placemellon.andrew.cmu.edu/1920/1080?category=campus\" width=\"1920\" height=\"1080\" alt=\"The Carnegie Mellon campus.\"></div>\n    <div class=\"Hero__main-content Common flush\">\n      <h1>Spring Carnival Sweepstakes</h1>\n    </div>\n  </div>\n</section>",
         "<div class=\"hero\" role=\"img\" aria-label=\"Placeholder photo of the Carnegie Mellon campus.\" data-img=\"https://placemellon.andrew.cmu.edu/1400/700?category=campus\" style=\"background-image:url(https://placemellon.andrew.cmu.edu/1400/700?category=campus)\">\n  <div class=\"text\">\n    <h1>Get Help Without the Line</h1>\n    <h2>Office hours for every course, in one queue</h2>\n  </div>\n</div>",
@@ -1249,10 +1224,10 @@
         "No icons in buttons. The only icon-only buttons are the template's search, menu and submenu toggles, gallery arrows, video play and pause and Update close, and the kit's copy, close, sorting arrows, the question card's arrows and a table row's ⋯ menu. Give each an aria-label.",
         "Never use an icon alone to tell things apart."
       ],
-      "classes": ["bi", "bi-", "floatright"],
+      "classes": ["bi", "bi-"],
       "examples": [
         "<h3>Teaching With Generative AI</h3>\n<p>\n  <i class=\"bi bi-calendar-event\" aria-hidden=\"true\"></i> Thursday, Jan. 21, noon-1 p.m.<br>\n  <i class=\"bi bi-geo-alt\" aria-hidden=\"true\"></i> Hunt Library, Room A10<br>\n  <i class=\"bi bi-people\" aria-hidden=\"true\"></i> For faculty and graduate students\n</p>",
-        "<section class=\"Section Section--gray\">\n  <div class=\"Common flush\">\n            <h2><i class=\"bi bi-flag floatright\" aria-hidden=\"true\"></i>Join the Races</h2>\n            <p>Register your organization's team for this year's races.</p>\n            <div class=\"Buttons Buttons--alt\"><a class=\"Button\" href=\"#icons\">Browse Teams</a></div>\n          </div>\n          <div>\n            <h2><i class=\"bi bi-calendar-event floatright\" aria-hidden=\"true\"></i>Attend a Workshop</h2>\n            <p>Find a teaching workshop that fits your schedule.</p>\n            <div class=\"Buttons Buttons--alt\"><a class=\"Button\" href=\"#icons\">Find a Workshop</a></div>\n          </div>\n</section>",
+        "<section class=\"Section Section--gray\">\n  <div class=\"Section__main flush\">\n    <div class=\"Panel\">\n      <div class=\"Panel__grid Panel__grid--2\">\n        <div class=\"Panel__item Common flush\">\n          <i class=\"bi bi-flag\" aria-hidden=\"true\"></i>\n          <h3 class=\"Panel__heading h4\">Join the Races</h3>\n          <p>Register your organization's team for this year's races.</p>\n          <div class=\"Buttons Buttons--alt\"><a class=\"Button\" href=\"#icons\">Browse Teams</a></div>\n        </div>\n        <div class=\"Panel__item Common flush\">\n          <i class=\"bi bi-calendar-event\" aria-hidden=\"true\"></i>\n          <h3 class=\"Panel__heading h4\">Attend a Workshop</h3>\n          <p>Find a teaching workshop that fits your schedule.</p>\n          <div class=\"Buttons Buttons--alt\"><a class=\"Button\" href=\"#icons\">Find a Workshop</a></div>\n        </div>\n      </div>\n    </div>\n  </div>\n</section>",
         "<div class=\"grid column2 grey boxes\">\n  <div>\n    <h2><i class=\"bi bi-flag floatright\" aria-hidden=\"true\"></i>Join the Races</h2>\n    <p>Register your organization's team for this year's races.</p>\n    <div class=\"Buttons Buttons--alt\"><a class=\"Button\" href=\"#icons\">Browse Teams</a></div>\n  </div>\n  <div>\n    <h2><i class=\"bi bi-calendar-event floatright\" aria-hidden=\"true\"></i>Attend a Workshop</h2>\n    <p>Find a teaching workshop that fits your schedule.</p>\n    <div class=\"Buttons Buttons--alt\"><a class=\"Button\" href=\"#icons\">Find a Workshop</a></div>\n  </div>\n</div>"
       ],
       "frameworks": {}
@@ -1295,16 +1270,9 @@
       "page": "Content",
       "url": "https://webkilt.andrew.cmu.edu/1/content.html#image",
       "labels": ["Template"],
-      "description": "A photo with a caption under it: the template's figure.Image with a <figcaption>, which sets the caption in small type under the photo. For a captioned photo beside the text in the Drupal markup, wrap the figure.Image in a div with alignright or alignleft and flush, inside Common, before the paragraph it sits beside (see Beside the Text). In the Cascade markup, put floatright or floatleft on a plain <img> and give it the width you want (half the column reads well). On phones a floated image goes full width.\n\nThe previous template's figure.image (lowercase) loses its italic caption and its half-width float in the new template; change it to Image.",
+      "description": "A photo with a caption under it: the template's figure.Image with a <figcaption>, which sets the caption in small type under the photo. For a captioned photo beside the text, wrap the figure.Image in a div with alignright or alignleft and flush, inside Common, before the paragraph it sits beside (see Beside the Text).\n\nThe previous template's figure.image (lowercase) loses its italic caption and its half-width float in the new template; change it to Image.",
       "notes": [],
-      "classes": [
-        "figure.Image",
-        "figcaption",
-        "alignright",
-        "alignleft",
-        "floatright",
-        "floatleft"
-      ],
+      "classes": ["figure.Image", "figcaption", "alignright", "alignleft"],
       "examples": [
         "<figure class=\"Image\">\n  <img src=\"https://placemellon.andrew.cmu.edu/900/600?category=campus\" alt=\"Placeholder photo of the Carnegie Mellon campus.\">\n  <figcaption>Students test a sensor array outside Hamerschlag Hall. (Photo:&nbsp;<a href=\"#image\">Henry Clay Frick</a>, <a href=\"https://creativecommons.org/licenses/by/4.0/\">CC&nbsp;BY&nbsp;4.0</a>, cropped)</figcaption>\n</figure>",
         "<figure class=\"Image\">\n  <img src=\"https://placemellon.andrew.cmu.edu/900/600?category=campus\" width=\"900\" height=\"600\" alt=\"Placeholder photo of the Carnegie Mellon campus.\">\n  <figcaption>Students test a sensor array outside Hamerschlag Hall. (Photo:&nbsp;<a href=\"#image\">Andrew Mellon</a>, <a href=\"https://creativecommons.org/licenses/by/4.0/\">CC&nbsp;BY&nbsp;4.0</a>, cropped)</figcaption>\n</figure>",
@@ -1361,9 +1329,9 @@
       "page": "People",
       "url": "https://webkilt.andrew.cmu.edu/1/people.html#leadership",
       "labels": ["Template"],
-      "description": "Square photos with each person's name and title centered under them, in a gray section. It introduces a few leaders on an overview page, without links to bios. It's a grid column3 grey boxes; center the text with the template's aligncenter instead of inline styles.",
+      "description": "Square photos with each person's name and title under them. It introduces a few leaders on an overview page, without links to bios: a BioList--compact of BioCards.",
       "notes": [],
-      "classes": ["grid column3 grey boxes", "aligncenter"],
+      "classes": ["BioList BioList--compact", "BioCard"],
       "examples": [
         "<div class=\"BioList BioList--compact\">\n  <div class=\"BioCard show\">\n    <div class=\"BioCard__image\"><a class=\"BioCard__image-link\" href=\"#team\" aria-hidden=\"true\" tabindex=\"-1\"><img src=\"https://placemellon.andrew.cmu.edu/400.svg?scotty=bust\" width=\"400\" height=\"400\" alt=\"\"></a></div>\n    <div class=\"BioCard__details\">\n      <span class=\"BioCard__name\"><a class=\"BioCard__link link-underline-swipe\" href=\"#team\">Andrew Carnegie</a></span>\n      <span class=\"BioCard__title\">Chair, Spring Carnival Sweepstakes</span>\n      <div class=\"BioCard__contact\">\n        <span class=\"BioCard__email\"><a class=\"link-underline-swipe\" href=\"mailto:ac00@andrew.cmu.edu\">ac00@andrew.cmu.edu</a></span>\n      </div>\n    </div>\n  </div>\n  <div class=\"BioCard show\">\n    <div class=\"BioCard__image\"><a class=\"BioCard__image-link\" href=\"#team\" aria-hidden=\"true\" tabindex=\"-1\"><img src=\"https://placemellon.andrew.cmu.edu/400.svg?scotty=bust\" width=\"400\" height=\"400\" alt=\"\"></a></div>\n    <div class=\"BioCard__details\">\n      <span class=\"BioCard__name\"><a class=\"BioCard__link link-underline-swipe\" href=\"#team\">Margaret Morrison</a></span>\n      <span class=\"BioCard__title\">Office Coordinator</span>\n      <div class=\"BioCard__contact\">\n        <span class=\"BioCard__email\"><a class=\"link-underline-swipe\" href=\"mailto:mm00@andrew.cmu.edu\">mm00@andrew.cmu.edu</a></span>\n      </div>\n    </div>\n  </div>\n  <div class=\"BioCard show\">\n    <div class=\"BioCard__image\"><a class=\"BioCard__image-link\" href=\"#team\" aria-hidden=\"true\" tabindex=\"-1\"><img src=\"https://placemellon.andrew.cmu.edu/400.svg?scotty=bust\" width=\"400\" height=\"400\" alt=\"\"></a></div>\n    <div class=\"BioCard__details\">\n      <span class=\"BioCard__name\"><a class=\"BioCard__link link-underline-swipe\" href=\"#team\">Andrew Mellon</a></span>\n      <span class=\"BioCard__title\">Media Specialist</span>\n      <div class=\"BioCard__contact\">\n        <span class=\"BioCard__email\"><a class=\"link-underline-swipe\" href=\"mailto:am00@andrew.cmu.edu\">am00@andrew.cmu.edu</a></span>\n      </div>\n    </div>\n  </div>\n</div>",
         "<div class=\"grid column3 grey boxes\">\n  <h1>Leadership</h1>\n  <div class=\"aligncenter\">\n    <img src=\"images/scotty.png\" alt=\"Scotty, standing in for a photo.\" width=\"320\" height=\"320\">\n    <h2>Andrew Carnegie</h2>\n    <h3>Director of Teaching Technology</h3>\n  </div>\n  <div class=\"aligncenter\">\n    <img src=\"images/scotty.png\" alt=\"Scotty, standing in for a photo.\" width=\"320\" height=\"320\">\n    <h2>Andrew Mellon</h2>\n    <h3>Associate Director, Office Hours Queue</h3>\n  </div>\n  <div class=\"aligncenter\">\n    <img src=\"images/scotty.png\" alt=\"Scotty, standing in for a photo.\" width=\"320\" height=\"320\">\n    <h2>Margaret Morrison</h2>\n    <h3>Chair, Spring Carnival Sweepstakes</h3>\n  </div>\n</div>",
@@ -1377,9 +1345,15 @@
       "page": "Page Sections",
       "url": "https://webkilt.andrew.cmu.edu/1/sections.html#link-bank",
       "labels": ["Template"],
-      "description": "Red columns of links at the bottom of a page, to the site's main pages and its neighbors. It's a grid with nav, and each column a nav-list; darkgrey invert works too. Keep it to links: a way into an app goes in the page, not here. A column can start with an <h1>, which shows as a small bold label.",
+      "description": "Columns of links at the bottom of a page, to the site's main pages and its neighbors: a Section--black with its heading in Section__header and a RouterList in Section__main. Keep it to links: a way into an app goes in the page, not here.",
       "notes": [],
-      "classes": ["grid column3 red invert nav", "nav-list"],
+      "classes": [
+        "Section Section--black",
+        "Section__header",
+        "Section__main",
+        "RouterList",
+        "Router"
+      ],
       "examples": [
         "<section class=\"Section Section--black\">\n  <div class=\"Section__header flush\"><h2>Spring Carnival Sweepstakes</h2></div>\n  <div class=\"Section__main flush\">\n    <div class=\"RouterList\">\n      <ul class=\"Router\">\n        <li><a href=\"#link-bank\">Browse Teams</a></li>\n        <li><a href=\"#link-bank\">My Team</a></li>\n        <li><a href=\"#link-bank\">Race Rules</a></li>\n        <li><a href=\"#link-bank\">Hours and Location</a></li>\n      </ul>\n    </div>\n  </div>\n</section>",
         "<div class=\"grid column3 red invert nav\">\n  <div>\n    <div class=\"nav-list\">\n      <ul>\n        <li><a href=\"#link-bank\">Join a Queue</a></li>\n        <li><a href=\"#link-bank\">For Students</a></li>\n        <li><a href=\"#link-bank\">For Course Staff</a></li>\n      </ul>\n    </div>\n  </div>\n  <div>\n    <div class=\"nav-list\">\n      <ul>\n        <li><a href=\"#link-bank\">Frequently Asked Questions</a></li>\n        <li><a href=\"#link-bank\">Contact Us</a></li>\n      </ul>\n    </div>\n  </div>\n  <div>\n    <div class=\"nav-list\">\n      <ul>\n        <li><a href=\"#link-bank\">Teach, Learn, Innovate</a></li>\n        <li><a href=\"#link-bank\">Course Schedule</a></li>\n      </ul>\n    </div>\n  </div>\n</div>"
@@ -1527,21 +1501,15 @@
       "page": "News and Events",
       "url": "https://webkilt.andrew.cmu.edu/1/news.html#news",
       "labels": ["Template"],
-      "description": "A grid of linked stories, each with a picture, a date, a title and a sentence. After the first batch, the rest wait behind a Load More button. A CMS's news index usually writes all of this; the markup is here for apps and to show the parts.\n\nName what the button loads: “Load More Stories,” not just “Load More.”",
-      "notes": [
-        "The picture is the background of a div.img, cropped to fill the space, so any shape works.",
-        "Load More is the template's: put a .section-id around the grid and mark the items to hold back hide, with the picture in data-img so it loads only when shown. Each click shows 12 more. Try it below: three more are hidden. In an app, use the kit's Load More.",
-        "Add a color (grey, darkgrey, and so on) to put the stories in white boxes on that color, and plaid or globe for a pattern behind them. This one is grey plaid. See Colors and Background Patterns."
-      ],
+      "description": "A grid of linked stories, each with a picture, a date and a title: a Panel__grid--3 of Posts__items, each a figure.Image, a meta meta--alt date and a Posts__title whose link-cover link makes the whole item clickable. A CMS's news index usually writes all of this; the markup is here for apps and to show the parts.\n\nAfter the first batch, the rest wait behind a Load More button. In an app, use the kit's Load More.\n\nName what the button loads: “Load More Stories,” not just “Load More.”",
+      "notes": [],
       "classes": [
-        "section-id",
-        "grid column3 news",
-        "grey",
-        "plaid",
-        "filterable",
-        "img",
-        "hide",
-        "loadmore"
+        "Panel__grid Panel__grid--3",
+        "Posts__item",
+        "Image",
+        "meta meta--alt",
+        "Posts__title",
+        "link-cover"
       ],
       "examples": [
         "<div class=\"Panel\">\n<div class=\"Panel__grid Panel__grid--3\">\n  <div class=\"Posts__item\">\n    <figure class=\"Image\"><img src=\"https://placemellon.andrew.cmu.edu/1600/900?category=labs\" width=\"1600\" height=\"900\" alt=\"Placeholder photo of a Carnegie Mellon lab.\"></figure>\n    <div class=\"flush\"><p class=\"meta meta--alt\">Nov. 10, 2026</p><h3 class=\"Posts__title\"><a class=\"link-underline-show link-cover\" href=\"#news\">Every Team Now Gets Two New Helmets</a></h3></div>\n  </div>\n  <div class=\"Posts__item\">\n    <figure class=\"Image\"><img src=\"https://placemellon.andrew.cmu.edu/1600/900?category=campus\" width=\"1600\" height=\"900\" alt=\"Placeholder photo of the Carnegie Mellon campus.\"></figure>\n    <div class=\"flush\"><p class=\"meta meta--alt\">Nov. 3, 2026</p><h3 class=\"Posts__title\"><a class=\"link-underline-show link-cover\" href=\"#news\">The Sweepstakes Office Moves to the Cohon Center</a></h3></div>\n  </div>\n  <div class=\"Posts__item\">\n    <figure class=\"Image\"><img src=\"https://placemellon.andrew.cmu.edu/1600/900?category=life\" width=\"1600\" height=\"900\" alt=\"Placeholder photo of Carnegie Mellon student life.\"></figure>\n    <div class=\"flush\"><p class=\"meta meta--alt\">Oct. 27, 2026</p><h3 class=\"Posts__title\"><a class=\"link-underline-show link-cover\" href=\"#news\">Teams Can Now Change Drivers Online</a></h3></div>\n  </div>\n</div>\n</div>",
@@ -1583,9 +1551,9 @@
       "page": "Sidebars",
       "url": "https://webkilt.andrew.cmu.edu/1/sidebars.html#on-this-page",
       "labels": ["Template"],
-      "description": "Links to the sections of a long page go in a sidebar link list. It's the template's list simple box, with no heading, as Marcom's own pages use it: each link points to a section heading's id, and the template scrolls to it. Put it first in the sidebar, and leave it off pages short enough to see at a glance. For a page whose content uses the full width, use an On This Page link bank under the intro instead.",
+      "description": "Links to the sections of a long page go in a sidebar link list. It's the template's Widget__links list in a Widget, headed On This Page: each link points to a section heading's id, and the template scrolls to it. Put it first in the sidebar, and leave it off pages short enough to see at a glance. For a page whose content uses the full width, use an On This Page link bank under the intro instead.",
       "notes": [],
-      "classes": ["list simple", "#id"],
+      "classes": ["Widget", "Widget--bg", "Widget__links", "#id"],
       "examples": [
         "<aside class=\"Widget Widget--bg Common flush\">\n  <div class=\"Widget__links flush\">\n    <h2>On This Page</h2>\n    <ul>\n      <li><a class=\"link-underline\" href=\"#on-this-page\">Teams</a></li>\n      <li><a class=\"link-underline\" href=\"#on-this-page\">Pushers</a></li>\n      <li><a class=\"link-underline\" href=\"#on-this-page\">Buggies</a></li>\n    </ul>\n  </div>\n</aside>",
         "<div class=\"content\">\n  <div>\n    <h2>Racing in the Sweepstakes</h2>\n    <p>The page's own content goes here, with an <code>id</code> on each section's heading.</p>\n  </div><div class=\"sidebar\">\n    <div class=\"list simple\">\n      <ul>\n        <li><a href=\"#on-this-page\">Who Can Race</a></li>\n        <li><a href=\"#on-this-page\">When Heats Run</a></li>\n        <li><a href=\"#on-this-page\">Missed Check-Ins</a></li>\n      </ul>\n    </div>\n  </div>\n</div>"
@@ -1598,15 +1566,15 @@
       "page": "Page Sections",
       "url": "https://webkilt.andrew.cmu.edu/1/sections.html#on-this-page-bank",
       "labels": ["CMS"],
-      "description": "Links to the sections of a long page, in columns under its intro, for a page whose content uses the full width, such as wide tables or examples. It's a white link bank with cmu-on-this-page and a cmu-label first: the label takes a row of its own over the columns, and the link bank drops the template's top and bottom padding, which only gives a section with a background room. The links stay the page's usual red, so they read as links.",
+      "description": "Links to the sections of a long page, in columns under its intro, for a page whose content uses the full width, such as wide tables or examples. These docs use one on every long page. It's the template's link bank (RouterList) in a <nav> with cmu-OnThisPage and a cmu-label first: the kit sets its links in compact columns, like the footer's, with no arrow, since they stay on the page.",
       "notes": [
         "Not on a page with a sidebar: there, the On This Page box goes at the top of the sidebar.",
         "Not on a page short enough to see at a glance."
       ],
-      "classes": ["grid column3 nav cmu-on-this-page", "cmu-label", "nav-list"],
+      "classes": ["RouterList", "Router", "cmu-OnThisPage", "cmu-label"],
       "examples": [
-        "<div class=\"RouterList\">\n  <ul class=\"Router\">\n    <li><a href=\"#on-this-page-bank\">Teams</a></li>\n    <li><a href=\"#on-this-page-bank\">Drivers</a></li>\n    <li><a href=\"#on-this-page-bank\">Pushers</a></li>\n    <li><a href=\"#on-this-page-bank\">Buggies</a></li>\n  </ul>\n</div>",
-        "<div class=\"grid column3 nav cmu-on-this-page\">\n  <p class=\"cmu-label\">On This Page</p>\n  <div>\n    <div class=\"nav-list\">\n      <ul>\n        <li><a href=\"#on-this-page-bank\">Racing in the Sweepstakes</a></li>\n        <li><a href=\"#on-this-page-bank\">Booking a Practice Roll</a></li>\n      </ul>\n    </div>\n  </div>\n  <div>\n    <div class=\"nav-list\">\n      <ul>\n        <li><a href=\"#on-this-page-bank\">Printing</a></li>\n        <li><a href=\"#on-this-page-bank\">Software</a></li>\n      </ul>\n    </div>\n  </div>\n  <div>\n    <div class=\"nav-list\">\n      <ul>\n        <li><a href=\"#on-this-page-bank\">Getting Help</a></li>\n      </ul>\n    </div>\n  </div>\n</div>"
+        "<nav class=\"RouterList cmu-OnThisPage\" aria-labelledby=\"kit-otp-demo\">\n  <p class=\"cmu-label\" id=\"kit-otp-demo\">On This Page</p>\n  <ul class=\"Router\">\n    <li><a href=\"#on-this-page-bank\">Racing in the Sweepstakes</a></li>\n    <li><a href=\"#on-this-page-bank\">Booking a Practice Roll</a></li>\n    <li><a href=\"#on-this-page-bank\">Teams and Drivers</a></li>\n    <li><a href=\"#on-this-page-bank\">Heats and Roll Times</a></li>\n    <li><a href=\"#on-this-page-bank\">Race Rules</a></li>\n  </ul>\n</nav>",
+        "<div class=\"grid column3 nav cmu-OnThisPage\">\n  <p class=\"cmu-label\">On This Page</p>\n  <div>\n    <div class=\"nav-list\">\n      <ul>\n        <li><a href=\"#on-this-page-bank\">Racing in the Sweepstakes</a></li>\n        <li><a href=\"#on-this-page-bank\">Booking a Practice Roll</a></li>\n      </ul>\n    </div>\n  </div>\n  <div>\n    <div class=\"nav-list\">\n      <ul>\n        <li><a href=\"#on-this-page-bank\">Printing</a></li>\n        <li><a href=\"#on-this-page-bank\">Software</a></li>\n      </ul>\n    </div>\n  </div>\n  <div>\n    <div class=\"nav-list\">\n      <ul>\n        <li><a href=\"#on-this-page-bank\">Getting Help</a></li>\n      </ul>\n    </div>\n  </div>\n</div>"
       ],
       "frameworks": {}
     },
@@ -1709,7 +1677,7 @@
       "labels": ["App"],
       "description": "With cmu-app on <body>, or cmu-framed on a page inside another tool such as a Canvas LTI frame, forms mostly take care of themselves:",
       "notes": [
-        "Labels go in small gray capitals over each text box or menu, and the box fills its column. Add inline to keep a box or menu at its natural width.",
+        "Labels go in small gray capitals over each text box or menu, and the box fills its column. Add cmu-inline to keep a box or menu at its natural width.",
         "Checkboxes and radio buttons get a legend in the same style, no bullets, each label next to its box. Group them in a fieldset so the legend names them for screen readers. A legend that asks a question (Choice Rows, Matching, Sorting) stays bold and in sentence case.",
         "Hints: a p.cmu-hint right after a field (or after a fieldset's list) sits just under it; point the field's aria-describedby at it.",
         "Checkboxes and radio buttons in a large white square or circle with a black check or dot, and CMU red for sliders and progress bars, on any page with the kit."
@@ -1727,11 +1695,11 @@
       "page": "Lists and Tables",
       "url": "https://webkilt.andrew.cmu.edu/1/lists.html#pagination",
       "labels": ["App"],
-      "description": "One batch of results at a time, each with its own address, under a count of what's showing. It's for a list people come back to a place in, or one that's too long to keep adding to with Load More.\n\nA pager is one list: first («), previous (‹), the page numbers, next (›) and last (»). Mark the current page with aria-current=\"page\", and give each arrow an aria-label (\"First page\" and so on) for screen readers. An arrow that goes nowhere, such as previous on the first page, keeps its place but loses its href and gets aria-disabled=\"true\", which grays it out. Keep the numbers to seven slots, so the pager stays the same width as people move through: the first page, the last and the pages around the current one, with an ellipsis for each gap (1 2 3 4 5 … 16 near the start, 1 … 7 8 9 … 16 in the middle, 1 … 12 13 14 15 16 near the end). With seven pages or fewer, show them all. Use the same batch size as Load More, such as 20. On phones, « and » give way to the numbers.\n\nIn the new template's Drupal markup, use the template's own Pagination: a <nav> of square links, the current page filled black. Name the nav (\"Pages\") and label the arrows. The kit adds the two things it lacks: cmu-pagination-gap for an ellipsis between ranges, and a dimmed arrow that goes nowhere (no href, aria-disabled=\"true\"). The kit's own pager, below the template's, is for the Cascade markup, whose stylesheet has no pagination.",
+      "description": "One batch of results at a time, each with its own address, under a count of what's showing. It's for a list people come back to a place in, or one that's too long to keep adding to with Load More.\n\nA pager is one list: first («), previous (‹), the page numbers, next (›) and last (»). Mark the current page with aria-current=\"page\", and give each arrow an aria-label (\"First page\" and so on) for screen readers. An arrow that goes nowhere, such as previous on the first page, keeps its place but loses its href and gets aria-disabled=\"true\", which grays it out. Keep the numbers to seven slots, so the pager stays the same width as people move through: the first page, the last and the pages around the current one, with an ellipsis for each gap (1 2 3 4 5 … 16 near the start, 1 … 7 8 9 … 16 in the middle, 1 … 12 13 14 15 16 near the end). With seven pages or fewer, show them all. Use the same batch size as Load More, such as 20. On phones, « and » give way to the numbers.\n\nIn the new template's Drupal markup, use the template's own Pagination: a <nav> of square links, the current page filled black. Name the nav (\"Pages\") and label the arrows. The kit adds the two things it lacks: cmu-PaginationGap for an ellipsis between ranges, and a dimmed arrow that goes nowhere (no href, aria-disabled=\"true\"). The kit's own pager, below the template's, is for the Cascade markup, whose stylesheet has no pagination.",
       "notes": [],
-      "classes": ["Pagination", "cmu-pagination-gap", "cmu-ResultsCount", "cmu-Pager"],
+      "classes": ["Pagination", "cmu-PaginationGap", "cmu-ResultsCount", "cmu-Pager"],
       "examples": [
-        "<nav class=\"Pagination\" aria-label=\"Pages\">\n  <a href=\"?page=1\" rel=\"prev\" aria-label=\"Previous page\">&lt;</a>\n  <a href=\"?page=1\">1</a>\n  <a href=\"?page=2\" aria-current=\"page\">2</a>\n  <a href=\"?page=3\">3</a>\n  <a href=\"?page=4\">4</a>\n  <span class=\"cmu-pagination-gap\">&hellip;</span>\n  <a href=\"?page=16\">16</a>\n  <a href=\"?page=3\" rel=\"next\" aria-label=\"Next page\">&gt;</a>\n</nav>\n<nav class=\"Pagination\" aria-label=\"Pages\">\n  <a aria-disabled=\"true\" aria-label=\"Previous page\">&lt;</a>\n  <a href=\"?page=1\" aria-current=\"page\">1</a>\n  <a href=\"?page=2\">2</a>\n  <a href=\"?page=3\">3</a>\n  <a href=\"?page=2\" rel=\"next\" aria-label=\"Next page\">&gt;</a>\n</nav>",
+        "<nav class=\"Pagination\" aria-label=\"Pages\">\n  <a href=\"?page=1\" rel=\"prev\" aria-label=\"Previous page\">&lt;</a>\n  <a href=\"?page=1\">1</a>\n  <a href=\"?page=2\" aria-current=\"page\">2</a>\n  <a href=\"?page=3\">3</a>\n  <a href=\"?page=4\">4</a>\n  <span class=\"cmu-PaginationGap\">&hellip;</span>\n  <a href=\"?page=16\">16</a>\n  <a href=\"?page=3\" rel=\"next\" aria-label=\"Next page\">&gt;</a>\n</nav>\n<nav class=\"Pagination\" aria-label=\"Pages\">\n  <a aria-disabled=\"true\" aria-label=\"Previous page\">&lt;</a>\n  <a href=\"?page=1\" aria-current=\"page\">1</a>\n  <a href=\"?page=2\">2</a>\n  <a href=\"?page=3\">3</a>\n  <a href=\"?page=2\" rel=\"next\" aria-label=\"Next page\">&gt;</a>\n</nav>",
         "<p class=\"cmu-ResultsCount\">Showing 21-40 of 312 sections</p>\n<div class=\"cmu-Pager\" role=\"navigation\" aria-label=\"Pages\">\n  <ol>\n    <li class=\"cmu-Pager__end\"><a class=\"cmu-Pager__arrow\" href=\"?page=1\" aria-label=\"First page\">&laquo;</a></li>\n    <li><a class=\"cmu-Pager__arrow\" href=\"?page=1\" rel=\"prev\" aria-label=\"Previous page\">&lsaquo;</a></li>\n    <li><a href=\"?page=1\">1</a></li>\n    <li><a href=\"?page=2\" aria-current=\"page\">2</a></li>\n    <li><a href=\"?page=3\">3</a></li>\n    <li><a href=\"?page=4\">4</a></li>\n    <li><a href=\"?page=5\">5</a></li>\n    <li><span>&hellip;</span></li>\n    <li><a href=\"?page=16\">16</a></li>\n    <li><a class=\"cmu-Pager__arrow\" href=\"?page=3\" rel=\"next\" aria-label=\"Next page\">&rsaquo;</a></li>\n    <li class=\"cmu-Pager__end\"><a class=\"cmu-Pager__arrow\" href=\"?page=16\" aria-label=\"Last page\">&raquo;</a></li>\n  </ol>\n</div>",
         "<div class=\"cmu-Pager\" role=\"navigation\" aria-label=\"Pages\">\n  <ol>\n    <li class=\"cmu-Pager__end\"><a class=\"cmu-Pager__arrow\" href=\"?page=1\" aria-label=\"First page\">&laquo;</a></li>\n    <li><a class=\"cmu-Pager__arrow\" href=\"?page=7\" rel=\"prev\" aria-label=\"Previous page\">&lsaquo;</a></li>\n    <li><a href=\"?page=1\">1</a></li>\n    <li><span>&hellip;</span></li>\n    <li><a href=\"?page=7\">7</a></li>\n    <li><a href=\"?page=8\" aria-current=\"page\">8</a></li>\n    <li><a href=\"?page=9\">9</a></li>\n    <li><span>&hellip;</span></li>\n    <li><a href=\"?page=16\">16</a></li>\n    <li><a class=\"cmu-Pager__arrow\" href=\"?page=9\" rel=\"next\" aria-label=\"Next page\">&rsaquo;</a></li>\n    <li class=\"cmu-Pager__end\"><a class=\"cmu-Pager__arrow\" href=\"?page=16\" aria-label=\"Last page\">&raquo;</a></li>\n  </ol>\n</div>",
         "<div class=\"cmu-Pager\" role=\"navigation\" aria-label=\"Pages\">\n  <ol>\n    <li class=\"cmu-Pager__end\"><a class=\"cmu-Pager__arrow\" href=\"?page=1\" aria-label=\"First page\">&laquo;</a></li>\n    <li><a class=\"cmu-Pager__arrow\" href=\"?page=15\" rel=\"prev\" aria-label=\"Previous page\">&lsaquo;</a></li>\n    <li><a href=\"?page=1\">1</a></li>\n    <li><span>&hellip;</span></li>\n    <li><a href=\"?page=12\">12</a></li>\n    <li><a href=\"?page=13\">13</a></li>\n    <li><a href=\"?page=14\">14</a></li>\n    <li><a href=\"?page=15\">15</a></li>\n    <li><a href=\"?page=16\" aria-current=\"page\">16</a></li>\n    <li><a class=\"cmu-Pager__arrow\" aria-disabled=\"true\" aria-label=\"Next page\">&rsaquo;</a></li>\n    <li class=\"cmu-Pager__end\"><a class=\"cmu-Pager__arrow\" aria-disabled=\"true\" aria-label=\"Last page\">&raquo;</a></li>\n  </ol>\n</div>"
@@ -1744,22 +1712,21 @@
       "page": "Page Sections",
       "url": "https://webkilt.andrew.cmu.edu/1/sections.html#panel",
       "labels": ["CMS"],
-      "description": "A grid is two, three or four columns that stack on phones. With grey boxes, each column is a white card in a gray section. An <h1> first in the grid is the section's heading, across the top. Keep the cards short, each leading somewhere. For a line across the section's full width, such as an introduction under the heading or a link to see more after the cards, use <p class=\"cmu-grid-full\"> (the kit's only addition here). For which color to use, see Colors.\n\nWhen the cards' pictures differ in height, add cmu-cards-bottom to the grid: each card's heading, words and link sit at its bottom, lined up across the row, and the picture is centered in the space above.",
+      "description": "Two or three columns of cards that stack on phones: a Panel with a Panel__grid--2 or Panel__grid--3, and each card a Panel__item with a Panel__heading. In a Section--gray, the section's heading goes in Section__header and the panel in Section__main. Keep the cards short, each leading somewhere. For which color to use, see Colors.",
       "notes": [],
       "classes": [
-        "grid",
-        "column2",
-        "column3",
-        "column4",
-        "boxes",
-        "cmu-grid-full",
-        "cmu-cards-bottom"
+        "Panel",
+        "Panel__grid Panel__grid--2",
+        "Panel__grid--3",
+        "Panel__item",
+        "Panel__heading",
+        "Section Section--gray",
+        "Section__header",
+        "Section__main"
       ],
       "examples": [
         "<section class=\"Section Section--gray\">\n  <div class=\"Section__header flush\"><h2>Ways to Get Started</h2></div>\n  <div class=\"Section__main flush\">\n    <div class=\"Panel\">\n    <div class=\"Panel__grid Panel__grid--3\">\n      <div class=\"Panel__item Common flush\">\n        <h3 class=\"Panel__heading h4\"><a href=\"#panel\">Register a Team</a></h3>\n        <p>Any student organization can enter a team, with a driver and five pushers.</p>\n      </div>\n      <div class=\"Panel__item Common flush\">\n        <h3 class=\"Panel__heading h4\"><a href=\"#panel\">Book a Practice Roll</a></h3>\n        <p>Early weekend mornings on the Schenley Park course, by the hour.</p>\n      </div>\n      <div class=\"Panel__item Common flush\">\n        <h3 class=\"Panel__heading h4\"><a href=\"#panel\">Learn the Course</a></h3>\n        <p>A map of the course, from the Hill 1 start to the finish line.</p>\n      </div>\n    </div>\n    </div>\n  </div>\n</section>",
-        "<div class=\"grid column3 grey boxes\">\n  <h1>Ways to Get Started</h1>\n  <div>\n    <h2>Write a Syllabus</h2>\n    <p>Communicate expectations, policies and a roadmap for the course.</p>\n    <div class=\"Buttons Buttons--alt\"><a class=\"Button\" href=\"#panel\">Get Started</a></div>\n  </div>\n  <div>\n    <h2>Design a Course</h2>\n    <p>Set learning objectives and align assessments with them.</p>\n    <div class=\"Buttons Buttons--alt\"><a class=\"Button\" href=\"#panel\">See Course Design Strategies</a></div>\n  </div>\n  <div>\n    <h2>Teach It</h2>\n    <p>Strategies for the classroom, in person and online.</p>\n    <div class=\"Buttons Buttons--alt\"><a class=\"Button\" href=\"#panel\">See Strategies</a></div>\n  </div>\n</div>",
-        "<section class=\"Section\">\n  <div class=\"Section__header flush\"><h2>Ways to Get Started</h2></div>\n  <div class=\"Section__main flush\">\n    <div class=\"Panel\">\n    <div class=\"Panel__grid Panel__grid--2\">\n      <div class=\"Panel__item Common flush\">\n        <h3 class=\"Panel__heading h4\"><a href=\"#panel\">Register a Team</a></h3>\n        <p>Any student organization can enter a team, with a driver and five pushers.</p>\n      </div>\n      <div class=\"Panel__item Common flush\">\n        <h3 class=\"Panel__heading h4\"><a href=\"#panel\">Book a Practice Roll</a></h3>\n        <p>Early weekend mornings on the Schenley Park course, by the hour.</p>\n      </div>\n    </div>\n    </div>\n  </div>\n</section>",
-        "<div class=\"grid column3 grey boxes cmu-cards-bottom\">\n  <div>\n    <img src=\"https://placemellon.andrew.cmu.edu/480/270?category=campus\" alt=\"Placeholder photo of the Carnegie Mellon campus.\" width=\"480\" height=\"270\">\n    <h2>Campus Tours</h2>\n    <p>Walk the campus with a student guide.</p>\n    <div class=\"Buttons Buttons--alt\"><a class=\"Button\" href=\"#panel\">Book a Tour</a></div>\n  </div>\n  <div>\n    <img src=\"https://placemellon.andrew.cmu.edu/360/450?category=life\" alt=\"Placeholder photo of student life at Carnegie Mellon.\" width=\"360\" height=\"450\">\n    <h2>Student Life</h2>\n    <p>Clubs, events and traditions.</p>\n    <div class=\"Buttons Buttons--alt\"><a class=\"Button\" href=\"#panel\">Find a Club</a></div>\n  </div>\n  <div>\n    <img src=\"https://placemellon.andrew.cmu.edu/160?scotty=profile\" alt=\"Scotty in a round profile picture.\" width=\"160\" height=\"160\">\n    <h2>Meet Scotty</h2>\n    <p>The university's mascot, at every game.</p>\n    <div class=\"Buttons Buttons--alt\"><a class=\"Button\" href=\"#panel\">See the Schedule</a></div>\n  </div>\n</div>"
+        "<div class=\"grid column3 grey boxes\">\n  <h1>Ways to Get Started</h1>\n  <div>\n    <h2>Write a Syllabus</h2>\n    <p>Communicate expectations, policies and a roadmap for the course.</p>\n    <div class=\"Buttons Buttons--alt\"><a class=\"Button\" href=\"#panel\">Get Started</a></div>\n  </div>\n  <div>\n    <h2>Design a Course</h2>\n    <p>Set learning objectives and align assessments with them.</p>\n    <div class=\"Buttons Buttons--alt\"><a class=\"Button\" href=\"#panel\">See Course Design Strategies</a></div>\n  </div>\n  <div>\n    <h2>Teach It</h2>\n    <p>Strategies for the classroom, in person and online.</p>\n    <div class=\"Buttons Buttons--alt\"><a class=\"Button\" href=\"#panel\">See Strategies</a></div>\n  </div>\n</div>"
       ],
       "frameworks": {}
     },
@@ -1952,10 +1919,12 @@
         "--high",
         "--mid",
         "--low",
-        "cmu-Breakdown"
+        "cmu-Breakdown",
+        "cmu-Breakdown__more"
       ],
       "examples": [
-        "<div class=\"cmu-Stat\">\n  <div>\n    <div class=\"cmu-label\">Completion</div>\n    <div class=\"cmu-Stat__value\">62%</div>\n    <div class=\"cmu-Stat__sub\">42 sections across 3 departments</div>\n  </div>\n  <div class=\"cmu-Meter\"><div style=\"width: 62%\"></div></div>\n  <ul class=\"cmu-Breakdown\">\n    <li><span class=\"cmu-code\">ARC</span><div class=\"cmu-Meter\"><div style=\"width: 90%\"></div></div><span class=\"cmu-Pct cmu-Pct--high\">90%</span></li>\n    <li><span class=\"cmu-code\">CS</span><div class=\"cmu-Meter\"><div style=\"width: 55%\"></div></div><span class=\"cmu-Pct cmu-Pct--mid\">55%</span></li>\n    <li><span class=\"cmu-code\">ECE</span><div class=\"cmu-Meter\"><div style=\"width: 20%\"></div></div><span class=\"cmu-Pct cmu-Pct--low\">20%</span></li>\n  </ul>\n</div>"
+        "<div class=\"cmu-Stat\">\n  <div>\n    <div class=\"cmu-label\">Completion</div>\n    <div class=\"cmu-Stat__value\">62%</div>\n    <div class=\"cmu-Stat__sub\">42 sections across 3 departments</div>\n  </div>\n  <div class=\"cmu-Meter\"><div style=\"width: 62%\"></div></div>\n  <ul class=\"cmu-Breakdown\">\n    <li><span class=\"cmu-code\">ARC</span><div class=\"cmu-Meter\"><div style=\"width: 90%\"></div></div><span class=\"cmu-Pct cmu-Pct--high\">90%</span></li>\n    <li><span class=\"cmu-code\">CS</span><div class=\"cmu-Meter\"><div style=\"width: 55%\"></div></div><span class=\"cmu-Pct cmu-Pct--mid\">55%</span></li>\n    <li><span class=\"cmu-code\">ECE</span><div class=\"cmu-Meter\"><div style=\"width: 20%\"></div></div><span class=\"cmu-Pct cmu-Pct--low\">20%</span></li>\n  </ul>\n</div>",
+        "<div class=\"cmu-Stat\">\n  <div>\n    <div class=\"cmu-label\">Completion</div>\n    <div class=\"cmu-Stat__value\">58%</div>\n    <div class=\"cmu-Stat__sub\">71 sections across 5 departments</div>\n  </div>\n  <div class=\"cmu-Meter\"><div style=\"width: 58%\"></div></div>\n  <ul class=\"cmu-Breakdown\">\n    <li><span class=\"cmu-code\">ARC</span><div class=\"cmu-Meter\"><div style=\"width: 90%\"></div></div><span class=\"cmu-Pct cmu-Pct--high\">90%</span></li>\n    <li><span class=\"cmu-code\">CS</span><div class=\"cmu-Meter\"><div style=\"width: 55%\"></div></div><span class=\"cmu-Pct cmu-Pct--mid\">55%</span></li>\n    <li><span class=\"cmu-code\">ECE</span><div class=\"cmu-Meter\"><div style=\"width: 20%\"></div></div><span class=\"cmu-Pct cmu-Pct--low\">20%</span></li>\n  </ul>\n  <details class=\"cmu-More cmu-Breakdown__more\">\n    <summary><span class=\"cmu-More__link\"><span class=\"cmu-More__closed\">2 More</span><span class=\"cmu-More__open\">Show Fewer</span></span></summary>\n    <ul class=\"cmu-Breakdown\">\n      <li><span class=\"cmu-code\">MSE</span><div class=\"cmu-Meter\"><div style=\"width: 70%\"></div></div><span class=\"cmu-Pct cmu-Pct--mid\">70%</span></li>\n      <li><span class=\"cmu-code\">STA</span><div class=\"cmu-Meter\"><div style=\"width: 45%\"></div></div><span class=\"cmu-Pct cmu-Pct--mid\">45%</span></li>\n    </ul>\n  </details>\n</div>"
       ],
       "frameworks": {}
     },
@@ -1998,9 +1967,9 @@
       "page": "Sidebars",
       "url": "https://webkilt.andrew.cmu.edu/1/sidebars.html#quick-links",
       "labels": ["Template"],
-      "description": "A list box with a left rule at the top of the sidebar, for the few places people come to the page for. Each link gets a rule above it and an arrow. Questions and contacts usually go in a dark box with a ruled heading, under it.",
+      "description": "A link list at the top of the sidebar, for the few places people come to the page for: a Widget__links list with a heading, in a Widget. Questions and contacts usually go in a gray box under it.",
       "notes": [],
-      "classes": ["list left-rule", "darkgrey invert", "rule-bottom", "Button"],
+      "classes": ["Widget", "Widget--bg", "Widget__links"],
       "examples": [
         "<aside class=\"Widget Widget--bg Common flush\">\n  <div class=\"Widget__links flush\">\n    <h2>Quick Links</h2>\n    <ul>\n      <li><a class=\"link-underline\" href=\"#quick-links\">Browse Teams</a></li>\n      <li><a class=\"link-underline\" href=\"#quick-links\">My Team</a></li>\n      <li><a class=\"link-underline\" href=\"#quick-links\">Race Rules</a></li>\n    </ul>\n  </div>\n</aside>",
         "<div class=\"content\">\n  <div>\n    <h2>Spring Carnival Sweepstakes</h2>\n    <p>The page's own content goes here, beside the links.</p>\n  </div><div class=\"sidebar\">\n    <div class=\"list left-rule\">\n      <h1>Quick Links</h1>\n      <ul>\n        <li><a href=\"#quick-links\">Browse Teams</a></li>\n        <li><a href=\"#quick-links\">My Team</a></li>\n        <li><a href=\"#quick-links\">Race Rules</a></li>\n      </ul>\n    </div>\n    <div class=\"darkgrey invert\">\n      <h2 class=\"rule-bottom\">Questions?</h2>\n      <p>The Sweepstakes chair answers email within one business&nbsp;day.</p>\n      <div class=\"Buttons Buttons--alt\"><a class=\"Button\" href=\"#quick-links\">Email the Sweepstakes Chair</a></div>\n    </div>\n  </div>\n</div>"
@@ -2112,7 +2081,7 @@
       "page": "Content",
       "url": "https://webkilt.andrew.cmu.edu/1/content.html#screenshots",
       "labels": ["CMS"],
-      "description": "A screenshot of a page or an app, set off from the page around it with a thin border and a soft shadow, in a figure.cmu-Shot. Add cmu-Shot--browser to draw it in a browser window, with a bar and three dots across the top; the window is as wide as the screenshot, never wider than the column. A <figcaption> under it is italic, like the template's photo captions. Use a screenshot that shows the page's top, roof and all, and write alt text that says what's on it.",
+      "description": "A screenshot of a page or an app, set off from the page around it with a thin border and a soft shadow, in a figure.cmu-Shot. Add cmu-Shot--browser to draw it in a browser window, with a bar and three dots across the top; the window is as wide as the screenshot, never wider than the column. A <figcaption> under it is italic, like the template's photo captions. Use a screenshot that shows the page's top, header and all, and write alt text that says what's on it.",
       "notes": [
         "To let people see it up close, link it to its full-size image; see Enlarge on Click.",
         "To pair it with a short explanation, use Text With a Screenshot.",
@@ -2314,9 +2283,9 @@
       "page": "People",
       "url": "https://webkilt.andrew.cmu.edu/1/people.html#short-bios",
       "labels": ["Template"],
-      "description": "A short bio for each person on one page, for a quick contact page or a group whose bios are a paragraph or two, such as an advisory board. Each person gets a section of their own, alternating gray and white, with a Contact link and their links in a box beside the bio. Photos are optional; leave them out unless everyone has one. Class years for alumni go after the name, in the template's indicia: <span class=\"indicia\">(E 1990)</span>.",
+      "description": "A short bio for each person on one page, for a quick contact page or a group whose bios are a paragraph or two, such as an advisory board. Each person gets a BioCard and their bio after it. Photos are optional; leave them out unless everyone has one.",
       "notes": [],
-      "classes": ["content", "grey", "contact", "sidebar", "darkgrey invert", "list", "indicia"],
+      "classes": ["BioCard", "Common flush"],
       "examples": [
         "<div class=\"BioCard show\">\n  <div class=\"BioCard__image\"><a class=\"BioCard__image-link\" href=\"#team\" aria-hidden=\"true\" tabindex=\"-1\"><img src=\"https://placemellon.andrew.cmu.edu/400.svg?scotty=bust\" width=\"400\" height=\"400\" alt=\"\"></a></div>\n  <div class=\"BioCard__details\">\n    <span class=\"BioCard__name\"><a class=\"BioCard__link link-underline-swipe\" href=\"#team\">Andrew Carnegie</a></span>\n    <span class=\"BioCard__title\">Chair, Spring Carnival Sweepstakes</span>\n    <div class=\"BioCard__contact\">\n      <span class=\"BioCard__email\"><a class=\"link-underline-swipe\" href=\"mailto:ac00@andrew.cmu.edu\">ac00@andrew.cmu.edu</a></span>\n    </div>\n  </div>\n</div>",
         "<div class=\"content grey\">\n  <div>\n    <h2>Andrew Carnegie <span class=\"indicia\">(E 1990)</span></h2>\n    <h3>Chair, Advisory Board</h3>\n    <div class=\"contact\">\n      <span class=\"collapsed floatright\">Contact</span>\n      <div class=\"address\">\n        <address>\n          <ul>\n            <li><a class=\"icon\" data-cmu-email=\"ac00(through)andrew.cmu.edu\">Email Andrew Carnegie</a></li>\n            <li><a class=\"icon tel\" href=\"tel:+14125550101\">412-555-0101</a></li>\n          </ul>\n        </address><address>\n          <strong>Office</strong><br>\n          Hunt Library, Room A10<br>\n          4909 Frew Street<br>\n          Pittsburgh, PA 15213\n        </address>\n      </div>\n    </div>\n    <p>Carnegie founded the Carnegie Technical Schools in 1900 and has chaired the board since. He reads every annual report and asks about each one.</p>\n  </div><div class=\"sidebar\">\n    <div class=\"list darkgrey invert\">\n      <ul>\n        <li><a href=\"#short-bios\">Personal Website</a></li>\n        <li><a href=\"#short-bios\">Carnegie Foundation</a></li>\n      </ul>\n    </div>\n  </div>\n</div>\n<div class=\"content\">\n  <div>\n    <h2>Margaret Morrison <span class=\"indicia\">(A 2005, E 2008)</span></h2>\n    <h3>Member, Advisory Board</h3>\n    <div class=\"contact\">\n      <span class=\"collapsed floatright\">Contact</span>\n      <div class=\"address\">\n        <address>\n          <ul>\n            <li><a class=\"icon\" data-cmu-email=\"andrewid(through)andrew.cmu.edu\">Email Margaret Morrison</a></li>\n          </ul>\n        </address>\n      </div>\n    </div>\n    <p>Morrison led the women's college from its first class and now advises on student life and housing.</p>\n  </div><div class=\"sidebar\">\n    <div class=\"list darkgrey invert\">\n      <ul>\n        <li><a href=\"#short-bios\">Personal Website</a></li>\n      </ul>\n    </div>\n  </div>\n</div>"
@@ -2329,9 +2298,9 @@
       "page": "Sidebars",
       "url": "https://webkilt.andrew.cmu.edu/1/sidebars.html#sidebar",
       "labels": ["Template"],
-      "description": "Each div in a .sidebar is a box, with no background of its own. Add a color, such as grey for help and contacts, a link list or a thin rule instead of a box. For which color to use, see Colors.",
+      "description": "Each box is an <aside class=\"Widget\"> in the page's ContentSidebar__sidebar. Add Widget--bg for a gray box, such as for help and contacts. For which color to use, see Colors.",
       "notes": [],
-      "classes": ["sidebar", "simple", "left-rule", "list", "invert"],
+      "classes": ["ContentSidebar__sidebar", "Widget", "Widget--bg"],
       "examples": [
         "<aside class=\"Widget Widget--bg Common flush\">\n  <h2>Holiday Hours</h2>\n  <p>The Sweepstakes office closes Dec. 19 and reopens Jan. 12.</p>\n</aside>",
         "<div class=\"content\">\n  <div>\n    <h2>Page Content</h2>\n    <p>The sidebar sits to the right from 768px up and drops below on phones.</p>\n  </div><div class=\"sidebar\">\n    <div class=\"grey\">\n      <h2>A Gray Box</h2>\n      <p>For help and contacts.</p>\n    </div>\n    <div class=\"list blue invert\">\n      <h1>Relevant Documents</h1>\n      <ul>\n        <li><a href=\"#sidebar\">University Policy</a></li>\n        <li><a href=\"#sidebar\">Guidelines</a></li>\n      </ul>\n    </div>\n    <div class=\"left-rule\">\n      <h2>A Left Rule</h2>\n      <p>A note with a line beside it instead of a box.</p>\n    </div>\n  </div>\n</div>"
@@ -2491,7 +2460,7 @@
       "labels": ["Template"],
       "description": "One person per row: a portrait, their name and title, a line about their work, a Read Full Bio link and Contact. It's for when a card isn't enough, such as each person's research area, or for a short list with the full bios shown in place. Each row is the bio page's top, with a rule between rows.",
       "notes": [],
-      "classes": ["floatleft caption thumb", "Button", "contact", "rule-bottom"],
+      "classes": ["BioList BioList--horizontal", "BioCard"],
       "examples": [
         "<div class=\"BioList BioList--horizontal\">\n  <div class=\"BioCard show\">\n    <div class=\"BioCard__image\"><a class=\"BioCard__image-link\" href=\"#team\" aria-hidden=\"true\" tabindex=\"-1\"><img src=\"https://placemellon.andrew.cmu.edu/400.svg?scotty=bust\" width=\"400\" height=\"400\" alt=\"\"></a></div>\n    <div class=\"BioCard__details\">\n      <span class=\"BioCard__name\"><a class=\"BioCard__link link-underline-swipe\" href=\"#team\">Andrew Carnegie</a></span>\n      <span class=\"BioCard__title\">Chair, Spring Carnival Sweepstakes</span>\n      <div class=\"BioCard__contact\">\n        <span class=\"BioCard__email\"><a class=\"link-underline-swipe\" href=\"mailto:ac00@andrew.cmu.edu\">ac00@andrew.cmu.edu</a></span>\n      </div>\n    </div>\n  </div>\n  <div class=\"BioCard show\">\n    <div class=\"BioCard__image\"><a class=\"BioCard__image-link\" href=\"#team\" aria-hidden=\"true\" tabindex=\"-1\"><img src=\"https://placemellon.andrew.cmu.edu/400.svg?scotty=bust\" width=\"400\" height=\"400\" alt=\"\"></a></div>\n    <div class=\"BioCard__details\">\n      <span class=\"BioCard__name\"><a class=\"BioCard__link link-underline-swipe\" href=\"#team\">Margaret Morrison</a></span>\n      <span class=\"BioCard__title\">Office Coordinator</span>\n      <div class=\"BioCard__contact\">\n        <span class=\"BioCard__email\"><a class=\"link-underline-swipe\" href=\"mailto:mm00@andrew.cmu.edu\">mm00@andrew.cmu.edu</a></span>\n      </div>\n    </div>\n  </div>\n</div>",
         "<div class=\"content\">\n  <div>\n    <p class=\"floatleft caption thumb\"><img src=\"https://placemellon.andrew.cmu.edu/400.svg?scotty=bust\" alt=\"Scotty, standing in for a portrait.\" width=\"400\" height=\"400\"></p>\n    <h2>Andrew Mellon</h2>\n    <h3>Teaching Consultant</h3>\n    <p>Course design, assessment and active learning in large lectures.</p>\n    <div class=\"Buttons Buttons--alt\"><a class=\"Button\" href=\"#bio\">Read Full Bio</a></div>\n    <div class=\"contact rule-bottom\">\n      <span class=\"collapsed\">Contact</span>\n      <div class=\"address\">\n        <address>\n          <ul>\n            <li><a class=\"icon\" data-cmu-email=\"andrewid(through)andrew.cmu.edu\">Email Andrew Mellon</a></li>\n            <li><a class=\"icon tel\" href=\"tel:+14125550102\">412-555-0102</a></li>\n          </ul>\n        </address><address>\n          <strong>Office</strong><br>\n          Hunt Library, Room A12<br>\n          4909 Frew Street<br>\n          Pittsburgh, PA 15213\n        </address>\n      </div>\n    </div>\n    <p class=\"floatleft caption thumb\"><img src=\"https://placemellon.andrew.cmu.edu/400.svg?scotty=bust\" alt=\"Scotty, standing in for a portrait.\" width=\"400\" height=\"400\"></p>\n    <h2>Margaret Morrison</h2>\n    <h3>Data Analyst</h3>\n    <p>Course evaluations, survey design and teaching-related data requests.</p>\n    <div class=\"Buttons Buttons--alt\"><a class=\"Button\" href=\"#bio\">Read Full Bio</a></div>\n    <div class=\"contact rule-bottom\">\n      <span class=\"collapsed\">Contact</span>\n      <div class=\"address\">\n        <address>\n          <ul>\n            <li><a class=\"icon\" data-cmu-email=\"andrewid(through)andrew.cmu.edu\">Email Margaret Morrison</a></li>\n            <li><a class=\"icon tel\" href=\"tel:+14125550103\">412-555-0103</a></li>\n          </ul>\n        </address>\n      </div>\n    </div>\n  </div>\n</div>"
@@ -2562,7 +2531,7 @@
         "Selection: the app's script keeps the count current (\"No sections selected\" when there are none), adds is-active to it when anything is selected and shows each bulk button only when it applies to a selected row, with how many: \"Upload Syllabus (2).\" Try it above.",
         "Checkbox cells: the label fills the cell, so the whole cell is the click target.",
         "Sorting: put data-sort-key on the header and a button.cmu-SortButton inside it; set aria-sort on the sorted column. For filtering, see Filters.",
-        "cmu-fit shrinks a column to its content. num (on th and td) right-aligns numbers.",
+        "cmu-fit shrinks a column to its content. cmu-num (on th and td) right-aligns numbers.",
         "Keep labels together with &nbsp;, so \"a\" never ends a line inside a button."
       ],
       "classes": [
@@ -2577,10 +2546,10 @@
         "cmu-RowMenu",
         "cmu-RowMenu__list",
         "data-cmu-menu",
-        "num"
+        "cmu-num"
       ],
       "examples": [
-        "<div class=\"cmu-BulkBar\">\n  <span class=\"cmu-SelectionCount is-active\" aria-live=\"polite\">1 section selected</span>\n  <button class=\"Button Button--filled cmu-small\" type=\"button\">Upload Syllabus (1)</button>\n  <button class=\"Button cmu-small\" type=\"button\" hidden>Remove Syllabus</button>\n</div>\n<table class=\"alternate cmu-full\">\n  <thead>\n    <tr>\n      <th class=\"cmu-SelectCell\"><label><input type=\"checkbox\" aria-label=\"Select all\"></label></th>\n      <th class=\"cmu-fit\">Course</th>\n      <th>Title</th>\n      <th class=\"num cmu-fit\">Seats</th>\n      <th class=\"cmu-fit\">Status</th>\n      <th class=\"cmu-fit\"><span class=\"sr-only\">Syllabus</span></th>\n      <th class=\"cmu-fit\"><span class=\"sr-only\">Actions</span></th>\n    </tr>\n  </thead>\n  <tbody id=\"kit-select-rows\">\n    <tr>\n      <td class=\"cmu-SelectCell\"><label><input type=\"checkbox\" checked aria-label=\"Select 15-112 A\"></label></td>\n      <td class=\"cmu-fit\">15-112 A</td>\n      <td>Fundamentals of Programming</td>\n      <td class=\"num\">120</td>\n      <td class=\"cmu-fit\"><span class=\"cmu-Pill cmu-Pill--amber\">Unavailable</span></td>\n      <td class=\"cmu-fit\"></td>\n      <td class=\"cmu-fit\">\n        <div class=\"cmu-RowButtons\">\n          <button class=\"Button Button--filled cmu-small\" type=\"button\">Upload Syllabus</button>\n          <div class=\"cmu-RowMenu\">\n            <button class=\"Button cmu-small\" type=\"button\" data-cmu-menu aria-controls=\"kit-menu-112\" aria-expanded=\"false\" aria-label=\"More actions for 15-112 A\" title=\"More actions\"></button>\n            <div class=\"cmu-RowMenu__list\" id=\"kit-menu-112\" hidden>\n              <button type=\"button\">Do Not Expect a&nbsp;Syllabus</button>\n            </div>\n          </div>\n        </div>\n      </td>\n    </tr>\n    <tr>\n      <td class=\"cmu-SelectCell\"><label><input type=\"checkbox\" aria-label=\"Select 15-122 A\"></label></td>\n      <td class=\"cmu-fit\">15-122 A</td>\n      <td>Principles of Imperative Computation</td>\n      <td class=\"num\">95</td>\n      <td class=\"cmu-fit\"><span class=\"cmu-Pill cmu-Pill--green\">Available</span></td>\n      <td class=\"cmu-fit\"><a href=\"#table-actions\">View</a> [PDF]</td>\n      <td class=\"cmu-fit\">\n        <div class=\"cmu-RowButtons\">\n          <button class=\"Button cmu-small\" type=\"button\">Replace Syllabus</button>\n          <div class=\"cmu-RowMenu\">\n            <button class=\"Button cmu-small\" type=\"button\" data-cmu-menu aria-controls=\"kit-menu-122\" aria-expanded=\"false\" aria-label=\"More actions for 15-122 A\" title=\"More actions\"></button>\n            <div class=\"cmu-RowMenu__list\" id=\"kit-menu-122\" hidden>\n              <button type=\"button\">Remove Syllabus</button>\n            </div>\n          </div>\n        </div>\n      </td>\n    </tr>\n  </tbody>\n</table>"
+        "<div class=\"cmu-BulkBar\">\n  <span class=\"cmu-SelectionCount is-active\" aria-live=\"polite\">1 section selected</span>\n  <button class=\"Button Button--filled cmu-small\" type=\"button\">Upload Syllabus (1)</button>\n  <button class=\"Button cmu-small\" type=\"button\" hidden>Remove Syllabus</button>\n</div>\n<div class=\"Table__stack\">\n<table>\n  <thead>\n    <tr>\n      <th class=\"cmu-SelectCell\"><label><input type=\"checkbox\" aria-label=\"Select all\"></label></th>\n      <th class=\"cmu-fit\">Course</th>\n      <th>Title</th>\n      <th class=\"cmu-num cmu-fit\">Seats</th>\n      <th class=\"cmu-fit\">Status</th>\n      <th class=\"cmu-fit\"><span class=\"sr-only\">Syllabus</span></th>\n      <th class=\"cmu-fit\"><span class=\"sr-only\">Actions</span></th>\n    </tr>\n  </thead>\n  <tbody id=\"kit-select-rows\">\n    <tr>\n      <td data-label=\"Select\" class=\"cmu-SelectCell\"><label><input type=\"checkbox\" checked aria-label=\"Select 15-112 A\"></label></td>\n      <td data-label=\"Course\" class=\"cmu-fit\">15-112 A</td>\n      <td data-label=\"Title\">Fundamentals of Programming</td>\n      <td data-label=\"Seats\" class=\"cmu-num\">120</td>\n      <td data-label=\"Status\" class=\"cmu-fit\"><span class=\"cmu-Pill cmu-Pill--amber\">Unavailable</span></td>\n      <td data-label=\"Syllabus\" class=\"cmu-fit\"></td>\n      <td data-label=\"Actions\" class=\"cmu-fit\">\n        <div class=\"cmu-RowButtons\">\n          <button class=\"Button Button--filled cmu-small\" type=\"button\">Upload Syllabus</button>\n          <div class=\"cmu-RowMenu\">\n            <button class=\"Button cmu-small\" type=\"button\" data-cmu-menu aria-controls=\"kit-menu-112\" aria-expanded=\"false\" aria-label=\"More actions for 15-112 A\" title=\"More actions\"></button>\n            <div class=\"cmu-RowMenu__list\" id=\"kit-menu-112\" hidden>\n              <button type=\"button\">Do Not Expect a&nbsp;Syllabus</button>\n            </div>\n          </div>\n        </div>\n      </td>\n    </tr>\n    <tr>\n      <td data-label=\"Select\" class=\"cmu-SelectCell\"><label><input type=\"checkbox\" aria-label=\"Select 15-122 A\"></label></td>\n      <td data-label=\"Course\" class=\"cmu-fit\">15-122 A</td>\n      <td data-label=\"Title\">Principles of Imperative Computation</td>\n      <td data-label=\"Seats\" class=\"cmu-num\">95</td>\n      <td data-label=\"Status\" class=\"cmu-fit\"><span class=\"cmu-Pill cmu-Pill--green\">Available</span></td>\n      <td data-label=\"Syllabus\" class=\"cmu-fit\"><a href=\"#table-actions\">View</a> [PDF]</td>\n      <td data-label=\"Actions\" class=\"cmu-fit\">\n        <div class=\"cmu-RowButtons\">\n          <button class=\"Button cmu-small\" type=\"button\">Replace Syllabus</button>\n          <div class=\"cmu-RowMenu\">\n            <button class=\"Button cmu-small\" type=\"button\" data-cmu-menu aria-controls=\"kit-menu-122\" aria-expanded=\"false\" aria-label=\"More actions for 15-122 A\" title=\"More actions\"></button>\n            <div class=\"cmu-RowMenu__list\" id=\"kit-menu-122\" hidden>\n              <button type=\"button\">Remove Syllabus</button>\n            </div>\n          </div>\n        </div>\n      </td>\n    </tr>\n  </tbody>\n</table>\n</div>"
       ],
       "frameworks": {}
     },
@@ -2605,9 +2574,9 @@
       "page": "People",
       "url": "https://webkilt.andrew.cmu.edu/1/people.html#team",
       "labels": ["Template"],
-      "description": "A grid of the people in an office, each in a white card with a portrait, their name, their title in bold and a link to their full bio. Put the cards on a color, such as blue, to set the group apart as one section of the page. It's a grid column4 boxes (or column3) with an <h1> for the group. Use portraits of the same shape so the names line up; square ones keep the cards short. With no bio pages, leave out the links and the call to action.\n\nWord the link the same way on every card, such as “Read Full Bio.”\n\nIn the new template's Drupal markup, a team is a Bio List of Bio Cards.",
+      "description": "A grid of the people in an office, each with a portrait, their name, their title and a link to their full bio: a BioList of BioCards (see Bio List). Use portraits of the same shape so the names line up; square ones keep the cards short. With no bio pages, leave out the links.\n\nWord the link the same way on every card, such as “Read Full Bio.”",
       "notes": [],
-      "classes": ["grid column4 boxes", "Button"],
+      "classes": ["BioList", "BioCard"],
       "examples": [
         "<div class=\"BioList\">\n  <div class=\"BioCard show\">\n    <div class=\"BioCard__image\"><a class=\"BioCard__image-link\" href=\"#team\" aria-hidden=\"true\" tabindex=\"-1\"><img src=\"https://placemellon.andrew.cmu.edu/400.svg?scotty=bust\" width=\"400\" height=\"400\" alt=\"\"></a></div>\n    <div class=\"BioCard__details\">\n      <span class=\"BioCard__name\"><a class=\"BioCard__link link-underline-swipe\" href=\"#team\">Andrew Carnegie</a></span>\n      <span class=\"BioCard__title\">Chair, Spring Carnival Sweepstakes</span>\n      <div class=\"BioCard__contact\">\n        <span class=\"BioCard__email\"><a class=\"link-underline-swipe\" href=\"mailto:ac00@andrew.cmu.edu\">ac00@andrew.cmu.edu</a></span>\n      </div>\n    </div>\n  </div>\n  <div class=\"BioCard show\">\n    <div class=\"BioCard__image\"><a class=\"BioCard__image-link\" href=\"#team\" aria-hidden=\"true\" tabindex=\"-1\"><img src=\"https://placemellon.andrew.cmu.edu/400.svg?scotty=bust\" width=\"400\" height=\"400\" alt=\"\"></a></div>\n    <div class=\"BioCard__details\">\n      <span class=\"BioCard__name\"><a class=\"BioCard__link link-underline-swipe\" href=\"#team\">Margaret Morrison</a></span>\n      <span class=\"BioCard__title\">Office Coordinator</span>\n      <div class=\"BioCard__contact\">\n        <span class=\"BioCard__email\"><a class=\"link-underline-swipe\" href=\"mailto:mm00@andrew.cmu.edu\">mm00@andrew.cmu.edu</a></span>\n      </div>\n    </div>\n  </div>\n  <div class=\"BioCard show\">\n    <div class=\"BioCard__image\"><a class=\"BioCard__image-link\" href=\"#team\" aria-hidden=\"true\" tabindex=\"-1\"><img src=\"https://placemellon.andrew.cmu.edu/400.svg?scotty=bust\" width=\"400\" height=\"400\" alt=\"\"></a></div>\n    <div class=\"BioCard__details\">\n      <span class=\"BioCard__name\"><a class=\"BioCard__link link-underline-swipe\" href=\"#team\">Andrew Mellon</a></span>\n      <span class=\"BioCard__title\">Media Specialist</span>\n      <div class=\"BioCard__contact\">\n        <span class=\"BioCard__email\"><a class=\"link-underline-swipe\" href=\"mailto:am00@andrew.cmu.edu\">am00@andrew.cmu.edu</a></span>\n      </div>\n    </div>\n  </div>\n</div>",
         "<div class=\"grid column4 blue boxes\">\n  <h1>Our Team</h1>\n  <div>\n    <p><img src=\"https://placemellon.andrew.cmu.edu/400.svg?scotty=bust\" alt=\"Scotty, standing in for a portrait.\" width=\"400\" height=\"400\"></p>\n    <h2><a href=\"#bio\">Andrew Carnegie</a></h2>\n    <p><strong>Director of Teaching Technology</strong></p>\n    <div class=\"Buttons Buttons--alt\"><a class=\"Button\" href=\"#bio\">Read Full Bio</a></div>\n  </div>\n  <div>\n    <p><img src=\"https://placemellon.andrew.cmu.edu/400.svg?scotty=bust\" alt=\"Scotty, standing in for a portrait.\" width=\"400\" height=\"400\"></p>\n    <h2><a href=\"#bio\">Andrew Mellon</a></h2>\n    <p><strong>Teaching Consultant</strong></p>\n    <div class=\"Buttons Buttons--alt\"><a class=\"Button\" href=\"#bio\">Read Full Bio</a></div>\n  </div>\n  <div>\n    <p><img src=\"https://placemellon.andrew.cmu.edu/400.svg?scotty=bust\" alt=\"Scotty, standing in for a portrait.\" width=\"400\" height=\"400\"></p>\n    <h2><a href=\"#bio\">Margaret Morrison</a></h2>\n    <p><strong>Data Analyst</strong></p>\n    <div class=\"Buttons Buttons--alt\"><a class=\"Button\" href=\"#bio\">Read Full Bio</a></div>\n  </div>\n  <div>\n    <p><img src=\"https://placemellon.andrew.cmu.edu/400.svg?scotty=bust\" alt=\"Scotty, standing in for a portrait.\" width=\"400\" height=\"400\"></p>\n    <h2><a href=\"#bio\">Herbert Simon</a></h2>\n    <p><strong>Web Developer</strong></p>\n    <div class=\"Buttons Buttons--alt\"><a class=\"Button\" href=\"#bio\">Read Full Bio</a></div>\n  </div>\n</div>"
@@ -2756,24 +2725,9 @@
       "page": "Page Sections",
       "url": "https://webkilt.andrew.cmu.edu/1/sections.html#timely-update",
       "labels": ["Template"],
-      "description": "A full-width section across the top of a page, right under the breadcrumbs, for something everyone who comes to the page should know first: who the page is for, a deadline, a change. Site authors write it and take it down; it says the same thing to everyone. Keep to one at a time, and a sentence or two. For something urgent across the whole site, above the header, use an alert.\n\nThe template's timely update (Update) has a heading, a sentence, an optional button and a close button (Update__close, labeled \"Close update\"). Closing it removes it from the page; it isn't remembered, so it shows again on the next page. The template's own script closes it on its sites; elsewhere the kit's cmu-app.js does, and moves focus to the page's main content. Without a close button, such as for a standing notice under a hero, cmu-cms.css gives the button the room the close button would take, so its label stays on one line.\n\nIn the Cascade markup it's a content wide block in a template color:",
-      "notes": [
-        "Dark gray (darkgrey invert) for who a page is for, with the text in bold.",
-        "Gold for a time-sensitive update, with a bold lead-in. Gold takes dark text and no invert. When the whole notice is one short statement, make it a centered <h3> instead; center it with the template's aligncenter, not an inline style.",
-        "Green (green invert) for something newly available, with a call to action when there's a next step people can take.",
-        "Blue (blue invert) for a note set apart lower on the page, with an <h4> for small bold capitals.",
-        "Not red: A red section reads as a campus alert. And not for the result of something someone just did: that's a flash message. For an aside within a section, such as a tip or a warning, use a callout."
-      ],
-      "classes": [
-        "Update",
-        "Update__close",
-        "theme-dark",
-        "content wide",
-        "darkgrey invert",
-        "gold",
-        "green invert",
-        "blue invert"
-      ],
+      "description": "A full-width section across the top of a page, right under the breadcrumbs, for something everyone who comes to the page should know first: who the page is for, a deadline, a change. Site authors write it and take it down; it says the same thing to everyone. Keep to one at a time, and a sentence or two. For something urgent across the whole site, above the header, use an alert.\n\nThe template's timely update (Update) has a heading, a sentence, an optional button and a close button (Update__close, labeled \"Close update\"). Closing it removes it from the page; it isn't remembered, so it shows again on the next page. The template's own script closes it on its sites; elsewhere the kit's cmu-app.js does, and moves focus to the page's main content. Without a close button, such as for a standing notice under a hero, cmu-cms.css gives the button the room the close button would take, so its label stays on one line.\n\nNot red: a red section reads as a campus alert. And not for the result of something someone just did: that's a flash message. For an aside within a section, such as a tip or a warning, use a callout.",
+      "notes": [],
+      "classes": ["Update", "Update__close", "theme-dark", "Buttons Buttons--alt", "Button"],
       "examples": [
         "<section class=\"Update theme-dark flush\">\n  <div class=\"Common flush\">\n    <h2 class=\"h4\">Holiday Hours</h2>\n    <p>The Sweepstakes office closes Dec. 19 and reopens Jan. 12.</p>\n  </div>\n  <div class=\"Buttons Buttons--alt\"><a class=\"Button\" href=\"#timely-update\">See All Hours</a></div>\n  <button class=\"Update__close\" aria-label=\"Close update\"></button>\n</section>",
         "<div class=\"content wide darkgrey invert\">\n  <div>\n    <p><strong>Students: this page is for instructors and department administrators. Syllabi are available in <a href=\"#timely-update\">the syllabus registry</a>.</strong></p>\n  </div>\n</div>",
@@ -2855,7 +2809,7 @@
         "Turn on captions in YouTube, and check them: automatic captions get names and terms wrong.",
         "Add loading=\"lazy\" so the video loads only when someone scrolls to it."
       ],
-      "classes": ["iframe", "grid column2 grey"],
+      "classes": ["iframe", "Common flush", "Section Section--gray", "Image"],
       "examples": [
         "<iframe width=\"1280\" height=\"720\" src=\"https://www.youtube-nocookie.com/embed/qq7J92y0wws\" title=\"Carnegie Mellon University and the I'm fine. Project\" allow=\"accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share\" allowfullscreen loading=\"lazy\"></iframe>",
         "<section class=\"Section Section--gray\">\n  <div class=\"Common flush\">\n            <iframe width=\"1280\" height=\"720\" src=\"https://www.youtube-nocookie.com/embed/qq7J92y0wws\" title=\"Carnegie Mellon University and the I'm fine. Project\" allow=\"accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share\" allowfullscreen loading=\"lazy\"></iframe>\n          </div><div>\n            <h2>CMU and the I'm fine. Project</h2>\n            <p>A few sentences about the video: who's in it, and why to watch.</p>\n          </div>\n</section>",
@@ -2967,7 +2921,7 @@
     {
       "id": "classes",
       "heading": "Classes",
-      "text": "- The template comes first. See what it already has on the Components page (the ones labeled Template), and use its classes as they are: Button, Button--alt, Buttons, Buttons--alt, Table__stack, sidebar, Subnav, Widget, Accordion. The new template names its own blocks in BEM style (Block__part--variant); keep them as they are. The kit never copies the template's rules or values, and adds a class only for what the template doesn't already do, such as cmu-small on a Button. A few template names the kit draws itself, because the template's markup or its other sites use them before its stylesheet does: Button--filled, BioList--vertical, boxes--shadow, text-eyebrow in the Cascade markup, and the section colors (Section--yellow, Section--green, Section--blue, Section--red). The kit drops its rules for each once the template has its own. A few have quirks worth knowing before you build; see Template Quirks.\n- Everything in the kit starts with cmu-: classes, custom properties (--cmu-red) and JavaScript hooks (data-cmu-copy). Components are named the template's way, in SUIT CSS style: the component in PascalCase (cmu-ScrollGallery), a part after two underscores (cmu-Countdown__clock), a variation after two hyphens (cmu-Pill--green) and a state the script sets with is- (cmu-Drop is-over). Utilities, which each do one thing to whatever they're on, stay lowercase: cmu-small, cmu-hint, cmu-label. Give your own classes your own prefix, never cmu-."
+      "text": "The kit's classes build on the template's, so a page reads as one set of names. These rules decide which class to use and what to call a new one.\n- The template comes first. See what it already has on the Components page (the ones labeled Template), and use its classes as they are: Button, Button--alt, Buttons, Buttons--alt, Table__stack, ContentSidebar, Subnav, Widget, Accordion. The new template names its own blocks in BEM style (Block__part--variant); keep them as they are. The kit never copies the template's rules or values, and adds a class only for what the template doesn't already do, such as cmu-small on a Button. A few template names the kit draws itself, because the template's markup or its other sites use them before its stylesheet does: Button--filled, BioList--vertical, boxes--shadow, text-eyebrow in the Cascade markup, and the section colors (Section--yellow, Section--green, Section--blue, Section--red). The kit drops its rules for each once the template has its own. A few have quirks worth knowing before you build; see Template Quirks.\n- Everything in the kit starts with cmu-: classes, custom properties (--cmu-red) and JavaScript hooks (data-cmu-copy). Components are named the template's way, in SUIT CSS style: the component in PascalCase (cmu-ScrollGallery), a part after two underscores (cmu-Countdown__clock), a variation after two hyphens (cmu-Pill--green) and a state the script sets with is- (cmu-Drop is-over). Utilities, which each do one thing to whatever they're on, stay lowercase: cmu-small, cmu-hint, cmu-label. Give your own classes your own prefix, never cmu-."
     },
     {
       "id": "ap",
@@ -2987,7 +2941,7 @@
     {
       "id": "links",
       "heading": "Buttons and Links",
-      "text": "The template gives buttons, calls to action and ordinary links different visual weight. Match that weight with words that say what happens next: start with a verb and name the task.\nToo Vague\n\"Options,\" \"Syllabus Upload\" or \"Learn More\" makes people guess what comes next.\nReady to Use\n\"See the Options,\" \"Upload Syllabus\" or \"Read the Instructor Guide.\"\nA link goes somewhere; a button does something. Use a link (<a>) even when it looks like a button, and a <button> for an action even when it looks like a link: screen readers and keyboards treat them differently. These examples lead to real kit pages:\nInstall the Kit\nThe main action: a Button Button--filled link, in Title Case. It can lead to a page on this site, your app, its sign-in or a request form in another system.\nA next step: the template's Call to Action, in Title Case. It goes to a page on this site, or to one of the site's own forms, even when the form is on another service, such as a sign-up form. Any other site is an ordinary link. Put one at the end of the section, after the information that supports it.\n<div class=\"Buttons Buttons--alt\"><a class=\"Button\" href=\"content.html\">Explore the Content Blocks</a></div> Browse the code on GitHub\nA link in a sentence: an ordinary link, in sentence case, that opens in the same tab. A link to another site gets external, which adds a small box-and-arrow after it; see Links to Other Sites.\n- Two buttons side by side go in one Buttons row, the main one first. A call to action beside the main action, as in a hero, is a Button Button--alt in the same row.\n- Buttons line up on the left, under what they act on, with the main one first. The one exception is the question card: back on the left, forward on the right.\n- A thin rule goes over buttons that finish a whole box: a dialog, a framed pane or a question card. The kit draws it. Buttons loose in a page, such as a form's Submit or a row of buttons, get no rule.\n- Link a home page by its folder, never index.html: A site's home is ./ from its own pages and ../ from a page one folder down, and another site's is its folder's address, such as https://www.cmu.edu/syllabusregistry/. The address stays short and stays right if the site moves. Use ./, not /, which skips past a site that isn't at the server's root.\n- Never write \"click here.\" A link should make sense on its own, because people scan links and screen readers list them: \"Read the Instructor Guide,\" not \"Click here for the guide.\" Give links on the same page different words, so that list doesn't read \"Read More, Read More, Read More.\"\n- Label special destinations. After a link that requires sign-in, add [login required] as plain text outside the link. After a file link, add its type, such as [PDF]. These labels tell people what to expect before they select the link.\n- Omit [login required] when the link text already makes it clear, as in \"Sign In to See Your Courses.\" Use only one label: a PDF that also requires sign-in gets [login required] for people who aren't signed in, and [PDF] once they are."
+      "text": "The template gives buttons, calls to action and ordinary links different visual weight. Match that weight with words that say what happens next: start with a verb and name the task.\nToo Vague\n\"Options,\" \"Syllabus Upload\" or \"Learn More\" makes people guess what comes next.\nReady to Use\n\"See the Options,\" \"Upload Syllabus\" or \"Read the Instructor Guide.\"\nA link goes somewhere; a button does something. Use a link (<a>) even when it looks like a button, and a <button> for an action even when it looks like a link: screen readers and keyboards treat them differently. These examples lead to real kit pages:\nInstall the Kit\nThe main action: a Button Button--filled link, in Title Case. It can lead to a page on this site, your app, its sign-in or a request form in another system.\nA next step: the template's Call to Action, in Title Case. It goes to a page on this site, or to one of the site's own forms, even when the form is on another service, such as a sign-up form. Any other site is an ordinary link. Put one at the end of the section, after the information that supports it.\n<div class=\"Buttons Buttons--alt\"><a class=\"Button\" href=\"content.html\">Explore the Content Blocks</a></div> The kit's code is on GitHub.\nA link in a sentence: an ordinary link, in sentence case, that opens in the same tab. A link to another site gets external, which adds a small box-and-arrow after it; see Links to Other Sites.\n- Two buttons side by side go in one Buttons row, the main one first. A call to action beside the main action, as in a hero, is a Button Button--alt in the same row.\n- Buttons line up on the left, under what they act on, with the main one first. The one exception is the question card: back on the left, forward on the right.\n- A thin rule goes over buttons that finish a whole box: a dialog, a framed pane or a question card. The kit draws it. Buttons loose in a page, such as a form's Submit or a row of buttons, get no rule.\n- Link a home page by its folder, never index.html: A site's home is ./ from its own pages and ../ from a page one folder down, and another site's is its folder's address, such as https://www.cmu.edu/syllabusregistry/. The address stays short and stays right if the site moves. Use ./, not /, which skips past a site that isn't at the server's root.\n- Never write \"click here.\" A link should make sense on its own, because people scan links and screen readers list them: \"Read the Instructor Guide,\" not \"Click here for the guide.\" Give links on the same page different words, so that list doesn't read \"Read More, Read More, Read More.\"\n- Label special destinations. After a link that requires sign-in, add [login required] as plain text outside the link. After a file link, add its type, such as [PDF]. These labels tell people what to expect before they select the link.\n- Omit [login required] when the link text already makes it clear, as in \"Sign In to See Your Courses.\" Use only one label: a PDF that also requires sign-in gets [login required] for people who aren't signed in, and [PDF] once they are."
     },
     {
       "id": "site-name",
@@ -3002,7 +2956,7 @@
     {
       "id": "hero",
       "heading": "Heroes",
-      "text": "Most heroes are a title alone, or a title and one button for the main action. A service description's home page says what the site or app does and gives it two next steps: a button for the main action and a second, outline button, \"Get Started,\" that jumps to the first section below, also headed Get Started. Here's the pattern from the kit's home page:\nThe title names the purpose, the lead says who it's for and the button names the action. The screenshot shows what people can expect. Use the hero component to build your own."
+      "text": "Most heroes are a title alone, or a title and one button for the main action. A service description's home page says what the site or app does and gives it two next steps: a button for the main action and a \"Get Started\" call to action that jumps to the first section below, also headed Get Started. Here's the pattern from the kit's home page:\nThe title names the purpose, the lead says who it's for and the button names the action. The screenshot shows what people can expect. Use the hero component to build your own."
     },
     {
       "id": "instructions",
@@ -3017,7 +2971,7 @@
     {
       "id": "colors",
       "heading": "Colors",
-      "text": "Keep a site to one or two colors, and use each for the same job everywhere, such as red for every sign-in box. Color goes on whole sections and boxes, not on text, and the template sets its text color to match. Two tools do it: the template's color classes for sections and boxes, and the kit's color variables for your own stylesheet. A section can also take a background pattern, the globe or the plaid.\nUse one colored section on a page at most. A yellow, green, blue or red section is an accent: CMU's brand treats the Tartan Palette's secondary colors as accents, not as a page's main colors (see its colors page). Black and gray sections aren't colored sections, and this rule doesn't limit them.\nA color class goes on a sidebar box or on a whole grid; boxes inside a grid stay white. Add invert for white text on every color except grey and gold, which take dark text. Under each class is the brand color it is, from brand.cmu.edu, or \"template\" where cmu.edu uses its own shade, a little darker so white text on it stays readable. See also the kit's color variables.\nred, darkgrey, grey, blue, teal, green, darkgreen, gold, and the kit's cmu-lightgrey\n<div class=\"sidebar\"> <div class=\"teal invert\"> … </div> </div> <div class=\"grid column3 blue invert boxes\"> … </div> Color Variables Use these custom properties in your own stylesheet instead of copying the values, so every site moves together if they change. Where the template has a variable for a color, the kit's points at it (--cmu-red is the template's --carnegie-red), and you can use the template's directly. Each comes from one of three places:\n- Brand: CMU's official colors, from brand.cmu.edu, such as Carnegie Red and the Tartan palette's threads.\n- Template: the colors cmu.edu's template draws on the web, in its variables such as --black, --gray-light and --gray-medium. Some are brand colors exactly; others are a shade darker so text on them stays readable, such as its green, close to Green Thread. The template's own color classes are on the color classes.\n- Kit: green and amber for status, which the template doesn't have: pale tints for backgrounds and dark shades for small text on them, such as the green of a \"Syllabus Available\" pill. They aren't brand colors: no brand color is pale enough for a background behind text, or dark enough for small text on a tint, in every hue. Use them only for those jobs, and a brand or template color for anything large, such as a section or a bar.\nCharts and graphs follow CMU's data visualization guidelines. Color the data with that page's chart colors, which differ slightly from the brand colors for sections."
+      "text": "Keep a site to one or two colors, and use each for the same job everywhere, such as red for every sign-in box. Color goes on whole sections and boxes, not on text, and the template sets its text color to match. Two tools do it: the template's color classes for sections and boxes, and the kit's color variables for your own stylesheet. A section can also take a background pattern, the globe or the plaid.\nUse one colored section on a page at most. A yellow, green, blue or red section is an accent: CMU's brand treats the Tartan Palette's secondary colors as accents, not as a page's main colors (see its colors page). Black and gray sections aren't colored sections, and this rule doesn't limit them.\nA color class goes on a whole Section. The template has gray and black; the kit adds the Tartan Palette's four accents, named in the template's style (see Section Colors). The template sets the text color to match: black on gray, yellow and green, white on black, blue and red. For a gray box in a sidebar, use the template's Widget--bg. See also the kit's color variables.\nSection--gray, Section--black, and the kit's Section--yellow, Section--green, Section--blue, Section--red\n<section class=\"Section Section--blue\"> … </section> Cascade Markup The previous template's color classes (red, darkgrey, grey, blue, teal, green, darkgreen and gold, with invert for white text) go on a sidebar box or a whole grid, and cascade.css restyles them.\nUse these custom properties in your own stylesheet instead of copying the values, so every site moves together if they change. Where the template has a variable for a color, the kit's points at it (--cmu-red is the template's --carnegie-red), and you can use the template's directly. Each comes from one of three places:\n- Brand: CMU's official colors, from brand.cmu.edu, such as Carnegie Red and the Tartan palette's threads.\n- Template: the colors cmu.edu's template draws on the web, in its variables such as --black, --gray-light and --gray-medium. Some are brand colors exactly; others are a shade darker so text on them stays readable, such as its green, close to Green Thread. The template's own color classes are on the color classes.\n- Kit: green and amber for status, which the template doesn't have: pale tints for backgrounds and dark shades for small text on them, such as the green of a \"Syllabus Available\" pill. They aren't brand colors: no brand color is pale enough for a background behind text, or dark enough for small text on a tint, in every hue. Use them only for those jobs, and a brand or template color for anything large, such as a section or a bar.\nCharts and graphs follow CMU's data visualization guidelines. Color the data with that page's chart colors, which differ slightly from the brand colors for sections."
     },
     {
       "id": "images",
@@ -3027,7 +2981,7 @@
     {
       "id": "accessibility",
       "heading": "Accessibility",
-      "text": "Under the university's Digital Accessibility Policy, CMU websites and web apps must meet WCAG 2.1 Level AA. The template and the kit's components give you a start; the words, headings, images and links are yours. The Digital Accessibility Office has guidance, training and help. Cascade sites also have their own accessibility best practices.\n- Classes\n- AP Style\n- CMU Names and Terms\n- Headings\n- Buttons and Links\n- Site Name\n- Navigation\n- Heroes\n- Instructions\n- Messages\n- Colors\n- Images\n- Accessibility"
+      "text": "Under the university's Digital Accessibility Policy, CMU websites and web apps must meet WCAG 2.1 Level AA. The template and the kit's components give you a start; the words, headings, images and links are yours. The Digital Accessibility Office has guidance, training and help. Cascade sites also have their own accessibility best practices."
     }
   ]
 }

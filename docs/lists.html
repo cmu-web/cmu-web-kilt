@@ -196,136 +196,6 @@
             <a aria-current="page">Lists and Tables</a>
           </nav>
         </div>
-        <div class="ContentSidebar__subnav flush">
-          <nav class="Subnav" aria-labelledby="kit-subnav-heading">
-            <h2 class="Subnav__heading" id="kit-subnav-heading">
-              <a href="./">Carnegie Mellon Web Kilt</a>
-              <button
-                class="Subnav__subtoggle"
-                aria-label="Toggle navigation"
-                aria-expanded="false"
-              ></button>
-            </h2>
-            <div class="Subnav__menu">
-              <ul>
-                <li>
-                  <span><a class="link-underline-swipe" href="install.html">Install</a></span>
-                  <button
-                    class="Subnav__subtoggle"
-                    aria-label="Toggle submenu"
-                    aria-expanded="false"
-                  ></button>
-                  <div class="Subnav__nested">
-                    <ul>
-                      <li>
-                        <a class="link-underline-swipe" href="quirks.html"
-                          ><span class="link">Template Quirks</span></a
-                        >
-                      </li>
-                    </ul>
-                  </div>
-                </li>
-                <li>
-                  <span><a class="link-underline-swipe" href="layout.html">Page Layout</a></span>
-                </li>
-                <li>
-                  <span><a class="link-underline-swipe" href="components.html">Components</a></span
-                  ><button
-                    class="Subnav__subtoggle"
-                    aria-label="Toggle submenu"
-                    aria-expanded="true"
-                  ></button>
-                  <div class="Subnav__nested">
-                    <ul>
-                      <li>
-                        <a class="link-underline-swipe" href="tops.html"
-                          ><span class="link">Page Tops</span></a
-                        >
-                      </li>
-                      <li>
-                        <a class="link-underline-swipe" href="sections.html"
-                          ><span class="link">Page Sections</span></a
-                        >
-                      </li>
-                      <li>
-                        <a class="link-underline-swipe" href="content.html"
-                          ><span class="link">Content</span></a
-                        >
-                      </li>
-                      <li>
-                        <a class="link-underline-swipe" href="sidebars.html"
-                          ><span class="link">Sidebars</span></a
-                        >
-                      </li>
-                      <li>
-                        <a class="link-underline-swipe" href="previews.html"
-                          ><span class="link">Link Previews</span></a
-                        >
-                      </li>
-                      <li>
-                        <a class="link-underline-swipe" href="people.html"
-                          ><span class="link">People</span></a
-                        >
-                      </li>
-                      <li>
-                        <a class="link-underline-swipe" href="news.html"
-                          ><span class="link">News and Events</span></a
-                        >
-                      </li>
-                      <li>
-                        <a class="link-underline-swipe" href="lists.html" aria-current="page"
-                          ><span class="link">Lists and Tables</span></a
-                        >
-                      </li>
-                      <li>
-                        <a class="link-underline-swipe" href="forms.html"
-                          ><span class="link">Forms</span></a
-                        >
-                      </li>
-                      <li>
-                        <a class="link-underline-swipe" href="messages.html"
-                          ><span class="link">Messages and Progress</span></a
-                        >
-                      </li>
-                      <li>
-                        <a class="link-underline-swipe" href="accounts.html"
-                          ><span class="link">Accounts</span></a
-                        >
-                      </li>
-                    </ul>
-                  </div>
-                </li>
-                <li>
-                  <span
-                    ><a class="link-underline-swipe" href="conventions.html">Conventions</a></span
-                  >
-                </li>
-                <li>
-                  <span><a class="link-underline-swipe" href="about.html">About</a></span
-                  ><button
-                    class="Subnav__subtoggle"
-                    aria-label="Toggle submenu"
-                    aria-expanded="false"
-                  ></button>
-                  <div class="Subnav__nested">
-                    <ul>
-                      <li>
-                        <a class="link-underline-swipe" href="gallery.html"
-                          ><span class="link">Gallery</span></a
-                        >
-                      </li>
-                      <li>
-                        <a class="link-underline-swipe" href="partner.html"
-                          ><span class="link">Partner With Us</span></a
-                        >
-                      </li>
-                    </ul>
-                  </div>
-                </li>
-              </ul>
-            </div>
-          </nav>
-        </div>
         <div class="ContentSidebar__content flush">
           <div class="Section kit-text">
             <div class="Common flush">
@@ -333,6 +203,20 @@
                 Finding things in a long list: search, filters, tables with and without actions,
                 files to download, Load More and pages, and folded lists.
               </p>
+              <nav class="RouterList cmu-OnThisPage" aria-labelledby="kit-on-this-page">
+                <p class="cmu-label" id="kit-on-this-page">On This Page</p>
+                <ul class="Router">
+                  <li><a href="#search">Search</a></li>
+                  <li><a href="#search-box">Search Box</a></li>
+                  <li><a href="#filters">Filters</a></li>
+                  <li><a href="#tables">Tables</a></li>
+                  <li><a href="#table-actions">Tables With Actions</a></li>
+                  <li><a href="#files">File Table</a></li>
+                  <li><a href="#load-more">Load More</a></li>
+                  <li><a href="#pagination">Pagination</a></li>
+                  <li><a href="#more">Folded Lists</a></li>
+                </ul>
+              </nav>
             </div>
           </div>
           <!-- On This Page: the sections, in a link bank under the intro -->
@@ -610,7 +494,7 @@
                 <code>cmu-SortButton__arrow</code>, <code>cmu-fit</code>,
                 <code>cmu-RowButtons</code>, <code>cmu-RowMenu</code>,
                 <code>cmu-RowMenu__list</code>, <code>data-cmu-menu</code>,
-                <code>num</code>
+                <code>cmu-num</code>
               </p>
               <ul>
                 <li>
@@ -649,7 +533,8 @@
                 </li>
                 <li>
                   <strong><code>cmu-fit</code></strong> shrinks a column to its content.
-                  <code>num</code> (on <code>th</code> and <code>td</code>) right-aligns numbers.
+                  <code>cmu-num</code> (on <code>th</code> and <code>td</code>) right-aligns
+                  numbers.
                 </li>
                 <li>
                   <strong>Keep labels together</strong> with <code>&amp;nbsp;</code>, so "a" never
@@ -663,13 +548,14 @@
           <button class="Button Button--filled cmu-small" type="button" data-kit-bulk="unavailable">Upload Syllabus (1)</button>
           <button class="Button cmu-small" type="button" data-kit-bulk="available" hidden>Remove Syllabus</button>
         </div>
-        <table class="alternate cmu-full">
+        <div class="Table__stack">
+        <table>
           <thead>
             <tr>
               <th class="cmu-SelectCell"><label><input type="checkbox" aria-label="Select all"></label></th>
               <th class="cmu-fit">Course</th>
               <th>Title</th>
-              <th class="num cmu-fit">Seats</th>
+              <th class="cmu-num cmu-fit">Seats</th>
               <th class="cmu-fit">Status</th>
               <th class="cmu-fit"><span class="sr-only">Syllabus</span></th>
               <th class="cmu-fit"><span class="sr-only">Actions</span></th>
@@ -677,13 +563,13 @@
           </thead>
           <tbody id="kit-select-rows">
             <tr data-kit-status="unavailable">
-              <td class="cmu-SelectCell"><label><input type="checkbox" checked aria-label="Select 15-112 A"></label></td>
-              <td class="cmu-fit">15-112 A</td>
-              <td>Fundamentals of Programming</td>
-              <td class="num">120</td>
-              <td class="cmu-fit"><span class="cmu-Pill cmu-Pill--amber">Unavailable</span></td>
-              <td class="cmu-fit"></td>
-              <td class="cmu-fit">
+              <td data-label="Select" class="cmu-SelectCell"><label><input type="checkbox" checked aria-label="Select 15-112 A"></label></td>
+              <td data-label="Course" class="cmu-fit">15-112 A</td>
+              <td data-label="Title">Fundamentals of Programming</td>
+              <td data-label="Seats" class="cmu-num">120</td>
+              <td data-label="Status" class="cmu-fit"><span class="cmu-Pill cmu-Pill--amber">Unavailable</span></td>
+              <td data-label="Syllabus" class="cmu-fit"></td>
+              <td data-label="Actions" class="cmu-fit">
                 <div class="cmu-RowButtons">
                   <button class="Button Button--filled cmu-small" type="button">Upload Syllabus</button>
                   <div class="cmu-RowMenu">
@@ -696,13 +582,13 @@
               </td>
             </tr>
             <tr data-kit-status="available">
-              <td class="cmu-SelectCell"><label><input type="checkbox" aria-label="Select 15-122 A"></label></td>
-              <td class="cmu-fit">15-122 A</td>
-              <td>Principles of Imperative Computation</td>
-              <td class="num">95</td>
-              <td class="cmu-fit"><span class="cmu-Pill cmu-Pill--green">Available</span></td>
-              <td class="cmu-fit"><a href="#table-actions">View</a> [PDF]</td>
-              <td class="cmu-fit">
+              <td data-label="Select" class="cmu-SelectCell"><label><input type="checkbox" aria-label="Select 15-122 A"></label></td>
+              <td data-label="Course" class="cmu-fit">15-122 A</td>
+              <td data-label="Title">Principles of Imperative Computation</td>
+              <td data-label="Seats" class="cmu-num">95</td>
+              <td data-label="Status" class="cmu-fit"><span class="cmu-Pill cmu-Pill--green">Available</span></td>
+              <td data-label="Syllabus" class="cmu-fit"><a href="#table-actions">View</a> [PDF]</td>
+              <td data-label="Actions" class="cmu-fit">
                 <div class="cmu-RowButtons">
                   <button class="Button cmu-small" type="button">Replace Syllabus</button>
                   <div class="cmu-RowMenu">
@@ -716,6 +602,7 @@
             </tr>
           </tbody>
         </table>
+        </div>
       </div>
 
               <h2 id="files">
@@ -829,12 +716,12 @@
                 In the new template's Drupal markup, use the template's own
                 <code>Pagination</code>: a <code>&lt;nav&gt;</code> of square links, the current
                 page filled black. Name the nav ("Pages") and label the arrows. The kit adds the two
-                things it lacks: <code>cmu-pagination-gap</code> for an ellipsis between ranges, and
+                things it lacks: <code>cmu-PaginationGap</code> for an ellipsis between ranges, and
                 a dimmed arrow that goes nowhere (no <code>href</code>,
                 <code>aria-disabled="true"</code>). The kit's own pager, below the template's, is
                 for the Cascade markup, whose stylesheet has no pagination.
               </p>
-              <p class="kit-classes"><code>Pagination</code>, <code>cmu-pagination-gap</code></p>
+              <p class="kit-classes"><code>Pagination</code>, <code>cmu-PaginationGap</code></p>
               <p class="kit-classes"><code>cmu-ResultsCount</code>, <code>cmu-Pager</code></p>
             </div>
           </div>
@@ -847,7 +734,7 @@
   <a href="?page=2" aria-current="page">2</a>
   <a href="?page=3">3</a>
   <a href="?page=4">4</a>
-  <span class="cmu-pagination-gap">&hellip;</span>
+  <span class="cmu-PaginationGap">&hellip;</span>
   <a href="?page=16">16</a>
   <a href="?page=3" rel="next" aria-label="Next page">&gt;</a>
 </nav>
@@ -957,24 +844,6 @@
             </div>
           </div>
         </div>
-        <div class="ContentSidebar__sidebar flush">
-          <aside class="Widget Widget--bg Common flush cmu-on-this-page">
-            <div class="Widget__links flush">
-              <h2>On This Page</h2>
-              <ul>
-                <li><a class="link-underline" href="#search">Search</a></li>
-                <li><a class="link-underline" href="#search-box">Search Box</a></li>
-                <li><a class="link-underline" href="#filters">Filters</a></li>
-                <li><a class="link-underline" href="#tables">Tables</a></li>
-                <li><a class="link-underline" href="#table-actions">Tables With Actions</a></li>
-                <li><a class="link-underline" href="#files">File Table</a></li>
-                <li><a class="link-underline" href="#load-more">Load More</a></li>
-                <li><a class="link-underline" href="#pagination">Pagination</a></li>
-                <li><a class="link-underline" href="#more">Folded Lists</a></li>
-              </ul>
-            </div>
-          </aside>
-        </div>
       </section>
     </main>
 
@@ -984,7 +853,7 @@
           <div class="Section__main flush">
             <div class="PreFooter theme-dark">
               <div class="Common flush">
-                <h3 class="h3">Carnegie Mellon Web Kilt</h3>
+                <h3 class="h3">Carnegie&nbsp;Mellon Web&nbsp;Kilt</h3>
                 <p>
                   <a
                     class="link-underline external"

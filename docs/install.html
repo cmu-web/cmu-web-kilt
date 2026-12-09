@@ -193,140 +193,6 @@
             <a href="./">Home</a> / <a aria-current="page">Install</a>
           </nav>
         </div>
-        <div class="ContentSidebar__subnav flush">
-          <nav class="Subnav" aria-labelledby="kit-subnav-heading">
-            <h2 class="Subnav__heading" id="kit-subnav-heading">
-              <a href="./">Carnegie Mellon Web Kilt</a>
-              <button
-                class="Subnav__subtoggle"
-                aria-label="Toggle navigation"
-                aria-expanded="false"
-              ></button>
-            </h2>
-            <div class="Subnav__menu">
-              <ul>
-                <li>
-                  <span
-                    ><a class="link-underline-swipe" href="install.html" aria-current="page"
-                      >Install</a
-                    ></span
-                  >
-                  <button
-                    class="Subnav__subtoggle"
-                    aria-label="Toggle submenu"
-                    aria-expanded="false"
-                  ></button>
-                  <div class="Subnav__nested">
-                    <ul>
-                      <li>
-                        <a class="link-underline-swipe" href="quirks.html"
-                          ><span class="link">Template Quirks</span></a
-                        >
-                      </li>
-                    </ul>
-                  </div>
-                </li>
-                <li>
-                  <span><a class="link-underline-swipe" href="layout.html">Page Layout</a></span>
-                </li>
-                <li>
-                  <span><a class="link-underline-swipe" href="components.html">Components</a></span
-                  ><button
-                    class="Subnav__subtoggle"
-                    aria-label="Toggle submenu"
-                    aria-expanded="false"
-                  ></button>
-                  <div class="Subnav__nested">
-                    <ul>
-                      <li>
-                        <a class="link-underline-swipe" href="tops.html"
-                          ><span class="link">Page Tops</span></a
-                        >
-                      </li>
-                      <li>
-                        <a class="link-underline-swipe" href="sections.html"
-                          ><span class="link">Page Sections</span></a
-                        >
-                      </li>
-                      <li>
-                        <a class="link-underline-swipe" href="content.html"
-                          ><span class="link">Content</span></a
-                        >
-                      </li>
-                      <li>
-                        <a class="link-underline-swipe" href="sidebars.html"
-                          ><span class="link">Sidebars</span></a
-                        >
-                      </li>
-                      <li>
-                        <a class="link-underline-swipe" href="previews.html"
-                          ><span class="link">Link Previews</span></a
-                        >
-                      </li>
-                      <li>
-                        <a class="link-underline-swipe" href="people.html"
-                          ><span class="link">People</span></a
-                        >
-                      </li>
-                      <li>
-                        <a class="link-underline-swipe" href="news.html"
-                          ><span class="link">News and Events</span></a
-                        >
-                      </li>
-                      <li>
-                        <a class="link-underline-swipe" href="lists.html"
-                          ><span class="link">Lists and Tables</span></a
-                        >
-                      </li>
-                      <li>
-                        <a class="link-underline-swipe" href="forms.html"
-                          ><span class="link">Forms</span></a
-                        >
-                      </li>
-                      <li>
-                        <a class="link-underline-swipe" href="messages.html"
-                          ><span class="link">Messages and Progress</span></a
-                        >
-                      </li>
-                      <li>
-                        <a class="link-underline-swipe" href="accounts.html"
-                          ><span class="link">Accounts</span></a
-                        >
-                      </li>
-                    </ul>
-                  </div>
-                </li>
-                <li>
-                  <span
-                    ><a class="link-underline-swipe" href="conventions.html">Conventions</a></span
-                  >
-                </li>
-                <li>
-                  <span><a class="link-underline-swipe" href="about.html">About</a></span
-                  ><button
-                    class="Subnav__subtoggle"
-                    aria-label="Toggle submenu"
-                    aria-expanded="false"
-                  ></button>
-                  <div class="Subnav__nested">
-                    <ul>
-                      <li>
-                        <a class="link-underline-swipe" href="gallery.html"
-                          ><span class="link">Gallery</span></a
-                        >
-                      </li>
-                      <li>
-                        <a class="link-underline-swipe" href="partner.html"
-                          ><span class="link">Partner With Us</span></a
-                        >
-                      </li>
-                    </ul>
-                  </div>
-                </li>
-              </ul>
-            </div>
-          </nav>
-        </div>
         <div class="ContentSidebar__content flush">
           <div class="Section kit-text">
             <div class="Common flush">
@@ -795,14 +661,16 @@ app.use("/vendor/cmu-web-kilt-1.0.0-rc.2/js", express.static(path.join(kit, "js"
 
               <h2 id="versions">Versions</h2>
               <p>
-                Each release is a git tag, such as <code>0.2.7</code>, listed on the
+                Each release is a git tag, such as <code>1.0.0-rc.2</code>, listed on the
                 <a href="https://github.com/cmu-web/cmu-web-kilt/releases">releases page</a>, and
                 jsDelivr serves every tag's files at a fixed address.
               </p>
               <ul class="cmu-Checks">
                 <li>
                   <strong>Always pin an exact version.</strong> An address with a version range
-                  (<code>@0</code>) or none at all changes under you when a new release comes out.
+                  (<code>@1</code>) or none at all changes under you when a new release comes out. A
+                  range also skips release candidates, so <code>@1</code> serves nothing until
+                  1.0.0.
                 </li>
                 <li>
                   <strong>Copy each CDN line whole.</strong> Its <code>integrity</code> value
@@ -811,9 +679,9 @@ app.use("/vendor/cmu-web-kilt-1.0.0-rc.2/js", express.static(path.join(kit, "js"
                   number.
                 </li>
                 <li>
-                  <strong>Versions follow semver.</strong> A patch (0.2.1) fixes things, a minor
-                  version (0.3.0) adds things, and a major version (1.0.0) can rename or remove
-                  classes.
+                  <strong>Versions follow semver.</strong> A patch (1.0.1) fixes things, a minor
+                  version (1.1.0) adds things, and a major version (2.0.0) can rename or remove
+                  classes. Until 1.0.0, a release candidate (1.0.0-rc.3) can change anything.
                 </li>
               </ul>
 
@@ -918,7 +786,7 @@ app.use("/vendor/cmu-web-kilt-1.0.0-rc.2/js", express.static(path.join(kit, "js"
           <div class="Section__main flush">
             <div class="PreFooter theme-dark">
               <div class="Common flush">
-                <h3 class="h3">Carnegie Mellon Web Kilt</h3>
+                <h3 class="h3">Carnegie&nbsp;Mellon Web&nbsp;Kilt</h3>
                 <p>
                   <a
                     class="link-underline external"

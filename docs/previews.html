@@ -196,142 +196,21 @@
             <a aria-current="page">Link Previews</a>
           </nav>
         </div>
-        <div class="ContentSidebar__subnav flush">
-          <nav class="Subnav" aria-labelledby="kit-subnav-heading">
-            <h2 class="Subnav__heading" id="kit-subnav-heading">
-              <a href="./">Carnegie Mellon Web Kilt</a>
-              <button
-                class="Subnav__subtoggle"
-                aria-label="Toggle navigation"
-                aria-expanded="false"
-              ></button>
-            </h2>
-            <div class="Subnav__menu">
-              <ul>
-                <li>
-                  <span><a class="link-underline-swipe" href="install.html">Install</a></span>
-                  <button
-                    class="Subnav__subtoggle"
-                    aria-label="Toggle submenu"
-                    aria-expanded="false"
-                  ></button>
-                  <div class="Subnav__nested">
-                    <ul>
-                      <li>
-                        <a class="link-underline-swipe" href="quirks.html"
-                          ><span class="link">Template Quirks</span></a
-                        >
-                      </li>
-                    </ul>
-                  </div>
-                </li>
-                <li>
-                  <span><a class="link-underline-swipe" href="layout.html">Page Layout</a></span>
-                </li>
-                <li>
-                  <span><a class="link-underline-swipe" href="components.html">Components</a></span
-                  ><button
-                    class="Subnav__subtoggle"
-                    aria-label="Toggle submenu"
-                    aria-expanded="true"
-                  ></button>
-                  <div class="Subnav__nested">
-                    <ul>
-                      <li>
-                        <a class="link-underline-swipe" href="tops.html"
-                          ><span class="link">Page Tops</span></a
-                        >
-                      </li>
-                      <li>
-                        <a class="link-underline-swipe" href="sections.html"
-                          ><span class="link">Page Sections</span></a
-                        >
-                      </li>
-                      <li>
-                        <a class="link-underline-swipe" href="content.html"
-                          ><span class="link">Content</span></a
-                        >
-                      </li>
-                      <li>
-                        <a class="link-underline-swipe" href="sidebars.html"
-                          ><span class="link">Sidebars</span></a
-                        >
-                      </li>
-                      <li>
-                        <a class="link-underline-swipe" href="previews.html" aria-current="page"
-                          ><span class="link">Link Previews</span></a
-                        >
-                      </li>
-                      <li>
-                        <a class="link-underline-swipe" href="people.html"
-                          ><span class="link">People</span></a
-                        >
-                      </li>
-                      <li>
-                        <a class="link-underline-swipe" href="news.html"
-                          ><span class="link">News and Events</span></a
-                        >
-                      </li>
-                      <li>
-                        <a class="link-underline-swipe" href="lists.html"
-                          ><span class="link">Lists and Tables</span></a
-                        >
-                      </li>
-                      <li>
-                        <a class="link-underline-swipe" href="forms.html"
-                          ><span class="link">Forms</span></a
-                        >
-                      </li>
-                      <li>
-                        <a class="link-underline-swipe" href="messages.html"
-                          ><span class="link">Messages and Progress</span></a
-                        >
-                      </li>
-                      <li>
-                        <a class="link-underline-swipe" href="accounts.html"
-                          ><span class="link">Accounts</span></a
-                        >
-                      </li>
-                    </ul>
-                  </div>
-                </li>
-                <li>
-                  <span
-                    ><a class="link-underline-swipe" href="conventions.html">Conventions</a></span
-                  >
-                </li>
-                <li>
-                  <span><a class="link-underline-swipe" href="about.html">About</a></span
-                  ><button
-                    class="Subnav__subtoggle"
-                    aria-label="Toggle submenu"
-                    aria-expanded="false"
-                  ></button>
-                  <div class="Subnav__nested">
-                    <ul>
-                      <li>
-                        <a class="link-underline-swipe" href="gallery.html"
-                          ><span class="link">Gallery</span></a
-                        >
-                      </li>
-                      <li>
-                        <a class="link-underline-swipe" href="partner.html"
-                          ><span class="link">Partner With Us</span></a
-                        >
-                      </li>
-                    </ul>
-                  </div>
-                </li>
-              </ul>
-            </div>
-          </nav>
-        </div>
         <div class="ContentSidebar__content flush">
           <div class="Section kit-text">
             <div class="Common flush">
               <p class="text-intro">
                 Give shared links a clear title, a short description and a recognizable image.
               </p>
+              <nav class="RouterList cmu-OnThisPage" aria-labelledby="kit-on-this-page">
+                <p class="cmu-label" id="kit-on-this-page">On This Page</p>
+                <ul class="Router">
+                  <li><a href="#what">What People See</a></li>
+                  <li><a href="#image">The Preview Image</a></li>
+                  <li><a href="#tags">Open Graph Tags</a></li>
+                  <li><a href="#check">Check a Preview</a></li>
+                </ul>
+              </nav>
             </div>
           </div>
           <!-- On This Page: the sections, in a link bank under the intro -->
@@ -401,7 +280,7 @@
               <ul class="cmu-Checks">
                 <li>
                   <strong>What it shows:</strong> The home page at 1200 pixels wide, cropped to the
-                  top 630, roof and site name included, with the menu closed and no one signed in.
+                  top 630, header and site name included, with the menu closed and no one signed in.
                 </li>
                 <li>
                   <strong>Size and type:</strong> 1200 &times; 630 pixels, a JPEG under 300 KB.
@@ -736,19 +615,6 @@
             </div>
           </div>
         </div>
-        <div class="ContentSidebar__sidebar flush">
-          <aside class="Widget Widget--bg Common flush cmu-on-this-page">
-            <div class="Widget__links flush">
-              <h2>On This Page</h2>
-              <ul>
-                <li><a class="link-underline" href="#what">What People See</a></li>
-                <li><a class="link-underline" href="#image">The Preview Image</a></li>
-                <li><a class="link-underline" href="#tags">Open Graph Tags</a></li>
-                <li><a class="link-underline" href="#check">Check a Preview</a></li>
-              </ul>
-            </div>
-          </aside>
-        </div>
       </section>
     </main>
 
@@ -758,7 +624,7 @@
           <div class="Section__main flush">
             <div class="PreFooter theme-dark">
               <div class="Common flush">
-                <h3 class="h3">Carnegie Mellon Web Kilt</h3>
+                <h3 class="h3">Carnegie&nbsp;Mellon Web&nbsp;Kilt</h3>
                 <p>
                   <a
                     class="link-underline external"

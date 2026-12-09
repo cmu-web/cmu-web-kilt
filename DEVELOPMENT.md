@@ -72,11 +72,6 @@ for sections on pages with a hero; reference components use the `h2`
 structure above. If adding a new reference page, add it to the `PAGES`
 lists in both `tools/components.mjs` and `tools/data.mjs`.
 
-Whole page examples use `div.kit-demo.kit-demo--wide` directly inside
-`#content`. Follow them with `div.content.wide.kit-follow` containing
-`p.cmu-Note` notes. The docs script places their code and notes alongside
-the section. Use an existing wide example as the starting point.
-
 ### Add CMS and Framework Notes
 
 Each example's code has HTML, CMS and Framework tabs. Where a CMS or

@@ -2,7 +2,7 @@
 // component with its labels, description, notes, classes and example markup,
 // the install snippets for each setup, and the conventions. Each release
 // carries its own copy, so jsDelivr serves the data for any version:
-//   https://cdn.jsdelivr.net/gh/cmu-web/cmu-web-kilt@0.2.7/docs/kit.json
+//   https://cdn.jsdelivr.net/gh/cmu-web/cmu-web-kilt@1.0.0-rc.2/docs/kit.json
 //   node tools/data.mjs            write docs/kit.json
 //   node tools/data.mjs --check    fail if docs/kit.json is out of date
 import { readFileSync, writeFileSync } from "node:fs";

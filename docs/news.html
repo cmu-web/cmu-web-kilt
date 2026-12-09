@@ -196,136 +196,6 @@
             <a aria-current="page">News and Events</a>
           </nav>
         </div>
-        <div class="ContentSidebar__subnav flush">
-          <nav class="Subnav" aria-labelledby="kit-subnav-heading">
-            <h2 class="Subnav__heading" id="kit-subnav-heading">
-              <a href="./">Carnegie Mellon Web Kilt</a>
-              <button
-                class="Subnav__subtoggle"
-                aria-label="Toggle navigation"
-                aria-expanded="false"
-              ></button>
-            </h2>
-            <div class="Subnav__menu">
-              <ul>
-                <li>
-                  <span><a class="link-underline-swipe" href="install.html">Install</a></span>
-                  <button
-                    class="Subnav__subtoggle"
-                    aria-label="Toggle submenu"
-                    aria-expanded="false"
-                  ></button>
-                  <div class="Subnav__nested">
-                    <ul>
-                      <li>
-                        <a class="link-underline-swipe" href="quirks.html"
-                          ><span class="link">Template Quirks</span></a
-                        >
-                      </li>
-                    </ul>
-                  </div>
-                </li>
-                <li>
-                  <span><a class="link-underline-swipe" href="layout.html">Page Layout</a></span>
-                </li>
-                <li>
-                  <span><a class="link-underline-swipe" href="components.html">Components</a></span
-                  ><button
-                    class="Subnav__subtoggle"
-                    aria-label="Toggle submenu"
-                    aria-expanded="true"
-                  ></button>
-                  <div class="Subnav__nested">
-                    <ul>
-                      <li>
-                        <a class="link-underline-swipe" href="tops.html"
-                          ><span class="link">Page Tops</span></a
-                        >
-                      </li>
-                      <li>
-                        <a class="link-underline-swipe" href="sections.html"
-                          ><span class="link">Page Sections</span></a
-                        >
-                      </li>
-                      <li>
-                        <a class="link-underline-swipe" href="content.html"
-                          ><span class="link">Content</span></a
-                        >
-                      </li>
-                      <li>
-                        <a class="link-underline-swipe" href="sidebars.html"
-                          ><span class="link">Sidebars</span></a
-                        >
-                      </li>
-                      <li>
-                        <a class="link-underline-swipe" href="previews.html"
-                          ><span class="link">Link Previews</span></a
-                        >
-                      </li>
-                      <li>
-                        <a class="link-underline-swipe" href="people.html"
-                          ><span class="link">People</span></a
-                        >
-                      </li>
-                      <li>
-                        <a class="link-underline-swipe" href="news.html" aria-current="page"
-                          ><span class="link">News and Events</span></a
-                        >
-                      </li>
-                      <li>
-                        <a class="link-underline-swipe" href="lists.html"
-                          ><span class="link">Lists and Tables</span></a
-                        >
-                      </li>
-                      <li>
-                        <a class="link-underline-swipe" href="forms.html"
-                          ><span class="link">Forms</span></a
-                        >
-                      </li>
-                      <li>
-                        <a class="link-underline-swipe" href="messages.html"
-                          ><span class="link">Messages and Progress</span></a
-                        >
-                      </li>
-                      <li>
-                        <a class="link-underline-swipe" href="accounts.html"
-                          ><span class="link">Accounts</span></a
-                        >
-                      </li>
-                    </ul>
-                  </div>
-                </li>
-                <li>
-                  <span
-                    ><a class="link-underline-swipe" href="conventions.html">Conventions</a></span
-                  >
-                </li>
-                <li>
-                  <span><a class="link-underline-swipe" href="about.html">About</a></span
-                  ><button
-                    class="Subnav__subtoggle"
-                    aria-label="Toggle submenu"
-                    aria-expanded="false"
-                  ></button>
-                  <div class="Subnav__nested">
-                    <ul>
-                      <li>
-                        <a class="link-underline-swipe" href="gallery.html"
-                          ><span class="link">Gallery</span></a
-                        >
-                      </li>
-                      <li>
-                        <a class="link-underline-swipe" href="partner.html"
-                          ><span class="link">Partner With Us</span></a
-                        >
-                      </li>
-                    </ul>
-                  </div>
-                </li>
-              </ul>
-            </div>
-          </nav>
-        </div>
         <div class="ContentSidebar__content flush">
           <div class="Section kit-text">
             <div class="Common flush">
@@ -333,6 +203,19 @@
                 News stories and events: the news grid, posts, featured posts, events, events from
                 events.cmu.edu, and event cards.
               </p>
+              <nav class="RouterList cmu-OnThisPage" aria-labelledby="kit-on-this-page">
+                <p class="cmu-label" id="kit-on-this-page">On This Page</p>
+                <ul class="Router">
+                  <li><a href="#news">News Grid</a></li>
+                  <li><a href="#posts">Posts</a></li>
+                  <li><a href="#article-header">Article Header</a></li>
+                  <li><a href="#featured-posts">Featured Posts</a></li>
+                  <li><a href="#event-list">Events</a></li>
+                  <li><a href="#events">Events From events.cmu.edu</a></li>
+                  <li><a href="#date-blocks">Date Blocks</a></li>
+                  <li><a href="#event-cards">Event Cards</a></li>
+                </ul>
+              </nav>
 
               <h2 id="news">
                 News Grid
@@ -345,30 +228,17 @@
                 >
               </h2>
               <p>
-                A grid of linked stories, each with a picture, a date, a title and a sentence. After
-                the first batch, the rest wait behind a Load More button. A CMS's news index usually
-                writes all of this; the markup is here for apps and to show the parts.
+                A grid of linked stories, each with a picture, a date and a title: a
+                <code>Panel__grid--3</code> of <code>Posts__item</code>s, each a
+                <code>figure.Image</code>, a <code>meta meta--alt</code> date and a
+                <code>Posts__title</code> whose <code>link-cover</code> link makes the whole item
+                clickable. A CMS's news index usually writes all of this; the markup is here for
+                apps and to show the parts.
               </p>
-              <ul>
-                <li>
-                  <strong>The picture</strong> is the background of a <code>div.img</code>, cropped
-                  to fill the space, so any shape works.
-                </li>
-                <li>
-                  <strong>Load More</strong> is the template's: put a
-                  <code>.section-id</code> around the grid and mark the items to hold back
-                  <code>hide</code>, with the picture in <code>data-img</code> so it loads only when
-                  shown. Each click shows 12 more. Try it below: three more are hidden. In an app,
-                  use the kit's <a href="lists.html#load-more">Load More</a>.
-                </li>
-                <li>
-                  Add a color (<code>grey</code>, <code>darkgrey</code>, and so on) to put the
-                  stories in white boxes on that color, and <code>plaid</code> or
-                  <code>globe</code> for a pattern behind them. This one is <code>grey plaid</code>.
-                  See <a href="conventions.html#colors">Colors</a> and
-                  <a href="sections.html#backgrounds">Background Patterns</a>.
-                </li>
-              </ul>
+              <p>
+                After the first batch, the rest wait behind a Load More button. In an app, use the
+                kit's <a href="lists.html#load-more">Load More</a>.
+              </p>
               <div class="cmu-Callout">
                 <p class="cmu-label">Style</p>
                 <p>
@@ -377,9 +247,20 @@
                 </p>
               </div>
               <p class="kit-classes">
-                <code>section-id</code>, <code>grid column3 news</code>, <code>grey</code>,
-                <code>plaid</code>, <code>filterable</code>, <code>img</code>, <code>hide</code>,
-                <code>loadmore</code>
+                <code>Panel__grid Panel__grid--3</code>, <code>Posts__item</code>,
+                <code>Image</code>, <code>meta meta--alt</code>, <code>Posts__title</code>,
+                <code>link-cover</code>
+              </p>
+              <p class="kit-markup-note">
+                <span class="cmu-label">Cascade Markup</span> A <code>grid column3 news</code> in a
+                <code>.section-id</code>, with each picture the background of a
+                <code>div.img</code>, cropped to fill the space. The template's Load More shows 12
+                more items marked <code>hide</code> with each click, with the picture in
+                <code>data-img</code> so it loads only when shown; the Cascade example hides three.
+                Add a color (<code>grey</code>, <code>darkgrey</code> and so on) to put the stories
+                in white boxes on that color, and <code>plaid</code> or <code>globe</code> for a
+                pattern behind them. See <a href="conventions.html#colors">Colors</a> and
+                <a href="sections.html#backgrounds">Background Patterns</a>.
               </p>
             </div>
           </div>
@@ -891,19 +772,12 @@
                 >
               </h2>
               <p>
-                A short list of dates, each with a month-and-day block beside it. Each item is a
-                link whose first
-                <code>span</code> holds the month (in its own <code>span</code>) and the day; the
-                whole row is the link. For an item with nothing to link to, use
-                <code>&lt;i&gt;</code> instead of <code>&lt;a&gt;</code>. It fits a sidebar box; add
-                <code>simple</code> for no gray.
-              </p>
-              <p>
-                In the Drupal markup, each event is an <code>Events__item</code>: its date in a gray
-                box (<code>meta meta--alt</code>) above its title, which links to the event. The
-                list runs in two columns on wide screens. In a sidebar box
+                A short list of dates. Each event is an <code>Events__item</code>: its date in a
+                gray box (<code>meta meta--alt</code>) above its title, which links to the event.
+                The list runs in two columns on wide screens. In a sidebar box
                 (<code>ContentSidebar__sidebar</code>), <code>cmu-cms.css</code> stacks it in one
-                column.
+                column. For month-and-day blocks beside each title, use the kit's
+                <a href="#date-blocks">Date Blocks</a>.
               </p>
               <div class="cmu-Callout">
                 <p class="cmu-label">Style</p>
@@ -914,7 +788,16 @@
                 </p>
               </div>
               <p class="kit-classes">
-                <code>events</code>, <code>Events</code>, <code>Events__item</code>
+                <code>Events</code>, <code>Events__item</code>, <code>meta meta--alt</code>,
+                <code>link-cover</code>
+              </p>
+              <p class="kit-markup-note">
+                <span class="cmu-label">Cascade Markup</span> An <code>events</code> list, each item
+                with a month-and-day block beside it: each item is a link whose first
+                <code>span</code> holds the month (in its own <code>span</code>) and the day, and
+                the whole row is the link. For an item with nothing to link to, use
+                <code>&lt;i&gt;</code> instead of <code>&lt;a&gt;</code>. It fits a sidebar box; add
+                <code>simple</code> for no gray.
               </p>
             </div>
           </div>
@@ -1003,6 +886,42 @@
                 </li>
               </ul>
 
+              <h2 id="date-blocks">
+                Date Blocks
+                <span class="kit-where"
+                  ><span class="kit-where-cms" title="Requires cmu-cms.css">CMS</span></span
+                >
+              </h2>
+              <p>
+                <strong>From the kit</strong> (<code>cmu-cms.css</code>): a month-and-day block in
+                the style of the events.cmu.edu widgets, for a few dates that matter more than their
+                details, such as a conference's days. Put each on a <code>&lt;time&gt;</code> with a
+                <code>datetime</code>, the month in <code>cmu-Date__month</code> and the day in
+                <code>cmu-Date__day</code>. Add <code>cmu-Date--red</code> for red. In a
+                <code>cmu-DateList</code>, each block sits beside its details; for a row that links,
+                wrap the block and its details in one <code>&lt;a&gt;</code>. For more dates, or
+                dates with words in them, use the template's <a href="#event-list">events</a>.
+              </p>
+              <div class="cmu-Callout">
+                <p class="cmu-label">Style</p>
+                <p>
+                  The block abbreviates the month to three letters (&ldquo;Jan,&rdquo;
+                  &ldquo;Sep&rdquo;) with no period, as a calendar does; everywhere else, write
+                  dates as AP does.
+                </p>
+              </div>
+              <p class="kit-classes">
+                <code>cmu-Date</code>, <code>cmu-Date--red</code>, <code>cmu-DateList</code>
+              </p>
+              <!-- prettier-ignore -->
+              <div class="kit-demo">
+        <ul class="cmu-DateList">
+          <li><time class="cmu-Date cmu-Date--red" datetime="2027-04-15"><span class="cmu-Date__month">Apr</span> <span class="cmu-Date__day">15</span></time> <span>Sweepstakes heats</span></li>
+          <li><time class="cmu-Date cmu-Date--red" datetime="2027-04-16"><span class="cmu-Date__month">Apr</span> <span class="cmu-Date__day">16</span></time> <span>Sweepstakes finals</span></li>
+          <li><a href="#date-blocks"><time class="cmu-Date" datetime="2027-05-01"><span class="cmu-Date__month">May</span> <span class="cmu-Date__day">1</span></time> <span>Roll times posted</span></a></li>
+        </ul>
+      </div>
+
               <!-- The old address, news.html#dates, still lands here -->
               <span id="dates"></span>
               <h2 id="event-cards">
@@ -1061,7 +980,7 @@
           <div class="Section__main flush">
             <div class="PreFooter theme-dark">
               <div class="Common flush">
-                <h3 class="h3">Carnegie Mellon Web Kilt</h3>
+                <h3 class="h3">Carnegie&nbsp;Mellon Web&nbsp;Kilt</h3>
                 <p>
                   <a
                     class="link-underline external"

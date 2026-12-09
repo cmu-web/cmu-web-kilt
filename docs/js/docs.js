@@ -1,19 +1,5 @@
 // Docs only: show each live example's markup under it, so every example is
 // written once. Elements marked data-demo-skip are left out of the code.
-// A section's background classes: its color, invert for dark ones and its pattern
-var BACKGROUNDS = [
-  "grey",
-  "darkgrey",
-  "red",
-  "gold",
-  "blue",
-  "teal",
-  "green",
-  "darkgreen",
-  "invert",
-  "plaid",
-  "globe",
-];
 // The countdown example: a date field, three days from now at 9 a.m. to
 // start, that resets the countdown, its sentence and (below) its code.
 // The sentence is in AP style: "Monday, Jan. 11, 2027, at 9 a.m."
@@ -208,39 +194,7 @@ document.querySelectorAll(".kit-demo").forEach(function (demo) {
       '<span class="cmu-More__open">Hide the Whole Example</span></span></summary></details>';
     node.prepend(pre);
   }
-  // A wide example is a real page section, edge to edge, shown at its real
-  // size: its code goes at the top of the text block after it, or of its notes
-  // (a kit-follow block right after it), never inside the section.
-  if (demo.classList.contains("kit-demo--wide")) {
-    // Its CMS and framework blocks go along with the code
-    var extras = [];
-    while (demo.nextElementSibling && demo.nextElementSibling.matches(".kit-cms, .kit-framework")) {
-      extras.push(demo.nextElementSibling);
-      demo.nextElementSibling.remove();
-    }
-    var follow = demo.nextElementSibling;
-    if (follow && !follow.classList.contains("kit-follow")) follow = null;
-    var section = demo.querySelector(".content, .grid");
-    if (
-      section &&
-      BACKGROUNDS.some(function (c) {
-        return section.classList.contains(c);
-      })
-    )
-      demo.classList.add("kit-demo--banded");
-    var next = follow || demo.nextElementSibling;
-    // Last on the page, or right before another example: a text block of its own
-    if (!next || !next.matches(".content, .kit-follow")) {
-      next = document.createElement("div");
-      next.className = "content wide";
-      next.appendChild(document.createElement("div"));
-      demo.after(next);
-    }
-    next.firstElementChild.prepend(node);
-    node.after.apply(node, extras);
-  } else {
-    demo.after(node);
-  }
+  demo.after(node);
 });
 
 // Forms in the examples don't go anywhere
@@ -832,121 +786,91 @@ document.querySelectorAll("[data-kit-filters]").forEach(function (box) {
   box.addEventListener("input", run);
 });
 
-// Try the header (Page Layout): the roof's color, the search box, signed in
-// or out and acting as another user, on the real header of every docs
-// page. Choices last while you browse the docs, until Reset.
+// Try the header (Page Layout): the utility bar, a language switcher, site
+// search and acting as another user, on the real header of every docs page.
+// Choices last while you browse the docs, until Reset.
 (function () {
-  var roof = document.querySelector(".roof");
-  if (!roof) return;
-  var DEFAULTS = {
-    roof: "white",
-    search: "off",
-    account: "none",
-    photo: "off",
-    prefs: "on",
-    acting: "off",
-    logo: "off",
-  };
+  var header = document.querySelector(".Header");
+  if (!header) return;
+  var DEFAULTS = { utility: "none", language: "off", search: "off", acting: "off" };
   var state = Object.assign({}, DEFAULTS);
   try {
-    Object.assign(state, JSON.parse(sessionStorage.getItem("kit-header") || "{}"));
+    Object.assign(state, JSON.parse(sessionStorage.getItem("kit-header-1") || "{}"));
   } catch {
     /* storage can be blocked; keep going */
   }
-  // "Signed in, with photo" used to be a choice of its own
-  if (state.account === "photo") {
-    state.account = "in";
-    state.photo = "on";
-  }
-  var actingBar =
-    '<form class="cmu-ActingBar kit-try-added"><p>You\u2019re acting as Andrew Carnegie (ac00)</p>' +
+  var LINK =
+    '<ul class="Header__audience"><li><a class="link-underline-swipe" href="https://www.cmu.edu/directory-contact">Office Directory</a></li></ul>';
+  var AUDIENCE =
+    '<ul class="Header__audience">' +
+    '<li><a class="link-underline-swipe" href="https://www.cmu.edu/current-students">Current Students</a></li>' +
+    '<li><a class="link-underline-swipe" href="https://www.cmu.edu/faculty-staff">Faculty &amp; Staff</a></li>' +
+    '<li><a class="link-underline-swipe" href="https://www.cmu.edu/engage/alumni/">Alumni</a></li>' +
+    '<li><a class="link-underline-swipe" href="https://www.cmu.edu/directory-contact">Office Directory</a></li></ul>' +
+    '<ul class="Header__actions"><li><a class="Button" href="https://www.cmu.edu/visit/">Visit</a></li>' +
+    '<li><a class="Button" href="https://givenow.cmu.edu/">Give</a></li></ul>';
+  var LANGUAGE =
+    '<nav class="cmu-Language" aria-label="Language"><ul>' +
+    '<li><a href="layout.html#try-header" lang="en" hreflang="en" aria-current="page">English</a></li>' +
+    '<li><a href="layout.html#language" lang="es" hreflang="es">Español</a></li></ul></nav>';
+  var SEARCH =
+    '<div id="main-search-nav" class="contents kit-try-added">' +
+    '<button class="Header__search-toggle" aria-label="Toggle search" title="Toggle search" aria-expanded="false"></button>' +
+    '<div class="Header__search"><div class="Header__form-wrapper">' +
+    '<p class="Header__heading">What can we help you find?</p>' +
+    '<form class="Header__form" action="https://search.cmu.edu" method="get">' +
+    '<label class="Header__label" aria-label="Search"><input class="Header__input" type="search" name="q" placeholder="Search"></label>' +
+    '<button class="Header__submit" type="submit" aria-label="Submit" title="Submit"></button></form></div></div></div>';
+  var ACTING =
+    '<form class="cmu-ActingBar kit-try-added"><p>You’re acting as Andrew Carnegie (ac00)</p>' +
     '<button type="submit" class="Button cmu-small">Stop Acting as Andrew Carnegie</button></form>';
-  var searchForm =
-    '<form action="https://search.cmu.edu" class="search search-form kit-try-added" method="get">' +
-    '<label><span>Search</span> <input aria-label="Search" name="q" placeholder="Search"></label>' +
-    '<button title="Submit" type="submit">Search</button></form>';
   function html(h) {
     var t = document.createElement("template");
     t.innerHTML = h;
     return t.content.firstChild;
   }
-  function menuLists() {
-    return document.querySelectorAll("#nav > ul, nav.tree > div > ul, nav.tree > ul");
-  }
-  // A logo needs the name and its h2 wrapped in a div, with the linked image
-  // right after it and no space between (see Site Name)
-  var sitename = document.getElementById("sitename");
-  function setLogo(on) {
-    var wrap = sitename.querySelector(":scope > .kit-try-name");
-    if (on && !wrap) {
-      wrap = document.createElement("div");
-      wrap.className = "kit-try-name";
-      while (sitename.firstChild) wrap.appendChild(sitename.firstChild);
-      sitename.appendChild(wrap);
-      sitename.appendChild(
-        html(
-          // A placeholder from PlaceMellon: Scotty on white, about as tall as the name and h2
-          '<a class="kit-try-logo" href="https://placemellon.andrew.cmu.edu/"><img src="https://placemellon.andrew.cmu.edu/110.svg?scotty=bust" width="110" height="110" alt="Logo placeholder"></a>',
-        ),
-      );
-    } else if (!on && wrap) {
-      sitename.querySelector(".kit-try-logo").remove();
-      while (wrap.firstChild) sitename.insertBefore(wrap.firstChild, wrap);
-      wrap.remove();
-    }
+  // Build the bar's contents, once for the top of the header and once for
+  // the end of the menu, where phones show it
+  function utility(mobile) {
+    var inner =
+      (state.language === "on" ? LANGUAGE : "") +
+      (state.utility === "link" ? LINK : state.utility === "audience" ? AUDIENCE : "");
+    if (!inner) return null;
+    return html(
+      '<div class="Header__utility kit-try-added' +
+        (mobile ? " Header__utility--mobile" : "") +
+        '">' +
+        inner +
+        "</div>",
+    );
   }
   function apply() {
     document.querySelectorAll(".kit-try-added").forEach(function (el) {
       el.remove();
     });
-    if (sitename) setLogo(state.logo === "on");
-    roof.classList.toggle("red", state.roof === "red");
-    roof.classList.toggle("darkgrey", state.roof === "gray");
-    roof.classList.toggle("invert", state.roof !== "white");
-    var row = roof.querySelector(":scope > div");
+    document.body.classList.remove("search-open");
+    var top = utility(false);
+    if (top) header.prepend(top);
+    var menu = header.querySelector(".Header__menu");
+    var bottom = utility(true);
+    if (menu && bottom) menu.appendChild(bottom);
     if (state.search === "on") {
-      row.querySelector(".menu-btn").after(html(searchForm));
-      var tree = document.querySelector("nav.tree");
-      if (tree) tree.querySelector(".menu-btn").after(html(searchForm));
-    }
-    if (state.account !== "none") {
-      var inn = state.account === "in",
-        pic =
-          state.photo === "on"
-            ? '<img class="cmu-ProfilePicture" src="images/scotty.png" alt="">'
-            : "",
-        prefs = state.prefs === "on" ? '<a href="accounts.html#preferences">Preferences</a>' : "";
-      var a = html(
-        inn
-          ? '<a class="cmu-Account is-open kit-try-added" href="#nav">' +
-              pic +
-              "Andrew Carnegie</a>"
-          : '<a class="cmu-Account kit-try-added" href="layout.html#try-header">Sign In</a>',
-      );
-      if (inn)
-        a.addEventListener("click", function (e) {
-          e.preventDefault();
-          roof.querySelector(".menu-btn").click();
-        });
-      row.appendChild(a);
-      menuLists().forEach(function (ul) {
-        ul.prepend(
-          html(
-            inn
-              ? '<li class="secondary cmu-AccountMenu kit-try-added"><a class="cmu-AccountMenu__name">' +
-                  pic +
-                  "Andrew Carnegie</a>" +
-                  prefs +
-                  '<a href="layout.html#try-header">Sign Out</a></li>'
-              : '<li class="secondary cmu-AccountMenu kit-try-added"><a href="layout.html#try-header">Sign In</a></li>',
-          ),
-        );
+      var primary = header.querySelector(".Header__primary");
+      var search = html(SEARCH);
+      primary.appendChild(search);
+      // Open and close the panel as the kit's script does for the header's
+      // own search button, which it set up before this one existed
+      var toggle = search.querySelector(".Header__search-toggle");
+      toggle.addEventListener("click", function () {
+        var open = toggle.getAttribute("aria-expanded") !== "true";
+        toggle.setAttribute("aria-expanded", open ? "true" : "false");
+        document.body.classList.toggle("search-open", open);
       });
     }
     var acting = state.acting === "on";
     document.body.classList.toggle("cmu-acting-as", acting);
     if (acting) {
-      var bar = html(actingBar);
+      var bar = html(ACTING);
       bar.addEventListener("submit", function (e) {
         e.preventDefault();
         set("acting", "off");
@@ -965,7 +889,7 @@ document.querySelectorAll("[data-kit-filters]").forEach(function (box) {
   function set(k, v) {
     state[k] = v;
     try {
-      sessionStorage.setItem("kit-header", JSON.stringify(state));
+      sessionStorage.setItem("kit-header-1", JSON.stringify(state));
     } catch {
       /* storage can be blocked; keep going */
     }
@@ -988,17 +912,14 @@ document.querySelectorAll("[data-kit-filters]").forEach(function (box) {
     b.addEventListener("click", function () {
       state = Object.assign({}, DEFAULTS);
       try {
-        sessionStorage.removeItem("kit-header");
+        sessionStorage.removeItem("kit-header-1");
       } catch {
         /* storage can be blocked; keep going */
       }
       apply();
     });
   });
-  // Now, so the template's script copies the search and menu item into its
-  // menu as it builds it; and again once it has, for anything it rebuilt
   apply();
-  window.addEventListener("load", apply);
 })();
 
 // The Components table: sort by a column (click again to reverse), filter as
@@ -1099,25 +1020,6 @@ document.querySelectorAll("table[data-kit-sortable]").forEach(function (table) {
   });
   render();
 });
-
-// The template gives the header's tabs its hero-page style (nav.b, no line
-// under the tabs) when the page has any .hero, even one in an example. Once
-// it has run, take that off unless the page's own hero is there.
-function unHeroNav() {
-  var heroes = document.querySelectorAll(".hero");
-  var own = Array.prototype.some.call(heroes, function (h) {
-    return !h.closest(".kit-demo");
-  });
-  if (!own)
-    document.querySelectorAll("header nav.b").forEach(function (n) {
-      n.classList.remove("b");
-    });
-}
-if (document.readyState === "loading")
-  document.addEventListener("DOMContentLoaded", function () {
-    setTimeout(unHeroNav);
-  });
-else setTimeout(unHeroNav);
 
 // Code blocks, examples' and written ones alike: one block per line, so a
 // long line wraps with its continuation hanging under its own indent instead
@@ -1337,15 +1239,6 @@ document.querySelectorAll("[data-kit-suggest]").forEach(function (input) {
     );
   });
 });
-
-// Page Layout's Try It: while its form is on screen, the header it changes
-// stays pinned to the top of the window (docs.css), the way a scroll gallery
-// holds its picture while its steps go by
-var kitTryForm = document.querySelector("form.kit-try");
-if (kitTryForm && window.IntersectionObserver)
-  new IntersectionObserver(function (entries) {
-    document.body.classList.toggle("kit-pin-header", entries[0].isIntersecting);
-  }).observe(kitTryForm);
 
 // Two markups (line 1). These pages are in the new template's Drupal markup,
 // styled by all.css. Its Cascade markup (cascade.css, which restyles the

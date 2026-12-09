@@ -198,136 +198,6 @@
             <a aria-current="page">Messages and Progress</a>
           </nav>
         </div>
-        <div class="ContentSidebar__subnav flush">
-          <nav class="Subnav" aria-labelledby="kit-subnav-heading">
-            <h2 class="Subnav__heading" id="kit-subnav-heading">
-              <a href="./">Carnegie Mellon Web Kilt</a>
-              <button
-                class="Subnav__subtoggle"
-                aria-label="Toggle navigation"
-                aria-expanded="false"
-              ></button>
-            </h2>
-            <div class="Subnav__menu">
-              <ul>
-                <li>
-                  <span><a class="link-underline-swipe" href="install.html">Install</a></span>
-                  <button
-                    class="Subnav__subtoggle"
-                    aria-label="Toggle submenu"
-                    aria-expanded="false"
-                  ></button>
-                  <div class="Subnav__nested">
-                    <ul>
-                      <li>
-                        <a class="link-underline-swipe" href="quirks.html"
-                          ><span class="link">Template Quirks</span></a
-                        >
-                      </li>
-                    </ul>
-                  </div>
-                </li>
-                <li>
-                  <span><a class="link-underline-swipe" href="layout.html">Page Layout</a></span>
-                </li>
-                <li>
-                  <span><a class="link-underline-swipe" href="components.html">Components</a></span
-                  ><button
-                    class="Subnav__subtoggle"
-                    aria-label="Toggle submenu"
-                    aria-expanded="true"
-                  ></button>
-                  <div class="Subnav__nested">
-                    <ul>
-                      <li>
-                        <a class="link-underline-swipe" href="tops.html"
-                          ><span class="link">Page Tops</span></a
-                        >
-                      </li>
-                      <li>
-                        <a class="link-underline-swipe" href="sections.html"
-                          ><span class="link">Page Sections</span></a
-                        >
-                      </li>
-                      <li>
-                        <a class="link-underline-swipe" href="content.html"
-                          ><span class="link">Content</span></a
-                        >
-                      </li>
-                      <li>
-                        <a class="link-underline-swipe" href="sidebars.html"
-                          ><span class="link">Sidebars</span></a
-                        >
-                      </li>
-                      <li>
-                        <a class="link-underline-swipe" href="previews.html"
-                          ><span class="link">Link Previews</span></a
-                        >
-                      </li>
-                      <li>
-                        <a class="link-underline-swipe" href="people.html"
-                          ><span class="link">People</span></a
-                        >
-                      </li>
-                      <li>
-                        <a class="link-underline-swipe" href="news.html"
-                          ><span class="link">News and Events</span></a
-                        >
-                      </li>
-                      <li>
-                        <a class="link-underline-swipe" href="lists.html"
-                          ><span class="link">Lists and Tables</span></a
-                        >
-                      </li>
-                      <li>
-                        <a class="link-underline-swipe" href="forms.html"
-                          ><span class="link">Forms</span></a
-                        >
-                      </li>
-                      <li>
-                        <a class="link-underline-swipe" href="messages.html" aria-current="page"
-                          ><span class="link">Messages and Progress</span></a
-                        >
-                      </li>
-                      <li>
-                        <a class="link-underline-swipe" href="accounts.html"
-                          ><span class="link">Accounts</span></a
-                        >
-                      </li>
-                    </ul>
-                  </div>
-                </li>
-                <li>
-                  <span
-                    ><a class="link-underline-swipe" href="conventions.html">Conventions</a></span
-                  >
-                </li>
-                <li>
-                  <span><a class="link-underline-swipe" href="about.html">About</a></span
-                  ><button
-                    class="Subnav__subtoggle"
-                    aria-label="Toggle submenu"
-                    aria-expanded="false"
-                  ></button>
-                  <div class="Subnav__nested">
-                    <ul>
-                      <li>
-                        <a class="link-underline-swipe" href="gallery.html"
-                          ><span class="link">Gallery</span></a
-                        >
-                      </li>
-                      <li>
-                        <a class="link-underline-swipe" href="partner.html"
-                          ><span class="link">Partner With Us</span></a
-                        >
-                      </li>
-                    </ul>
-                  </div>
-                </li>
-              </ul>
-            </div>
-          </nav>
-        </div>
         <div class="ContentSidebar__content flush">
           <div class="Section kit-text">
             <div class="Common flush">
@@ -335,6 +205,17 @@
                 Telling people what happened, asking for a file in a dialog and showing how far
                 along something is.
               </p>
+              <nav class="RouterList cmu-OnThisPage" aria-labelledby="kit-on-this-page">
+                <p class="cmu-label" id="kit-on-this-page">On This Page</p>
+                <ul class="Router">
+                  <li><a href="#flash">Flash Messages</a></li>
+                  <li><a href="#dialog">Dialog</a></li>
+                  <li><a href="#kit-dialog-title">Remove the Syllabus?</a></li>
+                  <li><a href="#errors">Error Pages</a></li>
+                  <li><a href="#progress">Progress Bars</a></li>
+                  <li><a href="#outline">Progress Through Steps</a></li>
+                </ul>
+              </nav>
 
               <h2 id="flash">
                 Flash Messages
@@ -781,7 +662,8 @@ const props = defineProps({ error: Object });
               <p class="kit-classes">
                 <code>cmu-Stat</code>, <code>cmu-Stat__value</code>, <code>cmu-Stat__sub</code>,
                 <code>cmu-Meter</code>, <code>cmu-Pct</code> with <code>--high</code>,
-                <code>--mid</code>, <code>--low</code>, <code>cmu-Breakdown</code>
+                <code>--mid</code>, <code>--low</code>, <code>cmu-Breakdown</code>,
+                <code>cmu-Breakdown__more</code>
               </p>
               <!-- prettier-ignore -->
               <div class="kit-demo">
@@ -800,18 +682,35 @@ const props = defineProps({ error: Object });
         </div>
       </div>
 
-              <p>In use, on a page for someone who looks after three departments:</p>
-              <figure class="cmu-Shot cmu-Shot--browser">
-                <a href="images/hero-l1-people.jpg" data-cmu-zoom
-                  ><img
-                    src="images/hero-l1-people.jpg"
-                    alt="These docs' People page: the Team Grid's description and its Drupal example, with the side navigation on the right."
-                    width="600"
-                    height="450"
-                    loading="lazy"
-                /></a>
-                <figcaption>Select the screenshot to enlarge it.</figcaption>
-              </figure>
+              <h3 id="breakdown-more">With More Rows Folded</h3>
+              <p>
+                For a long breakdown, show the first few rows and fold the rest into a
+                <a href="lists.html#more">folded list</a> (<code>cmu-More</code>) with
+                <code>cmu-Breakdown__more</code>, after the rows:
+              </p>
+              <!-- prettier-ignore -->
+              <div class="kit-demo">
+        <div class="cmu-Stat">
+          <div>
+            <div class="cmu-label">Completion</div>
+            <div class="cmu-Stat__value">58%</div>
+            <div class="cmu-Stat__sub">71 sections across 5 departments</div>
+          </div>
+          <div class="cmu-Meter"><div style="width: 58%"></div></div>
+          <ul class="cmu-Breakdown">
+            <li><span class="cmu-code">ARC</span><div class="cmu-Meter"><div style="width: 90%"></div></div><span class="cmu-Pct cmu-Pct--high">90%</span></li>
+            <li><span class="cmu-code">CS</span><div class="cmu-Meter"><div style="width: 55%"></div></div><span class="cmu-Pct cmu-Pct--mid">55%</span></li>
+            <li><span class="cmu-code">ECE</span><div class="cmu-Meter"><div style="width: 20%"></div></div><span class="cmu-Pct cmu-Pct--low">20%</span></li>
+          </ul>
+          <details class="cmu-More cmu-Breakdown__more">
+            <summary><span class="cmu-More__link"><span class="cmu-More__closed">2 More</span><span class="cmu-More__open">Show Fewer</span></span></summary>
+            <ul class="cmu-Breakdown">
+              <li><span class="cmu-code">MSE</span><div class="cmu-Meter"><div style="width: 70%"></div></div><span class="cmu-Pct cmu-Pct--mid">70%</span></li>
+              <li><span class="cmu-code">STA</span><div class="cmu-Meter"><div style="width: 45%"></div></div><span class="cmu-Pct cmu-Pct--mid">45%</span></li>
+            </ul>
+          </details>
+        </div>
+      </div>
 
               <h2 id="outline">
                 Progress Through Steps
@@ -875,7 +774,7 @@ const props = defineProps({ error: Object });
           <div class="Section__main flush">
             <div class="PreFooter theme-dark">
               <div class="Common flush">
-                <h3 class="h3">Carnegie Mellon Web Kilt</h3>
+                <h3 class="h3">Carnegie&nbsp;Mellon Web&nbsp;Kilt</h3>
                 <p>
                   <a
                     class="link-underline external"

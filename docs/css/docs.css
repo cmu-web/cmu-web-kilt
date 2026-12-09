@@ -21,13 +21,6 @@
   margin: 0;
   padding-right: 3.5rem;
 }
-/* A wide example is a real section of the page: no box around it */
-.kit-demo--wide {
-  margin: 0;
-  padding: 0;
-  border: 0;
-  background: none;
-}
 /* Examples side by side, wrapping on phones */
 .kit-demo--row {
   display: flex;
@@ -104,20 +97,8 @@
   padding: 1.5rem 0.75rem 0.5rem;
   font-size: 0.85rem;
 }
-/* Background patterns: three to a row, wide enough to see the pattern */
-.kit-swatches--tall {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-}
-@media (max-width: 600px) {
-  .kit-swatches--tall {
-    grid-template-columns: minmax(0, 1fr);
-  }
-}
-.kit-swatches--tall > div {
-  min-height: 9rem;
-}
-/* Try the Header: a form of radio buttons and checkboxes in three groups
-   side by side, at full size like any form */
+/* Try the Header: a form of choices in groups side by side, at full size
+   like any form */
 .kit-try {
   font-size: 1rem;
   display: grid;
@@ -275,17 +256,6 @@ td > .kit-where {
 .kit-unavailable + p {
   margin-top: 1rem;
 }
-/* Page Layout's Try It: while its form is on screen, the header it changes
-   stays pinned at the top of the window (docs.js); not on short screens,
-   where the header would cover the form */
-@media (min-height: 640px) {
-  body.kit-pin-header #container > header {
-    position: sticky;
-    top: 0;
-    z-index: 20;
-    background: #fff;
-  }
-}
 
 /* Line 1: an example in the Cascade markup, in a frame on cascade.css */
 .kit-demo--framed {
@@ -333,9 +303,6 @@ td > .kit-where {
 .ContentSidebar__content > .kit-text:not(:first-child):has(> .Common > h2[id]:first-child),
 .ContentSidebar__content > .kit-text > .Common > h2[id]:not(:first-child) {
   margin-top: var(--panel);
-}
-.kit-split > .kit-aside {
-  margin-top: 1.5rem;
 }
 
 /* A section with a background in an example: the template takes the padding
