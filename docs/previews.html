@@ -405,8 +405,8 @@
                 </li>
                 <li>
                   <strong>Alt text:</strong> Name the site and say what the page shows, such as
-                  &ldquo;Equipment Checkout's home page: Reserve a Camera Kit, beside a photo of a
-                  camera kit.&rdquo;
+                  &ldquo;The Sweepstakes home page: Register a Team, beside a photo of a buggy
+                  team.&rdquo;
                 </li>
                 <li>
                   <strong>Nothing private:</strong> No one's name, data or messages. Use sample data
@@ -436,20 +436,20 @@
               <p>
                 <a class="external" href="https://ogp.me/">Open Graph tags</a> describe the page for
                 apps that generate previews. Add them to the page's <code>&lt;head&gt;</code>. This
-                example is for an equipment reservation page:
+                example is for a team registration page:
               </p>
               <pre
                 class="kit-code"
                 data-kit-demo-code
-              ><code>&lt;meta property="og:site_name" content="Equipment Checkout"&gt;
-&lt;meta property="og:title" content="Reserve a Camera Kit - Equipment Checkout"&gt;
-&lt;meta property="og:description" content="Cameras, laptops and lights, free for CMU courses."&gt;
-&lt;meta property="og:url" content="https://www.cmu.edu/equipment/reserve.html"&gt;
+              ><code>&lt;meta property="og:site_name" content="Spring Carnival Sweepstakes"&gt;
+&lt;meta property="og:title" content="Register a Team - Spring Carnival Sweepstakes"&gt;
+&lt;meta property="og:description" content="Heats run on the Friday and Saturday mornings of Spring Carnival."&gt;
+&lt;meta property="og:url" content="https://www.cmu.edu/buggy/register.html"&gt;
 &lt;meta property="og:type" content="website"&gt;
-&lt;meta property="og:image" content="https://www.cmu.edu/equipment/images/preview.jpg"&gt;
+&lt;meta property="og:image" content="https://www.cmu.edu/buggy/images/preview.jpg"&gt;
 &lt;meta property="og:image:width" content="1200"&gt;
 &lt;meta property="og:image:height" content="630"&gt;
-&lt;meta property="og:image:alt" content="Equipment Checkout's home page: Reserve a Camera Kit, beside a photo of a camera kit."&gt;
+&lt;meta property="og:image:alt" content="The Sweepstakes home page: Register a Team, beside a photo of a buggy team."&gt;
 &lt;meta name="twitter:card" content="summary_large_image"&gt;</code></pre>
               <div class="kit-cms" data-cms="Cascade">
                 <p class="cmu-label kit-cms-label">In Cascade</p>
@@ -490,24 +490,24 @@
                 <p>
                   Put the tags in the layout, filled in from each view, and set the app's public
                   address once (<code>config.x.public_url</code>). A view names itself with
-                  <code>&lt;% content_for :title, "Reserve a Camera Kit" %&gt;</code> and
+                  <code>&lt;% content_for :title, "Register a Team" %&gt;</code> and
                   <code>&lt;% content_for :description, "&hellip;" %&gt;</code>. The image goes in
                   <code>public/images/preview.jpg</code>.
                 </p>
                 <pre
                   class="kit-code"
                 ><code>&lt;%# app/views/layouts/application.html.erb, in &lt;head&gt; %&gt;
-&lt;% site = "Equipment Checkout" %&gt;
+&lt;% site = "Spring Carnival Sweepstakes" %&gt;
 &lt;% base = Rails.configuration.x.public_url %&gt;
 &lt;meta property="og:site_name" content="&lt;%= site %&gt;"&gt;
 &lt;meta property="og:title" content="&lt;%= content_for?(:title) ? "#{yield(:title)} - #{site}" : site %&gt;"&gt;
-&lt;meta property="og:description" content="&lt;%= content_for?(:description) ? yield(:description) : "Cameras, laptops and lights, free for CMU courses." %&gt;"&gt;
+&lt;meta property="og:description" content="&lt;%= content_for?(:description) ? yield(:description) : "Heats run on the Friday and Saturday mornings of Spring Carnival." %&gt;"&gt;
 &lt;meta property="og:url" content="&lt;%= base + request.path %&gt;"&gt;
 &lt;meta property="og:type" content="website"&gt;
 &lt;meta property="og:image" content="&lt;%= base %&gt;/images/preview.jpg"&gt;
 &lt;meta property="og:image:width" content="1200"&gt;
 &lt;meta property="og:image:height" content="630"&gt;
-&lt;meta property="og:image:alt" content="Equipment Checkout's home page: Reserve a Camera Kit, beside a photo of a camera kit."&gt;
+&lt;meta property="og:image:alt" content="The Sweepstakes home page: Register a Team, beside a photo of a buggy team."&gt;
 &lt;meta name="twitter:card" content="summary_large_image"&gt;</code></pre>
               </div>
               <div class="kit-framework" data-framework="Django">
@@ -521,15 +521,15 @@
                 <pre
                   class="kit-code"
                 ><code>{# templates/base.html, in &lt;head&gt;; {% load static %} at the top #}
-&lt;meta property="og:site_name" content="Equipment Checkout"&gt;
-&lt;meta property="og:title" content="{% if page_title %}{{ page_title }} - {% endif %}Equipment Checkout"&gt;
-&lt;meta property="og:description" content="{{ page_description|default:'Cameras, laptops and lights, free for CMU courses.' }}"&gt;
+&lt;meta property="og:site_name" content="Spring Carnival Sweepstakes"&gt;
+&lt;meta property="og:title" content="{% if page_title %}{{ page_title }} - {% endif %}Spring Carnival Sweepstakes"&gt;
+&lt;meta property="og:description" content="{{ page_description|default:'Heats run on the Friday and Saturday mornings of Spring Carnival.' }}"&gt;
 &lt;meta property="og:url" content="{{ PUBLIC_URL }}{{ request.path }}"&gt;
 &lt;meta property="og:type" content="website"&gt;
 &lt;meta property="og:image" content="{{ PUBLIC_URL }}{% static 'images/preview.jpg' %}"&gt;
 &lt;meta property="og:image:width" content="1200"&gt;
 &lt;meta property="og:image:height" content="630"&gt;
-&lt;meta property="og:image:alt" content="Equipment Checkout's home page: Reserve a Camera Kit, beside a photo of a camera kit."&gt;
+&lt;meta property="og:image:alt" content="The Sweepstakes home page: Register a Team, beside a photo of a buggy team."&gt;
 &lt;meta name="twitter:card" content="summary_large_image"&gt;</code></pre>
               </div>
               <div class="kit-framework" data-framework="Svelte">
@@ -544,25 +544,25 @@
                 <pre class="kit-code"><code>&lt;!-- src/routes/+layout.svelte --&gt;
 &lt;script&gt;
   import { page } from "$app/state";
-  const base = "https://equipment.andrew.cmu.edu";
+  const base = "https://buggy.andrew.cmu.edu";
   let { children } = $props();
 &lt;/script&gt;
 &lt;svelte:head&gt;
-  &lt;meta property="og:site_name" content="Equipment Checkout" /&gt;
+  &lt;meta property="og:site_name" content="Spring Carnival Sweepstakes" /&gt;
   &lt;meta property="og:url" content={base + page.url.pathname} /&gt;
   &lt;meta property="og:type" content="website" /&gt;
   &lt;meta property="og:image" content="{base}/images/preview.jpg" /&gt;
   &lt;meta property="og:image:width" content="1200" /&gt;
   &lt;meta property="og:image:height" content="630" /&gt;
-  &lt;meta property="og:image:alt" content="Equipment Checkout's home page: Reserve a Camera Kit, beside a photo of a camera kit." /&gt;
+  &lt;meta property="og:image:alt" content="The Sweepstakes home page: Register a Team, beside a photo of a buggy team." /&gt;
   &lt;meta name="twitter:card" content="summary_large_image" /&gt;
 &lt;/svelte:head&gt;
 {@render children()}
 
-&lt;!-- src/routes/reserve/+page.svelte --&gt;
+&lt;!-- src/routes/register/+page.svelte --&gt;
 &lt;svelte:head&gt;
-  &lt;meta property="og:title" content="Reserve a Camera Kit - Equipment Checkout" /&gt;
-  &lt;meta property="og:description" content="Cameras, laptops and lights, free for CMU courses." /&gt;
+  &lt;meta property="og:title" content="Register a Team - Spring Carnival Sweepstakes" /&gt;
+  &lt;meta property="og:description" content="Heats run on the Friday and Saturday mornings of Spring Carnival." /&gt;
 &lt;/svelte:head&gt;</code></pre>
               </div>
               <div class="kit-framework" data-framework="React">
@@ -578,15 +578,15 @@
                 <pre
                   class="kit-code"
                 ><code>&lt;!-- index.html, in &lt;head&gt;: the same for every page --&gt;
-&lt;meta property="og:site_name" content="Equipment Checkout"&gt;
-&lt;meta property="og:title" content="Equipment Checkout"&gt;
-&lt;meta property="og:description" content="Cameras, laptops and lights, free for CMU courses."&gt;
-&lt;meta property="og:url" content="https://equipment.andrew.cmu.edu/"&gt;
+&lt;meta property="og:site_name" content="Spring Carnival Sweepstakes"&gt;
+&lt;meta property="og:title" content="Spring Carnival Sweepstakes"&gt;
+&lt;meta property="og:description" content="Heats run on the Friday and Saturday mornings of Spring Carnival."&gt;
+&lt;meta property="og:url" content="https://buggy.andrew.cmu.edu/"&gt;
 &lt;meta property="og:type" content="website"&gt;
-&lt;meta property="og:image" content="https://equipment.andrew.cmu.edu/images/preview.jpg"&gt;
+&lt;meta property="og:image" content="https://buggy.andrew.cmu.edu/images/preview.jpg"&gt;
 &lt;meta property="og:image:width" content="1200"&gt;
 &lt;meta property="og:image:height" content="630"&gt;
-&lt;meta property="og:image:alt" content="Equipment Checkout's home page: Reserve a Camera Kit, beside a photo of a camera kit."&gt;
+&lt;meta property="og:image:alt" content="The Sweepstakes home page: Register a Team, beside a photo of a buggy team."&gt;
 &lt;meta name="twitter:card" content="summary_large_image"&gt;</code></pre>
               </div>
               <div class="kit-framework" data-framework="Vue">
@@ -602,15 +602,15 @@
                 <pre
                   class="kit-code"
                 ><code>&lt;!-- index.html, in &lt;head&gt;: the same for every page --&gt;
-&lt;meta property="og:site_name" content="Equipment Checkout"&gt;
-&lt;meta property="og:title" content="Equipment Checkout"&gt;
-&lt;meta property="og:description" content="Cameras, laptops and lights, free for CMU courses."&gt;
-&lt;meta property="og:url" content="https://equipment.andrew.cmu.edu/"&gt;
+&lt;meta property="og:site_name" content="Spring Carnival Sweepstakes"&gt;
+&lt;meta property="og:title" content="Spring Carnival Sweepstakes"&gt;
+&lt;meta property="og:description" content="Heats run on the Friday and Saturday mornings of Spring Carnival."&gt;
+&lt;meta property="og:url" content="https://buggy.andrew.cmu.edu/"&gt;
 &lt;meta property="og:type" content="website"&gt;
-&lt;meta property="og:image" content="https://equipment.andrew.cmu.edu/images/preview.jpg"&gt;
+&lt;meta property="og:image" content="https://buggy.andrew.cmu.edu/images/preview.jpg"&gt;
 &lt;meta property="og:image:width" content="1200"&gt;
 &lt;meta property="og:image:height" content="630"&gt;
-&lt;meta property="og:image:alt" content="Equipment Checkout's home page: Reserve a Camera Kit, beside a photo of a camera kit."&gt;
+&lt;meta property="og:image:alt" content="The Sweepstakes home page: Register a Team, beside a photo of a buggy team."&gt;
 &lt;meta name="twitter:card" content="summary_large_image"&gt;</code></pre>
               </div>
               <ul class="cmu-checks">
@@ -653,9 +653,9 @@
                 </li>
                 <li>
                   <strong>Build addresses from one setting:</strong> Keep the app's public address,
-                  such as <code>https://equipment.andrew.cmu.edu</code>, in its configuration and
-                  join each page's path to it. Don't use the address a request came in on: behind a
-                  proxy or on a test copy, it's the wrong one.
+                  such as <code>https://buggy.andrew.cmu.edu</code>, in its configuration and join
+                  each page's path to it. Don't use the address a request came in on: behind a proxy
+                  or on a test copy, it's the wrong one.
                 </li>
                 <li>
                   <strong>Serve the image from the app:</strong> Put
