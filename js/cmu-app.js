@@ -1028,9 +1028,9 @@
   startScrollGalleries(document);
   startCounts(document);
   startTimelines(document);
-  // Countdowns, sorting lists, email links, tabs, galleries and count-up stats
-  // added later start, a
-  // countdown whose date changes restarts, and suggestion lists show new options
+  // Start countdowns, sorting lists, email links, tabs, galleries and count-up
+  // stats added later, restart a countdown whose date changes, and show new
+  // options in suggestion lists
   new MutationObserver(function (changes) {
     changes.forEach(function (c) {
       if (c.type === "attributes") countdown(c.target);
