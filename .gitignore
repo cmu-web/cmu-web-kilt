@@ -13,3 +13,6 @@ packages/python/src/cmu_web_kilt/package.json
 packages/python/src/cmu_web_kilt/static/
 packages/python/dist/
 __pycache__/
+
+# lychee's link cache
+.lycheecache
