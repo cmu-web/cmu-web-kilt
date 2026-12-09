@@ -939,10 +939,15 @@
                 (<code>meta</code>). Light gray by default; green for done or available, amber for
                 waiting, missing, unavailable or overdue. Use amber, not red: a missing item isn't
                 an error. Pills stay on one line, except in app tables below 1200px. Choose a color
-                from the <a href="conventions.html#colors">color guide</a>.
+                from the <a href="conventions.html#colors">color guide</a>. For a label that isn't a
+                status, use blue for what something is and outline for a plain tag beside it, as the
+                <a href="gallery.html">Gallery</a> labels each site. To put pills beside a heading,
+                wrap them in <code>cmu-Pills</code>, which keeps them together when the heading
+                wraps.
               </p>
               <p class="kit-classes">
-                <code>cmu-Pill</code>, <code>cmu-Pill--green</code>, <code>cmu-Pill--amber</code>
+                <code>cmu-Pill</code>, <code>cmu-Pill--green</code>, <code>cmu-Pill--amber</code>,
+                <code>cmu-Pill--blue</code>, <code>cmu-Pill--outline</code>, <code>cmu-Pills</code>
               </p>
               <!-- prettier-ignore -->
               <div class="kit-demo">
@@ -951,6 +956,10 @@
           <span class="cmu-Pill cmu-Pill--amber">Syllabus Unavailable</span>
           <span class="cmu-Pill">No Syllabus Expected</span>
         </p>
+        <h3>
+          Sweepstakes Roll Times
+          <span class="cmu-Pills"><span class="cmu-Pill cmu-Pill--green">App</span><span class="cmu-Pill cmu-Pill--outline">Rails</span></span>
+        </h3>
       </div>
 
               <!-- The old address, content.html#captions, still lands here -->

@@ -157,10 +157,10 @@
   content: " ";
 }
 
-/* What a component needs, after its heading's name: Template, CMS
-   (cmu-cms.css) or App (cmu-app.css), and Script when it needs cmu-app.js.
-   Square labels in the template's date badge type (meta), light gray; Script
-   in amber, the one that adds a file */
+/* What a component needs, after its heading's name: Template (light gray),
+   CMS (cmu-cms.css, blue) or App (cmu-app.css, green), and Script (amber)
+   when it needs cmu-app.js. Square labels in the template's date badge type
+   (meta), in the pill colors */
 .kit-where {
   display: inline-flex;
   flex-wrap: wrap;
@@ -187,6 +187,16 @@
   box-shadow: none;
   outline: 1px solid var(--gray-medium);
   outline-offset: -1px;
+}
+.kit-where .kit-where-cms,
+.kit-key.kit-where-cms {
+  background: var(--cmu-blue-tint);
+  color: var(--cmu-blue);
+}
+.kit-where .kit-where-app,
+.kit-key.kit-where-app {
+  background: var(--cmu-green-tint);
+  color: var(--cmu-green);
 }
 .kit-where .kit-where-script,
 .kit-key.kit-where-script {

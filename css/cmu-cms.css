@@ -15,8 +15,8 @@
 }
 
 /* Kit colors: the template's own variables where it has one (fallbacks for
-   pages without the template), plus green and amber for status, which the
-   template doesn't have */
+   pages without the template), plus green and amber for status and blue for
+   a label, which the template doesn't have */
 :root {
   --cmu-red: var(--carnegie-red, #c41230);
   --cmu-ink: var(--black, #000);
@@ -29,6 +29,9 @@
   --cmu-amber: #6b4d00;
   --cmu-amber-tint: #fff4d6;
   --cmu-gold: #fdb515;
+  /* CMU's Blue Thread */
+  --cmu-blue: #043673;
+  --cmu-blue-tint: #e9eff7;
   --cmu-gray: var(--black, #000);
   --cmu-gray-tint: var(--gray-light, #f2f2f2);
   /* Sliders and progress bars in CMU red instead of the browser's blue */
@@ -1720,6 +1723,27 @@ table.cmu-Compare {
 .cmu-Pill--amber {
   background: var(--cmu-amber-tint);
   color: var(--cmu-amber);
+}
+/* Labels that aren't a status: blue for what something is, outline for a
+   plain tag beside it, such as what a site is built with */
+.cmu-Pill--blue {
+  background: var(--cmu-blue-tint);
+  color: var(--cmu-blue);
+}
+.cmu-Pill--outline {
+  background: var(--white, #fff);
+  color: var(--cmu-ink);
+  box-shadow: inset 0 0 0 1px var(--gray-medium, #948f8f);
+}
+/* Pills beside a heading's text: kept together, wrapping as one group. The
+   space before the group sets it apart, and drops away when it wraps, so a
+   group on its own line starts flush. */
+.cmu-Pills {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  vertical-align: middle;
+  line-height: 1.4;
 }
 
 /* Update (the template's announcement strip): on a wide screen the template
