@@ -196,6 +196,12 @@
 button.Button {
   cursor: pointer;
 }
+/* A Buttons group with a call to action (Button--alt) in it: every button
+   as tall as the tallest, so a Button beside the taller call to action
+   matches it */
+.Buttons:has(> .Button--alt) {
+  align-items: stretch;
+}
 
 /* Small capitals in the template's eyebrow type. text-eyebrow, above a
    heading, is a template fill-in for the Cascade markup (#container): all.css
