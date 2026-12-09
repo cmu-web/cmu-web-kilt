@@ -402,25 +402,31 @@
               </p>
               <p>
                 The button has no words, so give it an <code>aria-label</code>, and the field a
-                label that names what it searches.
+                label that names what it searches. Put it in a
+                <code>Section--centered-left</code> section, which keeps the field to its heading's
+                width.
               </p>
               <p class="kit-classes">
-                <code>Search__form-wrapper</code>, <code>Search__heading</code>,
-                <code>Search__subheading</code>, <code>Search__form</code>,
-                <code>Search__input</code>, <code>Search__submit</code>
+                <code>Section--centered-left</code>, <code>Search__form-wrapper</code>,
+                <code>Search__heading</code>, <code>Search__subheading</code>,
+                <code>Search__form</code>, <code>Search__input</code>, <code>Search__submit</code>
               </p>
             </div>
           </div>
           <div class="kit-variant" data-markup="drupal">
             <!-- prettier-ignore -->
-            <div class="kit-demo">
-<div class="Search__form-wrapper">
-  <p class="Search__heading">Search Teams</p>
-  <p class="Search__subheading">Enter a team or a driver, then press Search.</p>
-  <form class="Search__form" action="/teams" method="get" role="search">
-    <label class="Search__label" aria-label="Search teams"><input class="Search__input" name="q" type="search" placeholder="What are you looking for?"></label>
-    <button class="Search__submit" type="submit" aria-label="Search"></button>
-  </form>
+            <div class="kit-demo" data-frame data-frame-width="1280">
+<div class="Section Section--centered-left">
+  <div>
+    <div class="Search__form-wrapper">
+      <p class="Search__heading">Search Teams</p>
+      <p class="Search__subheading">Enter a team or a driver, then press Search.</p>
+      <form class="Search__form" action="/teams" method="get" role="search">
+        <label class="Search__label" aria-label="Search teams"><input class="Search__input" name="q" type="search" placeholder="What are you looking for?"></label>
+        <button class="Search__submit" type="submit" aria-label="Search"></button>
+      </form>
+    </div>
+  </div>
 </div>
 </div>
           </div>
