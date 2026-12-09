@@ -1,6 +1,15 @@
 <!doctype html>
 <html lang="en">
   <head>
+    <!-- Google Analytics -->
+    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-T56TMJLK"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() {
+        dataLayer.push(arguments);
+      }
+      gtag("js", new Date());
+    </script>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>
@@ -200,6 +209,20 @@
               <ul>
                 <li>
                   <span><a class="link-underline-swipe" href="install.html">Install</a></span>
+                  <button
+                    class="Subnav__subtoggle"
+                    aria-label="Toggle submenu"
+                    aria-expanded="false"
+                  ></button>
+                  <div class="Subnav__nested">
+                    <ul>
+                      <li>
+                        <a class="link-underline-swipe" href="quirks.html"
+                          ><span class="link">Template Quirks</span></a
+                        >
+                      </li>
+                    </ul>
+                  </div>
                 </li>
                 <li>
                   <span><a class="link-underline-swipe" href="layout.html">Page Layout</a></span>
@@ -525,7 +548,7 @@
             <p><a class="cmu-cta" href="#grid">Find a Club</a></p>
           </div>
           <div>
-            <img src="https://placemellon.andrew.cmu.edu/160?scotty-profile" alt="Scotty in a round profile picture." width="160" height="160">
+            <img src="https://placemellon.andrew.cmu.edu/160?scotty=profile" alt="Scotty in a round profile picture." width="160" height="160">
             <h2>Meet Scotty</h2>
             <p>The university's mascot, at every game.</p>
             <p><a class="cmu-cta" href="#grid">See the Schedule</a></p>
@@ -840,6 +863,109 @@
                   known, paste the HTML into a section's content.
                 </p>
               </div>
+              <h2 id="timeline-gallery" class="rule-top">
+                Timeline Gallery
+                <span class="kit-where"
+                  ><span
+                    class="kit-where-template"
+                    title="In the template's main stylesheet and script; nothing from the kit"
+                    >Template</span
+                  ><span class="kit-where-script" title="Requires cmu-app.js">Script</span></span
+                >
+              </h2>
+              <p>
+                One large photo at a time with a caption, picked from a column of small photos and
+                years beside it: <code>TimelineCarousel</code>, for a unit's history told in five or
+                six moments. On phones the years run in a row above the photo, with arrows on the
+                photo. It never moves by itself.
+              </p>
+              <p>
+                Give each photo's <code>data-flexscroll-item</code> its year in
+                <code>data-flexscroll-title</code>, and add one empty
+                <code>data-flexscroll-goto</code> button per photo; the script fills each with a
+                small copy of the photo and the year. The template's script runs it on the
+                template's own sites; elsewhere, <code>cmu-app.js</code> does the same. Without a
+                script, the photos sit in a row that scrolls sideways.
+              </p>
+              <p>
+                Put it in a <code>Section--black</code> section, since the years and their dashed
+                line are white. Use photos of the same shape, and keep each caption to a sentence or
+                two.
+              </p>
+              <p class="kit-classes">
+                <code>TimelineCarousel</code>, <code>data-flexscroll</code>,
+                <code>data-flexscroll-viewport</code>, <code>data-flexscroll-item</code>,
+                <code>data-flexscroll-title</code>, <code>flexscroll-area</code>,
+                <code>data-flexscroll-dots</code>, <code>data-flexscroll-goto</code>,
+                <code>data-flexscroll-counter</code>, <code>data-flexscroll-nav</code>,
+                <code>data-flexscroll-prev</code>, <code>data-flexscroll-next</code>
+              </p>
+            </div>
+          </div>
+          <div class="kit-variant" data-markup="drupal">
+            <!-- prettier-ignore -->
+            <div class="kit-demo" data-frame data-frame-width="1280">
+        <section class="Section Section--black">
+          <div class="Section__header flush">
+            <h2 class="h2">Twenty-Five Years of the Equipment Desk</h2>
+          </div>
+          <div class="Section__main flush">
+            <div class="TimelineCarousel">
+              <div data-flexscroll>
+                <div data-flexscroll-viewport>
+                  <div data-flexscroll-item data-flexscroll-title="2001">
+                    <figure class="Image">
+                      <img src="https://placemellon.andrew.cmu.edu/1600/900?category=campus" width="1600" height="900" alt="Placeholder photo of the Carnegie Mellon campus.">
+                      <figcaption class="Common flush"><p>The desk opens in a basement room with 12 cameras and a sign-out sheet.</p></figcaption>
+                    </figure>
+                  </div>
+                  <div data-flexscroll-item data-flexscroll-title="2009">
+                    <figure class="Image">
+                      <img src="https://placemellon.andrew.cmu.edu/1600/900?category=classrooms" width="1600" height="900" alt="Placeholder photo of a Carnegie Mellon classroom.">
+                      <figcaption class="Common flush"><p>Instructors can reserve kits for a whole class at once.</p></figcaption>
+                    </figure>
+                  </div>
+                  <div data-flexscroll-item data-flexscroll-title="2016">
+                    <figure class="Image">
+                      <img src="https://placemellon.andrew.cmu.edu/1600/900?category=labs" width="1600" height="900" alt="Placeholder photo of a Carnegie Mellon lab.">
+                      <figcaption class="Common flush"><p>Two recording rooms open next to the desk.</p></figcaption>
+                    </figure>
+                  </div>
+                  <div data-flexscroll-item data-flexscroll-title="2022">
+                    <figure class="Image">
+                      <img src="https://placemellon.andrew.cmu.edu/1600/900?category=life" width="1600" height="900" alt="Placeholder photo of Carnegie Mellon student life.">
+                      <figcaption class="Common flush"><p>Reservations move online, and loans can be renewed from a phone.</p></figcaption>
+                    </figure>
+                  </div>
+                  <div data-flexscroll-item data-flexscroll-title="2026">
+                    <figure class="Image">
+                      <img src="https://placemellon.andrew.cmu.edu/1601/900?category=campus" width="1600" height="900" alt="Placeholder photo of the Carnegie Mellon campus.">
+                      <figcaption class="Common flush"><p>The desk moves to the first floor, with room for 300 kits.</p></figcaption>
+                    </figure>
+                  </div>
+                </div>
+                <div class="flexscroll-area">
+                  <div data-flexscroll-dots>
+                    <button type="button" data-flexscroll-goto></button>
+                    <button type="button" data-flexscroll-goto></button>
+                    <button type="button" data-flexscroll-goto></button>
+                    <button type="button" data-flexscroll-goto></button>
+                    <button type="button" data-flexscroll-goto></button>
+                  </div>
+                </div>
+                <div data-flexscroll-counter></div>
+                <div data-flexscroll-nav>
+                  <button type="button" data-flexscroll-prev aria-label="Previous Photo"></button>
+                  <button type="button" data-flexscroll-next aria-label="Next Photo"></button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+          </div>
+          <div class="Section kit-text">
+            <div class="Common flush">
               <h2 id="scroll-gallery" class="rule-top">
                 Scroll Gallery
                 <span class="kit-where"
@@ -1303,7 +1429,7 @@
               <!-- prettier-ignore -->
               <div class="kit-demo">
 <div class="Testimonial theme-dark">
-  <figure class="Image"><img src="https://placemellon.andrew.cmu.edu/900/900.svg?scotty-bust" width="900" height="900" alt=""></figure>
+  <figure class="Image"><img src="https://placemellon.andrew.cmu.edu/900/900.svg?scotty=bust" width="900" height="900" alt=""></figure>
   <div class="Testimonial__content">
     <blockquote class="Testimonial__text flush">
       <div>
@@ -1356,9 +1482,8 @@
               <p>
                 Three or four numbers that say what a unit does, each with a short heading and a
                 sentence: <code>StatPanel</code>. Use real, current numbers, with the units in the
-                number ("1 Week") so they read on their own. On the template's own sites its script
-                counts up to them (<code>data-count</code>); write the number itself, which works
-                everywhere.
+                number ("1 Week") so they read on their own. To have the numbers count up as people
+                scroll to them, see <a href="#count-up">Count-Up Numbers</a>.
               </p>
               <p class="kit-classes">
                 <code>StatPanel</code>, <code>StatPanel__item</code>, <code>text-stat</code>,
@@ -1400,6 +1525,82 @@
             <div class="kit-cms" data-cms="Drupal">
               <p class="cmu-label kit-cms-label">In Drupal</p>
               <p>Unit sites build it with the <code>stats-panel</code> paragraph type.</p>
+            </div>
+          </div>
+          <div class="Section kit-text">
+            <div class="Common flush">
+              <h2 id="count-up" class="rule-top">
+                Count-Up Numbers
+                <span class="kit-where"
+                  ><span
+                    class="kit-where-template"
+                    title="In the template's main stylesheet and script; nothing from the kit"
+                    >Template</span
+                  ><span class="kit-where-script" title="Requires cmu-app.js">Script</span></span
+                >
+              </h2>
+              <p>
+                A number in a stat that counts up from zero the first time its section scrolls into
+                view, then stops. Put the number in a <code>span</code> with
+                <code>data-count</code> set to the same number, inside the <code>text-stat</code>.
+                Anything after the number, such as a plus sign, goes outside that
+                <code>span</code> so it doesn't count.
+              </p>
+              <p>
+                The template's script counts on the template's own sites; elsewhere,
+                <code>cmu-app.js</code> does the same. The number stays in the page, so it reads
+                without a script, screen readers hear only the final number, and nothing moves for
+                people who turn off motion.
+              </p>
+              <div class="cmu-callout">
+                <p class="cmu-label">Style</p>
+                <p>
+                  Write numbers as AP does: commas from 1,000 (<code>data-count="1,300"</code>), and
+                  a plus sign right after the number for "more than," with no space.
+                </p>
+              </div>
+              <p class="kit-classes">
+                <code>text-stat</code>, <code>data-count</code>, <code>data-count-start</code>
+              </p>
+              <p class="kit-markup-note">
+                <span class="cmu-label">Drupal Markup</span> In the Drupal stylesheet only;
+                <code>cascade.css</code> has no equivalent.
+              </p>
+            </div>
+          </div>
+          <div class="kit-variant" data-markup="drupal">
+            <!-- prettier-ignore -->
+            <div class="kit-demo">
+<div class="StatPanel">
+  <div class="StatPanel__item">
+    <div class="Common flush">
+      <h3 class="text-stat text-stat--lg"><span data-count="1,300">1,300</span>+</h3>
+      <h4 class="h3">Loans a Year</h4>
+      <p>Cameras, lights and microphones lent for CMU courses.</p>
+    </div>
+  </div>
+  <div class="StatPanel__item">
+    <div class="Common flush">
+      <h3 class="text-stat text-stat--lg"><span data-count="85">85</span></h3>
+      <h4 class="h3">Kits on the Shelf</h4>
+      <p>Ready to reserve any day the desk is open.</p>
+    </div>
+  </div>
+  <div class="StatPanel__item">
+    <div class="Common flush">
+      <h3 class="text-stat text-stat--lg"><span data-count="98">98</span>%</h3>
+      <h4 class="h3">Ready on Time</h4>
+      <p>Kits waiting at the desk when people arrive.</p>
+    </div>
+  </div>
+</div>
+</div>
+            <div class="kit-cms" data-cms="Drupal">
+              <p class="cmu-label kit-cms-label">In Drupal</p>
+              <p>
+                The template's stat paragraph types write <code>data-count</code> for each number
+                themselves.
+              </p>
             </div>
           </div>
           <div class="Section kit-text">
@@ -1533,7 +1734,7 @@
             <div class="kit-demo">
 <div class="TestimonialStats">
   <div class="TestimonialStats__card">
-    <figure class="Image"><img src="https://placemellon.andrew.cmu.edu/900/1600.svg?scotty-bust" width="900" height="1600" alt=""></figure>
+    <figure class="Image"><img src="https://placemellon.andrew.cmu.edu/900/1600.svg?scotty=bust" width="900" height="1600" alt=""></figure>
     <div class="TestimonialStats__card-content">
       <h2>Equipment That Shows Up</h2>
       <blockquote>
@@ -1548,6 +1749,79 @@
     <div class="Posts__item"><div class="flush"><p class="h3"><span class="text-stat">12</span> <span>Courses a Week</span></p><p>Recorded in the desk's rooms.</p></div></div>
   </div>
 </div>
+</div>
+          </div>
+          <div class="Section kit-text">
+            <div class="Common flush">
+              <h2 id="split-background" class="rule-top">
+                Photos on a Split Background
+                <span class="kit-where"
+                  ><span
+                    class="kit-where-template"
+                    title="In the template's main stylesheet and script; nothing from the kit"
+                    >Template</span
+                  ></span
+                >
+              </h2>
+              <p>
+                A black section whose background turns white partway down its photos, so the heading
+                sits on black and the words under each photo sit on white. Add
+                <code>Section--bg-split</code> to a <code>Section--black</code> section, with
+                <code>Section--centered</code> to center the heading. The black runs to the bottom
+                of the section's header plus a fixed depth into the photos, the same at every width,
+                so it ends about halfway down photos in a row of three.
+              </p>
+              <p>
+                Inside, a <code>VisualRouter</code> lays out its items three across on wide screens,
+                two on tablets and one on phones, where the black ends partway down the first photo.
+                Each item here is a photo with a short quote under it.
+              </p>
+              <p class="kit-classes">
+                <code>Section--bg-split</code>, <code>Section--black</code>,
+                <code>Section--centered</code>, <code>VisualRouter</code>,
+                <code>VisualRouter__item</code>, <code>VisualRouter__image</code>
+              </p>
+            </div>
+          </div>
+          <div class="kit-variant" data-markup="drupal">
+            <!-- prettier-ignore -->
+            <div class="kit-demo" data-frame data-frame-width="1280">
+<section class="Section Section--centered Section--black Section--bg-split">
+  <div class="Section__header flush">
+    <h2 class="h2">Learning at the Equipment Desk</h2>
+    <div class="Common flush">
+      <p>Students and instructors use the desk's cameras, lights and recording rooms in courses across campus.</p>
+    </div>
+    <div class="Buttons Buttons--alt">
+      <a href="#split-background" class="Button">Explore the Desk</a>
+    </div>
+  </div>
+  <div class="Section__main flush">
+    <div class="VisualRouter">
+      <div class="VisualRouter__item">
+        <div class="VisualRouter__image"><figure class="Image"><img src="https://placemellon.andrew.cmu.edu/768/512?category=life" width="768" height="512" alt="Placeholder photo of Carnegie Mellon student life."></figure></div>
+        <blockquote>
+          <p>The kit was ready the same afternoon, and our team was filming within the hour.</p>
+          <cite><strong>Margaret Morrison</strong><br>Student, College of Fine Arts</cite>
+        </blockquote>
+      </div>
+      <div class="VisualRouter__item">
+        <div class="VisualRouter__image"><figure class="Image"><img src="https://placemellon.andrew.cmu.edu/768/512?category=classrooms" width="768" height="512" alt="Placeholder photo of a Carnegie Mellon classroom."></figure></div>
+        <blockquote>
+          <p>I reserve a set of cameras for the whole class, and every group has one by Monday.</p>
+          <cite><strong>Andrew Carnegie</strong><br>Instructor, Heinz College</cite>
+        </blockquote>
+      </div>
+      <div class="VisualRouter__item">
+        <div class="VisualRouter__image"><figure class="Image"><img src="https://placemellon.andrew.cmu.edu/768/512?category=labs" width="768" height="512" alt="Placeholder photo of a Carnegie Mellon lab."></figure></div>
+        <blockquote>
+          <p>The recording room made our podcast sound like a real one.</p>
+          <cite><strong>Andrew Mellon</strong><br>Graduate Student, Tepper School of Business</cite>
+        </blockquote>
+      </div>
+    </div>
+  </div>
+</section>
 </div>
           </div>
           <div class="Section kit-text">
@@ -2106,7 +2380,19 @@
                 each, with an arrow that moves on hover. Use it in a column of a grid, under a small
                 heading, for three to six places people go from this page.
               </p>
-              <p class="kit-classes"><code>Router</code></p>
+              <p>
+                For a longer list that's the main way into a page's topics, such as a set of alerts
+                or services, put one <code>Router</code> in a <code>RouterList</code> with
+                <code>routerlist--two-column-grid</code>: its links run in two columns on wide
+                screens and one on phones, each a large link with its arrow. Use
+                <code>routerlist--one-column-grid</code> for a single column at reading width.
+              </p>
+              <p class="kit-classes">
+                <code>Router</code>, <code>RouterList</code>,
+                <code>routerlist--two-column-grid</code>, <code>routerlist--one-column-grid</code>
+              </p>
+              <h3>Under Small Headings</h3>
+              <p>Short lists side by side, each under its own heading:</p>
             </div>
           </div>
           <div class="kit-variants">
@@ -2176,6 +2462,40 @@
           </div>
         </div>
       </div>
+            </div>
+          </div>
+          <div class="Section kit-text">
+            <div class="Common flush">
+              <h3>In Two Columns</h3>
+              <p>One list under a section heading, two columns wide:</p>
+              <p class="kit-markup-note">
+                <span class="cmu-label">Drupal Markup</span> In the Drupal stylesheet only;
+                <code>cascade.css</code> has no equivalent.
+              </p>
+            </div>
+          </div>
+          <div class="kit-variant" data-markup="drupal">
+            <!-- prettier-ignore -->
+            <div class="kit-demo">
+<section class="Section">
+  <div class="Section__header flush">
+    <h2 class="h2">Reservations</h2>
+  </div>
+  <div class="Section__main flush">
+    <div class="RouterList routerlist--two-column-grid">
+      <ul class="Router">
+        <li><a href="#router">Reserve a Camera Kit</a></li>
+        <li><a href="#router">Book a Recording Room</a></li>
+        <li><a href="#router">Renew a Loan</a></li>
+        <li><a href="#router">Return Equipment</a></li>
+      </ul>
+    </div>
+  </div>
+</section>
+</div>
+            <div class="kit-cms" data-cms="Drupal">
+              <p class="cmu-label kit-cms-label">In Drupal</p>
+              <p>Unit sites build it with the <code>router-list</code> paragraph type.</p>
             </div>
           </div>
           <div class="Section kit-text">

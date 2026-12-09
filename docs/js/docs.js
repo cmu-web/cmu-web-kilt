@@ -148,6 +148,26 @@ document.querySelectorAll(".kit-demo").forEach(function (demo) {
   copy.querySelectorAll(".cmu-countdown-on").forEach(function (el) {
     el.classList.remove("cmu-countdown-on", "cmu-countdown-ended");
   });
+  // A count-up number back to the number itself
+  copy.querySelectorAll("[data-count]").forEach(function (el) {
+    var quiet = el.querySelector(":scope > .sr-only");
+    if (quiet) el.textContent = quiet.textContent;
+  });
+  // A timeline gallery's filled-in buttons, count and state
+  copy.querySelectorAll("[data-flexscroll]").forEach(function (root) {
+    root.removeAttribute("style");
+    root.querySelectorAll("[data-flexscroll-goto]").forEach(function (button) {
+      button.replaceChildren();
+      button.setAttribute("data-flexscroll-goto", "");
+      button.removeAttribute("aria-current");
+    });
+    root.querySelectorAll("[data-flexscroll-item]").forEach(function (item) {
+      item.removeAttribute("inert");
+    });
+    root.querySelectorAll("[data-flexscroll-counter]").forEach(function (counter) {
+      counter.replaceChildren();
+    });
+  });
   var lines = copy.innerHTML.replace(/^\s*\n|\s+$/g, "").split("\n");
   var indent = Math.min.apply(
     null,
@@ -819,7 +839,7 @@ document.querySelectorAll("[data-kit-filters]").forEach(function (box) {
       sitename.appendChild(
         html(
           // A placeholder from PlaceMellon: Scotty on white, about as tall as the name and h2
-          '<a class="kit-try-logo" href="https://placemellon.andrew.cmu.edu/"><img src="https://placemellon.andrew.cmu.edu/110.svg?scotty-bust" width="110" height="110" alt="Logo placeholder"></a>',
+          '<a class="kit-try-logo" href="https://placemellon.andrew.cmu.edu/"><img src="https://placemellon.andrew.cmu.edu/110.svg?scotty=bust" width="110" height="110" alt="Logo placeholder"></a>',
         ),
       );
     } else if (!on && wrap) {
@@ -844,7 +864,10 @@ document.querySelectorAll("[data-kit-filters]").forEach(function (box) {
     }
     if (state.account !== "none") {
       var inn = state.account === "in",
-        pic = state.photo === "on" ? '<img class="cmu-avatar" src="images/scotty.png" alt="">' : "",
+        pic =
+          state.photo === "on"
+            ? '<img class="cmu-profile-picture" src="images/scotty.png" alt="">'
+            : "",
         prefs = state.prefs === "on" ? '<a href="accounts.html#preferences">Preferences</a>' : "";
       var a = html(
         inn

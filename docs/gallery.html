@@ -1,6 +1,15 @@
 <!doctype html>
 <html lang="en">
   <head>
+    <!-- Google Analytics -->
+    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-T56TMJLK"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() {
+        dataLayer.push(arguments);
+      }
+      gtag("js", new Date());
+    </script>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>
@@ -195,6 +204,20 @@
               <ul>
                 <li>
                   <span><a class="link-underline-swipe" href="install.html">Install</a></span>
+                  <button
+                    class="Subnav__subtoggle"
+                    aria-label="Toggle submenu"
+                    aria-expanded="false"
+                  ></button>
+                  <div class="Subnav__nested">
+                    <ul>
+                      <li>
+                        <a class="link-underline-swipe" href="quirks.html"
+                          ><span class="link">Template Quirks</span></a
+                        >
+                      </li>
+                    </ul>
+                  </div>
                 </li>
                 <li>
                   <span><a class="link-underline-swipe" href="layout.html">Page Layout</a></span>
@@ -363,10 +386,10 @@
             <div id="web-jekyll">
               <figure class="cmu-shot cmu-shot--browser">
                 <a
-                  href="https://jekyllandplaid.andrew.cmu.edu/images/cmu-web-preview.webp"
+                  href="https://themes.andrew.cmu.edu/jekyll-and-plaid/0/images/cmu-web-preview.webp"
                   data-cmu-zoom
                   ><img
-                    src="https://jekyllandplaid.andrew.cmu.edu/images/cmu-web-preview.webp"
+                    src="https://themes.andrew.cmu.edu/jekyll-and-plaid/0/images/cmu-web-preview.webp"
                     alt="The Jekyll &amp; Plaid documentation home page."
                     width="1040"
                     height="656"
@@ -386,7 +409,7 @@
                 code blocks and callouts, and a layout for full-width pages.
               </p>
               <p>
-                <a class="external" href="https://jekyllandplaid.andrew.cmu.edu/"
+                <a class="external" href="https://themes.andrew.cmu.edu/jekyll-and-plaid/"
                   >Visit Jekyll &amp; Plaid's docs</a
                 >
               </p>

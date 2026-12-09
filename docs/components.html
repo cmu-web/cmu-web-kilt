@@ -1,6 +1,15 @@
 <!doctype html>
 <html lang="en">
   <head>
+    <!-- Google Analytics -->
+    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-T56TMJLK"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() {
+        dataLayer.push(arguments);
+      }
+      gtag("js", new Date());
+    </script>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Components - Carnegie Mellon Web Kilt - Carnegie Mellon University</title>
@@ -190,6 +199,20 @@
               <ul>
                 <li>
                   <span><a class="link-underline-swipe" href="install.html">Install</a></span>
+                  <button
+                    class="Subnav__subtoggle"
+                    aria-label="Toggle submenu"
+                    aria-expanded="false"
+                  ></button>
+                  <div class="Subnav__nested">
+                    <ul>
+                      <li>
+                        <a class="link-underline-swipe" href="quirks.html"
+                          ><span class="link">Template Quirks</span></a
+                        >
+                      </li>
+                    </ul>
+                  </div>
                 </li>
                 <li>
                   <span><a class="link-underline-swipe" href="layout.html">Page Layout</a></span>
@@ -896,6 +919,24 @@
                     </td>
                   </tr>
                   <tr>
+                    <td><a href="sections.html#count-up">Count-Up Numbers</a></td>
+                    <td class="cmu-fit">
+                      <span class="kit-where"
+                        ><span
+                          class="kit-where-template"
+                          title="In the template's main stylesheet and script; nothing from the kit"
+                          >Template</span
+                        ><span class="kit-where-script" title="Requires cmu-app.js"
+                          >Script</span
+                        ></span
+                      >
+                    </td>
+                    <td>Page Sections</td>
+                    <td>
+                      <code>text-stat</code>, <code>data-count</code>, <code>data-count-start</code>
+                    </td>
+                  </tr>
+                  <tr>
                     <td><a href="content.html#countdown">Countdown</a></td>
                     <td class="cmu-fit">
                       <span class="kit-where"
@@ -1004,7 +1045,7 @@
                       >
                     </td>
                     <td>News and Events</td>
-                    <td><code>events</code></td>
+                    <td><code>events</code>, <code>Events</code>, <code>Events__item</code></td>
                   </tr>
                   <tr>
                     <td><a href="news.html#events">Events From events.cmu.edu</a></td>
@@ -1094,6 +1135,24 @@
                     </td>
                     <td>Page Sections</td>
                     <td><code>grid column2 red invert</code>, <code>Button</code></td>
+                  </tr>
+                  <tr>
+                    <td><a href="news.html#featured-events">Featured Event With Dates</a></td>
+                    <td class="cmu-fit">
+                      <span class="kit-where"
+                        ><span
+                          class="kit-where-template"
+                          title="In the template's main stylesheet and script; nothing from the kit"
+                          >Template</span
+                        ></span
+                      >
+                    </td>
+                    <td>News and Events</td>
+                    <td>
+                      <code>FeaturedPosts--flip</code>, <code>Section--bg-split-alt</code>,
+                      <code>meta meta--alt</code>, <code>Posts__item</code>,
+                      <code>Posts__title</code>
+                    </td>
                   </tr>
                   <tr>
                     <td><a href="news.html#featured">Featured Story</a></td>
@@ -1403,7 +1462,11 @@
                       >
                     </td>
                     <td>Page Sections</td>
-                    <td><code>Router</code></td>
+                    <td>
+                      <code>Router</code>, <code>RouterList</code>,
+                      <code>routerlist--two-column-grid</code>,
+                      <code>routerlist--one-column-grid</code>
+                    </td>
                   </tr>
                   <tr>
                     <td><a href="lists.html#load-more">Load More</a></td>
@@ -1667,6 +1730,26 @@
                     </td>
                   </tr>
                   <tr>
+                    <td>
+                      <a href="sections.html#split-background">Photos on a Split Background</a>
+                    </td>
+                    <td class="cmu-fit">
+                      <span class="kit-where"
+                        ><span
+                          class="kit-where-template"
+                          title="In the template's main stylesheet and script; nothing from the kit"
+                          >Template</span
+                        ></span
+                      >
+                    </td>
+                    <td>Page Sections</td>
+                    <td>
+                      <code>Section--bg-split</code>, <code>Section--black</code>,
+                      <code>Section--centered</code>, <code>VisualRouter</code>,
+                      <code>VisualRouter__item</code>, <code>VisualRouter__image</code>
+                    </td>
+                  </tr>
+                  <tr>
                     <td><a href="content.html#pills">Pills</a></td>
                     <td class="cmu-fit">
                       <span class="kit-where"
@@ -1722,7 +1805,7 @@
                       >
                     </td>
                     <td>Accounts</td>
-                    <td><code>cmu-avatar</code></td>
+                    <td><code>cmu-profile-picture</code></td>
                   </tr>
                   <tr>
                     <td><a href="tops.html#program-hero">Program Hero</a></td>
@@ -2288,6 +2371,29 @@
                     <td>
                       <code>grid column4 darkgreen boxes</code>, <code>floatright</code>,
                       <code>aligncenter</code>, <code>bi</code>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td><a href="sections.html#timeline-gallery">Timeline Gallery</a></td>
+                    <td class="cmu-fit">
+                      <span class="kit-where"
+                        ><span
+                          class="kit-where-template"
+                          title="In the template's main stylesheet and script; nothing from the kit"
+                          >Template</span
+                        ><span class="kit-where-script" title="Requires cmu-app.js"
+                          >Script</span
+                        ></span
+                      >
+                    </td>
+                    <td>Page Sections</td>
+                    <td>
+                      <code>TimelineCarousel</code>, <code>data-flexscroll</code>,
+                      <code>data-flexscroll-viewport</code>, <code>data-flexscroll-item</code>,
+                      <code>data-flexscroll-title</code>, <code>flexscroll-area</code>,
+                      <code>data-flexscroll-dots</code>, <code>data-flexscroll-goto</code>,
+                      <code>data-flexscroll-counter</code>, <code>data-flexscroll-nav</code>,
+                      <code>data-flexscroll-prev</code>, <code>data-flexscroll-next</code>
                     </td>
                   </tr>
                   <tr>

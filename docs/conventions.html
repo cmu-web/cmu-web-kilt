@@ -1,6 +1,15 @@
 <!doctype html>
 <html lang="en">
   <head>
+    <!-- Google Analytics -->
+    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-T56TMJLK"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() {
+        dataLayer.push(arguments);
+      }
+      gtag("js", new Date());
+    </script>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Conventions - Carnegie Mellon Web Kilt - Carnegie Mellon University</title>
@@ -190,6 +199,20 @@
               <ul>
                 <li>
                   <span><a class="link-underline-swipe" href="install.html">Install</a></span>
+                  <button
+                    class="Subnav__subtoggle"
+                    aria-label="Toggle submenu"
+                    aria-expanded="false"
+                  ></button>
+                  <div class="Subnav__nested">
+                    <ul>
+                      <li>
+                        <a class="link-underline-swipe" href="quirks.html"
+                          ><span class="link">Template Quirks</span></a
+                        >
+                      </li>
+                    </ul>
+                  </div>
                 </li>
                 <li>
                   <span><a class="link-underline-swipe" href="layout.html">Page Layout</a></span>
@@ -315,7 +338,8 @@
                 names its own blocks in BEM style (<code>Block__part--variant</code>); keep them as
                 they are. The kit never copies the template's rules or values, and adds a class only
                 for what the template doesn't already do, such as <code>cmu-solid</code> on a
-                <code>Button</code>.
+                <code>Button</code>. A few have quirks worth knowing before you build; see
+                <a href="quirks.html">Template Quirks</a>.
               </li>
               <li>
                 <strong>Everything in the kit starts with <code>cmu-</code></strong
@@ -805,9 +829,7 @@
               CMU websites and web apps must meet WCAG 2.1 Level AA. The template and the kit's
               components give you a start; the words, headings, images and links are yours. The
               <a class="external" href="https://www.cmu.edu/computing/dao/">Digital Accessibility Office</a>
-              has guidance, training and help, and the CMU Web team's
-              <a class="external" href="https://www.cmu.edu/web/best-practices/accessibility/index.html">accessibility best practices</a>
-              cover Cascade sites.
+              has guidance, training and help. Cascade sites also have their own <a class="external" href="https://www.cmu.edu/web/best-practices/accessibility/index.html">accessibility best practices</a>.
             </p>
           </div><div class="Common flush kit-aside">
             <div class="list simple">

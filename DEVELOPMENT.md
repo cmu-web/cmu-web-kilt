@@ -1,17 +1,20 @@
 # Development
 
+Set up your computer once with
+[Working on CMU Web Projects](https://github.com/cmu-web/.github/blob/main/DEVELOPMENT.md);
+this page covers this project's own commands.
+
 The docs are the kit's working environment: edit a component, see it on a
 real CMU page and inspect the same markup a user will copy. This guide
 follows that cycle. For what belongs in the kit, start with
 [Contributing](CONTRIBUTING.md).
 
-## Get a Page Running
+## Run It
 
 Use the Node version in [`.node-version`](.node-version). From the checkout:
 
 ```bash
 npm ci
-npx prek install
 npm run docs
 ```
 
@@ -101,7 +104,7 @@ Run the commands that apply to the source you changed, in this order:
 Include generated changes with their source. Edit the source HTML to fix a
 mistake in generated content. Markdown-only edits skip these generators.
 
-## Check the Result
+## Check a Change
 
 Preview the changed example with realistic amounts of content and use its
 controls with a keyboard. For CSS changes, compare every docs page before
@@ -121,10 +124,13 @@ because of the ignore markers. Additional ignore markers are sometimes
 needed where template elements must touch without whitespace; explain
 those exceptions in a comment.
 
-The full check runs linting, formatting, release version and integrity
-checks, template class collision checks and validation of generated docs.
-It fetches CMU's live template CSS, so it runs with network access. CI runs the same
-command, including a weekly run to detect template changes.
+The everyday check is `npm run check`: it needs nothing beyond `npm ci`, plus
+network access, since it fetches CMU's live template CSS. It runs linting,
+formatting, release version and integrity checks, template class collision
+checks and validation of generated docs. The Check Code workflow runs the
+same command on every push and pull request, and weekly to catch template
+changes, and also runs the Rails package's tests (see
+[Work on the Rails Package](#work-on-the-rails-package)).
 
 ### When a Check Fails
 
@@ -138,16 +144,13 @@ command, including a weekly run to detect template changes.
 | The template cannot be fetched        | Restore network access and rerun the check                                                      |
 
 `npm run lint` and `npm run format:check` check without changing files.
-The hooks installed during setup run a subset of validation when you
-commit; run the full check before submitting. To run the hooks manually,
-use `npx prek run --all-files`.
 
 ## Maintain the CMU Web Preview
 
 The CMU Web projects each publish `/images/cmu-web-preview.webp` for the
 other projects' cards and gallery entries. In this repository, that file
 is `docs/images/cmu-web-preview.webp`. Keep it a clean landscape screenshot
-at 1040 by 656 pixels, without the decorative browser frame; the cards add
+at 1040 × 656 pixels, without the decorative browser frame; the cards add
 that frame themselves.
 
 Replace the image at the same path when the site changes. Consumers link
@@ -172,12 +175,18 @@ license and the version from `package.json` into the gem, and the build
 writes to `packages/rails/pkg/`. `rake clean` removes the copies, so a path
 gem uses the repository's files again. See
 [the gem's README](packages/rails/README.md#compatibility-and-integration-coverage)
-for integration coverage and [the CI workflow](.github/workflows/check.yml)
+for integration coverage and [the Check Code workflow](.github/workflows/check-code.yml)
 for the test matrix.
 
-## Prepare a Release
+## Publish the Docs
 
-Start on an up-to-date `0.x` with passing CI and a clean working tree.
+webkilt.andrew.cmu.edu serves line 1's docs at `/1/`, from a pinned release
+tag, so docs-only changes reach it with the next release. Line 1 has no
+GitHub Pages test copy yet.
+
+## Release
+
+Start on an up-to-date `1.x` with passing CI and a clean working tree.
 Choose a patch for fixes, a minor version for additions or a major version
 for incompatible changes to public classes, custom properties or hooks.
 
@@ -195,6 +204,66 @@ and integrity hashes from the browser files. Regenerating the component
 data afterward gives tools the same version and installation snippets.
 Run the Rails checks too: every release tag publishes the gem.
 
-Review and commit the complete release preparation. Prepare release notes
+Review and commit the complete release preparation, and write release notes
 that explain user-visible changes and give migration steps for incompatible
-changes. Continue with [publishing and verification](DEPLOYMENT.md#publish-a-release).
+ones.
+
+### Tag and Publish
+
+Confirm that the release commit is on `1.x`, the working tree is clean
+and the checks have passed. From that commit:
+
+```bash
+kit_version=$(node -p 'require("./package.json").version')
+git tag -a "$kit_version" -m "Carnegie Mellon Web Kilt $kit_version"
+git push origin 1.x "$kit_version"
+```
+
+Tags have no `v`. The push publishes the files through GitHub and makes
+them available to jsDelivr, and publishes the Rails gem to RubyGems. It does not update
+applications that already use the kit.
+
+### The Gem
+
+The [Publish Gem workflow](.github/workflows/publish-gem.yml) publishes the gem from
+each version tag with trusted publishing, so there's no API key. RubyGems.org
+trusts it as: GitHub Actions, owner `cmu-web`, repository `cmu-web-kilt`,
+workflow `publish-gem.yml` and environment `rubygems`. Renaming the workflow file
+stops publishing until that trusted publisher is changed to match.
+
+### Check the CDN
+
+Verify the CDN contents from the checkout of the published tag. This Bash
+example downloads each browser file and compares it with the tagged copy:
+
+```bash
+(
+  set -eu
+  kit_version=$(node -p 'require("./package.json").version')
+  kit_check_dir=$(mktemp -d)
+  trap 'rm -rf "$kit_check_dir"' EXIT
+  for file in css/cmu-cms.css css/cmu-app.css js/cmu-app.js; do
+    curl --fail --show-error --location \
+      "https://cdn.jsdelivr.net/gh/cmu-web/cmu-web-kilt@$kit_version/$file" \
+      --output "$kit_check_dir/asset"
+    cmp "$file" "$kit_check_dir/asset"
+    printf 'Verified %s\n' "$file"
+  done
+)
+```
+
+Allow time for a new tag to become available. All three comparisons must
+pass before announcing the release. Use the readable file URLs shown here;
+minified variants have different bytes and integrity hashes.
+
+Publish GitHub release notes from the tag once verification passes. Include
+migration steps for breaking changes. Deployments can then update their
+pinned version, dependency or vendored files and check the affected pages.
+
+### Correct a Bad Release
+
+Keep the published tag intact. jsDelivr caches versioned files, and
+consumers rely on those contents staying stable. Make the correction in a
+new patch release and explain which version it replaces in the release notes.
+An application rolling back restores its previous version and that
+version's files or integrity hashes.

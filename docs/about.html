@@ -1,6 +1,15 @@
 <!doctype html>
 <html lang="en">
   <head>
+    <!-- Google Analytics -->
+    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-T56TMJLK"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() {
+        dataLayer.push(arguments);
+      }
+      gtag("js", new Date());
+    </script>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>About - Carnegie Mellon Web Kilt - Carnegie Mellon University</title>
@@ -190,6 +199,20 @@
               <ul>
                 <li>
                   <span><a class="link-underline-swipe" href="install.html">Install</a></span>
+                  <button
+                    class="Subnav__subtoggle"
+                    aria-label="Toggle submenu"
+                    aria-expanded="false"
+                  ></button>
+                  <div class="Subnav__nested">
+                    <ul>
+                      <li>
+                        <a class="link-underline-swipe" href="quirks.html"
+                          ><span class="link">Template Quirks</span></a
+                        >
+                      </li>
+                    </ul>
+                  </div>
                 </li>
                 <li>
                   <span><a class="link-underline-swipe" href="layout.html">Page Layout</a></span>
@@ -416,6 +439,22 @@
                 has the code and documentation. To report a problem or suggest a component, open an
                 issue or send a pull request.
               </p>
+              <p>
+                The code and docs are under the
+                <a class="external" href="https://github.com/cmu-web/cmu-web-kilt/blob/1.x/LICENSE"
+                  >BSD 3-Clause License</a
+                >. It doesn't cover CMU's names, marks and artwork, or CMU's web template, which
+                pages load from www.cmu.edu.
+              </p>
+              <p>
+                Built a site or app with the Web Kilt?
+                <a
+                  class="external"
+                  href="https://docs.google.com/forms/d/e/1FAIpQLSdSdq2bVAyNyiUcqXex-Kr686RGS4_4pn0liGEi0cI9y48wHg/viewform"
+                  >Tell us about it</a
+                >
+                [login required] for the CMU Web Gallery.
+              </p>
             </div>
           </div>
           <div class="grid column4 grey boxes">
@@ -436,23 +475,6 @@
               </figure>
               <h2><a class="external" href="https://fencepost.andrew.cmu.edu/">FencePost</a></h2>
               <p>Link previews for Carnegie Mellon websites: the image and the Open Graph tags.</p>
-            </div>
-            <div>
-              <figure class="cmu-shot cmu-shot--browser">
-                <a href="https://jekyllandplaid.andrew.cmu.edu/" tabindex="-1" aria-hidden="true"
-                  ><img
-                    src="https://jekyllandplaid.andrew.cmu.edu/images/cmu-web-preview.webp"
-                    alt="Jekyll &amp; Plaid's home page."
-                    width="1040"
-                    height="656"
-                /></a>
-              </figure>
-              <h2>
-                <a class="external" href="https://jekyllandplaid.andrew.cmu.edu/"
-                  >Jekyll &amp; Plaid</a
-                >
-              </h2>
-              <p>A GitHub Pages theme that turns plain Markdown into pages in CMU style.</p>
             </div>
             <div>
               <figure class="cmu-shot cmu-shot--browser">
@@ -483,6 +505,48 @@
               <p>
                 QR codes with Carnegie Mellon character, from Scotty portraits to campus landmarks.
               </p>
+            </div>
+            <div>
+              <figure class="cmu-shot cmu-shot--browser">
+                <a
+                  href="https://themes.andrew.cmu.edu/jekyll-and-plaid/"
+                  tabindex="-1"
+                  aria-hidden="true"
+                  ><img
+                    src="https://themes.andrew.cmu.edu/jekyll-and-plaid/0/images/cmu-web-preview.webp"
+                    alt="Jekyll &amp; Plaid's home page."
+                    width="1040"
+                    height="656"
+                /></a>
+              </figure>
+              <p class="cmu-eyebrow">Site · Jekyll</p>
+              <h2>
+                <a class="external" href="https://themes.andrew.cmu.edu/jekyll-and-plaid/"
+                  >Jekyll &amp; Plaid</a
+                >
+              </h2>
+              <p>A GitHub Pages theme that turns plain Markdown into pages in CMU style.</p>
+            </div>
+            <div>
+              <figure class="cmu-shot cmu-shot--browser">
+                <a
+                  href="https://themes.andrew.cmu.edu/scaife-and-sound/"
+                  tabindex="-1"
+                  aria-hidden="true"
+                  ><img
+                    src="https://themes.andrew.cmu.edu/scaife-and-sound/0/images/cmu-web-preview.webp"
+                    alt="Scaife &amp; Sound's themed vault: the item list beside a CMU red side menu."
+                    width="1040"
+                    height="656"
+                /></a>
+              </figure>
+              <p class="cmu-eyebrow">App · Vaultwarden</p>
+              <h2>
+                <a class="external" href="https://themes.andrew.cmu.edu/scaife-and-sound/"
+                  >Scaife &amp; Sound</a
+                >
+              </h2>
+              <p>A Vaultwarden theme in CMU style, for the password manager's web vault.</p>
             </div>
           </div>
         </div>

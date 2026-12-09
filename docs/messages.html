@@ -1,6 +1,15 @@
 <!doctype html>
 <html lang="en">
   <head>
+    <!-- Google Analytics -->
+    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-T56TMJLK"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() {
+        dataLayer.push(arguments);
+      }
+      gtag("js", new Date());
+    </script>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>
@@ -195,6 +204,20 @@
               <ul>
                 <li>
                   <span><a class="link-underline-swipe" href="install.html">Install</a></span>
+                  <button
+                    class="Subnav__subtoggle"
+                    aria-label="Toggle submenu"
+                    aria-expanded="false"
+                  ></button>
+                  <div class="Subnav__nested">
+                    <ul>
+                      <li>
+                        <a class="link-underline-swipe" href="quirks.html"
+                          ><span class="link">Template Quirks</span></a
+                        >
+                      </li>
+                    </ul>
+                  </div>
                 </li>
                 <li>
                   <span><a class="link-underline-swipe" href="layout.html">Page Layout</a></span>
@@ -434,8 +457,8 @@
                   <a href="accounts.html#sign-in-box">Sign In box</a> instead.
                 </li>
                 <li>
-                  <strong>Keep codes and details out of the heading.</strong> The number can go in
-                  small text at the bottom, for anyone reporting it; stack traces and server
+                  <strong>Lead the heading with the code,</strong> as the template's own 404 does:
+                  "404: That's a ruff one. We couldn't fetch the page." Stack traces and server
                   messages belong in the logs.
                 </li>
               </ul>
@@ -474,8 +497,8 @@
               <p>The same voice for the others, each with the same help under it:</p>
               <ul>
                 <li>
-                  <strong>403:</strong> "403: Sit. Stay. This page is for the checkout desk staff."
-                  Then who to ask for access.
+                  <strong>403:</strong> "403: Sit. Stay. This page is for team captains." Then who
+                  to ask for access.
                 </li>
                 <li>
                   <strong>500:</strong> "500: We're chasing our tail. Something broke on our end."
@@ -499,12 +522,12 @@
 <section class="Section Section--no-hero">
   <div class="ContentSidebar__header flush">
     <h1>Page Not Found</h1>
-    <nav class="Breadcrumbs" aria-label="Breadcrumbs"><a href="/">Equipment Checkout</a> / <a aria-current="page">Page Not Found</a></nav>
+    <nav class="Breadcrumbs" aria-label="Breadcrumbs"><a href="/">Home</a> / <a aria-current="page">Page Not Found</a></nav>
   </div>
 </section>
 <div class="Section Section--centered-left">
   <div class="columns">
-    <div class="flush"><img src="https://placemellon.andrew.cmu.edu/600/434.svg?scotty-bust" width="600" height="434" alt=""></div>
+    <div class="flush"><img src="https://placemellon.andrew.cmu.edu/600/434.svg?scotty=recumbent" width="600" height="434" alt=""></div>
     <div class="flush">
       <h2>404: That's a ruff one. We couldn't fetch the page.</h2>
       <p>The page may have moved, or the address may have a typo. Try one of these, or search.</p>
@@ -514,18 +537,18 @@
 <div class="Section Section--centered-left">
   <div class="Search__form-wrapper">
     <form class="Search__form" action="/search" method="get" role="search">
-      <label class="Search__label" aria-label="Search this site"><input class="Search__input" name="q" type="search" placeholder="Search Equipment Checkout"></label>
+      <label class="Search__label" aria-label="Search this site"><input class="Search__input" name="q" type="search" placeholder="Search Buggy"></label>
       <button class="Search__submit" type="submit" aria-label="Search"></button>
     </form>
   </div>
   <div class="RouterList">
     <ul class="Router">
-      <li><a href="/">Equipment Checkout Home</a></li>
-      <li><a href="/equipment">Browse Equipment</a></li>
-      <li><a href="/reservations">My Reservations</a></li>
+      <li><a href="/">Buggy Home</a></li>
+      <li><a href="/teams">Teams</a></li>
+      <li><a href="/roll-times">Roll Times</a></li>
     </ul>
   </div>
-  <p>Followed a link here? <a href="mailto:ac00@andrew.cmu.edu?subject=Broken%20link">Tell us where it was</a>, and we'll fix it.</p>
+  <p>Followed a link here? <a href="mailto:example@cmu.edu?subject=Broken%20link">Tell us where it was</a>, and we'll fix it.</p>
 </div>
 </div>
             <div class="kit-cms" data-cms="Drupal">

@@ -312,6 +312,15 @@ td > .kit-where {
   height: 20rem;
   border: 0;
 }
+/* A frame laid out at a set width (data-frame-width) and scaled down to fit:
+   the template's iframe rule (max-width: 100%) held it to the box's width, so
+   its page never reached that width */
+.kit-demo[data-frame-width] {
+  overflow: hidden;
+}
+.kit-demo[data-frame-width] .kit-frame {
+  max-width: none;
+}
 .kit-markup-pick,
 .kit-markup-note {
   margin: 1rem 0 0;

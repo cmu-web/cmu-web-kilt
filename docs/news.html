@@ -1,6 +1,15 @@
 <!doctype html>
 <html lang="en">
   <head>
+    <!-- Google Analytics -->
+    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-T56TMJLK"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() {
+        dataLayer.push(arguments);
+      }
+      gtag("js", new Date());
+    </script>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>
@@ -193,6 +202,20 @@
               <ul>
                 <li>
                   <span><a class="link-underline-swipe" href="install.html">Install</a></span>
+                  <button
+                    class="Subnav__subtoggle"
+                    aria-label="Toggle submenu"
+                    aria-expanded="false"
+                  ></button>
+                  <div class="Subnav__nested">
+                    <ul>
+                      <li>
+                        <a class="link-underline-swipe" href="quirks.html"
+                          ><span class="link">Template Quirks</span></a
+                        >
+                      </li>
+                    </ul>
+                  </div>
                 </li>
                 <li>
                   <span><a class="link-underline-swipe" href="layout.html">Page Layout</a></span>
@@ -669,7 +692,22 @@
                 <code>&lt;i&gt;</code> instead of <code>&lt;a&gt;</code>. It fits a sidebar box; add
                 <code>simple</code> for no gray.
               </p>
-              <p class="kit-classes"><code>events</code></p>
+              <p>
+                In the Drupal markup, each event is an <code>Events__item</code>: its date in a gray
+                box (<code>meta meta--alt</code>) above its title, which links to the event. The
+                list runs in two columns on wide screens.
+              </p>
+              <div class="cmu-callout">
+                <p class="cmu-label">Style</p>
+                <p>
+                  Write dates as AP does: abbreviate Jan., Feb., Aug., Sept., Oct., Nov. and Dec.
+                  with a day, spell out March through July, and add the year only when it isn't this
+                  year (&ldquo;Dec. 2,&rdquo; &ldquo;Jan. 13, 2027&rdquo;).
+                </p>
+              </div>
+              <p class="kit-classes">
+                <code>events</code>, <code>Events</code>, <code>Events__item</code>
+              </p>
             </div>
           </div>
           <div class="kit-variants">
@@ -677,8 +715,8 @@
               <!-- prettier-ignore -->
               <div class="kit-demo">
 <div class="Events">
-  <div class="Events__item"><div class="flush"><p class="meta meta--alt">Dec. 2, 2026</p><h3 class="h4"><a class="link-underline-show link-cover" href="#event-list">Lighting for Video: A Hands-On Workshop</a></h3></div></div>
-  <div class="Events__item"><div class="flush"><p class="meta meta--alt">Dec. 9, 2026</p><h3 class="h4"><a class="link-underline-show link-cover" href="#event-list">Recording Room Open House</a></h3></div></div>
+  <div class="Events__item"><div class="flush"><p class="meta meta--alt">Dec. 2</p><h3 class="h4"><a class="link-underline-show link-cover" href="#event-list">Lighting for Video: A Hands-On Workshop</a></h3></div></div>
+  <div class="Events__item"><div class="flush"><p class="meta meta--alt">Dec. 9</p><h3 class="h4"><a class="link-underline-show link-cover" href="#event-list">Recording Room Open House</a></h3></div></div>
   <div class="Events__item"><div class="flush"><p class="meta meta--alt">Jan. 13, 2027</p><h3 class="h4"><a class="link-underline-show link-cover" href="#event-list">Spring Camera Kit Orientation</a></h3></div></div>
 </div>
 </div>
@@ -716,6 +754,70 @@
                   <strong>Event RSS Feed</strong> instead.
                 </p>
               </div>
+              <h2 id="featured-events" class="rule-top">
+                Featured Event With Dates
+                <span class="kit-where"
+                  ><span
+                    class="kit-where-template"
+                    title="In the template's main stylesheet and script; nothing from the kit"
+                    >Template</span
+                  ></span
+                >
+              </h2>
+              <p>
+                One event large, with its photo, beside a short list of the next few: the
+                <a href="#featured">featured story</a> layout flipped
+                (<code>FeaturedPosts--flip</code>), so the list is on the left and the photo on the
+                right. Each date sits in a box above its title, red on the photo and gray in the
+                list. Put it in a <code>Section--gray</code> section with
+                <code>Section--bg-split-alt</code>, whose gray runs behind the list and stops
+                partway under the photo, and end with a button to the full calendar.
+              </p>
+              <p>
+                On phones the photo comes first and the list follows it, one column. Show the date
+                and title only; the event's page has the time and place.
+              </p>
+              <p class="kit-classes">
+                <code>FeaturedPosts--flip</code>, <code>Section--bg-split-alt</code>,
+                <code>meta meta--alt</code>, <code>Posts__item</code>, <code>Posts__title</code>
+              </p>
+              <p class="kit-markup-note">
+                <span class="cmu-label">Drupal Markup</span> In the Drupal stylesheet only;
+                <code>cascade.css</code> has no equivalent.
+              </p>
+            </div>
+          </div>
+          <div class="kit-variant" data-markup="drupal">
+            <!-- prettier-ignore -->
+            <div class="kit-demo" data-frame data-frame-width="1280">
+<section class="Section Section--gray Section--bg-split-alt">
+  <div class="Section__main flush">
+    <div class="FeaturedPosts FeaturedPosts--flip">
+      <div class="FeaturedPosts__card theme-dark flush">
+        <figure class="Image"><img src="https://placemellon.andrew.cmu.edu/1000/1000?category=life" width="1000" height="1000" alt="Placeholder photo of Carnegie Mellon student life."></figure>
+        <div class="FeaturedPosts__content">
+          <p class="meta meta--alt">Nov. 30</p>
+          <h3 class="Posts__title"><a class="link-underline link-cover" href="#featured-events">Student Film Night</a></h3>
+        </div>
+      </div>
+      <div class="FeaturedPosts__list flush">
+        <h2 class="h2">Events</h2>
+        <div class="Posts__item"><div class="flush"><p class="meta meta--alt">Dec. 2</p><h3 class="Posts__title h5"><a class="link-underline link-cover" href="#featured-events">Lighting for Video: A Hands-On Workshop</a></h3></div></div>
+        <div class="Posts__item"><div class="flush"><p class="meta meta--alt">Dec. 9</p><h3 class="Posts__title h5"><a class="link-underline link-cover" href="#featured-events">Recording Room Open House</a></h3></div></div>
+        <div class="Posts__item"><div class="flush"><p class="meta meta--alt">Jan. 13, 2027</p><h3 class="Posts__title h5"><a class="link-underline link-cover" href="#featured-events">Spring Camera Kit Orientation</a></h3></div></div>
+      </div>
+    </div>
+  </div>
+  <div class="Section__footer flush">
+    <div class="Buttons Buttons--alt">
+      <a href="#featured-events" class="Button">Explore More Events</a>
+    </div>
+  </div>
+</section>
+</div>
+          </div>
+          <div class="Section kit-text">
+            <div class="Common flush">
               <h2 id="events" class="rule-top">
                 Events From events.cmu.edu
                 <span class="kit-where"

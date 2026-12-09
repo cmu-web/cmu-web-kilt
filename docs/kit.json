@@ -423,7 +423,7 @@
         "<section class=\"Section Section--gray\">\n  <div class=\"Section__header flush\"><h2>Ways to Get Started</h2></div>\n  <div class=\"Section__main flush\">\n    <div class=\"Panel\">\n    <div class=\"Panel__grid Panel__grid--3\">\n      <div class=\"Panel__item Common flush\">\n        <h3 class=\"Panel__heading h4\"><a href=\"#grid\">Reserve a Camera Kit</a></h3>\n        <p>Cameras, tripods and microphones for any CMU course, free for up to a week.</p>\n      </div>\n      <div class=\"Panel__item Common flush\">\n        <h3 class=\"Panel__heading h4\"><a href=\"#grid\">Book a Recording Room</a></h3>\n        <p>A quiet room with lights and a green screen, by the hour.</p>\n      </div>\n      <div class=\"Panel__item Common flush\">\n        <h3 class=\"Panel__heading h4\"><a href=\"#grid\">Learn the Equipment</a></h3>\n        <p>Short guides to each kit, from first charge to last frame.</p>\n      </div>\n    </div>\n    </div>\n  </div>\n</section>",
         "<div class=\"grid column3 grey boxes\">\n  <h1>Ways to Get Started</h1>\n  <div>\n    <h2>Write a Syllabus</h2>\n    <p>Communicate expectations, policies and a roadmap for the course.</p>\n    <p><a class=\"cmu-cta\" href=\"#grid\">Get Started</a></p>\n  </div>\n  <div>\n    <h2>Design a Course</h2>\n    <p>Set learning objectives and align assessments with them.</p>\n    <p><a class=\"cmu-cta\" href=\"#grid\">See Course Design Strategies</a></p>\n  </div>\n  <div>\n    <h2>Teach It</h2>\n    <p>Strategies for the classroom, in person and online.</p>\n    <p><a class=\"cmu-cta\" href=\"#grid\">See Strategies</a></p>\n  </div>\n</div>",
         "<section class=\"Section\">\n  <div class=\"Section__header flush\"><h2>Ways to Get Started</h2></div>\n  <div class=\"Section__main flush\">\n    <div class=\"Panel\">\n    <div class=\"Panel__grid Panel__grid--2\">\n      <div class=\"Panel__item Common flush\">\n        <h3 class=\"Panel__heading h4\"><a href=\"#grid\">Reserve a Camera Kit</a></h3>\n        <p>Cameras, tripods and microphones for any CMU course, free for up to a week.</p>\n      </div>\n      <div class=\"Panel__item Common flush\">\n        <h3 class=\"Panel__heading h4\"><a href=\"#grid\">Book a Recording Room</a></h3>\n        <p>A quiet room with lights and a green screen, by the hour.</p>\n      </div>\n    </div>\n    </div>\n  </div>\n</section>",
-        "<div class=\"grid column3 grey boxes cmu-cards-bottom\">\n  <div>\n    <img src=\"https://placemellon.andrew.cmu.edu/480/270?category=campus\" alt=\"Placeholder photo of the Carnegie Mellon campus.\" width=\"480\" height=\"270\">\n    <h2>Campus Tours</h2>\n    <p>Walk the campus with a student guide.</p>\n    <p><a class=\"cmu-cta\" href=\"#grid\">Book a Tour</a></p>\n  </div>\n  <div>\n    <img src=\"https://placemellon.andrew.cmu.edu/360/450?category=life\" alt=\"Placeholder photo of student life at Carnegie Mellon.\" width=\"360\" height=\"450\">\n    <h2>Student Life</h2>\n    <p>Clubs, events and traditions.</p>\n    <p><a class=\"cmu-cta\" href=\"#grid\">Find a Club</a></p>\n  </div>\n  <div>\n    <img src=\"https://placemellon.andrew.cmu.edu/160?scotty-profile\" alt=\"Scotty in a round profile picture.\" width=\"160\" height=\"160\">\n    <h2>Meet Scotty</h2>\n    <p>The university's mascot, at every game.</p>\n    <p><a class=\"cmu-cta\" href=\"#grid\">See the Schedule</a></p>\n  </div>\n</div>"
+        "<div class=\"grid column3 grey boxes cmu-cards-bottom\">\n  <div>\n    <img src=\"https://placemellon.andrew.cmu.edu/480/270?category=campus\" alt=\"Placeholder photo of the Carnegie Mellon campus.\" width=\"480\" height=\"270\">\n    <h2>Campus Tours</h2>\n    <p>Walk the campus with a student guide.</p>\n    <p><a class=\"cmu-cta\" href=\"#grid\">Book a Tour</a></p>\n  </div>\n  <div>\n    <img src=\"https://placemellon.andrew.cmu.edu/360/450?category=life\" alt=\"Placeholder photo of student life at Carnegie Mellon.\" width=\"360\" height=\"450\">\n    <h2>Student Life</h2>\n    <p>Clubs, events and traditions.</p>\n    <p><a class=\"cmu-cta\" href=\"#grid\">Find a Club</a></p>\n  </div>\n  <div>\n    <img src=\"https://placemellon.andrew.cmu.edu/160?scotty=profile\" alt=\"Scotty in a round profile picture.\" width=\"160\" height=\"160\">\n    <h2>Meet Scotty</h2>\n    <p>The university's mascot, at every game.</p>\n    <p><a class=\"cmu-cta\" href=\"#grid\">See the Schedule</a></p>\n  </div>\n</div>"
       ],
       "frameworks": {}
     },
@@ -593,6 +593,20 @@
       "frameworks": {}
     },
     {
+      "id": "count-up",
+      "name": "Count-Up Numbers",
+      "page": "Page Sections",
+      "url": "https://webkilt.andrew.cmu.edu/1/sections.html#count-up",
+      "labels": ["Template", "Script"],
+      "description": "A number in a stat that counts up from zero the first time its section scrolls into view, then stops. Put the number in a span with data-count set to the same number, inside the text-stat. Anything after the number, such as a plus sign, goes outside that span so it doesn't count.\n\nThe template's script counts on the template's own sites; elsewhere, cmu-app.js does the same. The number stays in the page, so it reads without a script, screen readers hear only the final number, and nothing moves for people who turn off motion.\n\nWrite numbers as AP does: commas from 1,000 (data-count=\"1,300\"), and a plus sign right after the number for \"more than,\" with no space.",
+      "notes": [],
+      "classes": ["text-stat", "data-count", "data-count-start"],
+      "examples": [
+        "<div class=\"StatPanel\">\n  <div class=\"StatPanel__item\">\n    <div class=\"Common flush\">\n      <h3 class=\"text-stat text-stat--lg\"><span data-count=\"1,300\">1,300</span>+</h3>\n      <h4 class=\"h3\">Loans a Year</h4>\n      <p>Cameras, lights and microphones lent for CMU courses.</p>\n    </div>\n  </div>\n  <div class=\"StatPanel__item\">\n    <div class=\"Common flush\">\n      <h3 class=\"text-stat text-stat--lg\"><span data-count=\"85\">85</span></h3>\n      <h4 class=\"h3\">Kits on the Shelf</h4>\n      <p>Ready to reserve any day the desk is open.</p>\n    </div>\n  </div>\n  <div class=\"StatPanel__item\">\n    <div class=\"Common flush\">\n      <h3 class=\"text-stat text-stat--lg\"><span data-count=\"98\">98</span>%</h3>\n      <h4 class=\"h3\">Ready on Time</h4>\n      <p>Kits waiting at the desk when people arrive.</p>\n    </div>\n  </div>\n</div>"
+      ],
+      "frameworks": {}
+    },
+    {
       "id": "countdown",
       "name": "Countdown",
       "page": "Content",
@@ -717,11 +731,11 @@
         "500, Something Went Wrong: The problem is on your end, so say so. Offer to try again, and say who to contact if it keeps happening. Serve it as a plain file the web server can send even when the app is down.",
         "503, Down for Maintenance: Say when it will be back, in AP style: \"until 6 p.m. Eastern.\" The web server sends this one too.",
         "403, No Access: The user is signed in, but the page isn't for them. Say who it's for, not what's on it, how to get access if they should have it and where to go instead. Someone who isn't signed in yet should get the Sign In box instead.",
-        "Keep codes and details out of the heading. The number can go in small text at the bottom, for anyone reporting it; stack traces and server messages belong in the logs.",
+        "Lead the heading with the code, as the template's own 404 does: \"404: That's a ruff one. We couldn't fetch the page.\" Stack traces and server messages belong in the logs.",
         "The picture is decorative: the heading says what happened, so give it alt=\"\". If it carries meaning, describe it (\"Scotty stretching in a downward dog pose\"), not \"CMU Scotty mascot.\"",
         "Use your own copy of the art. The template's Scotty is a file on www.cmu.edu's own site, not part of the template, so it can move. Download a Scotty illustration from brand.cmu.edu's downloads and keep it with your site; PlaceMellon's Scotty works in mockups.",
         "Send the real status (404, 403, 500) with the page; see the CMS and Framework tabs. With nginx, error_page 404 /404.html;.",
-        "403: \"403: Sit. Stay. This page is for the checkout desk staff.\" Then who to ask for access.",
+        "403: \"403: Sit. Stay. This page is for team captains.\" Then who to ask for access.",
         "500: \"500: We're chasing our tail. Something broke on our end.\" Then try again, and who to tell.",
         "Sign In Required (apps): \"Sign in to fetch this page,\" with the Sign In box."
       ],
@@ -737,7 +751,7 @@
         "RouterList"
       ],
       "examples": [
-        "<section class=\"Section Section--no-hero\">\n  <div class=\"ContentSidebar__header flush\">\n    <h1>Page Not Found</h1>\n    <nav class=\"Breadcrumbs\" aria-label=\"Breadcrumbs\"><a href=\"/\">Equipment Checkout</a> / <a aria-current=\"page\">Page Not Found</a></nav>\n  </div>\n</section>\n<div class=\"Section Section--centered-left\">\n  <div class=\"columns\">\n    <div class=\"flush\"><img src=\"https://placemellon.andrew.cmu.edu/600/434.svg?scotty-bust\" width=\"600\" height=\"434\" alt=\"\"></div>\n    <div class=\"flush\">\n      <h2>404: That's a ruff one. We couldn't fetch the page.</h2>\n      <p>The page may have moved, or the address may have a typo. Try one of these, or search.</p>\n    </div>\n  </div>\n</div>\n<div class=\"Section Section--centered-left\">\n  <div class=\"Search__form-wrapper\">\n    <form class=\"Search__form\" action=\"/search\" method=\"get\" role=\"search\">\n      <label class=\"Search__label\" aria-label=\"Search this site\"><input class=\"Search__input\" name=\"q\" type=\"search\" placeholder=\"Search Equipment Checkout\"></label>\n      <button class=\"Search__submit\" type=\"submit\" aria-label=\"Search\"></button>\n    </form>\n  </div>\n  <div class=\"RouterList\">\n    <ul class=\"Router\">\n      <li><a href=\"/\">Equipment Checkout Home</a></li>\n      <li><a href=\"/equipment\">Browse Equipment</a></li>\n      <li><a href=\"/reservations\">My Reservations</a></li>\n    </ul>\n  </div>\n  <p>Followed a link here? <a href=\"mailto:ac00@andrew.cmu.edu?subject=Broken%20link\">Tell us where it was</a>, and we'll fix it.</p>\n</div>",
+        "<section class=\"Section Section--no-hero\">\n  <div class=\"ContentSidebar__header flush\">\n    <h1>Page Not Found</h1>\n    <nav class=\"Breadcrumbs\" aria-label=\"Breadcrumbs\"><a href=\"/\">Home</a> / <a aria-current=\"page\">Page Not Found</a></nav>\n  </div>\n</section>\n<div class=\"Section Section--centered-left\">\n  <div class=\"columns\">\n    <div class=\"flush\"><img src=\"https://placemellon.andrew.cmu.edu/600/434.svg?scotty=recumbent\" width=\"600\" height=\"434\" alt=\"\"></div>\n    <div class=\"flush\">\n      <h2>404: That's a ruff one. We couldn't fetch the page.</h2>\n      <p>The page may have moved, or the address may have a typo. Try one of these, or search.</p>\n    </div>\n  </div>\n</div>\n<div class=\"Section Section--centered-left\">\n  <div class=\"Search__form-wrapper\">\n    <form class=\"Search__form\" action=\"/search\" method=\"get\" role=\"search\">\n      <label class=\"Search__label\" aria-label=\"Search this site\"><input class=\"Search__input\" name=\"q\" type=\"search\" placeholder=\"Search Buggy\"></label>\n      <button class=\"Search__submit\" type=\"submit\" aria-label=\"Search\"></button>\n    </form>\n  </div>\n  <div class=\"RouterList\">\n    <ul class=\"Router\">\n      <li><a href=\"/\">Buggy Home</a></li>\n      <li><a href=\"/teams\">Teams</a></li>\n      <li><a href=\"/roll-times\">Roll Times</a></li>\n    </ul>\n  </div>\n  <p>Followed a link here? <a href=\"mailto:example@cmu.edu?subject=Broken%20link\">Tell us where it was</a>, and we'll fix it.</p>\n</div>",
         "<section class=\"Section\">\n  <div class=\"Common flush\">\n            <h1>We Can't Find That Page</h1>\n            <p class=\"cmu-lead\">The page may have moved, or the address may have a&nbsp;typo.</p>\n            <p>Check the address, or start again from the home page.</p>\n            <div class=\"cmu-cta-row\">\n              <a class=\"Button cmu-solid\" href=\"#errors\">Go to the Home Page</a>\n              <a class=\"cmu-cta\" href=\"#errors\">Search Syllabi</a>\n            </div>\n            <p class=\"cmu-muted\">Error 404</p>\n          </div>\n</section>",
         "<div class=\"content\">\n  <div>\n    <h1>We Can't Find That Page</h1>\n    <p class=\"cmu-lead\">The page may have moved, or the address may have a&nbsp;typo.</p>\n    <p>Check the address, or start again from the home page.</p>\n    <div class=\"cmu-cta-row\">\n      <a class=\"Button cmu-solid\" href=\"#errors\">Go to the Home Page</a>\n      <a class=\"cmu-cta\" href=\"#errors\">Search Syllabi</a>\n    </div>\n    <p class=\"cmu-muted\">Error 404</p>\n  </div>\n</div>",
         "<section class=\"Section\">\n  <div class=\"Common flush\">\n            <h1>Something Went Wrong</h1>\n            <p class=\"cmu-lead\">This page didn't load because of a problem on our end, not anything you&nbsp;did.</p>\n            <p>Try again in a few minutes. If it keeps happening, email <a href=\"#errors\">the team</a> with the page's address and what you were doing.</p>\n            <div class=\"cmu-cta-row\">\n              <a class=\"Button cmu-solid\" href=\"#errors\">Try Again</a>\n              <a class=\"cmu-cta\" href=\"#errors\">Go to the Home Page</a>\n            </div>\n            <p class=\"cmu-muted\">Error 500</p>\n          </div>\n</section>",
@@ -774,11 +788,11 @@
       "page": "News and Events",
       "url": "https://webkilt.andrew.cmu.edu/1/news.html#event-list",
       "labels": ["Template"],
-      "description": "A short list of dates, each with a month-and-day block beside it. Each item is a link whose first span holds the month (in its own span) and the day; the whole row is the link. For an item with nothing to link to, use <i> instead of <a>. It fits a sidebar box; add simple for no gray.",
+      "description": "A short list of dates, each with a month-and-day block beside it. Each item is a link whose first span holds the month (in its own span) and the day; the whole row is the link. For an item with nothing to link to, use <i> instead of <a>. It fits a sidebar box; add simple for no gray.\n\nIn the Drupal markup, each event is an Events__item: its date in a gray box (meta meta--alt) above its title, which links to the event. The list runs in two columns on wide screens.\n\nWrite dates as AP does: abbreviate Jan., Feb., Aug., Sept., Oct., Nov. and Dec. with a day, spell out March through July, and add the year only when it isn't this year (“Dec. 2,” “Jan. 13, 2027”).",
       "notes": [],
-      "classes": ["events"],
+      "classes": ["events", "Events", "Events__item"],
       "examples": [
-        "<div class=\"Events\">\n  <div class=\"Events__item\"><div class=\"flush\"><p class=\"meta meta--alt\">Dec. 2, 2026</p><h3 class=\"h4\"><a class=\"link-underline-show link-cover\" href=\"#event-list\">Lighting for Video: A Hands-On Workshop</a></h3></div></div>\n  <div class=\"Events__item\"><div class=\"flush\"><p class=\"meta meta--alt\">Dec. 9, 2026</p><h3 class=\"h4\"><a class=\"link-underline-show link-cover\" href=\"#event-list\">Recording Room Open House</a></h3></div></div>\n  <div class=\"Events__item\"><div class=\"flush\"><p class=\"meta meta--alt\">Jan. 13, 2027</p><h3 class=\"h4\"><a class=\"link-underline-show link-cover\" href=\"#event-list\">Spring Camera Kit Orientation</a></h3></div></div>\n</div>",
+        "<div class=\"Events\">\n  <div class=\"Events__item\"><div class=\"flush\"><p class=\"meta meta--alt\">Dec. 2</p><h3 class=\"h4\"><a class=\"link-underline-show link-cover\" href=\"#event-list\">Lighting for Video: A Hands-On Workshop</a></h3></div></div>\n  <div class=\"Events__item\"><div class=\"flush\"><p class=\"meta meta--alt\">Dec. 9</p><h3 class=\"h4\"><a class=\"link-underline-show link-cover\" href=\"#event-list\">Recording Room Open House</a></h3></div></div>\n  <div class=\"Events__item\"><div class=\"flush\"><p class=\"meta meta--alt\">Jan. 13, 2027</p><h3 class=\"h4\"><a class=\"link-underline-show link-cover\" href=\"#event-list\">Spring Camera Kit Orientation</a></h3></div></div>\n</div>",
         "<div class=\"content\">\n  <div>\n    <h2>Office Hours Queue</h2>\n    <p>The page's own content goes here, beside the dates.</p>\n  </div><div class=\"sidebar\">\n    <div class=\"events simple\">\n      <h1>Upcoming Dates</h1>\n      <ul>\n        <li><a href=\"#event-list\"><span><span>Jan </span>11</span> Queues open for spring courses</a></li>\n        <li><a href=\"#event-list\"><span><span>Jan </span>20</span> Training for course staff, 2-3 p.m., Zoom</a></li>\n        <li><i><span><span>Feb </span>3</span> Last day to add a course</i></li>\n      </ul>\n    </div>\n  </div>\n</div>"
       ],
       "frameworks": {}
@@ -859,7 +873,8 @@
         "Group by what people are trying to do (Reserving, Returns), not by your office's structure.",
         "Write each question as people would ask it, short, ending in a question mark.",
         "Start each answer with the answer: \"Up to a week,\" then the details.",
-        "Give each question an id: with the kit's script, a link to it (faq.html#faq-late) opens that answer."
+        "Give each question an id: with the kit's script, a link to it (faq.html#faq-late) opens that answer.",
+        "For many groups, give each section an id and start the page with a list of links to them. A sentence under a group's heading (a Common flush in its Section__header) can say what it covers."
       ],
       "classes": [
         "Section",
@@ -899,6 +914,26 @@
       "examples": [
         "<section class=\"FeaturePanel\">\n  <figure class=\"Image\"><img src=\"https://placemellon.andrew.cmu.edu/800/600?category=classrooms\" width=\"800\" height=\"600\" alt=\"Placeholder photo of a Carnegie Mellon classroom.\"></figure>\n  <div class=\"FeaturePanel__content\">\n    <div class=\"Common flush\">\n      <h2>Record Your Lecture</h2>\n      <p>We set up the camera and microphones and send you a link to the captioned video.</p>\n      <div class=\"Buttons\"><a class=\"Button\" href=\"#feature\">Request a Recording</a></div>\n    </div>\n  </div>\n</section>",
         "<div class=\"grid column2 red invert\">\n  <h1>New This Semester</h1>\n  <div>\n    <img src=\"images/gallery-syllabus-registry.jpg\" alt=\"A home page with a search box over a table of course sections, each with a syllabus status, and a Sign In button.\">\n  </div>\n  <div>\n    <h2>Find a Syllabus Before You Register</h2>\n    <p>Every course section and its syllabus, from this semester back to 2015, in one place.</p>\n    <p><a class=\"Button\" href=\"#feature\">Browse Syllabi</a></p>\n  </div>\n</div>"
+      ],
+      "frameworks": {}
+    },
+    {
+      "id": "featured-events",
+      "name": "Featured Event With Dates",
+      "page": "News and Events",
+      "url": "https://webkilt.andrew.cmu.edu/1/news.html#featured-events",
+      "labels": ["Template"],
+      "description": "One event large, with its photo, beside a short list of the next few: the featured story layout flipped (FeaturedPosts--flip), so the list is on the left and the photo on the right. Each date sits in a box above its title, red on the photo and gray in the list. Put it in a Section--gray section with Section--bg-split-alt, whose gray runs behind the list and stops partway under the photo, and end with a button to the full calendar.\n\nOn phones the photo comes first and the list follows it, one column. Show the date and title only; the event's page has the time and place.",
+      "notes": [],
+      "classes": [
+        "FeaturedPosts--flip",
+        "Section--bg-split-alt",
+        "meta meta--alt",
+        "Posts__item",
+        "Posts__title"
+      ],
+      "examples": [
+        "<section class=\"Section Section--gray Section--bg-split-alt\">\n  <div class=\"Section__main flush\">\n    <div class=\"FeaturedPosts FeaturedPosts--flip\">\n      <div class=\"FeaturedPosts__card theme-dark flush\">\n        <figure class=\"Image\"><img src=\"https://placemellon.andrew.cmu.edu/1000/1000?category=life\" width=\"1000\" height=\"1000\" alt=\"Placeholder photo of Carnegie Mellon student life.\"></figure>\n        <div class=\"FeaturedPosts__content\">\n          <p class=\"meta meta--alt\">Nov. 30</p>\n          <h3 class=\"Posts__title\"><a class=\"link-underline link-cover\" href=\"#featured-events\">Student Film Night</a></h3>\n        </div>\n      </div>\n      <div class=\"FeaturedPosts__list flush\">\n        <h2 class=\"h2\">Events</h2>\n        <div class=\"Posts__item\"><div class=\"flush\"><p class=\"meta meta--alt\">Dec. 2</p><h3 class=\"Posts__title h5\"><a class=\"link-underline link-cover\" href=\"#featured-events\">Lighting for Video: A Hands-On Workshop</a></h3></div></div>\n        <div class=\"Posts__item\"><div class=\"flush\"><p class=\"meta meta--alt\">Dec. 9</p><h3 class=\"Posts__title h5\"><a class=\"link-underline link-cover\" href=\"#featured-events\">Recording Room Open House</a></h3></div></div>\n        <div class=\"Posts__item\"><div class=\"flush\"><p class=\"meta meta--alt\">Jan. 13, 2027</p><h3 class=\"Posts__title h5\"><a class=\"link-underline link-cover\" href=\"#featured-events\">Spring Camera Kit Orientation</a></h3></div></div>\n      </div>\n    </div>\n  </div>\n  <div class=\"Section__footer flush\">\n    <div class=\"Buttons Buttons--alt\">\n      <a href=\"#featured-events\" class=\"Button\">Explore More Events</a>\n    </div>\n  </div>\n</section>"
       ],
       "frameworks": {}
     },
@@ -1256,12 +1291,18 @@
       "page": "Page Sections",
       "url": "https://webkilt.andrew.cmu.edu/1/sections.html#router",
       "labels": ["Template"],
-      "description": "The new template's list of links that each lead somewhere bigger: a line between each, with an arrow that moves on hover. Use it in a column of a grid, under a small heading, for three to six places people go from this page.",
+      "description": "The new template's list of links that each lead somewhere bigger: a line between each, with an arrow that moves on hover. Use it in a column of a grid, under a small heading, for three to six places people go from this page.\n\nFor a longer list that's the main way into a page's topics, such as a set of alerts or services, put one Router in a RouterList with routerlist--two-column-grid: its links run in two columns on wide screens and one on phones, each a large link with its arrow. Use routerlist--one-column-grid for a single column at reading width.\n\nShort lists side by side, each under its own heading:",
       "notes": [],
-      "classes": ["Router"],
+      "classes": [
+        "Router",
+        "RouterList",
+        "routerlist--two-column-grid",
+        "routerlist--one-column-grid"
+      ],
       "examples": [
         "<section class=\"Section\">\n  <div class=\"Common flush\">\n            <h2 class=\"h5\">For Students</h2>\n            <ul class=\"Router\">\n              <li><a href=\"#router\">Browse Equipment</a></li>\n              <li><a href=\"#router\">My Reservations</a></li>\n              <li><a href=\"#router\">Loan Policies</a></li>\n            </ul>\n          </div>\n          <div>\n            <h2 class=\"h5\">For Instructors</h2>\n            <ul class=\"Router\">\n              <li><a href=\"#router\">Reserve for a Class</a></li>\n              <li><a href=\"#router\">Recording Rooms</a></li>\n            </ul>\n          </div>\n          <div>\n            <h2 class=\"h5\">Help</h2>\n            <ul class=\"Router\">\n              <li><a href=\"#router\">Hours and Location</a></li>\n              <li><a href=\"#router\">Contact the Desk</a></li>\n            </ul>\n          </div>\n</section>",
-        "<div class=\"grid column3\">\n  <div>\n    <h2 class=\"h5\">For Students</h2>\n    <ul class=\"Router\">\n      <li><a href=\"#router\">Browse Equipment</a></li>\n      <li><a href=\"#router\">My Reservations</a></li>\n      <li><a href=\"#router\">Loan Policies</a></li>\n    </ul>\n  </div>\n  <div>\n    <h2 class=\"h5\">For Instructors</h2>\n    <ul class=\"Router\">\n      <li><a href=\"#router\">Reserve for a Class</a></li>\n      <li><a href=\"#router\">Recording Rooms</a></li>\n    </ul>\n  </div>\n  <div>\n    <h2 class=\"h5\">Help</h2>\n    <ul class=\"Router\">\n      <li><a href=\"#router\">Hours and Location</a></li>\n      <li><a href=\"#router\">Contact the Desk</a></li>\n    </ul>\n  </div>\n</div>"
+        "<div class=\"grid column3\">\n  <div>\n    <h2 class=\"h5\">For Students</h2>\n    <ul class=\"Router\">\n      <li><a href=\"#router\">Browse Equipment</a></li>\n      <li><a href=\"#router\">My Reservations</a></li>\n      <li><a href=\"#router\">Loan Policies</a></li>\n    </ul>\n  </div>\n  <div>\n    <h2 class=\"h5\">For Instructors</h2>\n    <ul class=\"Router\">\n      <li><a href=\"#router\">Reserve for a Class</a></li>\n      <li><a href=\"#router\">Recording Rooms</a></li>\n    </ul>\n  </div>\n  <div>\n    <h2 class=\"h5\">Help</h2>\n    <ul class=\"Router\">\n      <li><a href=\"#router\">Hours and Location</a></li>\n      <li><a href=\"#router\">Contact the Desk</a></li>\n    </ul>\n  </div>\n</div>",
+        "<section class=\"Section\">\n  <div class=\"Section__header flush\">\n    <h2 class=\"h2\">Reservations</h2>\n  </div>\n  <div class=\"Section__main flush\">\n    <div class=\"RouterList routerlist--two-column-grid\">\n      <ul class=\"Router\">\n        <li><a href=\"#router\">Reserve a Camera Kit</a></li>\n        <li><a href=\"#router\">Book a Recording Room</a></li>\n        <li><a href=\"#router\">Renew a Loan</a></li>\n        <li><a href=\"#router\">Return Equipment</a></li>\n      </ul>\n    </div>\n  </div>\n</section>"
       ],
       "frameworks": {}
     },
@@ -1603,6 +1644,27 @@
       "frameworks": {}
     },
     {
+      "id": "split-background",
+      "name": "Photos on a Split Background",
+      "page": "Page Sections",
+      "url": "https://webkilt.andrew.cmu.edu/1/sections.html#split-background",
+      "labels": ["Template"],
+      "description": "A black section whose background turns white partway down its photos, so the heading sits on black and the words under each photo sit on white. Add Section--bg-split to a Section--black section, with Section--centered to center the heading. The black runs to the bottom of the section's header plus a fixed depth into the photos, the same at every width, so it ends about halfway down photos in a row of three.\n\nInside, a VisualRouter lays out its items three across on wide screens, two on tablets and one on phones, where the black ends partway down the first photo. Each item here is a photo with a short quote under it.",
+      "notes": [],
+      "classes": [
+        "Section--bg-split",
+        "Section--black",
+        "Section--centered",
+        "VisualRouter",
+        "VisualRouter__item",
+        "VisualRouter__image"
+      ],
+      "examples": [
+        "<section class=\"Section Section--centered Section--black Section--bg-split\">\n  <div class=\"Section__header flush\">\n    <h2 class=\"h2\">Learning at the Equipment Desk</h2>\n    <div class=\"Common flush\">\n      <p>Students and instructors use the desk's cameras, lights and recording rooms in courses across campus.</p>\n    </div>\n    <div class=\"Buttons Buttons--alt\">\n      <a href=\"#split-background\" class=\"Button\">Explore the Desk</a>\n    </div>\n  </div>\n  <div class=\"Section__main flush\">\n    <div class=\"VisualRouter\">\n      <div class=\"VisualRouter__item\">\n        <div class=\"VisualRouter__image\"><figure class=\"Image\"><img src=\"https://placemellon.andrew.cmu.edu/768/512?category=life\" width=\"768\" height=\"512\" alt=\"Placeholder photo of Carnegie Mellon student life.\"></figure></div>\n        <blockquote>\n          <p>The kit was ready the same afternoon, and our team was filming within the hour.</p>\n          <cite><strong>Margaret Morrison</strong><br>Student, College of Fine Arts</cite>\n        </blockquote>\n      </div>\n      <div class=\"VisualRouter__item\">\n        <div class=\"VisualRouter__image\"><figure class=\"Image\"><img src=\"https://placemellon.andrew.cmu.edu/768/512?category=classrooms\" width=\"768\" height=\"512\" alt=\"Placeholder photo of a Carnegie Mellon classroom.\"></figure></div>\n        <blockquote>\n          <p>I reserve a set of cameras for the whole class, and every group has one by Monday.</p>\n          <cite><strong>Andrew Carnegie</strong><br>Instructor, Heinz College</cite>\n        </blockquote>\n      </div>\n      <div class=\"VisualRouter__item\">\n        <div class=\"VisualRouter__image\"><figure class=\"Image\"><img src=\"https://placemellon.andrew.cmu.edu/768/512?category=labs\" width=\"768\" height=\"512\" alt=\"Placeholder photo of a Carnegie Mellon lab.\"></figure></div>\n        <blockquote>\n          <p>The recording room made our podcast sound like a real one.</p>\n          <cite><strong>Andrew Mellon</strong><br>Graduate Student, Tepper School of Business</cite>\n        </blockquote>\n      </div>\n    </div>\n  </div>\n</section>"
+      ],
+      "frameworks": {}
+    },
+    {
       "id": "pills",
       "name": "Pills",
       "page": "Content",
@@ -1651,11 +1713,11 @@
       "page": "Accounts",
       "url": "https://webkilt.andrew.cmu.edu/1/accounts.html#photo",
       "labels": ["App"],
-      "description": "The signed-in user's photo, also called an avatar or account photo. When the app has it, put it before their name, round: small in the roof, and larger on the right of the menu's account block. Add cmu-avatar to the image, with empty alt text, since their name is right beside it. With no photo, show PlaceMellon's default profile picture or leave the image out, never a blank one.",
+      "description": "The signed-in user's photo, also called an avatar or account photo. When the app has it, put it before their name, round: small in the roof, and larger on the right of the menu's account block. Add cmu-profile-picture to the image, with empty alt text, since their name is right beside it. With no photo, show PlaceMellon's default profile picture or leave the image out, never a blank one.",
       "notes": [],
-      "classes": ["cmu-avatar"],
+      "classes": ["cmu-profile-picture"],
       "examples": [
-        "<a class=\"cmu-account cmu-account-open\" href=\"accounts.html#nav\" aria-label=\"Menu for Andrew Carnegie\" …><img class=\"cmu-avatar\" src=\"/photos/ac00.jpg\" alt=\"\">Andrew Carnegie</a>\n\n<li class=\"secondary cmu-account-menu\">\n  <a class=\"cmu-account-name\"><img class=\"cmu-avatar\" src=\"/photos/ac00.jpg\" alt=\"\">Andrew Carnegie</a>\n  <a href=\"/preferences\">Preferences</a>\n  <a href=\"/logout\">Sign Out</a>\n</li>"
+        "<a class=\"cmu-account cmu-account-open\" href=\"accounts.html#nav\" aria-label=\"Menu for Andrew Carnegie\" …><img class=\"cmu-profile-picture\" src=\"/photos/ac00.jpg\" alt=\"\">Andrew Carnegie</a>\n\n<li class=\"secondary cmu-account-menu\">\n  <a class=\"cmu-account-name\"><img class=\"cmu-profile-picture\" src=\"/photos/ac00.jpg\" alt=\"\">Andrew Carnegie</a>\n  <a href=\"/preferences\">Preferences</a>\n  <a href=\"/logout\">Sign Out</a>\n</li>"
       ],
       "frameworks": {}
     },
@@ -2133,7 +2195,7 @@
       "page": "Page Sections",
       "url": "https://webkilt.andrew.cmu.edu/1/sections.html#stats",
       "labels": ["Template"],
-      "description": "Three or four numbers that say what a unit does, each with a short heading and a sentence: StatPanel. Use real, current numbers, with the units in the number (\"1 Week\") so they read on their own. On the template's own sites its script counts up to them (data-count); write the number itself, which works everywhere.",
+      "description": "Three or four numbers that say what a unit does, each with a short heading and a sentence: StatPanel. Use real, current numbers, with the units in the number (\"1 Week\") so they read on their own. To have the numbers count up as people scroll to them, see Count-Up Numbers.",
       "notes": [],
       "classes": ["StatPanel", "StatPanel__item", "text-stat", "text-stat--lg"],
       "examples": [
@@ -2236,7 +2298,7 @@
       ],
       "classes": ["cmu-testimonial", "cmu-lightgrey"],
       "examples": [
-        "<div class=\"Testimonial theme-dark\">\n  <figure class=\"Image\"><img src=\"https://placemellon.andrew.cmu.edu/900/900.svg?scotty-bust\" width=\"900\" height=\"900\" alt=\"\"></figure>\n  <div class=\"Testimonial__content\">\n    <blockquote class=\"Testimonial__text flush\">\n      <div>\n        <p>The checkout desk had a camera kit ready the same afternoon, and the recording guide got our whole team filming in an hour.</p>\n        <cite><strong>Margaret Morrison</strong><br>Student, College of Fine Arts</cite>\n      </div>\n    </blockquote>\n  </div>\n</div>",
+        "<div class=\"Testimonial theme-dark\">\n  <figure class=\"Image\"><img src=\"https://placemellon.andrew.cmu.edu/900/900.svg?scotty=bust\" width=\"900\" height=\"900\" alt=\"\"></figure>\n  <div class=\"Testimonial__content\">\n    <blockquote class=\"Testimonial__text flush\">\n      <div>\n        <p>The checkout desk had a camera kit ready the same afternoon, and the recording guide got our whole team filming in an hour.</p>\n        <cite><strong>Margaret Morrison</strong><br>Student, College of Fine Arts</cite>\n      </div>\n    </blockquote>\n  </div>\n</div>",
         "<div class=\"content wide cmu-lightgrey\">\n  <div>\n    <div class=\"cmu-testimonial\">\n      <figure>\n        <blockquote><p>Reserving a camera took a minute, and the kit had everything our film needed.</p></blockquote>\n        <figcaption><cite><strong>Margaret Morrison</strong><br>Senior, School of Drama</cite></figcaption>\n      </figure>\n      <img src=\"https://placemellon.andrew.cmu.edu/500?category=life\" alt=\"Placeholder photo of Carnegie Mellon student life.\" width=\"500\" height=\"500\">\n    </div>\n  </div>\n</div>"
       ],
       "frameworks": {}
@@ -2251,7 +2313,7 @@
       "notes": [],
       "classes": ["TestimonialStats", "TestimonialStats__card", "TestimonialStats__list"],
       "examples": [
-        "<div class=\"TestimonialStats\">\n  <div class=\"TestimonialStats__card\">\n    <figure class=\"Image\"><img src=\"https://placemellon.andrew.cmu.edu/900/1600.svg?scotty-bust\" width=\"900\" height=\"1600\" alt=\"\"></figure>\n    <div class=\"TestimonialStats__card-content\">\n      <h2>Equipment That Shows Up</h2>\n      <blockquote>\n        <p>The kit was ready the same afternoon, and the guide got our team filming in an hour.</p>\n        <cite><strong>Margaret Morrison</strong><br>Student, College of Fine Arts</cite>\n      </blockquote>\n    </div>\n  </div>\n  <div class=\"TestimonialStats__list\">\n    <div class=\"Posts__item\"><div class=\"flush\"><p class=\"h3\"><span class=\"text-stat\">98%</span> <span>On Time</span></p><p>Kits ready at the time reserved.</p></div></div>\n    <div class=\"Posts__item\"><div class=\"flush\"><p class=\"h3\"><span class=\"text-stat\">4.8</span> <span>Rating</span></p><p>Out of 5, from students last year.</p></div></div>\n    <div class=\"Posts__item\"><div class=\"flush\"><p class=\"h3\"><span class=\"text-stat\">12</span> <span>Courses a Week</span></p><p>Recorded in the desk's rooms.</p></div></div>\n  </div>\n</div>"
+        "<div class=\"TestimonialStats\">\n  <div class=\"TestimonialStats__card\">\n    <figure class=\"Image\"><img src=\"https://placemellon.andrew.cmu.edu/900/1600.svg?scotty=bust\" width=\"900\" height=\"1600\" alt=\"\"></figure>\n    <div class=\"TestimonialStats__card-content\">\n      <h2>Equipment That Shows Up</h2>\n      <blockquote>\n        <p>The kit was ready the same afternoon, and the guide got our team filming in an hour.</p>\n        <cite><strong>Margaret Morrison</strong><br>Student, College of Fine Arts</cite>\n      </blockquote>\n    </div>\n  </div>\n  <div class=\"TestimonialStats__list\">\n    <div class=\"Posts__item\"><div class=\"flush\"><p class=\"h3\"><span class=\"text-stat\">98%</span> <span>On Time</span></p><p>Kits ready at the time reserved.</p></div></div>\n    <div class=\"Posts__item\"><div class=\"flush\"><p class=\"h3\"><span class=\"text-stat\">4.8</span> <span>Rating</span></p><p>Out of 5, from students last year.</p></div></div>\n    <div class=\"Posts__item\"><div class=\"flush\"><p class=\"h3\"><span class=\"text-stat\">12</span> <span>Courses a Week</span></p><p>Recorded in the desk's rooms.</p></div></div>\n  </div>\n</div>"
       ],
       "frameworks": {}
     },
@@ -2300,6 +2362,33 @@
       "classes": ["grid column4 darkgreen boxes", "floatright", "aligncenter", "bi"],
       "examples": [
         "<div class=\"grid column4 darkgreen boxes\">\n  <h1>Spring 2027 Timeline</h1>\n  <div>\n    <div>\n      <i class=\"bi bi-flag floatright\" aria-hidden=\"true\"></i><h2>Uploads Open</h2>\n      <p>Upload from the web or <a href=\"#timeline\">from Canvas</a>, in any common file format, and replace it any time before classes end.</p>\n    </div>\n    <hr>\n    <p class=\"aligncenter\"><strong>Nov. 2, 2026</strong></p>\n  </div>\n  <div>\n    <div>\n      <i class=\"bi bi-bell floatright\" aria-hidden=\"true\"></i><h2>Reminders to Instructors</h2>\n    </div>\n    <hr>\n    <p class=\"aligncenter\"><strong>Dec. 7-18, 2026</strong></p>\n  </div>\n  <div>\n    <div>\n      <i class=\"bi bi-card-checklist floatright\" aria-hidden=\"true\"></i><h2>Syllabi Due</h2>\n      <p><a class=\"cmu-cta\" href=\"#timeline\">See What's Due</a></p>\n    </div>\n    <hr>\n    <p class=\"aligncenter\"><strong>Jan. 11, 2027</strong></p>\n  </div>\n  <div>\n    <div>\n      <i class=\"bi bi-calendar-event floatright\" aria-hidden=\"true\"></i><h2>Classes End</h2>\n    </div>\n    <hr>\n    <p class=\"aligncenter\"><strong>May 7, 2027</strong></p>\n  </div>\n</div>"
+      ],
+      "frameworks": {}
+    },
+    {
+      "id": "timeline-gallery",
+      "name": "Timeline Gallery",
+      "page": "Page Sections",
+      "url": "https://webkilt.andrew.cmu.edu/1/sections.html#timeline-gallery",
+      "labels": ["Template", "Script"],
+      "description": "One large photo at a time with a caption, picked from a column of small photos and years beside it: TimelineCarousel, for a unit's history told in five or six moments. On phones the years run in a row above the photo, with arrows on the photo. It never moves by itself.\n\nGive each photo's data-flexscroll-item its year in data-flexscroll-title, and add one empty data-flexscroll-goto button per photo; the script fills each with a small copy of the photo and the year. The template's script runs it on the template's own sites; elsewhere, cmu-app.js does the same. Without a script, the photos sit in a row that scrolls sideways.\n\nPut it in a Section--black section, since the years and their dashed line are white. Use photos of the same shape, and keep each caption to a sentence or two.",
+      "notes": [],
+      "classes": [
+        "TimelineCarousel",
+        "data-flexscroll",
+        "data-flexscroll-viewport",
+        "data-flexscroll-item",
+        "data-flexscroll-title",
+        "flexscroll-area",
+        "data-flexscroll-dots",
+        "data-flexscroll-goto",
+        "data-flexscroll-counter",
+        "data-flexscroll-nav",
+        "data-flexscroll-prev",
+        "data-flexscroll-next"
+      ],
+      "examples": [
+        "<section class=\"Section Section--black\">\n  <div class=\"Section__header flush\">\n    <h2 class=\"h2\">Twenty-Five Years of the Equipment Desk</h2>\n  </div>\n  <div class=\"Section__main flush\">\n    <div class=\"TimelineCarousel\">\n      <div data-flexscroll>\n        <div data-flexscroll-viewport>\n          <div data-flexscroll-item data-flexscroll-title=\"2001\">\n            <figure class=\"Image\">\n              <img src=\"https://placemellon.andrew.cmu.edu/1600/900?category=campus\" width=\"1600\" height=\"900\" alt=\"Placeholder photo of the Carnegie Mellon campus.\">\n              <figcaption class=\"Common flush\"><p>The desk opens in a basement room with 12 cameras and a sign-out sheet.</p></figcaption>\n            </figure>\n          </div>\n          <div data-flexscroll-item data-flexscroll-title=\"2009\">\n            <figure class=\"Image\">\n              <img src=\"https://placemellon.andrew.cmu.edu/1600/900?category=classrooms\" width=\"1600\" height=\"900\" alt=\"Placeholder photo of a Carnegie Mellon classroom.\">\n              <figcaption class=\"Common flush\"><p>Instructors can reserve kits for a whole class at once.</p></figcaption>\n            </figure>\n          </div>\n          <div data-flexscroll-item data-flexscroll-title=\"2016\">\n            <figure class=\"Image\">\n              <img src=\"https://placemellon.andrew.cmu.edu/1600/900?category=labs\" width=\"1600\" height=\"900\" alt=\"Placeholder photo of a Carnegie Mellon lab.\">\n              <figcaption class=\"Common flush\"><p>Two recording rooms open next to the desk.</p></figcaption>\n            </figure>\n          </div>\n          <div data-flexscroll-item data-flexscroll-title=\"2022\">\n            <figure class=\"Image\">\n              <img src=\"https://placemellon.andrew.cmu.edu/1600/900?category=life\" width=\"1600\" height=\"900\" alt=\"Placeholder photo of Carnegie Mellon student life.\">\n              <figcaption class=\"Common flush\"><p>Reservations move online, and loans can be renewed from a phone.</p></figcaption>\n            </figure>\n          </div>\n          <div data-flexscroll-item data-flexscroll-title=\"2026\">\n            <figure class=\"Image\">\n              <img src=\"https://placemellon.andrew.cmu.edu/1601/900?category=campus\" width=\"1600\" height=\"900\" alt=\"Placeholder photo of the Carnegie Mellon campus.\">\n              <figcaption class=\"Common flush\"><p>The desk moves to the first floor, with room for 300 kits.</p></figcaption>\n            </figure>\n          </div>\n        </div>\n        <div class=\"flexscroll-area\">\n          <div data-flexscroll-dots>\n            <button type=\"button\" data-flexscroll-goto></button>\n            <button type=\"button\" data-flexscroll-goto></button>\n            <button type=\"button\" data-flexscroll-goto></button>\n            <button type=\"button\" data-flexscroll-goto></button>\n            <button type=\"button\" data-flexscroll-goto></button>\n          </div>\n        </div>\n        <div data-flexscroll-counter></div>\n        <div data-flexscroll-nav>\n          <button type=\"button\" data-flexscroll-prev aria-label=\"Previous Photo\"></button>\n          <button type=\"button\" data-flexscroll-next aria-label=\"Next Photo\"></button>\n        </div>\n      </div>\n    </div>\n  </div>\n</section>"
       ],
       "frameworks": {}
     },
@@ -2440,7 +2529,7 @@
     {
       "id": "classes",
       "heading": "Classes",
-      "text": "- The template comes first. See what it already has on the Components page (the ones labeled Template), and use its classes as they are: Button, Button--alt, cmu-cta, table.alternate, sidebar, Subnav, Widget, Accordion. The new template names its own blocks in BEM style (Block__part--variant); keep them as they are. The kit never copies the template's rules or values, and adds a class only for what the template doesn't already do, such as cmu-solid on a Button.\n- Everything in the kit starts with cmu-: classes, custom properties (--cmu-red) and JavaScript hooks (data-cmu-copy). Variations use a double hyphen (cmu-pill--green). Give your own classes your own prefix, never cmu-."
+      "text": "- The template comes first. See what it already has on the Components page (the ones labeled Template), and use its classes as they are: Button, Button--alt, cmu-cta, table.alternate, sidebar, Subnav, Widget, Accordion. The new template names its own blocks in BEM style (Block__part--variant); keep them as they are. The kit never copies the template's rules or values, and adds a class only for what the template doesn't already do, such as cmu-solid on a Button. A few have quirks worth knowing before you build; see Template Quirks.\n- Everything in the kit starts with cmu-: classes, custom properties (--cmu-red) and JavaScript hooks (data-cmu-copy). Variations use a double hyphen (cmu-pill--green). Give your own classes your own prefix, never cmu-."
     },
     {
       "id": "ap",
@@ -2490,7 +2579,7 @@
     {
       "id": "accessibility",
       "heading": "Accessibility",
-      "text": "Under the university's Digital Accessibility Policy, CMU websites and web apps must meet WCAG 2.1 Level AA. The template and the kit's components give you a start; the words, headings, images and links are yours. The Digital Accessibility Office has guidance, training and help, and the CMU Web team's accessibility best practices cover Cascade sites.\n- Classes\n- AP Style\n- CMU Names and Terms\n- Headings\n- Buttons and Links\n- Heroes\n- Instructions\n- Messages\n- Colors\n- Images\n- Accessibility"
+      "text": "Under the university's Digital Accessibility Policy, CMU websites and web apps must meet WCAG 2.1 Level AA. The template and the kit's components give you a start; the words, headings, images and links are yours. The Digital Accessibility Office has guidance, training and help. Cascade sites also have their own accessibility best practices.\n- Classes\n- AP Style\n- CMU Names and Terms\n- Headings\n- Buttons and Links\n- Heroes\n- Instructions\n- Messages\n- Colors\n- Images\n- Accessibility"
     }
   ]
 }

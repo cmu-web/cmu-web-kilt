@@ -1,6 +1,15 @@
 <!doctype html>
 <html lang="en">
   <head>
+    <!-- Google Analytics -->
+    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-T56TMJLK"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() {
+        dataLayer.push(arguments);
+      }
+      gtag("js", new Date());
+    </script>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Carnegie Mellon Web Kilt - Carnegie Mellon University</title>
@@ -215,8 +224,8 @@
 
           <h1 id="get-started">Get Started</h1>
           <p>
-            The kit is two stylesheets and a script that go after CMU's template. Start from what
-            you're building:
+            The kit is lightweight and loads after CMU's template, with no build step. Start from
+            what you're building:
           </p>
           <div class="cmu-paths">
             <a class="cmu-path" href="install.html#cms">

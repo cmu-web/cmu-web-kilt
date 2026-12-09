@@ -303,7 +303,7 @@ nav#nav li.cmu-account-menu > .cmu-account-name {
   font-size: 1.2em;
   font-weight: 700;
 }
-nav#nav li.cmu-account-menu:has(.cmu-avatar) > a {
+nav#nav li.cmu-account-menu:has(.cmu-profile-picture) > a {
   max-width: calc(100% - 56px - 3rem); /* clear of the photo */
 }
 /* Preferences and Sign Out a step larger than the menu's links. The
@@ -341,19 +341,19 @@ nav#nav li.cmu-account-menu > .cmu-account-name + a {
   cursor: default;
   color: inherit;
 }
-/* The signed-in user's photo (cmu-avatar): small and round before their
+/* The signed-in user's photo (cmu-profile-picture): small and round before their
    name in the roof, larger on the right of the menu's account block */
-.cmu-avatar {
+.cmu-profile-picture {
   width: 28px;
   height: 28px;
   border-radius: 50%;
   object-fit: cover;
   flex: 0 0 auto;
 }
-.roof .cmu-account .cmu-avatar {
+.roof .cmu-account .cmu-profile-picture {
   margin-right: 0.5em;
 }
-nav li.cmu-account-menu .cmu-avatar {
+nav li.cmu-account-menu .cmu-profile-picture {
   position: absolute;
   top: 50%;
   right: 1.5rem;

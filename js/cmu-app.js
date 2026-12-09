@@ -840,10 +840,196 @@
     });
   });
 
+  // The template's own script.js: a module that loads only on the template's
+  // own sites (other hosts can't load it). Where it's on the page, it runs
+  // the count-up stats and timeline galleries below, so the kit stays out.
+  var templateModule = !!document.querySelector('script[type="module"][src*="cmu_base"]');
+  var reducedMotion = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)");
+
+  // Count-up stats: <span data-count="1,300">1,300</span> in a stat
+  // (text-stat). The number counts up from zero (or data-count-start) the
+  // first time it scrolls into view, over two seconds, slowing at the end, as
+  // the template's script does. Commas only if data-count has them; decimals
+  // as written. The number is in the HTML, so it reads without the script;
+  // while it counts, screen readers get only the final number. No count with
+  // reduced motion. See Stats in the docs (sections.html).
+  function countFormat(value, places, grouping) {
+    return value.toLocaleString("en-US", {
+      minimumFractionDigits: places,
+      maximumFractionDigits: places,
+      useGrouping: grouping,
+    });
+  }
+  var countWatch =
+    window.IntersectionObserver &&
+    new IntersectionObserver(
+      function (entries) {
+        entries.forEach(function (entry) {
+          if (!entry.isIntersecting) return;
+          countWatch.unobserve(entry.target);
+          setTimeout(function () {
+            countRun(entry.target);
+          }, 300);
+        });
+      },
+      { threshold: 0 },
+    );
+  function countRun(el) {
+    var count = el.cmuCount;
+    var shown = el.querySelector(":scope > .cmu-count-shown");
+    if (!count || !shown) return;
+    var began = null;
+    function step(now) {
+      if (began === null) began = now;
+      var t = Math.min((now - began) / 2000, 1);
+      // Ease out: fast at first, slowing to the final number
+      var eased = t === 1 ? 1 : ((1 - Math.pow(2, -10 * t)) * 1024) / 1023;
+      var value = count.start + (count.end - count.start) * eased;
+      shown.textContent = countFormat(value, count.places, count.grouping);
+      if (t < 1) requestAnimationFrame(step);
+      else el.textContent = count.text;
+    }
+    requestAnimationFrame(step);
+  }
+  function startCounts(scope) {
+    if (templateModule || !scope.querySelectorAll) return;
+    var els = Array.prototype.slice.call(scope.querySelectorAll("[data-count]"));
+    if (scope.matches && scope.matches("[data-count]")) els.push(scope);
+    els.forEach(function (el) {
+      if (el.cmuCount) return;
+      var end = el.getAttribute("data-count");
+      var target = parseFloat(end.replace(/,/g, ""));
+      if (isNaN(target)) return;
+      var places = (end.split(".")[1] || "").length,
+        grouping = end.indexOf(",") !== -1;
+      var text = el.textContent.trim() || countFormat(target, places, grouping);
+      el.textContent = text;
+      el.cmuCount = {
+        end: target,
+        start: parseFloat(el.getAttribute("data-count-start")) || 0,
+        places: places,
+        grouping: grouping,
+        text: text,
+      };
+      if (!countWatch || (reducedMotion && reducedMotion.matches)) return;
+      // The final number for screen readers, the counting one for the eye
+      var quiet = document.createElement("span");
+      quiet.className = "sr-only";
+      quiet.textContent = text;
+      var shown = document.createElement("span");
+      shown.className = "cmu-count-shown";
+      shown.setAttribute("aria-hidden", "true");
+      shown.textContent = countFormat(el.cmuCount.start, places, grouping);
+      el.textContent = "";
+      el.appendChild(quiet);
+      el.appendChild(shown);
+      countWatch.observe(el);
+    });
+  }
+
+  // Timeline gallery (the template's TimelineCarousel): one large photo with
+  // its caption at a time, chosen from a column of thumbnails and years (a
+  // row on phones), with arrows and a count on phones. The template's
+  // script.js runs it on its own sites; elsewhere the kit does the same:
+  // fills each year button with the photo's thumbnail (no alt text: the year
+  // names the button) and its data-flexscroll-title, scrolls to the chosen
+  // photo, marks the shown one (aria-current), keeps the hidden ones out of
+  // reach (inert) and updates the count. Without the script the photos sit
+  // in a row that scrolls sideways. See Timeline Gallery in the docs
+  // (sections.html).
+  function startTimelines(scope) {
+    if (templateModule || !scope.querySelectorAll || !window.IntersectionObserver) return;
+    var roots = Array.prototype.slice.call(scope.querySelectorAll("[data-flexscroll]"));
+    if (scope.matches && scope.matches("[data-flexscroll]")) roots.push(scope);
+    roots.forEach(function (root) {
+      if (root.cmuTimeline) return;
+      var viewport = root.querySelector("[data-flexscroll-viewport]");
+      var items = Array.prototype.slice.call(root.querySelectorAll("[data-flexscroll-item]"));
+      if (!viewport || !items.length) return;
+      root.cmuTimeline = true;
+      var gotos = Array.prototype.slice.call(root.querySelectorAll("[data-flexscroll-goto]"));
+      var prev = root.querySelector("[data-flexscroll-prev]"),
+        next = root.querySelector("[data-flexscroll-next]"),
+        counter = root.querySelector("[data-flexscroll-counter]"),
+        first = items[0].querySelector("img"),
+        active = [];
+      gotos.forEach(function (button, i) {
+        var item = items[i];
+        if (!item || button.textContent.trim()) return;
+        var img = item.querySelector("img");
+        if (img) {
+          var thumb = document.createElement("span"),
+            small = document.createElement("img");
+          small.src = img.currentSrc || img.src;
+          small.alt = "";
+          small.width = 100;
+          small.height = 56;
+          thumb.appendChild(small);
+          button.appendChild(thumb);
+        }
+        var year = document.createElement("span");
+        year.textContent = item.getAttribute("data-flexscroll-title") || String(i + 1);
+        button.appendChild(year);
+      });
+      // The template's phone arrows sit at mid-photo: it needs the photo's height
+      function fit() {
+        if (first) root.style.setProperty("--nav", first.offsetHeight + "px");
+      }
+      window.addEventListener("resize", fit);
+      if (first) first.addEventListener("load", fit);
+      fit();
+      function go(i) {
+        i = (i + items.length) % items.length;
+        viewport.scrollTo({
+          left: items[i].offsetLeft - items[0].offsetLeft,
+          behavior: reducedMotion && reducedMotion.matches ? "auto" : "smooth",
+        });
+      }
+      var watch = new IntersectionObserver(
+        function (entries) {
+          entries.forEach(function (entry) {
+            var i = items.indexOf(entry.target),
+              on = entry.isIntersecting;
+            if (on && active.indexOf(i) === -1) active.push(i);
+            if (!on)
+              active = active.filter(function (a) {
+                return a !== i;
+              });
+            entry.target.toggleAttribute("inert", !on);
+            if (gotos[i]) {
+              gotos[i].setAttribute("data-flexscroll-goto", on ? "" : "inert");
+              if (on) gotos[i].setAttribute("aria-current", "true");
+              else gotos[i].removeAttribute("aria-current");
+            }
+          });
+          active.sort(function (a, b) {
+            return a - b;
+          });
+          if (counter && active.length) counter.textContent = active[0] + 1 + " / " + items.length;
+        },
+        { root: viewport, rootMargin: "1px", threshold: 1 },
+      );
+      items.forEach(function (item) {
+        watch.observe(item);
+      });
+      root.addEventListener("click", function (e) {
+        var button = e.target.closest && e.target.closest("button");
+        if (!button || !root.contains(button)) return;
+        var i = gotos.indexOf(button);
+        if (i !== -1) go(i);
+        else if (button === prev) go((active[0] || 0) - 1);
+        else if (button === next) go((active[0] || 0) + 1);
+      });
+    });
+  }
+
   startCountdowns(document);
   startTabs(document);
   startScrollGalleries(document);
-  // Countdowns, sorting lists, email links and tabs added later start, a
+  startCounts(document);
+  startTimelines(document);
+  // Countdowns, sorting lists, email links, tabs, galleries and count-up stats
+  // added later start, a
   // countdown whose date changes restarts, and suggestion lists show new options
   new MutationObserver(function (changes) {
     changes.forEach(function (c) {
@@ -858,6 +1044,8 @@
           startEmails(n);
           startTabs(n);
           startScrollGalleries(n);
+          startCounts(n);
+          startTimelines(n);
         });
       }
     });
