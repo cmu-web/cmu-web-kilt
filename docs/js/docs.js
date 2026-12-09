@@ -1721,3 +1721,18 @@ document.querySelectorAll(".kit-demo .cmu-chat").forEach(function (chat) {
     }, 900);
   });
 });
+
+// A page opened at an address with a #target: the template scrolls to the
+// target as soon as the page is ready, but the docs' code tabs and examples
+// change the page's height after that. Once the page has loaded and the
+// template's scroll has ended, scroll to the target again
+window.addEventListener("load", function () {
+  var target =
+    location.hash.length > 1 && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+  if (!target) return;
+  var again = function () {
+    target.scrollIntoView();
+  };
+  if (window.jQuery) window.jQuery("html, body").promise().done(again);
+  else again();
+});
