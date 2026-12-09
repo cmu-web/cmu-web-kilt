@@ -1,6 +1,6 @@
 # Deployment
 
-Line 1 isn't released yet. Once it is, each release works as described here.
+Release line 1 has no release yet. Once it has one, each release works as described here.
 
 ## Release Files
 
@@ -16,7 +16,7 @@ Each version tag (e.g., `1.0.0`) publishes:
 - **The Rails gem,** `cmu-web-kilt`, at the same version, with the same
   files the CDN serves; see [its README](packages/rails/README.md).
 - **The docs,** in `docs/` at that tag. webkilt.andrew.cmu.edu serves each
-  template line's docs under its own number (line 1 at `/1/`), each from a
+  release line's docs under its own number (line 1 at `/1/`), each from a
   pinned release tag.
 
 ## Install

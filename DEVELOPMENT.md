@@ -180,7 +180,7 @@ for the test matrix.
 
 ## Publish the Docs
 
-webkilt.andrew.cmu.edu serves line 1's docs at `/1/`, from a pinned release
+webkilt.andrew.cmu.edu serves release line 1's docs at `/1/`, from a pinned release
 tag, so docs-only changes reach it with the next release. Line 1 has no
 GitHub Pages test copy yet.
 

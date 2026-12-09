@@ -6,7 +6,7 @@ For setup and checks, see [Development](DEVELOPMENT.md).
 
 Check existing issues first, then
 [report a problem](https://github.com/cmu-web/cmu-web-kilt/issues/new?template=bug_report.yml).
-Say it's for line 1. For a visual problem, include a screenshot and the
+Say it's for release line 1. For a visual problem, include a screenshot and the
 viewport size. You don't need a code change to contribute.
 
 To propose a component,

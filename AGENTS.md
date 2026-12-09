@@ -1,4 +1,4 @@
-# Carnegie Mellon Web Kilt, Line 1: Notes for AI Agents
+# Carnegie Mellon Web Kilt, Release Line 1: Notes for AI Agents
 
 Read [CONTRIBUTING.md](CONTRIBUTING.md) and [DEVELOPMENT.md](DEVELOPMENT.md)
 before changing anything. The rules agents most often break here:

@@ -4,7 +4,7 @@ The Carnegie Mellon Web Kilt gives you components and working examples that
 fit Carnegie Mellon's web template, from page layouts and callouts to status
 pills, dialogs and file drop zones, for CMU websites and apps.
 
-> **Draft, not released:** the `1.x` branch is line 1 of the kit, for CMU's
+> **Draft, not released:** the `1.x` branch is release line 1 of the kit, for CMU's
 > new web template (the `cmu_base` theme's stylesheet for Cascade markup,
 > `cascade.css`). Line 0, for the current template, is on `0.x`.
 
