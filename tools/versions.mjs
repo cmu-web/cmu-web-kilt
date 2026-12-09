@@ -5,12 +5,14 @@
 // file.
 //   node tools/versions.mjs            check: fail if a version or hash differs
 //   node tools/versions.mjs 0.2.0      release: set package.json, every mention
-//                                      and every hash
+//                                      and every hash (or 1.0.0-rc.1, a release
+//                                      candidate)
 //
 // A release's hashes are of its css/ and js/ as they are when it's made, and
 // package.json keeps them ("integrity"). The check compares the docs with
 // those, not with the working files, which change between releases.
 import { createHash } from "node:crypto";
+import { execFileSync } from "node:child_process";
 import { readFileSync, writeFileSync, readdirSync } from "node:fs";
 
 const root = new URL("../", import.meta.url);
@@ -21,8 +23,12 @@ const files = [
     .filter((f) => f.endsWith(".html"))
     .map((f) => "docs/" + f),
 ];
-const MENTION =
-  /(cmu-web-kilt?[@#]|cmu-web-kilt?-(?=\d+\.\d+\.\d+(?:\.gem|\/))|\bV=)(\d+\.\d+\.\d+)/g;
+// X.Y.Z, or X.Y.Z-rc.N for a release candidate
+const VERSION = String.raw`\d+\.\d+\.\d+(?:-rc\.\d+)?`;
+const MENTION = new RegExp(
+  String.raw`(cmu-web-kilt?[@#]|cmu-web-kilt?-(?=${VERSION}(?:\.gem|\/))|\bV=)(${VERSION})`,
+  "g",
+);
 const KIT_FILES = ["css/cmu-cms.css", "css/cmu-app.css", "js/cmu-app.js"];
 // Bootstrap Icons, which the docs load from jsDelivr's npm copy. Its hash only
 // changes with its version; checked against the npm package itself.
@@ -30,7 +36,9 @@ const ICONS = {
   "https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css":
     "sha384-CK2SzKma4jA5H/MXDUU7i1TqZlCFaD4T01vtyDFvPlD97JQyS+IsSh1nI2EFbpyk",
 };
-const KIT_URL = /^https:\/\/cdn\.jsdelivr\.net\/gh\/cmu-web\/cmu-web-kilt@\d+\.\d+\.\d+\/(.+)$/;
+const KIT_URL = new RegExp(
+  String.raw`^https://cdn\.jsdelivr\.net/gh/cmu-web/cmu-web-kilt@${VERSION}/(.+)$`,
+);
 // A <link> or <script> tag, as HTML or shown as code (&lt;...&gt;)
 const TAG = /(<|&lt;)(link|script)\b((?:(?!>|&gt;)[\s\S])*?)(\s*\/?)(>|&gt;)/g;
 
@@ -64,12 +72,18 @@ function withIntegrity(text, hashes) {
 }
 
 if (next) {
-  if (!/^\d+\.\d+\.\d+$/.test(next)) throw new Error(`not a version: ${next}`);
+  if (!new RegExp(`^${VERSION}$`).test(next)) throw new Error(`not a version: ${next}`);
+  // Compare X.Y.Z, then a release candidate before its release
   const newer = (a, b) => {
-    const [x, y] = [a, b].map((v) => v.split(".").map(Number));
-    return x[0] - y[0] || x[1] - y[1] || x[2] - y[2];
+    const [x, y] = [a, b].map((v) => v.split(/[.-]rc\.|\./).map(Number));
+    const rc = (v) => (v.length > 3 ? v[3] : Infinity);
+    return x[0] - y[0] || x[1] - y[1] || x[2] - y[2] || rc(x) - rc(y);
   };
-  if (newer(next, pkg.version) <= 0) throw new Error(`${next} isn't newer than ${pkg.version}`);
+  // package.json's version before a line's first release is a placeholder
+  // with no tag, so anything may follow it
+  const released = execFileSync("git", ["tag", "--list", pkg.version], { encoding: "utf8" }).trim();
+  if (released && newer(next, pkg.version) <= 0)
+    throw new Error(`${next} isn't newer than ${pkg.version}`);
   pkg.version = next;
   pkg.integrity = Object.fromEntries(KIT_FILES.map((f) => [f, sri(f)]));
   writeFileSync(pkgUrl, JSON.stringify(pkg, null, 2) + "\n");

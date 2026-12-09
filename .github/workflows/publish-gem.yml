@@ -48,4 +48,6 @@ jobs:
               https://rubygems.org/api/v1/oidc/trusted_publisher/exchange_token | jq -r .rubygems_api_key)
           echo "::add-mask::$key"
           echo "GEM_HOST_API_KEY=$key" >> "$GITHUB_ENV"
-      - run: gem push "pkg/cmu-web-kilt-$GITHUB_REF_NAME.gem"
+      # RubyGems spells a release candidate 1.0.0.pre.rc.1, so push the one
+      # gem the build made by its file name
+      - run: gem push pkg/cmu-web-kilt-*.gem
