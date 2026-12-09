@@ -381,3 +381,9 @@ td > .kit-where {
   gap: 0.35rem;
   font-weight: 600;
 }
+
+/* Edge the Preview banner with black and gold caution tape */
+.kit-preview {
+  border-bottom: 8px solid #000;
+  border-image: repeating-linear-gradient(-45deg, #000 0 10px, #fdb515 10px 20px) 8;
+}
