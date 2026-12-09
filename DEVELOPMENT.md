@@ -271,7 +271,7 @@ After a push, check the Publish Test Copy workflow and open the changed pages at
 https://cmu-web.github.io/cmu-web-kilt/0/. Check a live example as well as the
 page text when assets changed. The public documentation address is
 https://webkilt.andrew.cmu.edu/0/; hosting at that address is managed outside
-the Publish Test Copy workflow in this repository. It serves each template line's docs
+the Publish Test Copy workflow in this repository. It serves each release line's docs
 under its own number (line 0 at /0/), and pins two commits for each line:
 the release tag, for the kit's CSS and JavaScript, and a docs commit, for
 `docs/`. The docs commit is the same tag, or a docs-only fix after it

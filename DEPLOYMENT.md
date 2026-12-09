@@ -14,7 +14,7 @@ Each version tag (e.g., `0.8.18`) publishes:
 - **The Rails gem,** `cmu-web-kilt`, at the same version, with the same
   files the CDN serves; see [its README](packages/rails/README.md).
 - **The docs,** in `docs/` at that tag. webkilt.andrew.cmu.edu serves each
-  template line's docs under its own number (line 0 at `/0/`), each from a
+  release line's docs under its own number (line 0 at `/0/`), each from a
   pinned release tag; its root goes to the newest line.
 
 ## Install
