@@ -23,7 +23,8 @@ class PackagingTest < Minitest::Test
       assert File.file?(File.join(directory, 'config/importmap.rb'))
       refute package.spec.files.any? { |file| file.start_with?('docs/', 'node_modules/', 'test/') }
       version = JSON.parse(File.read(File.join(KIT, 'package.json'))).fetch('version')
-      assert_equal version, package.spec.version.to_s
+      # RubyGems spells a release candidate 1.0.0.pre.rc.1; VERSION keeps the tag's 1.0.0-rc.1
+      assert_equal Gem::Version.new(version).to_s, package.spec.version.to_s
       assert_equal version, File.read(File.join(directory, 'VERSION')).strip
     end
   end
