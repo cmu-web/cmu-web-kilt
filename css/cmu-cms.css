@@ -202,6 +202,14 @@ button.Button {
 .Buttons:has(> .Button--alt) {
   align-items: stretch;
 }
+/* Below 64em, where the template widens a call to action to the full
+   width, the buttons stack: rows of one height keep them matching */
+@media (width < 64em) {
+  .Buttons:has(> .Button--alt) {
+    display: grid;
+    grid-auto-rows: 1fr;
+  }
+}
 
 /* Small capitals in the template's eyebrow type. text-eyebrow, above a
    heading, is a template fill-in for the Cascade markup (#container): all.css
