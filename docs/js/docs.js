@@ -1440,3 +1440,13 @@ document.querySelectorAll("[data-kit-hero-colors]").forEach(function (set) {
     current = next;
   });
 });
+
+// A page opened at an address with a #target: the browser scrolls to the
+// target as soon as it's parsed, but the docs' code tabs and examples change
+// the page's height after that. Once the page has loaded, scroll to the target
+// again
+window.addEventListener("load", function () {
+  var target =
+    location.hash.length > 1 && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+  if (target) target.scrollIntoView();
+});
