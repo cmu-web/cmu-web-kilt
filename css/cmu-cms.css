@@ -2177,11 +2177,22 @@ table.cmu-Compare {
   ):not(.ContentSidebar *) {
   padding-block-start: var(--panel);
 }
-/* A call to action's red tile turns black on green and red, where red
-   doesn't stand out */
-:where(.Section--green, .Section--red) :is(.Buttons--alt .Button, .Button--alt) {
+/* A call to action's tile takes the words' color: black with a white arrow
+   on yellow and green; white with a black arrow on blue and red, where the
+   hover fill is white, so the words turn black */
+:where(.Section--yellow, .Section--green) :is(.Buttons--alt .Button, .Button--alt) {
   border-color: var(--black, #000);
   background-image: linear-gradient(var(--black, #000));
+}
+:where(.Section--blue, .Section--red) :is(.Buttons--alt .Button, .Button--alt) {
+  border-color: var(--white, #fff);
+  background-image: linear-gradient(var(--white, #fff));
+}
+:where(.Section--blue, .Section--red) :is(.Buttons--alt .Button, .Button--alt)::before {
+  background-color: var(--black, #000);
+}
+:where(.Section--blue, .Section--red) :is(.Buttons--alt .Button, .Button--alt):hover {
+  color: var(--black, #000);
 }
 /* The red date tag (meta) takes the words' color; meta--alt keeps its own
    gray box */
