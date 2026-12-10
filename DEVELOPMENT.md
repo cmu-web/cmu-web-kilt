@@ -324,7 +324,9 @@ Every release pins both commits to the new tag.
 
 ## Release
 
-Start on an up-to-date `0.x` with passing CI and a clean working tree.
+Pull `0.x` right before you start (`git pull --rebase`), with passing CI
+and a clean working tree. The Update Preview Images workflow commits new
+preview images a few minutes after a push that changes the docs.
 Choose a patch for fixes, a minor version for additions or a major version
 for incompatible changes to public classes, custom properties or hooks.
 
@@ -354,8 +356,10 @@ and the checks have passed. From that commit:
 ```bash
 kit_version=$(node -p 'require("./package.json").version')
 git tag -a "$kit_version" -m "Carnegie Mellon Web Kilt $kit_version"
-git push origin 0.x "$kit_version"
+git push --atomic origin 0.x "$kit_version"
 ```
+
+The push is atomic, so a rejected `0.x` doesn't publish the tag alone.
 
 Tags have no `v`. The push publishes the files through GitHub and
 makes them available to jsDelivr; it also triggers the documentation build
