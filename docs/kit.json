@@ -181,7 +181,7 @@
       "page": "Page Sections",
       "url": "https://webkilt.andrew.cmu.edu/1/sections.html#backgrounds",
       "labels": ["Template"],
-      "description": "Two background patterns that go with a color: globe, a faint map, and plaid, the university tartan. Both come from the template's own image files and follow the brand rules; never draw your own tartan. Use one for a section bar or a feature section, not behind long text. The template shows them only from 768px up; on phones the color is plain, and grey plaid has no gray at all, so don't count on the pattern to set a section apart. In Cascade, it's a section's Background Image: Globe or Plaid.\n\nTailored to the CMU web template\n\nAsk a Question or Report a Problem\n\n5000 Forbes Avenue Pittsburgh, PA 15213 (412) 268-2000\n\nWeb Kilt\n\nComponents\n\nMore Components\n\nAbout\n\nCopyright © 2026 Carnegie Mellon University",
+      "description": "Two background patterns that go with a color: globe, a faint map, and plaid, the university tartan. Both come from the template's own image files and follow the brand rules; never draw your own tartan. Use one for a section bar or a feature section, not behind long text. The template shows them only from 768px up; on phones the color is plain, and grey plaid has no gray at all, so don't count on the pattern to set a section apart. In Cascade, it's a section's Background Image: Globe or Plaid.\n\nTailored to the CMU web template\n\nAsk a Question or Report a Problem\n\n5000 Forbes Avenue Pittsburgh, PA 15213 (412) 268-2000\n\nWeb Kilt\n\nPages\n\nContent\n\nApps\n\nCopyright © 2026 Carnegie Mellon University",
       "notes": [
         "Install",
         "Page Layout",
@@ -189,18 +189,15 @@
         "Template Quirks",
         "Page Tops",
         "Page Sections",
-        "Content",
         "Sidebars",
         "Link Previews",
         "People",
         "News and Events",
-        "Lists and Tables",
-        "Forms",
-        "Messages and Progress",
-        "Accounts",
         "Gallery",
-        "Get Help With Your Project",
-        "Web Kilt on GitHub"
+        "Forms",
+        "Lists and Tables",
+        "Messages and Progress",
+        "Accounts"
       ],
       "classes": ["globe", "plaid"],
       "examples": [
