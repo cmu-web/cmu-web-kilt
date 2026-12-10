@@ -1015,21 +1015,22 @@ img.cmu-transparent,
    Exception to hotlinking: the drawing, size, gap and offset copy the
    template's :where(a[target="_blank"]) rules, which it doesn't expose for
    other links. Recheck them against the template at each release. See Links
-   to Other Sites in the docs (content.html). */
-:where(a.external) {
-  display: inline-block;
-  text-wrap: pretty;
-}
+   to Other Sites in the docs (content.html).
+   The mark is an inline box, so the link wraps word by word like other
+   links. A word joiner keeps the mark on the line with the last word, and
+   padding makes its room. In a flex button or Router list it's a 1em box. */
 :is(#container, body) a.external::after {
-  content: "" / "";
-  display: inline-block;
+  content: "\2060" / "";
+  display: inline;
   position: relative;
   top: 0.125em;
+  box-sizing: border-box;
   width: 1em;
   height: 1em;
   margin: 0;
   margin-inline-start: 0.5rem;
   padding: 0;
+  padding-inline-start: 1em;
   border: 0;
   vertical-align: baseline;
   background: currentColor;
@@ -1046,27 +1047,28 @@ img.cmu-transparent,
 }
 /* One that also opens in a new tab: the template's words for screen readers */
 :is(#container, body) a.external[target="_blank"]::after {
-  content: "" / "Link opens in new tab";
+  content: "\2060" / "Link opens in new tab";
 }
 /* In a Common block, underline it like the template's links in running text,
    which skip links with a class. Leave the template's own link-underline
-   styles to draw theirs. The Cascade markup underlines every link already. */
-.Common a.external:not([class*="link-underline"]) {
+   styles to draw theirs, and buttons their own look. The Cascade markup
+   underlines every link already. */
+.Common a.external:not([class*="link-underline"], .Button, .btn) {
   text-decoration: underline;
   text-decoration-thickness: 0.0625rem;
   text-underline-offset: 0.25rem;
 }
 /* In a Common block, color and weight it like the template's links in
-   running text too: red and semibold, except in a heading, a Router list or
-   a dark section */
+   running text too: red and semibold, except a button or a link in a
+   heading, a Router list or a dark section */
 .Common
-  a.external:not(:is(h1, h2, h3, h4, h5, h6) a):not(.Router *):not(.Section--black *):not(
-    .Section--bg-image *
-  ):not(.theme-dark *) {
+  a.external:not(.Button, .btn):not(:is(h1, h2, h3, h4, h5, h6) a):not(.Router *):not(
+    .Section--black *
+  ):not(.Section--bg-image *):not(.theme-dark *) {
   color: var(--carnegie-red, #c41230);
   font-weight: 600;
 }
-.Common a.external:not([class*="link-underline"]):hover {
+.Common a.external:not([class*="link-underline"], .Button, .btn):hover {
   text-decoration-thickness: 0.125rem;
 }
 #container a.external {
