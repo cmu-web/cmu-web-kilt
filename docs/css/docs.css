@@ -464,3 +464,16 @@ td > .kit-where {
   position: relative;
   top: -1px;
 }
+
+/* A small square of the color before each property in Color Variables */
+.kit-chip {
+  display: inline-block;
+  width: 0.875em;
+  height: 0.875em;
+  margin-inline-end: 0.5em;
+  vertical-align: -0.1em;
+  outline: 1px solid var(--cmu-line);
+}
+.kit-chip-pair {
+  white-space: nowrap;
+}

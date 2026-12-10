@@ -681,6 +681,21 @@
               <code>cascade.css</code> restyles them.
             </p>
 
+            <h3 id="color-cta">Calls to Action on Colors</h3>
+            <p>
+              A call to action's tile takes the section's text color on a red, blue, yellow or
+              green section, so it stands out without clashing: white with a black arrow on red and
+              blue, and black on yellow and green. On white, gray and black sections it keeps the
+              template's red. The kit sets the tile from the section; the markup stays the same.
+            </p>
+            <figure class="cmu-Shot">
+              <img
+                src="images/conventions-cta-colors.png"
+                alt="A Register a Team call to action on each section color, at rest and on hover: a red tile on white, gray and black, filling red on hover; a white tile with a black arrow on red and blue, filling white with black words; a black tile on yellow and green, filling black."
+                width="720"
+                height="646"
+              />
+            </figure>
             <h3 id="color-tokens">Color Variables</h3>
             <p>
               Use these custom properties in your own stylesheet instead of copying the values, so
@@ -724,61 +739,61 @@
                 </thead>
                 <tbody>
                   <tr>
-                    <td data-label="Property"><code>--cmu-red</code></td>
+                    <td data-label="Property"><span class="kit-chip" style="background: var(--cmu-red)" aria-hidden="true"></span><code>--cmu-red</code></td>
                     <td data-label="Value">var(--carnegie-red)</td>
                     <td data-label="Used for">Carnegie Red: accents, step numbers, the current tab</td>
                     <td data-label="Source">Template</td>
                   </tr>
                   <tr>
-                    <td data-label="Property"><code>--cmu-ink</code></td>
+                    <td data-label="Property"><span class="kit-chip" style="background: var(--cmu-ink)" aria-hidden="true"></span><code>--cmu-ink</code></td>
                     <td data-label="Value">var(--black)</td>
                     <td data-label="Used for">Text on light gray and white boxes</td>
                     <td data-label="Source">Template</td>
                   </tr>
                   <tr>
-                    <td data-label="Property"><code>--cmu-muted</code></td>
+                    <td data-label="Property"><span class="kit-chip" style="background: var(--cmu-muted)" aria-hidden="true"></span><code>--cmu-muted</code></td>
                     <td data-label="Value">var(--black)</td>
                     <td data-label="Used for">Secondary text, which the template sets in black at its small size</td>
                     <td data-label="Source">Template</td>
                   </tr>
                   <tr>
-                    <td data-label="Property"><code>--cmu-line</code></td>
+                    <td data-label="Property"><span class="kit-chip" style="background: var(--cmu-line)" aria-hidden="true"></span><code>--cmu-line</code></td>
                     <td data-label="Value">var(--black-10)</td>
                     <td data-label="Used for">Rules and frames; control borders use the template's <code>--gray-medium</code></td>
                     <td data-label="Source">Template</td>
                   </tr>
                   <tr>
-                    <td data-label="Property"><code>--cmu-tint</code></td>
+                    <td data-label="Property"><span class="kit-chip" style="background: var(--cmu-tint)" aria-hidden="true"></span><code>--cmu-tint</code></td>
                     <td data-label="Value">var(--gray-light)</td>
                     <td data-label="Used for">Light gray boxes: callouts, notes, the bulk bar</td>
                     <td data-label="Source">Template</td>
                   </tr>
                   <tr>
-                    <td data-label="Property"><code>--cmu-green</code>, <code>--cmu-green-tint</code></td>
+                    <td data-label="Property"><span class="kit-chip-pair"><span class="kit-chip" style="background: var(--cmu-green)" aria-hidden="true"></span><code>--cmu-green</code></span>, <span class="kit-chip-pair"><span class="kit-chip" style="background: var(--cmu-green-tint)" aria-hidden="true"></span><code>--cmu-green-tint</code></span></td>
                     <td data-label="Value">#1d5a3a, #e3f1ea</td>
                     <td data-label="Used for">Done, available: text on its tint. Darker than any brand green, so small text stays readable</td>
                     <td data-label="Source">Kit</td>
                   </tr>
                   <tr>
-                    <td data-label="Property"><code>--cmu-green-fill</code></td>
+                    <td data-label="Property"><span class="kit-chip" style="background: var(--cmu-green-fill)" aria-hidden="true"></span><code>--cmu-green-fill</code></td>
                     <td data-label="Value">#00853e</td>
                     <td data-label="Used for">The rule on a tip callout: the template's own green (its <code>green</code> sections), close to CMU's Green Thread</td>
                     <td data-label="Source">Template</td>
                   </tr>
                   <tr>
-                    <td data-label="Property"><code>--cmu-amber</code>, <code>--cmu-amber-tint</code></td>
+                    <td data-label="Property"><span class="kit-chip-pair"><span class="kit-chip" style="background: var(--cmu-amber)" aria-hidden="true"></span><code>--cmu-amber</code></span>, <span class="kit-chip-pair"><span class="kit-chip" style="background: var(--cmu-amber-tint)" aria-hidden="true"></span><code>--cmu-amber-tint</code></span></td>
                     <td data-label="Value">#6b4d00, #fff4d6</td>
                     <td data-label="Used for">Waiting, missing, unavailable, overdue, behind (amber, not red: not an error)</td>
                     <td data-label="Source">Kit</td>
                   </tr>
                   <tr>
-                    <td data-label="Property"><code>--cmu-gold</code></td>
+                    <td data-label="Property"><span class="kit-chip" style="background: var(--cmu-gold)" aria-hidden="true"></span><code>--cmu-gold</code></td>
                     <td data-label="Value">#fdb515</td>
                     <td data-label="Used for">CMU's Gold Thread: the rule on a warning callout, a low progress bar</td>
                     <td data-label="Source">Brand</td>
                   </tr>
                   <tr>
-                    <td data-label="Property"><code>--cmu-gray</code>, <code>--cmu-gray-tint</code></td>
+                    <td data-label="Property"><span class="kit-chip-pair"><span class="kit-chip" style="background: var(--cmu-gray)" aria-hidden="true"></span><code>--cmu-gray</code></span>, <span class="kit-chip-pair"><span class="kit-chip" style="background: var(--cmu-gray-tint)" aria-hidden="true"></span><code>--cmu-gray-tint</code></span></td>
                     <td data-label="Value">var(--black), var(--gray-light)</td>
                     <td data-label="Used for">Neutral, not applicable</td>
                     <td data-label="Source">Template</td>
