@@ -73,16 +73,21 @@
   height: auto;
 }
 
-/* Language Switcher: the page's languages, each named in itself, the
-   current one marked with aria-current="page". cmu-Language is the kit's
-   markup (<nav class="cmu-Language" aria-label="Language"> with a list of
-   links); Drupal core's Language switcher block (.block-language, a ul.links
-   of a.language-link) gets the same look as it comes, so a unit site that
-   places the block needs nothing else. */
+/* Language Switcher: as the template draws it on its own Drupal sites, a
+   globe and the codes of the other languages (ES, ZH), at the end of the
+   utility bar. The current language stays in the markup, marked
+   aria-current="page", and is hidden. Each link's text is the language's
+   name, for screen readers; its hreflang is the code people see.
+   cmu-Language is the kit's markup (<nav class="cmu-Language"
+   aria-label="Language"> with a list of links); Drupal core's Language
+   switcher block (.block-language) gets the same look as it comes.
+   Icon: Bootstrap Icons globe, MIT license, Copyright (c) 2019-2024 The
+   Bootstrap Authors. */
 :is(.cmu-Language, .block-language) ul {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.25rem 1.5rem;
+  align-items: center;
+  gap: 0.25rem 1rem;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -92,25 +97,65 @@
   padding: 0;
 }
 :is(.cmu-Language, .block-language) a {
+  display: flex;
+  align-items: center;
   border-bottom: 0;
   color: inherit;
+  font-size: 0;
   text-decoration: none;
+  transition: transform 0.2s;
+}
+:is(.cmu-Language, .block-language) a::before {
+  content: "";
+  display: inline-block;
+  flex: 0 0 auto;
+  margin-right: 0.25rem;
+  vertical-align: middle;
+  width: 2rem;
+  height: 2rem;
+  background: currentColor;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8m7.5-6.923c-.67.204-1.335.82-1.887 1.855A8 8 0 0 0 5.145 4H7.5zM4.09 4a9.3 9.3 0 0 1 .64-1.539 7 7 0 0 1 .597-.933A7.03 7.03 0 0 0 2.255 4zm-.582 3.5c.03-.877.138-1.718.312-2.5H1.674a7 7 0 0 0-.656 2.5zM4.847 5a12.5 12.5 0 0 0-.338 2.5H7.5V5zM8.5 5v2.5h2.99a12.5 12.5 0 0 0-.337-2.5zM4.51 8.5a12.5 12.5 0 0 0 .337 2.5H7.5V8.5zm3.99 0V11h2.653c.187-.765.306-1.608.338-2.5zM5.145 12q.208.58.468 1.068c.552 1.035 1.218 1.65 1.887 1.855V12zm.182 2.472a7 7 0 0 1-.597-.933A9.3 9.3 0 0 1 4.09 12H2.255a7 7 0 0 0 3.072 2.472M3.82 11a13.7 13.7 0 0 1-.312-2.5h-2.49c.062.89.291 1.733.656 2.5zm6.853 3.472A7 7 0 0 0 13.745 12H11.91a9.3 9.3 0 0 1-.64 1.539 7 7 0 0 1-.597.933M8.5 12v2.923c.67-.204 1.335-.82 1.887-1.855q.26-.487.468-1.068zm3.68-1h2.146c.365-.767.594-1.61.656-2.5h-2.49a13.7 13.7 0 0 1-.312 2.5m2.802-3.5a7 7 0 0 0-.656-2.5H12.18c.174.782.282 1.623.312 2.5zM11.27 2.461c.247.464.462.98.64 1.539h1.835a7 7 0 0 0-3.072-2.472c.218.284.418.598.597.933M10.855 4a8 8 0 0 0-.468-1.068C9.835 1.897 9.17 1.282 8.5 1.077V4z'/%3E%3C/svg%3E")
+    center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8m7.5-6.923c-.67.204-1.335.82-1.887 1.855A8 8 0 0 0 5.145 4H7.5zM4.09 4a9.3 9.3 0 0 1 .64-1.539 7 7 0 0 1 .597-.933A7.03 7.03 0 0 0 2.255 4zm-.582 3.5c.03-.877.138-1.718.312-2.5H1.674a7 7 0 0 0-.656 2.5zM4.847 5a12.5 12.5 0 0 0-.338 2.5H7.5V5zM8.5 5v2.5h2.99a12.5 12.5 0 0 0-.337-2.5zM4.51 8.5a12.5 12.5 0 0 0 .337 2.5H7.5V8.5zm3.99 0V11h2.653c.187-.765.306-1.608.338-2.5zM5.145 12q.208.58.468 1.068c.552 1.035 1.218 1.65 1.887 1.855V12zm.182 2.472a7 7 0 0 1-.597-.933A9.3 9.3 0 0 1 4.09 12H2.255a7 7 0 0 0 3.072 2.472M3.82 11a13.7 13.7 0 0 1-.312-2.5h-2.49c.062.89.291 1.733.656 2.5zm6.853 3.472A7 7 0 0 0 13.745 12H11.91a9.3 9.3 0 0 1-.64 1.539 7 7 0 0 1-.597.933M8.5 12v2.923c.67-.204 1.335-.82 1.887-1.855q.26-.487.468-1.068zm3.68-1h2.146c.365-.767.594-1.61.656-2.5h-2.49a13.7 13.7 0 0 1-.312 2.5m2.802-3.5a7 7 0 0 0-.656-2.5H12.18c.174.782.282 1.623.312 2.5zM11.27 2.461c.247.464.462.98.64 1.539h1.835a7 7 0 0 0-3.072-2.472c.218.284.418.598.597.933M10.855 4a8 8 0 0 0-.468-1.068C9.835 1.897 9.17 1.282 8.5 1.077V4z'/%3E%3C/svg%3E")
+    center / contain no-repeat;
+}
+:is(.cmu-Language, .block-language) a::after {
+  content: attr(hreflang);
+  vertical-align: middle;
+  font-size: 1rem;
+  font-weight: 600;
+  text-transform: uppercase;
 }
 :is(.cmu-Language, .block-language) a:hover {
-  text-decoration: underline;
-  text-underline-offset: 0.3rem;
+  transform: scale(1.1);
 }
+:is(.cmu-Language, .block-language) li:has(> a[aria-current="page"]),
 :is(.cmu-Language, .block-language) a[aria-current="page"] {
-  font-weight: 700;
-  text-decoration: underline;
-  text-decoration-thickness: 2px;
-  text-underline-offset: 0.3rem;
+  display: none;
 }
-/* In the header's utility bar: white on its black, the size of the
-   audience links beside it */
+/* With several other languages, one globe before them all */
+:is(.cmu-Language, .block-language) li:has(> a:not([aria-current="page"])) ~ li a::before {
+  display: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  :is(.cmu-Language, .block-language) a {
+    transition: none;
+  }
+}
+/* In the header's utility bar: white on its black, and on the right when
+   it's the only thing there */
 .Header__utility :is(.cmu-Language, .block-language) {
   color: #fff;
-  font-size: 0.875rem;
+}
+.Header__utility:has(> :is(.cmu-Language, .block-language):only-child) {
+  justify-content: flex-end;
+}
+/* Beside Visit and Give, keep those on the right, next to it */
+.Header__utility:has(> :is(.cmu-Language, .block-language)) > .Header__actions {
+  margin-left: auto;
+}
+.Header__utility > .Header__actions + :is(.cmu-Language, .block-language) {
+  margin-left: 1.5rem;
 }
 /* In the menu on phones: centered, like the rest of the utility links */
 .Header__utility--mobile :is(.cmu-Language, .block-language) ul {
@@ -286,7 +331,8 @@ button.Button {
   background-repeat: no-repeat;
 }
 /* Checkboxes and radio buttons: a large white square or circle with a thin
-   border, and a black check or dot when chosen. */
+   border, and a black check or dot when chosen. The check or dot is
+   positioned in the box, so choosing one doesn't move the box's baseline. */
 :where(#main-content, #content, .cmu-app, .cmu-framed)
   :where(input[type="checkbox"], input[type="radio"]):not([class*="__"]) {
   appearance: none;
@@ -297,6 +343,7 @@ button.Button {
   height: 1.375em;
   margin: 0 0.5em 0 0;
   padding: 0;
+  position: relative;
   vertical-align: -0.3em;
   border: 1px solid var(--gray-medium, #948f8f);
   background: var(--white, #fff);
@@ -307,6 +354,9 @@ button.Button {
 :where(#main-content, #content, .cmu-app, .cmu-framed)
   input[type="checkbox"]:not([class*="__"]):checked::before {
   content: "";
+  position: absolute;
+  inset: 0;
+  margin: auto;
   width: 75%;
   height: 75%;
   background: var(--black, #000);
@@ -316,6 +366,9 @@ button.Button {
 :where(#main-content, #content, .cmu-app, .cmu-framed)
   input[type="checkbox"]:not([class*="__"]):indeterminate::before {
   content: "";
+  position: absolute;
+  inset: 0;
+  margin: auto;
   width: 60%;
   height: 2px;
   background: var(--black, #000);
@@ -323,6 +376,9 @@ button.Button {
 :where(#main-content, #content, .cmu-app, .cmu-framed)
   input[type="radio"]:not([class*="__"]):checked::before {
   content: "";
+  position: absolute;
+  inset: 0;
+  margin: auto;
   width: 55%;
   height: 55%;
   border-radius: 50%;
@@ -439,14 +495,14 @@ button.Button {
   /* browser-window bar with three dots */
   content: "";
   display: block;
-  height: 1.6rem;
+  height: 1.1rem;
   background:
-    radial-gradient(circle, var(--gray-medium, #948f8f) 0.28rem, transparent 0.3rem) 0.7rem 50% /
-      0.9rem 0.9rem no-repeat,
-    radial-gradient(circle, var(--gray-medium, #948f8f) 0.28rem, transparent 0.3rem) 1.6rem 50% /
-      0.9rem 0.9rem no-repeat,
-    radial-gradient(circle, var(--gray-medium, #948f8f) 0.28rem, transparent 0.3rem) 2.5rem 50% /
-      0.9rem 0.9rem no-repeat,
+    radial-gradient(circle, var(--gray-medium, #948f8f) 0.19rem, transparent 0.21rem) 0.45rem 50% /
+      0.6rem 0.6rem no-repeat,
+    radial-gradient(circle, var(--gray-medium, #948f8f) 0.19rem, transparent 0.21rem) 1.05rem 50% /
+      0.6rem 0.6rem no-repeat,
+    radial-gradient(circle, var(--gray-medium, #948f8f) 0.19rem, transparent 0.21rem) 1.65rem 50% /
+      0.6rem 0.6rem no-repeat,
     var(--gray-light, #f2f2f2);
   border: 1px solid var(--cmu-line);
   border-bottom: 0;
@@ -478,15 +534,27 @@ button.Button {
   aspect-ratio: 4 / 3;
   object-fit: cover;
   object-position: left top; /* keep the roof and the start of each line */
-  padding-top: 1.6rem;
+  padding-top: 1.1rem;
   border-top: 1px solid var(--cmu-line);
   background:
-    radial-gradient(circle, var(--gray-medium, #948f8f) 0.28rem, transparent 0.3rem) 0.7rem
-      0.35rem / 0.9rem 0.9rem no-repeat,
-    radial-gradient(circle, var(--gray-medium, #948f8f) 0.28rem, transparent 0.3rem) 1.6rem
-      0.35rem / 0.9rem 0.9rem no-repeat,
-    radial-gradient(circle, var(--gray-medium, #948f8f) 0.28rem, transparent 0.3rem) 2.5rem
-      0.35rem / 0.9rem 0.9rem no-repeat,
+    radial-gradient(circle, var(--gray-medium, #948f8f) 0.19rem, transparent 0.21rem) 0.45rem
+      0.25rem / 0.6rem 0.6rem no-repeat,
+    radial-gradient(circle, var(--gray-medium, #948f8f) 0.19rem, transparent 0.21rem) 1.05rem
+      0.25rem / 0.6rem 0.6rem no-repeat,
+    radial-gradient(circle, var(--gray-medium, #948f8f) 0.19rem, transparent 0.21rem) 1.65rem
+      0.25rem / 0.6rem 0.6rem no-repeat,
+    var(--gray-light, #f2f2f2);
+}
+/* In a stack, each window is small, so its bar is too */
+.cmu-SplitHero__art--stack img {
+  padding-top: 0.65rem;
+  background:
+    radial-gradient(circle, var(--gray-medium, #948f8f) 0.11rem, transparent 0.13rem) 0.3rem
+      0.15rem / 0.35rem 0.35rem no-repeat,
+    radial-gradient(circle, var(--gray-medium, #948f8f) 0.11rem, transparent 0.13rem) 0.65rem
+      0.15rem / 0.35rem 0.35rem no-repeat,
+    radial-gradient(circle, var(--gray-medium, #948f8f) 0.11rem, transparent 0.13rem) 1rem 0.15rem /
+      0.35rem 0.35rem no-repeat,
     var(--gray-light, #f2f2f2);
 }
 .cmu-SplitHero__art--stack > :nth-child(2) {
@@ -603,6 +671,52 @@ ol.cmu-Flow > li > strong {
   .ContentSidebar:not(:has(> .ContentSidebar__subnav, > .ContentSidebar__sidebar)) {
     grid-template-columns: minmax(0, 1fr);
   }
+}
+
+/* Search Box, large (cmu-large on Search__form-wrapper): the field at about
+   the size of the page's intro, with its button grown to match, for a page
+   that does one thing, such as a directory */
+.Search__form-wrapper.cmu-large .Search__input {
+  height: 3.5rem;
+  padding-inline: 1.5rem 5rem;
+  font-size: 1.5rem;
+}
+.Search__form-wrapper.cmu-large .Search__submit::before {
+  width: 3.5rem;
+  height: 3.5rem;
+  -webkit-mask-size: 2rem;
+  mask-size: 2rem;
+}
+@media (width < 48em) {
+  .Search__form-wrapper.cmu-large .Search__input {
+    height: 3rem;
+    padding-inline: 1rem 4rem;
+    font-size: 1.25rem;
+  }
+  .Search__form-wrapper.cmu-large .Search__submit::before {
+    width: 3rem;
+    height: 3rem;
+    -webkit-mask-size: 1.75rem;
+    mask-size: 1.75rem;
+  }
+}
+
+/* The footer's link columns (Footer__nav): each column's heading link in bold,
+   with a red rule that slides in on hover over the heading's own rule. A
+   rule CMU's Drupal sites have that the template's dist stylesheet lacks,
+   until it has it; :where() keeps it at the specificity of a bare link, so a
+   template rule for the same thing takes over. */
+:where(.Footer__nav > div > p) > a {
+  display: block;
+  margin: 0 0 -0.875rem;
+  padding: 0 0 0.875rem;
+  font-weight: 700;
+  background: linear-gradient(-90deg, transparent 50%, var(--carnegie-red, #c41230) 50%) 100%
+    calc(100% + 2px) / 200% 3px no-repeat;
+  transition: background-position var(--transition, 0.2s ease);
+}
+:where(.Footer__nav > div > p) > a:hover {
+  background-position-x: 0;
 }
 
 /* Pre-footer: the site's name in even lines, so a long name doesn't leave
@@ -796,7 +910,7 @@ img.cmu-transparent,
   padding-bottom: 2.25rem; /* room for the caption, which hangs below */
 }
 .cmu-Annotated:has(> .cmu-Shot--browser) {
-  --cmu-annotated-bar: 1.6rem; /* the browser window's bar, above the image */
+  --cmu-annotated-bar: 1.1rem; /* the browser window's bar, above the image */
 }
 .cmu-Annotated__notes {
   list-style: none;
@@ -895,37 +1009,49 @@ img.cmu-transparent,
   }
 }
 
-/* Link to another site (a.external): a small box-and-arrow after the text
-   (Bootstrap Icons' box-arrow-up-right), drawn in the link's own color so it
-   shows on white, gray and dark sections. Screen readers skip it. Replace
-   the Cascade markup's older image mark with the same one. See Links to
-   Other Sites in the docs (content.html). */
-:is(#container, body) a.external::after {
-  content: "";
+/* Link to another site (a.external): the template's new-tab mark after the
+   text, in the link's own color. Screen readers skip it on a link that opens
+   in the same tab. Replace the Cascade markup's older image mark with it.
+   Exception to hotlinking: the drawing, size, gap and offset copy the
+   template's :where(a[target="_blank"]) rules, which it doesn't expose for
+   other links. Recheck them against the template at each release. See Links
+   to Other Sites in the docs (content.html). */
+:where(a.external) {
   display: inline-block;
-  position: static;
-  width: 0.75em;
-  height: 0.75em;
-  margin-left: 0.3em;
+  text-wrap: pretty;
+}
+:is(#container, body) a.external::after {
+  content: "" / "";
+  display: inline-block;
+  position: relative;
+  top: 0.125em;
+  width: 1em;
+  height: 1em;
+  margin: 0;
+  margin-inline-start: 0.5rem;
   padding: 0;
   border: 0;
   vertical-align: baseline;
-  background-color: currentColor;
+  background: currentColor;
   opacity: 1;
   filter: none;
-  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill-rule='evenodd' d='M8.636 3.5a.5.5 0 0 0-.5-.5H1.5A1.5 1.5 0 0 0 0 4.5v10A1.5 1.5 0 0 0 1.5 16h10a1.5 1.5 0 0 0 1.5-1.5V7.864a.5.5 0 0 0-1 0V14.5a.5.5 0 0 1-.5.5h-10a.5.5 0 0 1-.5-.5v-10a.5.5 0 0 1 .5-.5h6.636a.5.5 0 0 0 .5-.5'/%3E%3Cpath fill-rule='evenodd' d='M16 .5a.5.5 0 0 0-.5-.5h-5a.5.5 0 0 0 0 1h3.793L6.146 9.146a.5.5 0 1 0 .708.708L15 1.707V5.5a.5.5 0 0 0 1 0z'/%3E%3C/svg%3E")
-    center / contain no-repeat;
-  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill-rule='evenodd' d='M8.636 3.5a.5.5 0 0 0-.5-.5H1.5A1.5 1.5 0 0 0 0 4.5v10A1.5 1.5 0 0 0 1.5 16h10a1.5 1.5 0 0 0 1.5-1.5V7.864a.5.5 0 0 0-1 0V14.5a.5.5 0 0 1-.5.5h-10a.5.5 0 0 1-.5-.5v-10a.5.5 0 0 1 .5-.5h6.636a.5.5 0 0 0 .5-.5'/%3E%3Cpath fill-rule='evenodd' d='M16 .5a.5.5 0 0 0-.5-.5h-5a.5.5 0 0 0 0 1h3.793L6.146 9.146a.5.5 0 1 0 .708.708L15 1.707V5.5a.5.5 0 0 0 1 0z'/%3E%3C/svg%3E")
-    center / contain no-repeat;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg width='14' height='14' viewBox='0 0 14 14' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 13.1683V0.00166702H6.26271V1.085H1.08333V12.085H12.0833V6.90563H13.1667V13.1683H0ZM4.66187 9.28042L3.88792 8.50646L11.3094 1.085H8.58333V0.00166702H13.1667V4.585H12.0833V1.85896L4.66187 9.28042Z' fill='%23000'/%3E%3C/svg%3E%0A")
+    0 / min(1em, 0.875rem) no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg width='14' height='14' viewBox='0 0 14 14' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 13.1683V0.00166702H6.26271V1.085H1.08333V12.085H12.0833V6.90563H13.1667V13.1683H0ZM4.66187 9.28042L3.88792 8.50646L11.3094 1.085H8.58333V0.00166702H13.1667V4.585H12.0833V1.85896L4.66187 9.28042Z' fill='%23000'/%3E%3C/svg%3E%0A")
+    0 / min(1em, 0.875rem) no-repeat;
 }
-/* One that also opens in a new tab: the same mark in place of the
-   template's, with the template's words for screen readers */
+/* In a Common block, set it lower, as the template does there */
+:is(#container, body) .Common a.external::after {
+  top: 0.25em;
+}
+/* One that also opens in a new tab: the template's words for screen readers */
 :is(#container, body) a.external[target="_blank"]::after {
   content: "" / "Link opens in new tab";
 }
-/* Underline it like the template's links in running text, which skip links
-   with a class. The Cascade markup underlines every link already. */
-a.external {
+/* In a Common block, underline it like the template's links in running text,
+   which skip links with a class. Leave the template's own link-underline
+   styles to draw theirs. The Cascade markup underlines every link already. */
+.Common a.external:not([class*="link-underline"]) {
   text-decoration: underline;
   text-decoration-thickness: 0.0625rem;
   text-underline-offset: 0.25rem;
@@ -940,7 +1066,7 @@ a.external {
   color: var(--carnegie-red, #c41230);
   font-weight: 600;
 }
-a.external:hover {
+.Common a.external:not([class*="link-underline"]):hover {
   text-decoration-thickness: 0.125rem;
 }
 #container a.external {
@@ -948,7 +1074,7 @@ a.external:hover {
 }
 /* In a Router list, keep the mark beside the text, where the template puts
    a spacer before its arrow */
-.Router a.external::after {
+:is(#container, body) .Router a.external::after {
   flex-grow: 0;
   margin-right: auto;
 }
@@ -1059,7 +1185,7 @@ a[data-cmu-zoom] {
 }
 /* In a browser-window screenshot, the template's focus ring goes around the
    whole window: the link's overlay reaches up over the bar, the figure's
-   ::before (1.6rem plus its 1px top border) */
+   ::before (1.1rem plus its 1px top border) */
 :is(#content, #main-content, body) .cmu-Shot--browser > a[data-cmu-zoom] {
   position: relative;
   overflow: visible !important;
@@ -1070,7 +1196,7 @@ a[data-cmu-zoom] {
 :is(#content, #main-content, body) .cmu-Shot--browser > a[data-cmu-zoom]:focus-visible::after {
   content: "";
   position: absolute;
-  inset: calc(-1.6rem - 1px) 0 0;
+  inset: calc(-1.1rem - 1px) 0 0;
   outline: 0.25rem dashed var(--color, var(--black, #000));
   outline-offset: 0.25rem;
   pointer-events: none;
@@ -1186,18 +1312,22 @@ p:has(> .cmu-Scan) {
     display: flex;
     flex-direction: column;
     justify-content: center;
-    min-height: 70vh;
+    min-height: 60vh;
     margin: 0;
   }
   .cmu-ScrollGallery.is-active > .cmu-ScrollGallery__step > figure {
     display: none;
   }
+  /* The stage is as tall as a step and stays in the middle of the window,
+     with its picture centered, so each picture lines up with its step's text */
   .cmu-ScrollGallery.is-active > .cmu-ScrollGallery__stage {
     grid-column: 2;
     position: sticky;
-    top: 15vh;
+    top: 20vh;
     align-self: start;
     display: grid;
+    align-items: center;
+    height: 60vh;
   }
   .cmu-ScrollGallery__stage > figure {
     grid-area: 1 / 1;
@@ -1524,6 +1654,21 @@ p:not(.cmu-label):has(+ :is(.cmu-Snippet, .cmu-Copyable)) {
     font-size: 2.25rem;
   }
 }
+/* cmu-small: smaller cards on one line, for a stat box such as a Research
+   Panel's */
+.cmu-Countdown.cmu-small .cmu-Countdown__clock {
+  flex-wrap: nowrap;
+  gap: 0.4rem;
+  margin: 0.75rem 0 0;
+}
+.cmu-Countdown.cmu-small .cmu-Countdown__card {
+  font-size: 1.75rem;
+}
+.cmu-Countdown.cmu-small .cmu-Countdown__label {
+  margin-top: 0.5rem;
+  font-size: 0.6875rem;
+  letter-spacing: 1px;
+}
 .cmu-Countdown__top,
 .cmu-Countdown__bottom,
 .cmu-Countdown__back::before,
@@ -1617,9 +1762,10 @@ p:not(.cmu-label):has(+ :is(.cmu-Snippet, .cmu-Copyable)) {
 }
 
 /* A Bootstrap Icon (an optional extra; see Install) in a card, in CMU red at
-   the size of a timeline card's icon image: first in a Panel item, above the
-   heading, or floated in a Cascade card */
-.Panel__item > .bi:first-child {
+   the size of a timeline card's icon image: first in a Panel item or a
+   Cascade card, above the heading, or floated in a Cascade card */
+.Panel__item > .bi:first-child,
+.grid.boxes > div > div > .bi:first-child {
   display: block;
   margin-bottom: 1rem;
   font-size: 3.5rem;
@@ -1635,7 +1781,8 @@ p:not(.cmu-label):has(+ :is(.cmu-Snippet, .cmu-Copyable)) {
 /* A heading right after a floated icon in a card sits beside it, level
    with its top, as if it came first (the template has every heading clear
    floats, and pads all but a first heading) */
-.grid.boxes .floatright + h2 {
+.grid.boxes .floatright + h2,
+.grid.boxes > div > div > .bi:first-child + h2 {
   clear: none;
   padding-top: 0;
 }

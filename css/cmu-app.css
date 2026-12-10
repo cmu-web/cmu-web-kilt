@@ -350,13 +350,110 @@ nav#nav li.cmu-AccountMenu > .cmu-AccountMenu__name + a {
   cursor: default;
   color: inherit;
 }
+/* Account in the new template's header: last in the utility bar, on the
+   right, after a thin rule when something comes before it. Signed out, a
+   Sign In link. Signed in, the user's name opens the template's own
+   dropdown (Header__mega-toggle and Header__mega) with Preferences and Sign
+   Out. In the bar's copy at the end of the phone menu, the name is plain
+   text (cmu-Account__name) with the links under it (cmu-Account__links). */
+.Header__utility > .cmu-Account {
+  display: flex;
+  align-items: center;
+  margin-left: 1.5rem;
+  color: #fff;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.Header__utility:not(.Header__utility--mobile) > * + .cmu-Account {
+  padding-left: 1.5rem;
+  border-left: 1px solid rgba(255, 255, 255, 0.5);
+}
+.Header__utility:has(> .cmu-Account):not(:has(> .Header__audience)) {
+  justify-content: flex-end;
+}
+.Header__utility:has(> .cmu-Account) > .Header__actions {
+  margin-left: auto;
+}
+.Header__utility > .cmu-Account > a {
+  color: inherit;
+  text-decoration: none;
+}
+.Header__utility > .cmu-Account > a:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.3rem;
+}
+.Header__utility > .cmu-Account > .Header__mega-toggle {
+  font-weight: inherit;
+}
+/* The template places its dropdown from the navigation; from the bar it
+   spans the header */
+.Header__utility > .cmu-Account > .Header__mega {
+  width: 100%;
+  margin-left: 0;
+  font-weight: 400;
+  white-space: normal;
+}
+.Header__utility > .cmu-Account > .Header__mega ul {
+  padding-left: 0;
+  list-style: none;
+}
+.Header__utility > .cmu-Account > .Header__mega li {
+  display: grid;
+}
+.Header__utility > .cmu-Account .cmu-ProfilePicture {
+  margin-right: 0.5rem;
+}
+.Header__utility--mobile > .cmu-Account {
+  flex-direction: column;
+  gap: 0.5rem;
+  margin: 0;
+}
+.cmu-Account__name {
+  display: flex;
+  align-items: center;
+}
+.cmu-Account__links {
+  display: flex;
+  gap: 1.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-weight: 400;
+}
+.cmu-Account__links li {
+  margin: 0;
+  padding: 0;
+}
+.cmu-Account__links li::before {
+  content: none;
+}
+.cmu-Account__links a {
+  color: inherit;
+}
+
 /* The signed-in user's photo (cmu-ProfilePicture): small and square before
    their name in the roof, larger on the right of the menu's account block */
 .cmu-ProfilePicture {
-  width: 28px;
-  height: 28px;
+  /* Any size: set --cmu-size on the picture or a parent */
+  width: var(--cmu-size, 28px);
+  height: var(--cmu-size, 28px);
   object-fit: cover;
   flex: 0 0 auto;
+}
+/* Initials in place of a photo (cmu-ProfilePicture--initials): the same
+   square, gray, with one or two letters sized to it. An <i>, since the
+   template's script strips style from spans */
+.cmu-ProfilePicture--initials {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: #e0e0e0;
+  color: #000;
+  font-size: calc(var(--cmu-size, 28px) * 0.4);
+  font-style: normal;
+  font-weight: 700;
+  line-height: 1;
 }
 .roof .cmu-Account .cmu-ProfilePicture {
   margin-right: 0.5em;
@@ -879,11 +976,11 @@ figure.Image:has(+ .cmu-ButtonNote) {
 
 /* Acting as another user (an admin seeing the app as someone else): a thick
    frame around the window and a bar fixed along its bottom edge, both in
-   the template's teal, so the session is never mistaken for your own. Put
+   CMU's Gold Thread, so the session is never mistaken for your own. Put
    cmu-acting-as on <body> and the bar anywhere inside it. (Fixed, not
    sticky: on wide screens the template makes <body> one window tall.) */
 :root {
-  --cmu-acting: #008285;
+  --cmu-acting: #fdb515;
 }
 body.cmu-acting-as {
   padding-bottom: 4.5em;
@@ -912,7 +1009,7 @@ body.cmu-acting-as .cmu-ActingBar {
   margin: 0;
   padding: 0.6em 1em;
   background: var(--cmu-acting);
-  color: #fff;
+  color: #000;
   font-weight: 700;
   text-align: center;
 }
@@ -922,11 +1019,12 @@ body.cmu-acting-as .cmu-ActingBar {
 }
 .cmu-ActingBar .Button:not(.Button--filled) {
   margin: 0;
-  color: #fff;
-  border-color: #fff;
+  color: #000;
+  border-color: #000;
 }
+/* On hover the template fills the button black: gold text on it */
 .cmu-ActingBar .Button:not(.Button--filled):hover {
-  background: rgba(0, 0, 0, 0.25);
+  color: var(--cmu-acting);
 }
 body.cmu-acting-as .scrolltop {
   bottom: 5em;
@@ -1732,7 +1830,7 @@ body:is(.cmu-app, .cmu-framed) .cmu-SearchBar input[type="text"] {
 .cmu-Filters {
   display: flex;
   flex-wrap: wrap;
-  align-items: flex-start;
+  align-items: stretch;
   gap: 1em 1.5em;
   margin-bottom: 1em;
 }
@@ -1750,10 +1848,14 @@ body:is(.cmu-app, .cmu-framed) .cmu-SearchBar input[type="text"] {
   width: 100%;
   box-sizing: border-box;
 }
-body:is(.cmu-app, .cmu-framed) .cmu-Filters__group > .cmu-label {
+/* Take the field label's margin off, so both groups' labels are the same height */
+body:is(.cmu-app, .cmu-framed) .cmu-Filters .cmu-Filters__group > .cmu-label {
   margin: 0;
-} /* beats the form label rule above */
+}
+/* Fill the group's height under its label, so the checkboxes center on the
+   text box beside them */
 .cmu-Filters__checks {
+  flex: 1;
   display: flex;
   flex-wrap: wrap;
   align-items: center;

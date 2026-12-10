@@ -6,7 +6,9 @@
 
   // Copy button: <button class="Button Button--filled" type="button" data-cmu-copy="#id">.
   // Copies the target's text, says "Copied" on the button for two seconds
-  // and tells screen readers. Without the clipboard (an http page, an old
+  // and tells screen readers. On a page in another language, give the words
+  // in data-cmu-copied ("Copiado") and data-cmu-copy-press ("Pulsa"), which
+  // goes before the keys to press. Without the clipboard (an http page, an old
   // browser) it selects the text and asks for the keyboard instead. The icon
   // version (button.cmu-Copy, named by aria-label and title) shows a check
   // and puts the message in its label and tooltip instead. A text button's
@@ -86,15 +88,58 @@
     var fallback = function () {
       selectText(target);
       var keys = /Mac|iPhone|iPad/.test(navigator.platform) ? "Command-C" : "Control-C";
-      flash(button, "Press " + keys, "keys");
-      announce("Selected. Press " + keys + " to copy.");
+      var press = button.getAttribute("data-cmu-copy-press");
+      flash(button, (press || "Press") + " " + keys, "keys");
+      announce(press ? press + " " + keys + "." : "Selected. Press " + keys + " to copy.");
     };
+    var copied = button.getAttribute("data-cmu-copied") || "Copied";
     if (!navigator.clipboard || !window.isSecureContext) return fallback();
     navigator.clipboard.writeText(text).then(function () {
-      flash(button, "Copied", "copied");
-      announce("Copied.");
+      flash(button, copied, "copied");
+      announce(copied + ".");
     }, fallback);
   });
+
+  // Initials in place of a profile picture: data-cmu-name holds the
+  // person's name, and the first letters of its first and last words fill
+  // the square ("Andrew Carnegie" is AC, "Henry Clay Frick" is HF, "Scotty"
+  // is S). Read "Carnegie, Andrew" first name first, and skip a suffix such
+  // as Jr. or III.
+  var SUFFIX = /^(jr|sr|ii|iii|iv|v)\.?$/i;
+  function initialsOf(name) {
+    var parts = String(name || "")
+      .split(",")
+      .map(function (p) {
+        return p.trim();
+      })
+      .filter(Boolean);
+    while (parts.length > 1 && SUFFIX.test(parts[parts.length - 1])) parts.pop();
+    name = parts.length === 2 ? parts[1] + " " + parts[0] : parts.join(" ");
+    var words = name.split(/\s+/).filter(Boolean);
+    while (words.length > 1 && SUFFIX.test(words[words.length - 1])) words.pop();
+    if (!words.length) return "";
+    var first = Array.from(words[0])[0];
+    var last = words.length > 1 ? Array.from(words[words.length - 1])[0] : "";
+    return (first + last).toUpperCase();
+  }
+  // data-cmu-initials, letters worked out elsewhere, wins over data-cmu-name
+  var INITIALS = "[data-cmu-name], [data-cmu-initials]";
+  function initials(el) {
+    var letters =
+      (el.getAttribute("data-cmu-initials") || "").trim() ||
+      initialsOf(el.getAttribute("data-cmu-name"));
+    if (letters) el.textContent = letters;
+  }
+  function startInitials(scope) {
+    if (scope.querySelectorAll) scope.querySelectorAll(INITIALS).forEach(initials);
+    if (scope.matches && scope.matches(INITIALS)) initials(scope);
+  }
+  startInitials(document);
+  new MutationObserver(function (records) {
+    records.forEach(function (r) {
+      r.addedNodes.forEach(startInitials);
+    });
+  }).observe(document.body, { childList: true, subtree: true });
 
   // In-page links: the template's script turns href="#id" into
   // javascript:void(0) (keeping the target in data-jump) and scrolls with its
@@ -674,7 +719,10 @@
   }
   function startTabs(root) {
     if (!root.querySelectorAll) return;
-    root.querySelectorAll('.cmu-Tabs[role="tablist"]').forEach(function (list) {
+    var rows = Array.prototype.slice.call(root.querySelectorAll('.cmu-Tabs[role="tablist"]'));
+    // A row added on its own, not inside something added
+    if (root.matches && root.matches('.cmu-Tabs[role="tablist"]')) rows.unshift(root);
+    rows.forEach(function (list) {
       if (list.cmuTabs) return;
       list.cmuTabs = true;
       var tabs = tabsOf(list);
@@ -930,8 +978,10 @@
   // as written. The number is in the HTML, so it reads without the script;
   // while it counts, screen readers get only the final number. No count with
   // reduced motion. See Stats in the docs (sections.html).
-  function countFormat(value, places, grouping) {
-    return value.toLocaleString("en-US", {
+  // Write the counting number as the page's language does (1,300 in
+  // English, 1.300 in Spanish); data-count itself is always written 1,300
+  function countFormat(value, places, grouping, lang) {
+    return value.toLocaleString(lang || "en-US", {
       minimumFractionDigits: places,
       maximumFractionDigits: places,
       useGrouping: grouping,
@@ -962,7 +1012,7 @@
       // Ease out: fast at first, slowing to the final number
       var eased = t === 1 ? 1 : ((1 - Math.pow(2, -10 * t)) * 1024) / 1023;
       var value = count.start + (count.end - count.start) * eased;
-      shown.textContent = countFormat(value, count.places, count.grouping);
+      shown.textContent = countFormat(value, count.places, count.grouping, count.lang);
       if (t < 1) requestAnimationFrame(step);
       else el.textContent = count.text;
     }
@@ -979,13 +1029,15 @@
       if (isNaN(target)) return;
       var places = (end.split(".")[1] || "").length,
         grouping = end.indexOf(",") !== -1;
-      var text = el.textContent.trim() || countFormat(target, places, grouping);
+      var lang = (el.closest("[lang]") || {}).lang;
+      var text = el.textContent.trim() || countFormat(target, places, grouping, lang);
       el.textContent = text;
       el.cmuCount = {
         end: target,
         start: parseFloat(el.getAttribute("data-count-start")) || 0,
         places: places,
         grouping: grouping,
+        lang: lang,
         text: text,
       };
       if (!countWatch || (reducedMotion && reducedMotion.matches)) return;
@@ -996,7 +1048,7 @@
       var shown = document.createElement("span");
       shown.className = "cmu-count-shown";
       shown.setAttribute("aria-hidden", "true");
-      shown.textContent = countFormat(el.cmuCount.start, places, grouping);
+      shown.textContent = countFormat(el.cmuCount.start, places, grouping, lang);
       el.textContent = "";
       el.appendChild(quiet);
       el.appendChild(shown);
@@ -1140,53 +1192,47 @@
   // script.js, a module that loads only on the template's own sites: other
   // hosts can't load it (no CORS). Where it isn't on the page, do what it
   // does: each toggle opens and closes its part (aria-expanded), with
-  // menu-open or search-open on <body> as the template's CSS expects; Escape
-  // or leaving the header closes them; past 50px the header is sticky.
+  // menu-open or search-open on <body> as the template's CSS expects;
+  // Escape, a click outside the header or focus leaving it closes them; past
+  // 50px the header is sticky. Find the toggles when they're used, so ones
+  // added after the page loads work too.
   var header = document.querySelector(".Header");
   if (header && !document.querySelector('script[type="module"][src*="cmu_base"]')) {
-    var menuToggle = header.querySelector(".Header__menu-toggle"),
-      searchToggle = header.querySelector(".Header__search-toggle"),
-      megaToggles = Array.prototype.slice.call(header.querySelectorAll(".Header__mega-toggle"));
-    var setOpen = function (toggle, open, bodyClass) {
-      if (!toggle) return;
-      toggle.setAttribute("aria-expanded", open ? "true" : "false");
-      if (bodyClass) document.body.classList.toggle(bodyClass, open);
+    var TOGGLES = ".Header__menu-toggle, .Header__search-toggle, .Header__mega-toggle";
+    var shut = function (selector) {
+      header.querySelectorAll(selector).forEach(function (t) {
+        t.setAttribute("aria-expanded", "false");
+      });
     };
     var closeAll = function () {
-      setOpen(menuToggle, false);
-      setOpen(searchToggle, false, "search-open");
-      megaToggles.forEach(function (t) {
-        setOpen(t, false);
-      });
-      document.body.classList.remove("menu-open");
+      shut(TOGGLES);
+      document.body.classList.remove("search-open", "menu-open");
     };
-    if (menuToggle)
-      menuToggle.addEventListener("click", function () {
-        var open = menuToggle.getAttribute("aria-expanded") !== "true";
-        setOpen(searchToggle, false, "search-open");
-        setOpen(menuToggle, open);
-      });
-    if (searchToggle)
-      searchToggle.addEventListener("click", function () {
-        var open = searchToggle.getAttribute("aria-expanded") !== "true";
+    header.addEventListener("click", function (e) {
+      var toggle = e.target.closest && e.target.closest(TOGGLES);
+      if (!toggle) return;
+      var open = toggle.getAttribute("aria-expanded") !== "true";
+      if (toggle.matches(".Header__search-toggle")) {
         closeAll();
-        setOpen(searchToggle, open, "search-open");
-      });
-    megaToggles.forEach(function (toggle) {
-      toggle.addEventListener("click", function () {
-        var open = toggle.getAttribute("aria-expanded") !== "true";
-        megaToggles.forEach(function (t) {
-          setOpen(t, false);
-        });
-        setOpen(searchToggle, false, "search-open");
-        setOpen(toggle, open, "menu-open");
-      });
+        document.body.classList.toggle("search-open", open);
+      } else {
+        shut(".Header__search-toggle");
+        document.body.classList.remove("search-open");
+        if (toggle.matches(".Header__mega-toggle")) {
+          shut(".Header__mega-toggle");
+          document.body.classList.toggle("menu-open", open);
+        }
+      }
+      toggle.setAttribute("aria-expanded", open ? "true" : "false");
     });
     header.addEventListener("keydown", function (e) {
       if (e.key === "Escape") closeAll();
     });
     header.addEventListener("focusout", function (e) {
-      if (!header.contains(e.relatedTarget)) closeAll();
+      if (e.relatedTarget && !header.contains(e.relatedTarget)) closeAll();
+    });
+    document.addEventListener("click", function (e) {
+      if (!header.contains(e.target)) closeAll();
     });
     var sticky = function () {
       if (window.scrollY >= 50) header.setAttribute("data-sticky", "true");
