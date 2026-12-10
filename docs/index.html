@@ -55,8 +55,11 @@
       <div class="Alert__content flush">
         <p class="Alert__heading"><span class="Alert__warning">Preview</span></p>
         <p class="Alert__text">
-          This is release line 1 of the Web Kilt, for CMU's new web template, as a release
-          candidate. Its components and markup may change before 1.0.0.
+          This version is for CMU's new web template. Its components and markup may change before
+          1.0.0.
+        </p>
+        <p class="kit-preview-line">
+          <a class="Button" href="https://webkilt.andrew.cmu.edu/0/">See the Current Version</a>
         </p>
       </div>
     </div>
@@ -95,7 +98,7 @@
               ></path></svg
           ></a>
         </div>
-        <div class="Header__college-title"><a href="./">Carnegie Mellon Web Kilt</a></div>
+        <div class="Header__college-title"><a href="./">Web Kilt</a></div>
         <div id="main-menu-nav" class="contents">
           <button
             class="Header__menu-toggle"
@@ -133,7 +136,6 @@
                       <div class="Header__group">
                         <p class="Header__heading"><span class="menu-no-wrap">Components</span></p>
                         <ul>
-                          <li><a href="components.html">All Components</a></li>
                           <li><a href="tops.html">Page Tops</a></li>
                           <li><a href="sections.html">Page Sections</a></li>
                           <li><a href="content.html">Content</a></li>
@@ -158,12 +160,12 @@
                         </div>
                         <div class="Header__cta-main">
                           <div class="Header__cta-title h4">
-                            <a class="link-cover" href="layout.html"
-                              ><span class="link-underline-swipe">Page Layout</span></a
+                            <a class="link-cover" href="components.html"
+                              ><span class="link-underline-swipe">All Components</span></a
                             >
                           </div>
                           <p>
-                            The new template's header, page types and footer, in its Drupal markup.
+                            Every component in the kit, with what it requires and where to find it.
                           </p>
                         </div>
                       </div>
@@ -177,9 +179,35 @@
                 >
               </li>
               <li class="menu-item">
-                <a class="Header__mega-link" href="about.html"
-                  ><span class="menu-no-wrap">About</span></a
+                <button
+                  class="Header__mega-toggle"
+                  aria-expanded="false"
+                  aria-controls="kit-menu-about"
                 >
+                  <span class="menu-no-wrap">About</span>
+                </button>
+                <div id="kit-menu-about" class="Header__mega">
+                  <div class="Header__collapse">
+                    <div class="Header__grid">
+                      <div class="Header__group">
+                        <p class="Header__heading"><span class="menu-no-wrap">About</span></p>
+                        <ul>
+                          <li><a href="about.html">About the Web Kilt</a></li>
+                          <li><a href="gallery.html">Gallery</a></li>
+                          <li><a href="partner.html">Get Help With Your Project</a></li>
+                          <li>
+                            <a
+                              href="https://github.com/cmu-web/cmu-web-kilt"
+                              target="_blank"
+                              rel="noopener"
+                              >Web Kilt on GitHub</a
+                            >
+                          </li>
+                        </ul>
+                      </div>
+                    </div>
+                  </div>
+                </div>
               </li>
             </ul>
           </nav>
@@ -198,8 +226,8 @@
                 conveniences for app developers.
               </p>
               <div class="Buttons">
-                <a class="Button Button--filled" href="install.html">Install the Kit</a>
-                <a class="Button Button--alt" href="#get-started">Get Started</a>
+                <a class="Button Button--alt" href="install.html">Install the Kit</a>
+                <a class="Button" href="#get-started">Get Started</a>
               </div>
             </div>
             <div class="cmu-SplitHero__art cmu-SplitHero__art--stack">
@@ -303,6 +331,7 @@
             <div class="PreFooter theme-dark">
               <div class="Common flush">
                 <h3 class="h3">Carnegie&nbsp;Mellon Web&nbsp;Kilt</h3>
+                <p>Tailored to the CMU web template</p>
                 <p>
                   <a
                     class="link-underline external"
@@ -311,17 +340,6 @@
                   >
                 </p>
               </div>
-              <ul class="Router">
-                <li><a href="./">Home</a></li>
-                <li><a href="install.html">Install</a></li>
-                <li><a href="components.html">Components</a></li>
-                <li><a href="conventions.html">Conventions</a></li>
-                <li><a href="about.html">About</a></li>
-                <li><a href="gallery.html">Gallery</a></li>
-                <li>
-                  <a class="external" href="https://github.com/cmu-web/cmu-web-kilt">Source Code</a>
-                </li>
-              </ul>
             </div>
           </div>
         </div>
@@ -356,7 +374,51 @@
             </div>
           </div>
         </div>
-        <button class="Button Button--alt Footer__back-to-top">Back to top</button>
+        <div class="Footer__nav">
+          <div>
+            <p><a href="./">Web Kilt</a></p>
+            <ul>
+              <li><a href="install.html">Install</a></li>
+              <li><a href="layout.html">Page Layout</a></li>
+              <li><a href="conventions.html">Conventions</a></li>
+              <li><a href="quirks.html">Template Quirks</a></li>
+            </ul>
+          </div>
+          <div>
+            <p><a href="components.html">Components</a></p>
+            <ul>
+              <li><a href="tops.html">Page Tops</a></li>
+              <li><a href="sections.html">Page Sections</a></li>
+              <li><a href="content.html">Content</a></li>
+              <li><a href="sidebars.html">Sidebars</a></li>
+              <li><a href="previews.html">Link Previews</a></li>
+              <li><a href="people.html">People</a></li>
+            </ul>
+          </div>
+          <div>
+            <p>More Components</p>
+            <ul>
+              <li><a href="news.html">News and Events</a></li>
+              <li><a href="lists.html">Lists and Tables</a></li>
+              <li><a href="forms.html">Forms</a></li>
+              <li><a href="messages.html">Messages and Progress</a></li>
+              <li><a href="accounts.html">Accounts</a></li>
+            </ul>
+          </div>
+          <div>
+            <p><a href="about.html">About</a></p>
+            <ul>
+              <li><a href="gallery.html">Gallery</a></li>
+              <li><a href="partner.html">Get Help With Your Project</a></li>
+              <li>
+                <a href="https://github.com/cmu-web/cmu-web-kilt" target="_blank" rel="noopener"
+                  >Web Kilt on GitHub</a
+                >
+              </li>
+            </ul>
+            <button class="Button Button--alt Footer__back-to-top">Back to top</button>
+          </div>
+        </div>
       </div>
       <div class="Footer__legal">
         <div class="Footer__copyright"><p>Copyright © 2026 Carnegie Mellon University</p></div>

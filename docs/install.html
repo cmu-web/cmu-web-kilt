@@ -55,8 +55,11 @@
       <div class="Alert__content flush">
         <p class="Alert__heading"><span class="Alert__warning">Preview</span></p>
         <p class="Alert__text">
-          This is release line 1 of the Web Kilt, for CMU's new web template, as a release
-          candidate. Its components and markup may change before 1.0.0.
+          This version is for CMU's new web template. Its components and markup may change before
+          1.0.0.
+        </p>
+        <p class="kit-preview-line">
+          <a class="Button" href="https://webkilt.andrew.cmu.edu/0/">See the Current Version</a>
         </p>
       </div>
     </div>
@@ -95,7 +98,7 @@
               ></path></svg
           ></a>
         </div>
-        <div class="Header__college-title"><a href="./">Carnegie Mellon Web Kilt</a></div>
+        <div class="Header__college-title"><a href="./">Web Kilt</a></div>
         <div id="main-menu-nav" class="contents">
           <button
             class="Header__menu-toggle"
@@ -131,7 +134,6 @@
                       <div class="Header__group">
                         <p class="Header__heading"><span class="menu-no-wrap">Components</span></p>
                         <ul>
-                          <li><a href="components.html">All Components</a></li>
                           <li><a href="tops.html">Page Tops</a></li>
                           <li><a href="sections.html">Page Sections</a></li>
                           <li><a href="content.html">Content</a></li>
@@ -156,12 +158,12 @@
                         </div>
                         <div class="Header__cta-main">
                           <div class="Header__cta-title h4">
-                            <a class="link-cover" href="layout.html"
-                              ><span class="link-underline-swipe">Page Layout</span></a
+                            <a class="link-cover" href="components.html"
+                              ><span class="link-underline-swipe">All Components</span></a
                             >
                           </div>
                           <p>
-                            The new template's header, page types and footer, in its Drupal markup.
+                            Every component in the kit, with what it requires and where to find it.
                           </p>
                         </div>
                       </div>
@@ -175,9 +177,35 @@
                 >
               </li>
               <li class="menu-item">
-                <a class="Header__mega-link" href="about.html"
-                  ><span class="menu-no-wrap">About</span></a
+                <button
+                  class="Header__mega-toggle"
+                  aria-expanded="false"
+                  aria-controls="kit-menu-about"
                 >
+                  <span class="menu-no-wrap">About</span>
+                </button>
+                <div id="kit-menu-about" class="Header__mega">
+                  <div class="Header__collapse">
+                    <div class="Header__grid">
+                      <div class="Header__group">
+                        <p class="Header__heading"><span class="menu-no-wrap">About</span></p>
+                        <ul>
+                          <li><a href="about.html">About the Web Kilt</a></li>
+                          <li><a href="gallery.html">Gallery</a></li>
+                          <li><a href="partner.html">Get Help With Your Project</a></li>
+                          <li>
+                            <a
+                              href="https://github.com/cmu-web/cmu-web-kilt"
+                              target="_blank"
+                              rel="noopener"
+                              >Web Kilt on GitHub</a
+                            >
+                          </li>
+                        </ul>
+                      </div>
+                    </div>
+                  </div>
+                </div>
               </li>
             </ul>
           </nav>
@@ -207,7 +235,7 @@
                     >In Cascade, Drupal or another CMS on CMU's template: add the kit's lines to
                     every page, then paste components into any page.</span
                   >
-                  <span class="Button Button--alt">Set Up a CMS Site</span>
+                  <span class="Button">Set Up a CMS Site</span>
                 </a>
                 <a class="cmu-Paths__item" href="#apps">
                   <strong>In a Web App</strong>
@@ -215,21 +243,22 @@
                     >Keep a copy of a release in your app, in React, Svelte, Vue, Rails, Django,
                     Node or any other stack.</span
                   >
-                  <span class="Button Button--alt">Set Up an App</span>
+                  <span class="Button">Set Up an App</span>
                 </a>
                 <a class="cmu-Paths__item" href="#prototype">
                   <strong>In a Prototype</strong>
                   <span>Link everything from the CDN for a mockup or a one-off page.</span>
-                  <span class="Button Button--alt">Start a Prototype</span>
+                  <span class="Button">Start a Prototype</span>
                 </a>
               </div>
 
               <h2 id="cms">CMS Sites</h2>
               <p>
                 A university-provided CMS site already has CMU's template, so you only have to add
-                the kit's files. This line of the kit is for sites on the new template: unit sites
-                in Drupal, which use its Drupal markup (<code>all.css</code>), and Cascade sites
-                moved to its Cascade stylesheet (<code>cascade.css</code>). A Cascade site still on
+                the kit's files. This release line of the kit is for sites on the new template: unit
+                sites in Drupal, which use its Drupal markup (<code>all.css</code>), and Cascade
+                sites moved to its Cascade stylesheet (<code>cascade.css</code>). A Cascade site
+                still on
                 <code>main.6.7.min.css</code> uses line 0. Add <code>cmu-cms.css</code> in the head
                 of every page, after the template's stylesheet and before the site's own, so the
                 site's styles take priority. Components labeled Script also use
@@ -265,87 +294,87 @@
                   </p>
                   <pre class="kit-code"><code>&lt;!-- Carnegie Mellon Web Kilt --&gt;
 &lt;script src="https://cdn.jsdelivr.net/gh/cmu-web/cmu-web-kilt@1.0.0-rc.3/js/cmu-app.js" integrity="sha384-YA/3Zup/rQe4yu3f9JyHKWKgloBaAxzhqk9IpnBy8iUMdomCCWnSzheBZCltNAK+" crossorigin="anonymous"&gt;&lt;/script&gt;</code></pre>
+                </div>
+                <div
+                  class="kit-option"
+                  id="cascade"
+                  data-option="Cascade"
+                  data-label="Cascade (cascade.css)"
+                >
+                  <h3 class="kit-option-label">In Cascade</h3>
                   <p>
-                    Paste components into a page's HTML source. Keep a separate, site-specific
-                    stylesheet for anything particular to the site. We don't recommend overriding
-                    <code>cmu-</code> classes there; if a component doesn't fit, ask for a change to
-                    the kit. Try a new version on staging before you publish.
+                    Cascade adds code to every page from text blocks that the site's
+                    <code>setup</code> block lists under Additional Code, each at a location: In
+                    Head or Before Closing Body. Keep one block for each location, holding
+                    everything the site adds there: the kit, the site's own stylesheet, analytics.
                   </p>
-                  <div
-                    class="kit-option"
-                    id="cascade"
-                    data-option="Cascade"
-                    data-label="Cascade (cascade.css)"
-                  >
-                    <h3 class="kit-option-label">In Cascade</h3>
-                    <p>
-                      Cascade adds code to every page from text blocks that the site's
-                      <code>setup</code> block lists under Additional Code, each at a location: In
-                      Head or Before Closing Body. Keep one block for each location, holding
-                      everything the site adds there: the kit, the site's own stylesheet, analytics.
-                    </p>
-                    <ol class="cmu-Steps">
-                      <li>
-                        In the site's top folder, choose <strong>Add Content</strong> &rsaquo;
-                        <strong>Block</strong> &rsaquo; <strong>Text Block</strong>. Name it
-                        <code>head-includes</code>, check <strong>Advanced editor</strong>, paste
-                        the kit's lines and save it:
-                        <pre class="kit-code"><code>&lt;!-- Carnegie Mellon Web Kilt --&gt;
+                  <ol class="cmu-Steps">
+                    <li>
+                      In the site's top folder, choose <strong>Add Content</strong> &rsaquo;
+                      <strong>Block</strong> &rsaquo; <strong>Text Block</strong>. Name it
+                      <code>head-includes</code>, check <strong>Advanced editor</strong>, paste the
+                      kit's lines and save it:
+                      <pre class="kit-code"><code>&lt;!-- Carnegie Mellon Web Kilt --&gt;
 &lt;link href="https://cdn.jsdelivr.net/gh/cmu-web/cmu-web-kilt@1.0.0-rc.3/css/cmu-cms.css" integrity="sha384-6QXnhpc9wwBfPUU+FPx0ipmFyHsSUknDYcDegCGn+ApAjZY2nHiIzox/aPBW33C4" crossorigin="anonymous" media="screen" rel="stylesheet" type="text/css"/&gt;
 &lt;!-- Optional: Bootstrap Icons, for components labeled Icons --&gt;
 &lt;link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css" integrity="sha384-CK2SzKma4jA5H/MXDUU7i1TqZlCFaD4T01vtyDFvPlD97JQyS+IsSh1nI2EFbpyk" crossorigin="anonymous" rel="stylesheet" type="text/css"/&gt;</code></pre>
-                        <figure class="cmu-Shot">
-                          <img
-                            src="images/install-cascade-head.png"
-                            alt="Cascade's head-includes text block, with Advanced editor checked and the kit's comment and link in it."
-                            width="700"
-                            height="200"
-                          />
-                        </figure>
-                      </li>
-                      <li>
-                        For components labeled Script, make a second text block,
-                        <code>body-end-includes</code>, the same way:
-                        <pre class="kit-code"><code>&lt;!-- Carnegie Mellon Web Kilt --&gt;
+                      <figure class="cmu-Shot">
+                        <img
+                          src="images/install-cascade-head.png"
+                          alt="Cascade's head-includes text block, with Advanced editor checked and the kit's comment and link in it."
+                          width="700"
+                          height="200"
+                        />
+                      </figure>
+                    </li>
+                    <li>
+                      For components labeled Script, make a second text block,
+                      <code>body-end-includes</code>, the same way:
+                      <pre class="kit-code"><code>&lt;!-- Carnegie Mellon Web Kilt --&gt;
 &lt;script src="https://cdn.jsdelivr.net/gh/cmu-web/cmu-web-kilt@1.0.0-rc.3/js/cmu-app.js" integrity="sha384-YA/3Zup/rQe4yu3f9JyHKWKgloBaAxzhqk9IpnBy8iUMdomCCWnSzheBZCltNAK+" crossorigin="anonymous"&gt;&lt;/script&gt;</code></pre>
-                        <figure class="cmu-Shot">
-                          <img
-                            src="images/install-cascade-end.png"
-                            alt="Cascade's body-end-includes text block, with the kit's comment and script line in it."
-                            width="700"
-                            height="200"
-                          />
-                        </figure>
-                      </li>
-                      <li>
-                        Open the site's <code>setup</code> block and select <strong>Edit</strong>.
-                        Near the end, set <strong>Additional Code</strong> to <strong>Yes</strong>.
-                        Add a <strong>Code</strong> item for each block:
-                        <code>head-includes</code> at <strong>In Head</strong>, and
-                        <code>body-end-includes</code> at <strong>Before Closing Body</strong>. Save
-                        it.
-                        <figure class="cmu-Shot">
-                          <img
-                            src="images/install-cascade-setup.png"
-                            alt="The setup block's Additional Code: Yes, with two Code items, head-includes In Head and body-end-includes Before Closing Body."
-                            width="602"
-                            height="412"
-                          />
-                        </figure>
-                      </li>
-                      <li>
-                        Preview a page to check, then publish the site's pages, which pick up the
-                        <code>setup</code> block's code when they're published.
-                      </li>
-                      <li>
-                        From then on, paste components into any page's content section, in its
-                        Source code view.
-                        <a href="components.html">Find a component</a>.
-                      </li>
-                    </ol>
-                  </div>
+                      <figure class="cmu-Shot">
+                        <img
+                          src="images/install-cascade-end.png"
+                          alt="Cascade's body-end-includes text block, with the kit's comment and script line in it."
+                          width="700"
+                          height="200"
+                        />
+                      </figure>
+                    </li>
+                    <li>
+                      Open the site's <code>setup</code> block and select <strong>Edit</strong>.
+                      Near the end, set <strong>Additional Code</strong> to <strong>Yes</strong>.
+                      Add a <strong>Code</strong> item for each block: <code>head-includes</code> at
+                      <strong>In Head</strong>, and <code>body-end-includes</code> at
+                      <strong>Before Closing Body</strong>. Save it.
+                      <figure class="cmu-Shot">
+                        <img
+                          src="images/install-cascade-setup.png"
+                          alt="The setup block's Additional Code: Yes, with two Code items, head-includes In Head and body-end-includes Before Closing Body."
+                          width="602"
+                          height="412"
+                        />
+                      </figure>
+                    </li>
+                    <li>
+                      Preview a page to check, then publish the site's pages, which pick up the
+                      <code>setup</code> block's code when they're published.
+                    </li>
+                    <li>
+                      From then on, paste components into any page's content section, in its Source
+                      code view.
+                      <a href="components.html">Find a component</a>.
+                    </li>
+                  </ol>
                 </div>
               </div>
+
+              <p>
+                Paste components into a page's HTML source. Keep a separate, site-specific
+                stylesheet for anything particular to the site. We don't recommend overriding
+                <code>cmu-</code> classes there; if a component doesn't fit, ask for a change to the
+                kit. Try a new version on staging before you publish.
+              </p>
 
               <h2 id="apps">Web Apps</h2>
               <p>
@@ -658,53 +687,63 @@ app.use("/vendor/cmu-web-kilt-1.0.0-rc.3/js", express.static(path.join(kit, "js"
   &lt;script defer src="https://www.cmu.edu/themes/custom/cmu_base/dist/assets/script2.js"&gt;&lt;/script&gt;
   &lt;script src="https://cdn.jsdelivr.net/gh/cmu-web/cmu-web-kilt@1.0.0-rc.3/js/cmu-app.js" integrity="sha384-YA/3Zup/rQe4yu3f9JyHKWKgloBaAxzhqk9IpnBy8iUMdomCCWnSzheBZCltNAK+" crossorigin="anonymous"&gt;&lt;/script&gt;
 &lt;/body&gt;</code></pre>
-
-              <h2 id="versions">Versions</h2>
-              <p>
-                Each release is a git tag, such as <code>1.0.0-rc.2</code>, listed on the
-                <a href="https://github.com/cmu-web/cmu-web-kilt/releases">releases page</a>, and
-                jsDelivr serves every tag's files at a fixed address.
-              </p>
-              <ul class="cmu-Checks">
-                <li>
-                  <strong>Always pin an exact version.</strong> An address with a version range
-                  (<code>@1</code>) or none at all changes under you when a new release comes out. A
-                  range also skips release candidates, so <code>@1</code> serves nothing until
-                  1.0.0.
-                </li>
-                <li>
-                  <strong>Copy each CDN line whole.</strong> Its <code>integrity</code> value
-                  matches that release's file exactly, so the browser refuses a file that's been
-                  changed. When you move to a new version, replace the whole line, not just the
-                  number.
-                </li>
-                <li>
-                  <strong>Versions follow semver.</strong> A patch (1.0.1) fixes things, a minor
-                  version (1.1.0) adds things, and a major version (2.0.0) can rename or remove
-                  classes. Until 1.0.0, a release candidate (1.0.0-rc.3) can change anything.
-                </li>
-              </ul>
-
-              <h3 id="upgrade">Moving to a New Version</h3>
-              <ol class="cmu-Steps">
-                <li>
-                  Read the release notes on the
-                  <a href="https://github.com/cmu-web/cmu-web-kilt/releases">releases page</a>. For
-                  a major version, they list every renamed or removed class.
-                </li>
-                <li>
-                  Change the version: replace the kit's lines in your CMS's head code (in Cascade,
-                  the
-                  <code>head-includes</code> and <code>body-end-includes</code> blocks) with the new
-                  release's, copied whole from this page; or change it in
-                  <code>package.json</code> (then <code>npm install</code>), or in your copied
-                  folder's name and your layout's links.
-                </li>
-                <li>Check your pages, on staging for a CMS site, before you publish or deploy.</li>
-              </ol>
             </div>
           </div>
-          <section class="Section Section--gray kit-text">
+        </div>
+      </section>
+      <section class="Section Section--black">
+        <div class="Section__main flush">
+          <div class="Common flush">
+            <h2 id="versions">Versions</h2>
+            <p>
+              Each release is a git tag, such as <code>1.0.0-rc.2</code>, listed on the
+              <a class="external" href="https://github.com/cmu-web/cmu-web-kilt/releases"
+                >releases page</a
+              >, and jsDelivr serves every tag's files at a fixed address. The Web Kilt's
+              <a class="external" href="https://github.com/cmu-web/cmu-web-kilt">source code</a>
+              is on GitHub.
+            </p>
+            <ul class="cmu-Checks">
+              <li>
+                <strong>Always pin an exact version.</strong> An address with a version range
+                (<code>@1</code>) or none at all changes under you when a new release comes out. A
+                range also skips release candidates, so <code>@1</code> serves nothing until 1.0.0.
+              </li>
+              <li>
+                <strong>Copy each CDN line whole.</strong> Its <code>integrity</code> value matches
+                that release's file exactly, so the browser refuses a file that's been changed. When
+                you move to a new version, replace the whole line, not just the number.
+              </li>
+              <li>
+                <strong>Versions follow semver.</strong> A patch (1.0.1) fixes things, a minor
+                version (1.1.0) adds things, and a major version (2.0.0) can rename or remove
+                classes. Until 1.0.0, a release candidate (1.0.0-rc.3) can change anything.
+              </li>
+            </ul>
+
+            <h3 id="upgrade">Moving to a New Version</h3>
+            <ol class="cmu-Steps">
+              <li>
+                Read the release notes on the
+                <a class="external" href="https://github.com/cmu-web/cmu-web-kilt/releases"
+                  >releases page</a
+                >. For a major version, they list every renamed or removed class.
+              </li>
+              <li>
+                Change the version: replace the kit's lines in your CMS's head code (in Cascade, the
+                <code>head-includes</code> and <code>body-end-includes</code> blocks) with the new
+                release's, copied whole from this page; or change it in
+                <code>package.json</code> (then <code>npm install</code>), or in your copied
+                folder's name and your layout's links.
+              </li>
+              <li>Check your pages, on staging for a CMS site, before you publish or deploy.</li>
+            </ol>
+          </div>
+        </div>
+      </section>
+      <section class="ContentSidebar">
+        <div class="ContentSidebar__content flush">
+          <section class="Section kit-text">
             <div class="Common flush">
               <h2 id="files">File Inventory</h2>
               <p>
@@ -767,8 +806,9 @@ app.use("/vendor/cmu-web-kilt-1.0.0-rc.3/js", express.static(path.join(kit, "js"
                       </td>
                       <td data-label="What It Does">
                         The icons, from
-                        <a href="https://icons.getbootstrap.com/">Bootstrap Icons</a>, an optional
-                        library that isn't part of the kit
+                        <a href="https://icons.getbootstrap.com/" target="_blank" rel="noopener"
+                          >Bootstrap Icons</a
+                        >, an optional library that isn't part of the kit
                       </td>
                     </tr>
                   </tbody>
@@ -787,6 +827,7 @@ app.use("/vendor/cmu-web-kilt-1.0.0-rc.3/js", express.static(path.join(kit, "js"
             <div class="PreFooter theme-dark">
               <div class="Common flush">
                 <h3 class="h3">Carnegie&nbsp;Mellon Web&nbsp;Kilt</h3>
+                <p>Tailored to the CMU web template</p>
                 <p>
                   <a
                     class="link-underline external"
@@ -795,17 +836,6 @@ app.use("/vendor/cmu-web-kilt-1.0.0-rc.3/js", express.static(path.join(kit, "js"
                   >
                 </p>
               </div>
-              <ul class="Router">
-                <li><a href="./">Home</a></li>
-                <li><a href="install.html">Install</a></li>
-                <li><a href="components.html">Components</a></li>
-                <li><a href="conventions.html">Conventions</a></li>
-                <li><a href="about.html">About</a></li>
-                <li><a href="gallery.html">Gallery</a></li>
-                <li>
-                  <a class="external" href="https://github.com/cmu-web/cmu-web-kilt">Source Code</a>
-                </li>
-              </ul>
             </div>
           </div>
         </div>
@@ -840,7 +870,51 @@ app.use("/vendor/cmu-web-kilt-1.0.0-rc.3/js", express.static(path.join(kit, "js"
             </div>
           </div>
         </div>
-        <button class="Button Button--alt Footer__back-to-top">Back to top</button>
+        <div class="Footer__nav">
+          <div>
+            <p><a href="./">Web Kilt</a></p>
+            <ul>
+              <li><a href="install.html">Install</a></li>
+              <li><a href="layout.html">Page Layout</a></li>
+              <li><a href="conventions.html">Conventions</a></li>
+              <li><a href="quirks.html">Template Quirks</a></li>
+            </ul>
+          </div>
+          <div>
+            <p><a href="components.html">Components</a></p>
+            <ul>
+              <li><a href="tops.html">Page Tops</a></li>
+              <li><a href="sections.html">Page Sections</a></li>
+              <li><a href="content.html">Content</a></li>
+              <li><a href="sidebars.html">Sidebars</a></li>
+              <li><a href="previews.html">Link Previews</a></li>
+              <li><a href="people.html">People</a></li>
+            </ul>
+          </div>
+          <div>
+            <p>More Components</p>
+            <ul>
+              <li><a href="news.html">News and Events</a></li>
+              <li><a href="lists.html">Lists and Tables</a></li>
+              <li><a href="forms.html">Forms</a></li>
+              <li><a href="messages.html">Messages and Progress</a></li>
+              <li><a href="accounts.html">Accounts</a></li>
+            </ul>
+          </div>
+          <div>
+            <p><a href="about.html">About</a></p>
+            <ul>
+              <li><a href="gallery.html">Gallery</a></li>
+              <li><a href="partner.html">Get Help With Your Project</a></li>
+              <li>
+                <a href="https://github.com/cmu-web/cmu-web-kilt" target="_blank" rel="noopener"
+                  >Web Kilt on GitHub</a
+                >
+              </li>
+            </ul>
+            <button class="Button Button--alt Footer__back-to-top">Back to top</button>
+          </div>
+        </div>
       </div>
       <div class="Footer__legal">
         <div class="Footer__copyright"><p>Copyright © 2026 Carnegie Mellon University</p></div>

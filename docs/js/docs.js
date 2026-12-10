@@ -125,9 +125,15 @@ document.querySelectorAll(".kit-demo").forEach(function (demo) {
     if (before && before.nodeType === 3 && !before.textContent.trim()) before.remove();
     el.remove();
   });
-  // What the kit's script added: a countdown's cards, sorting buttons
-  copy.querySelectorAll(".cmu-Countdown__clock, .cmu-Sort__moves").forEach(function (el) {
-    el.remove();
+  // What the kit's script added: a countdown's cards, sorting buttons, a
+  // scroll gallery's stage
+  copy
+    .querySelectorAll(".cmu-Countdown__clock, .cmu-Sort__moves, .cmu-ScrollGallery__stage")
+    .forEach(function (el) {
+      el.remove();
+    });
+  copy.querySelectorAll(".cmu-ScrollGallery.is-active").forEach(function (el) {
+    el.classList.remove("is-active");
   });
   copy.querySelectorAll("a[data-cmu-email]").forEach(function (el) {
     ["href", "role", "tabindex"].forEach(function (name) {
@@ -224,7 +230,7 @@ function cmsChoice() {
   return CMSES.indexOf(saved) >= 0 ? saved : CMSES[0];
 }
 function showCms(name) {
-  document.querySelectorAll(".kit-cms-panel").forEach(function (panel) {
+  document.querySelectorAll(".kit-cms-panel:not(.kit-cms-panel--one)").forEach(function (panel) {
     panel.querySelector("select").value = name;
     panel.querySelectorAll(":scope > .kit-cms").forEach(function (b) {
       b.hidden = b.dataset.cms !== name;
@@ -452,13 +458,21 @@ function escapeHtml(s) {
 var frameworkPanels = 0;
 // The CMS tab: a menu of the CMSes the docs cover, over the chosen one's
 // steps; the choice carries to every CMS tab, here and on other pages
-function cmsPanel(blocks) {
+function cmsPanel(blocks, only) {
   var panel = document.createElement("div"),
     id = "kit-cms-" + ++frameworkPanels,
     choice = cmsChoice();
+  // One CMS (an example under the Drupal/Cascade switch): its steps, no menu
+  if (only) {
+    panel.className = "kit-cms-panel kit-cms-panel--one";
+    blocks.forEach(function (b) {
+      panel.appendChild(b);
+    });
+    return panel;
+  }
   panel.className = "kit-cms-panel";
   panel.innerHTML =
-    '<p class="kit-pick"><label class="sr-only" for="' +
+    '<form class="kit-pick"><label class="sr-only" for="' +
     id +
     '">CMS</label> <select id="' +
     id +
@@ -466,7 +480,7 @@ function cmsPanel(blocks) {
     CMSES.map(function (c) {
       return '<option value="' + c + '">' + CMS_NAMES[c] + "</option>";
     }).join("") +
-    "</select></p>";
+    "</select></form>";
   blocks.forEach(function (b) {
     b.hidden = b.dataset.cms !== choice;
     panel.appendChild(b);
@@ -545,7 +559,7 @@ function frameworkPanel(pre) {
     choice = frameworkChoice();
   panel.className = "kit-framework-panel";
   panel.innerHTML =
-    '<p class="kit-pick"><label class="sr-only" for="' +
+    '<form class="kit-pick"><label class="sr-only" for="' +
     id +
     '">Framework</label> <select id="' +
     id +
@@ -553,7 +567,7 @@ function frameworkPanel(pre) {
     FRAMEWORKS.map(function (f) {
       return '<option value="' + f + '">' + FRAMEWORK_NAMES[f] + "</option>";
     }).join("") +
-    "</select></p>";
+    "</select></form>";
   found.forEach(function (b) {
     b.hidden = b.dataset.framework !== choice;
     panel.appendChild(b);
@@ -582,7 +596,7 @@ document.querySelectorAll(".kit-options").forEach(function (set) {
     key = kind === "cms" ? "kit-cms" : "kit-stack";
   set.insertAdjacentHTML(
     "afterbegin",
-    '<p class="kit-pick"><label class="sr-only" for="' +
+    '<form class="kit-pick"><label class="sr-only" for="' +
       id +
       '">' +
       (kind === "cms" ? "CMS" : "Framework or stack") +
@@ -600,7 +614,7 @@ document.querySelectorAll(".kit-options").forEach(function (set) {
           );
         })
         .join("") +
-      "</select></p>",
+      "</select></form>",
   );
   set.classList.add("kit-options--on");
   var menu = set.querySelector("select");
@@ -651,9 +665,23 @@ document.querySelectorAll("pre.kit-code[data-kit-demo-code]").forEach(function (
     next = next.nextElementSibling;
   }
   var section = sectionOf(pre);
-  var blocks = CMSES.map(function (cms) {
-    return given[cms] || standIn(cms, section);
-  }).filter(Boolean);
+  // An example under the Drupal/Cascade switch: its CMS tab covers that
+  // markup's CMS only, since the switch already picks the CMS. A Cascade
+  // example always is one (one with no Drupal markup gets a switch below)
+  var variant = pre.closest(".kit-variant");
+  var only =
+    variant &&
+    (variant.dataset.markup === "cascade" ||
+      variant.parentElement.classList.contains("kit-variants"))
+      ? variant.dataset.markup === "cascade"
+        ? "Cascade"
+        : "Drupal"
+      : null;
+  var blocks = (only ? [only] : CMSES)
+    .map(function (cms) {
+      return given[cms] || standIn(cms, section);
+    })
+    .filter(Boolean);
   var framework = frameworkPanel(pre);
   if (!blocks.length && !framework) return;
   var set = document.createElement("div");
@@ -668,7 +696,7 @@ document.querySelectorAll("pre.kit-code[data-kit-demo-code]").forEach(function (
   peekOf(pre).before(set);
   set.appendChild(list);
   [{ key: "html", label: "HTML", el: peekOf(pre) }]
-    .concat(blocks.length ? [{ key: "cms", label: "CMS", el: cmsPanel(blocks) }] : [])
+    .concat(blocks.length ? [{ key: "cms", label: "CMS", el: cmsPanel(blocks, only) }] : [])
     .concat(framework ? [{ key: "framework", label: "Framework", el: framework }] : [])
     .forEach(function (item, i) {
       var id = "kit-how-" + n + "-" + item.key;
@@ -691,11 +719,15 @@ document.querySelectorAll("pre.kit-code[data-kit-demo-code]").forEach(function (
     });
 });
 
-document.querySelectorAll('.kit-demo form:not([method="dialog"])').forEach(function (f) {
-  f.addEventListener("submit", function (e) {
-    e.preventDefault();
+document
+  .querySelectorAll(
+    '.kit-demo form:not([method="dialog"]), form.kit-pick, form.cmu-Filters, form.cmu-SearchBar',
+  )
+  .forEach(function (f) {
+    f.addEventListener("submit", function (e) {
+      e.preventDefault();
+    });
   });
-});
 
 // A dialog marked data-preview shows in place as a picture of itself, and
 // its Open button shows the real modal (the <dialog> element does the rest).
@@ -786,21 +818,38 @@ document.querySelectorAll("[data-kit-filters]").forEach(function (box) {
   box.addEventListener("input", run);
 });
 
-// Try the header (Page Layout): the utility bar, a language switcher, site
-// search and acting as another user, on the real header of every docs page.
-// Choices last while you browse the docs, until Reset.
+// Try the header (Page Layout): audience links and a language switcher in the
+// utility bar, site search with or without popular searches, Sign In or the
+// signed-in user's menu, and acting as another user, on the real header of
+// every docs page. Choices last while you browse the docs, until Reset.
 (function () {
   var header = document.querySelector(".Header");
   if (!header) return;
-  var DEFAULTS = { utility: "none", language: "off", search: "off", acting: "off" };
+  var DEFAULTS = {
+    audience: "off",
+    es: "off",
+    zh: "off",
+    pirate: "off",
+    ar: "off",
+    current: "en",
+    search: "off",
+    popular: "off",
+    account: "none",
+    acting: "off",
+    photo: "off",
+  };
   var state = Object.assign({}, DEFAULTS);
   try {
     Object.assign(state, JSON.parse(sessionStorage.getItem("kit-header-1") || "{}"));
   } catch {
     /* storage can be blocked; keep going */
   }
-  var LINK =
-    '<ul class="Header__audience"><li><a class="link-underline-swipe" href="https://www.cmu.edu/directory-contact">Office Directory</a></li></ul>';
+  // Read the choice the form used to make as a radio button
+  if (state.utility === "audience") state.audience = "on";
+  delete state.utility;
+  if (state.language === "on") state.es = "on";
+  delete state.language;
+  if (state.current !== "en" && state[state.current] !== "on") state.current = "en";
   var AUDIENCE =
     '<ul class="Header__audience">' +
     '<li><a class="link-underline-swipe" href="https://www.cmu.edu/current-students">Current Students</a></li>' +
@@ -809,10 +858,96 @@ document.querySelectorAll("[data-kit-filters]").forEach(function (box) {
     '<li><a class="link-underline-swipe" href="https://www.cmu.edu/directory-contact">Office Directory</a></li></ul>' +
     '<ul class="Header__actions"><li><a class="Button" href="https://www.cmu.edu/visit/">Visit</a></li>' +
     '<li><a class="Button" href="https://givenow.cmu.edu/">Give</a></li></ul>';
-  var LANGUAGE =
-    '<nav class="cmu-Language" aria-label="Language"><ul>' +
-    '<li><a href="layout.html#try-header" lang="en" hreflang="en" aria-current="page">English</a></li>' +
-    '<li><a href="layout.html#language" lang="es" hreflang="es">Español</a></li></ul></nav>';
+  // The page's languages: English, the current one, and each one checked
+  // Each one's choice, name and language code (the code is what shows)
+  var LANGUAGES = [
+    ["ar", "العربية", "ar"],
+    ["zh", "中文", "zh"],
+    ["en", "English", "en"],
+    ["pirate", "Pirate", "arrr"],
+    ["es", "Español", "es"],
+  ];
+  // The navigation's top-level links in each language
+  var NAV = {
+    es: {
+      Home: "Inicio",
+      Install: "Instalar",
+      "Page Layout": "Diseño de página",
+      Components: "Componentes",
+      Conventions: "Convenciones",
+      About: "Acerca de",
+    },
+    zh: {
+      Home: "首页",
+      Install: "安装",
+      "Page Layout": "页面布局",
+      Components: "组件",
+      Conventions: "规范",
+      About: "关于",
+    },
+    ar: {
+      Home: "الرئيسية",
+      Install: "التثبيت",
+      "Page Layout": "تخطيط الصفحة",
+      Components: "المكونات",
+      Conventions: "الأعراف",
+      About: "حول",
+    },
+    pirate: {
+      Home: "Home Port",
+      Install: "Haul Aboard",
+      "Page Layout": "Ship's Layout",
+      Components: "Booty",
+      Conventions: "The Code",
+      About: "Ship's Log",
+    },
+  };
+  // The switcher: English and each language checked, the current one marked
+  function language() {
+    var shown = LANGUAGES.filter(function (l) {
+      return l[0] === "en" || state[l[0]] === "on";
+    });
+    if (shown.length < 2) return "";
+    return (
+      '<nav class="cmu-Language" aria-label="Language"><ul>' +
+      shown
+        .map(function (l) {
+          return (
+            '<li><a href="layout.html#language" lang="' +
+            l[2] +
+            '" hreflang="' +
+            l[2] +
+            '" data-kit-language="' +
+            l[0] +
+            '"' +
+            (state.current === l[0] ? ' aria-current="page"' : "") +
+            ">" +
+            l[1] +
+            "</a></li>"
+          );
+        })
+        .join("") +
+      "</ul></nav>"
+    );
+  }
+  // Show the navigation in the current language
+  function translate() {
+    var words = NAV[state.current] || {};
+    var code = (LANGUAGES.filter(function (l) {
+      return l[0] === state.current;
+    })[0] || [0, 0, "en"])[2];
+    var nav = header.querySelector(".Header__nav");
+    if (!nav) return;
+    if (code === "en") nav.removeAttribute("lang");
+    else nav.setAttribute("lang", code);
+    // Arabic reads right to left; a real Arabic page sets dir on <html>
+    if (code === "ar") nav.setAttribute("dir", "rtl");
+    else nav.removeAttribute("dir");
+    nav.querySelectorAll(":scope > li > :is(a, button) > .menu-no-wrap").forEach(function (span) {
+      if (!span.dataset.kitEn) span.dataset.kitEn = span.textContent;
+      span.textContent = words[span.dataset.kitEn] || span.dataset.kitEn;
+    });
+  }
   var SEARCH =
     '<div id="main-search-nav" class="contents kit-try-added">' +
     '<button class="Header__search-toggle" aria-label="Toggle search" title="Toggle search" aria-expanded="false"></button>' +
@@ -821,6 +956,49 @@ document.querySelectorAll("[data-kit-filters]").forEach(function (box) {
     '<form class="Header__form" action="https://search.cmu.edu" method="get">' +
     '<label class="Header__label" aria-label="Search"><input class="Header__input" type="search" name="q" placeholder="Search"></label>' +
     '<button class="Header__submit" type="submit" aria-label="Submit" title="Submit"></button></form></div></div></div>';
+  var POPULAR =
+    '<div class="Header__frequent-wrapper"><p class="Header__subheading">Popular Searches</p>' +
+    '<ul class="Header__frequent">' +
+    '<li class="menu-item"><a class="menu-item link-underline" href="components.html">All Components</a></li>' +
+    '<li class="menu-item"><a class="menu-item link-underline" href="install.html">Install</a></li>' +
+    '<li class="menu-item"><a class="menu-item link-underline" href="accounts.html#sign-in">Sign In</a></li>' +
+    '<li class="menu-item"><a class="menu-item link-underline" href="conventions.html">Conventions</a></li></ul></div>';
+  // Sign In or the user's menu, last in the utility bar; in the bar's copy
+  // in the phone menu, the name is text with the links under it
+  var SIGN_IN = '<div class="cmu-Account"><a href="accounts.html#account">Sign In</a></div>';
+  var PICTURE = {
+    on: '<img class="cmu-ProfilePicture" src="images/scotty.png" alt="">',
+    initials:
+      '<i class="cmu-ProfilePicture cmu-ProfilePicture--initials" aria-hidden="true" data-cmu-name="Andrew Carnegie"></i>',
+  };
+  var LINKS =
+    '<li><a href="accounts.html#preferences">Preferences</a></li>' +
+    '<li><a href="accounts.html#account">Sign Out</a></li>';
+  function account(phone) {
+    if (state.account === "out") return SIGN_IN;
+    if (state.account !== "in") return "";
+    var picture = PICTURE[state.photo] || "";
+    if (phone)
+      return (
+        '<div class="cmu-Account"><span class="cmu-Account__name">' +
+        picture +
+        "Andrew Carnegie</span>" +
+        '<ul class="cmu-Account__links">' +
+        LINKS +
+        "</ul></div>"
+      );
+    return (
+      '<div class="cmu-Account">' +
+      '<button class="Header__mega-toggle" aria-expanded="false" aria-controls="kit-account-menu">' +
+      picture +
+      '<span class="menu-no-wrap">Andrew Carnegie</span></button>' +
+      '<div id="kit-account-menu" class="Header__mega"><div class="Header__collapse"><div class="Header__grid"><div class="Header__group">' +
+      '<p class="Header__heading"><span class="menu-no-wrap">Andrew Carnegie</span></p>' +
+      "<ul>" +
+      LINKS +
+      "</ul></div></div></div></div></div>"
+    );
+  }
   var ACTING =
     '<form class="cmu-ActingBar kit-try-added"><p>You’re acting as Andrew Carnegie (ac00)</p>' +
     '<button type="submit" class="Button cmu-small">Stop Acting as Andrew Carnegie</button></form>';
@@ -829,44 +1007,41 @@ document.querySelectorAll("[data-kit-filters]").forEach(function (box) {
     t.innerHTML = h;
     return t.content.firstChild;
   }
-  // Build the bar's contents, once for the top of the header and once for
-  // the end of the menu, where phones show it
-  function utility(mobile) {
-    var inner =
-      (state.language === "on" ? LANGUAGE : "") +
-      (state.utility === "link" ? LINK : state.utility === "audience" ? AUDIENCE : "");
-    if (!inner) return null;
-    return html(
-      '<div class="Header__utility kit-try-added' +
-        (mobile ? " Header__utility--mobile" : "") +
-        '">' +
-        inner +
-        "</div>",
-    );
-  }
   function apply() {
     document.querySelectorAll(".kit-try-added").forEach(function (el) {
       el.remove();
     });
     document.body.classList.remove("search-open");
-    var top = utility(false);
-    if (top) header.prepend(top);
-    var menu = header.querySelector(".Header__menu");
-    var bottom = utility(true);
-    if (menu && bottom) menu.appendChild(bottom);
+    // Add the utility bar over the header and its copy at the end of the
+    // menu, for phones: the audience links, the language switcher, then the
+    // account at the end
+    var utility = (state.audience === "on" ? AUDIENCE : "") + language();
+    var accountBar = account(false);
+    var accountPhone = account(true);
+    if (utility || accountBar) {
+      header.insertBefore(
+        html('<div class="Header__utility kit-try-added">' + utility + accountBar + "</div>"),
+        header.firstChild,
+      );
+      header
+        .querySelector(".Header__menu")
+        .appendChild(
+          html(
+            '<div class="Header__utility Header__utility--mobile kit-try-added">' +
+              utility +
+              accountPhone +
+              "</div>",
+          ),
+        );
+    }
     if (state.search === "on") {
       var primary = header.querySelector(".Header__primary");
       var search = html(SEARCH);
+      if (state.popular === "on")
+        search.querySelector(".Header__search").appendChild(html(POPULAR));
       primary.appendChild(search);
-      // Open and close the panel as the kit's script does for the header's
-      // own search button, which it set up before this one existed
-      var toggle = search.querySelector(".Header__search-toggle");
-      toggle.addEventListener("click", function () {
-        var open = toggle.getAttribute("aria-expanded") !== "true";
-        toggle.setAttribute("aria-expanded", open ? "true" : "false");
-        document.body.classList.toggle("search-open", open);
-      });
     }
+    translate();
     var acting = state.acting === "on";
     document.body.classList.toggle("cmu-acting-as", acting);
     if (acting) {
@@ -880,7 +1055,10 @@ document.querySelectorAll("[data-kit-filters]").forEach(function (box) {
     // The form shows the state: radio buttons by value, checkboxes on or off
     document.querySelectorAll("[data-kit-key]").forEach(function (input) {
       var v = state[input.dataset.kitKey];
-      input.checked = input.type === "radio" ? v === input.value : v === "on";
+      if (input.tagName === "SELECT") {
+        input.value = v;
+        input.disabled = state.account !== "in";
+      } else input.checked = input.type === "radio" ? v === input.value : v === "on";
     });
     document.querySelectorAll("[data-kit-acting]").forEach(function (b) {
       b.textContent = acting ? "Hide the Frame" : "Show the Frame on This Page";
@@ -888,6 +1066,9 @@ document.querySelectorAll("[data-kit-filters]").forEach(function (box) {
   }
   function set(k, v) {
     state[k] = v;
+    if (k === state.current && v === "off") state.current = "en";
+    if (k === "popular" && v === "on") state.search = "on";
+    if (k === "search" && v === "off") state.popular = "off";
     try {
       sessionStorage.setItem("kit-header-1", JSON.stringify(state));
     } catch {
@@ -899,7 +1080,11 @@ document.querySelectorAll("[data-kit-filters]").forEach(function (box) {
     input.addEventListener("change", function () {
       set(
         input.dataset.kitKey,
-        input.type === "radio" ? input.value : input.checked ? "on" : "off",
+        input.type === "radio" || input.tagName === "SELECT"
+          ? input.value
+          : input.checked
+            ? "on"
+            : "off",
       );
     });
   });
@@ -907,6 +1092,13 @@ document.querySelectorAll("[data-kit-filters]").forEach(function (box) {
     b.addEventListener("click", function () {
       set("acting", state.acting === "on" ? "off" : "on");
     });
+  });
+  // Choosing a language in the switcher shows the navigation in it
+  document.addEventListener("click", function (e) {
+    var link = e.target.closest && e.target.closest("[data-kit-language]");
+    if (!link) return;
+    e.preventDefault();
+    set("current", link.dataset.kitLanguage);
   });
   document.querySelectorAll("[data-kit-reset]").forEach(function (b) {
     b.addEventListener("click", function () {
@@ -1266,7 +1458,7 @@ document.querySelectorAll("[data-kit-suggest]").forEach(function (input) {
         document.querySelector('link[href*="bootstrap-icons"]').href +
         '" rel="stylesheet">'
       : "") +
-    "<style>body{margin:0;background:#fff}#content{padding:0}#scrollToTopButton{display:none}.kit-frame-box{display:flow-root}</style>";
+    "<style>html:root{scrollbar-gutter:auto}body{margin:0;background:#fff}#content{padding:0}#scrollToTopButton{display:none}.kit-frame-box{display:flow-root}</style>";
   var tail =
     '<script src="' +
     V6 +
@@ -1310,8 +1502,29 @@ document.querySelectorAll("[data-kit-suggest]").forEach(function (input) {
       var doc = frame.contentDocument;
       if (!doc) return;
       var box = doc.body.querySelector("#container, .kit-frame-box");
+      // Fit the frame to the example, or to the logo where it hangs below
+      // the header, so the whole lettermark shows
+      var logo = doc.querySelector(".Header__logo");
+      // data-frame-height: a fixed height the example scrolls inside, for
+      // one that fills the window, such as a scroll gallery
+      var tall = Number(demo.dataset.frameHeight) || 0;
       var fit = function () {
-        var h = Math.ceil(box.getBoundingClientRect().height);
+        if (tall) {
+          frame.style.height = tall + "px";
+          return;
+        }
+        // Make room for an open mega menu, which hangs below the header
+        var menus = 0;
+        doc.querySelectorAll(".Header__mega").forEach(function (menu) {
+          if (menu.offsetParent) menus = Math.max(menus, menu.getBoundingClientRect().bottom);
+        });
+        var h = Math.ceil(
+          Math.max(
+            box.getBoundingClientRect().height,
+            logo ? logo.getBoundingClientRect().bottom : 0,
+            menus,
+          ),
+        );
         frame.style.height = h + "px";
         if (wide) {
           var scale = Math.min(1, demo.clientWidth / wide);
@@ -1321,7 +1534,16 @@ document.querySelectorAll("[data-kit-suggest]").forEach(function (input) {
       };
       window.addEventListener("resize", fit);
       fit();
+      // Fit again when the example's own width changes, such as when it was
+      // hidden at load and then shown
+      if (window.ResizeObserver && wide) new ResizeObserver(fit).observe(demo);
       if (window.ResizeObserver) new ResizeObserver(fit).observe(box);
+      // Fit again after a menu opens or closes
+      ["click", "keyup"].forEach(function (type) {
+        doc.addEventListener(type, function () {
+          setTimeout(fit, 50);
+        });
+      });
     });
   }
   document
@@ -1335,51 +1557,22 @@ document.querySelectorAll("[data-kit-suggest]").forEach(function (input) {
       frameDemo(demo, false);
     });
 
+  // The switch is a row of the kit's tabs over the variants, its panels;
+  // every row is named kit-markup, so they all switch together, and the kit
+  // remembers the choice across pages
   var LABELS = { drupal: "Drupal", cascade: "Cascade" };
-  function markupChoice() {
-    return savedChoice("kit-markup") === "cascade" ? "cascade" : "drupal";
-  }
-  function showMarkup(name) {
-    document.querySelectorAll(".kit-variants").forEach(function (set) {
-      set.querySelectorAll(":scope > .kit-variant").forEach(function (v) {
-        v.hidden = v.dataset.markup !== name;
-      });
-      set.querySelectorAll(".kit-markup-pick button").forEach(function (b) {
-        b.setAttribute("aria-pressed", b.dataset.markup === name ? "true" : "false");
-      });
-    });
-  }
-  document.querySelectorAll(".kit-variants").forEach(function (set) {
-    var pick = document.createElement("p");
-    pick.className = "kit-markup-pick";
-    pick.innerHTML =
-      '<span class="cmu-label">Markup</span> ' +
-      Array.prototype.map
-        .call(set.querySelectorAll(":scope > .kit-variant"), function (v) {
-          return (
-            '<button type="button" class="Button cmu-small" data-markup="' +
-            v.dataset.markup +
-            '">' +
-            LABELS[v.dataset.markup] +
-            "</button>"
-          );
-        })
-        .join(" ");
-    set.prepend(pick);
-    pick.addEventListener("click", function (e) {
-      var b = e.target.closest("button[data-markup]");
-      if (!b) return;
-      saveChoice("kit-markup", b.dataset.markup);
-      showMarkup(b.dataset.markup);
-    });
-  });
+  // A Cascade example with no Drupal markup gets the same switch, with a
+  // Drupal tab that says so, or names the Drupal component (data-drupal="#id")
   document.querySelectorAll('.kit-variant[data-markup="cascade"]').forEach(function (v) {
     if (v.parentElement.classList.contains("kit-variants")) return;
+    var set = document.createElement("div");
+    set.className = "kit-variants";
+    var none = document.createElement("div");
+    none.className = "kit-variant";
+    none.dataset.markup = "drupal";
     var note = document.createElement("p");
     note.className = "kit-markup-note";
-    note.innerHTML =
-      '<span class="cmu-label">Cascade Markup</span> Shown on <code>cascade.css</code>; the Drupal markup has no equivalent yet.';
-    // data-drupal="#id": the Drupal markup is another section on this page; link it by its name
+    note.textContent = "Not in the Drupal markup yet.";
     var drupal = v.dataset.drupal && document.getElementById(v.dataset.drupal.slice(1));
     if (drupal) {
       var name = drupal.cloneNode(true);
@@ -1387,15 +1580,45 @@ document.querySelectorAll("[data-kit-suggest]").forEach(function (input) {
         el.remove();
       });
       note.innerHTML =
-        '<span class="cmu-label">Cascade Markup</span> Shown on <code>cascade.css</code>; for the Drupal markup, see <a href="' +
+        'In the Drupal markup, see <a href="' +
         v.dataset.drupal +
         '">' +
         name.textContent.trim() +
         "</a>.";
     }
-    v.prepend(note);
+    none.appendChild(note);
+    v.before(set);
+    set.append(none, v);
   });
-  showMarkup(markupChoice());
+  document.querySelectorAll(".kit-variants").forEach(function (set, n) {
+    var row = document.createElement("div");
+    row.className = "cmu-Tabs kit-markup-tabs";
+    row.setAttribute("role", "tablist");
+    row.setAttribute("aria-label", "Markup");
+    row.setAttribute("data-cmu-tabs", "kit-markup");
+    set.querySelectorAll(":scope > .kit-variant").forEach(function (v, i) {
+      v.id = v.id || "kit-markup-" + n + "-" + v.dataset.markup;
+      v.setAttribute("role", "tabpanel");
+      v.hidden = i > 0;
+      var tab = document.createElement("button");
+      tab.type = "button";
+      tab.id = v.id + "-tab";
+      tab.setAttribute("role", "tab");
+      tab.setAttribute("aria-controls", v.id);
+      tab.setAttribute("aria-selected", i ? "false" : "true");
+      tab.setAttribute("data-cmu-tab", v.dataset.markup);
+      tab.textContent = LABELS[v.dataset.markup];
+      v.setAttribute("aria-labelledby", tab.id);
+      row.appendChild(tab);
+    });
+    set.prepend(row);
+  });
+  // A framed example laid out while hidden has no width to fit; fit it again
+  // when its tab opens
+  document.addEventListener("click", function (e) {
+    if (e.target.closest && e.target.closest(".kit-markup-tabs [role=tab]"))
+      window.dispatchEvent(new Event("resize"));
+  });
 })();
 
 // The Split Hero's color swap: radio buttons under the example recolor its

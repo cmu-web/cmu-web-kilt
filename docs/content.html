@@ -62,8 +62,11 @@
       <div class="Alert__content flush">
         <p class="Alert__heading"><span class="Alert__warning">Preview</span></p>
         <p class="Alert__text">
-          This is release line 1 of the Web Kilt, for CMU's new web template, as a release
-          candidate. Its components and markup may change before 1.0.0.
+          This version is for CMU's new web template. Its components and markup may change before
+          1.0.0.
+        </p>
+        <p class="kit-preview-line">
+          <a class="Button" href="https://webkilt.andrew.cmu.edu/0/">See the Current Version</a>
         </p>
       </div>
     </div>
@@ -102,7 +105,7 @@
               ></path></svg
           ></a>
         </div>
-        <div class="Header__college-title"><a href="./">Carnegie Mellon Web Kilt</a></div>
+        <div class="Header__college-title"><a href="./">Web Kilt</a></div>
         <div id="main-menu-nav" class="contents">
           <button
             class="Header__menu-toggle"
@@ -138,7 +141,6 @@
                       <div class="Header__group">
                         <p class="Header__heading"><span class="menu-no-wrap">Components</span></p>
                         <ul>
-                          <li><a href="components.html">All Components</a></li>
                           <li><a href="tops.html">Page Tops</a></li>
                           <li><a href="sections.html">Page Sections</a></li>
                           <li><a href="content.html" aria-current="page">Content</a></li>
@@ -163,12 +165,12 @@
                         </div>
                         <div class="Header__cta-main">
                           <div class="Header__cta-title h4">
-                            <a class="link-cover" href="layout.html"
-                              ><span class="link-underline-swipe">Page Layout</span></a
+                            <a class="link-cover" href="components.html"
+                              ><span class="link-underline-swipe">All Components</span></a
                             >
                           </div>
                           <p>
-                            The new template's header, page types and footer, in its Drupal markup.
+                            Every component in the kit, with what it requires and where to find it.
                           </p>
                         </div>
                       </div>
@@ -182,9 +184,35 @@
                 >
               </li>
               <li class="menu-item">
-                <a class="Header__mega-link" href="about.html"
-                  ><span class="menu-no-wrap">About</span></a
+                <button
+                  class="Header__mega-toggle"
+                  aria-expanded="false"
+                  aria-controls="kit-menu-about"
                 >
+                  <span class="menu-no-wrap">About</span>
+                </button>
+                <div id="kit-menu-about" class="Header__mega">
+                  <div class="Header__collapse">
+                    <div class="Header__grid">
+                      <div class="Header__group">
+                        <p class="Header__heading"><span class="menu-no-wrap">About</span></p>
+                        <ul>
+                          <li><a href="about.html">About the Web Kilt</a></li>
+                          <li><a href="gallery.html">Gallery</a></li>
+                          <li><a href="partner.html">Get Help With Your Project</a></li>
+                          <li>
+                            <a
+                              href="https://github.com/cmu-web/cmu-web-kilt"
+                              target="_blank"
+                              rel="noopener"
+                              >Web Kilt on GitHub</a
+                            >
+                          </li>
+                        </ul>
+                      </div>
+                    </div>
+                  </div>
+                </div>
               </li>
             </ul>
           </nav>
@@ -266,13 +294,15 @@
                 >
               </h2>
               <p>
-                The template's <code>Button</code>, an outline that fills on hover, is for the
-                actions on a page; <code>Button--filled</code> fills it for the one main action. A
-                second action is a second <code>Button</code> beside the first, in the template's
-                <code>Buttons</code> row. The template's Call to Action, a red tile with a white
-                arrow, leads on to the next step on the same site: a <code>Button</code> in a
-                <code>Buttons Buttons--alt</code> row, or <code>Button Button--alt</code> beside a
-                main action in a <code>Buttons</code> row.
+                The template's call to action, a red tile with a white arrow, goes to another page
+                on the same site: a <code>Button</code> in a <code>Buttons Buttons--alt</code> row,
+                or <code>Button Button--alt</code> in a <code>Buttons</code> row. Its
+                <code>Button</code>, an outline that fills on hover, is for an action that stays on
+                the page or jumps down it. When a call to action sits beside a <code>Button</code>,
+                the call to action is the main action and the <code>Button</code> stays plain, as in
+                a <a href="tops.html#hero">hero</a>. <code>Button--filled</code> fills the one main
+                action when it isn't a call to action: something that happens on the page, such as
+                Save or Send, or a step in another system, such as an app's sign-in.
               </p>
               <p>
                 The new template styles only <code>Button</code>: a plain
@@ -282,41 +312,39 @@
                 own name for a filled button, which its markup uses but its stylesheet doesn't yet
                 draw), <code>cmu-small</code> (<code>btn small</code>) and
                 <code>cmu-wide</code> (<code>btn wide</code>). A plain <code>Button</code> is the
-                previous <code>btn ghost</code>, and the Call to Action is the previous
+                previous <code>btn ghost</code>, and the call to action is the previous
                 <code>cta</code>.
               </p>
               <p>
                 The new template marks a link that opens in a new tab (<code>target="_blank"</code>)
                 with a small box-and-arrow icon, and tells screen readers "Link opens in new tab."
-                For links to other sites, see <a href="#external">Links to Other Sites</a>. Open
-                links in the same tab unless leaving the page would lose someone's work.
+                For links to other sites, see <a href="#external">Links to Other Sites</a>.
               </p>
               <p class="kit-classes">
                 <code>Button</code>, <code>Buttons</code>, <code>Buttons--alt</code>,
                 <code>Button--alt</code>, <code>Button--filled</code>, <code>cmu-small</code>,
                 <code>cmu-wide</code>
               </p>
+              <h3 id="buttons-on-white">On a White Section</h3>
+              <p>
+                Buttons, a wide button, two calls to action and a call to action beside a button:
+              </p>
               <!-- prettier-ignore -->
               <div class="kit-demo">
         <p>
-          <a class="Button Button--filled" href="#buttons">Register a Team</a>
+          <button type="button" class="Button Button--filled">Save the Team</button>
           <button type="button" class="Button">Save a Draft</button>
           <button type="button" class="Button Button--filled cmu-small">Edit</button>
           <button type="button" class="Button cmu-small">Withdraw</button>
         </p>
-        <p><a class="Button Button--filled cmu-wide" href="#buttons">Enter a Team</a></p>
+        <p><button type="button" class="Button Button--filled cmu-wide">Enter the Team</button></p>
         <div class="Buttons Buttons--alt"><a class="Button" href="#buttons">See the Race Rules</a> <a class="Button" href="#buttons">Find Your Heat</a></div>
-        <div class="Buttons"><a class="Button Button--filled" href="#buttons">Register a Team</a> <a class="Button Button--alt" href="#buttons">See the Race Rules</a></div>
+        <div class="Buttons"><a class="Button Button--alt" href="#buttons">Register a Team</a> <a class="Button" href="#buttons">Download the Rules [PDF]</a></div>
       </div>
               <!-- The old address, content.html#buttons-on-color, still lands here -->
               <span id="buttons-on-color"></span>
               <h3 id="buttons-on-background">On a Section With a Background</h3>
-              <p>
-                In a red or dark section (<code>invert</code>), a <code>Button</code> turns white: a
-                white outline, and white filled for <code>Button--filled</code>. In a light section
-                it stays black. A call to action keeps the template's red tile in any section, and
-                fades into a red one, so keep calls to action off red sections.
-              </p>
+              <p>A call to action beside a button on black, then on gray:</p>
             </div>
           </div>
           <div class="kit-variants">
@@ -325,12 +353,12 @@
               <div class="kit-demo">
 <section class="Section Section--black">
   <div class="Common flush">
-    <div class="Buttons"><a class="Button Button--filled" href="#buttons-on-background">Register a Team</a> <a class="Button Button--alt" href="#buttons-on-background">See the Race Rules</a></div>
+    <div class="Buttons"><a class="Button Button--alt" href="#buttons-on-background">Register a Team</a> <a class="Button" href="#buttons-on-background">See the Race Rules</a></div>
   </div>
 </section>
 <section class="Section Section--gray">
   <div class="Common flush">
-    <div class="Buttons"><a class="Button Button--filled" href="#buttons-on-background">Register a Team</a> <a class="Button Button--alt" href="#buttons-on-background">See the Race Rules</a></div>
+    <div class="Buttons"><a class="Button Button--alt" href="#buttons-on-background">Register a Team</a> <a class="Button" href="#buttons-on-background">See the Race Rules</a></div>
   </div>
 </section>
 </div>
@@ -340,12 +368,12 @@
               <div class="kit-demo">
         <div class="content wide red invert">
           <div>
-            <p><a class="Button Button--filled" href="#buttons-on-background">Register a Team</a> <a class="Button" href="#buttons-on-background">Download the Race Rules [PDF]</a></p>
+            <p><a class="Button Button--filled" href="#buttons-on-background">Sign In to Register</a> <a class="Button" href="#buttons-on-background">Download the Race Rules [PDF]</a></p>
           </div>
         </div>
         <div class="content wide grey">
           <div>
-            <p><a class="Button Button--filled" href="#buttons-on-background">Register a Team</a> <a class="Button Button--alt" href="#buttons-on-background">See the Race Rules</a></p>
+            <p><a class="Button Button--alt" href="#buttons-on-background">Register a Team</a> <a class="Button" href="#buttons-on-background">See the Race Rules</a></p>
           </div>
         </div>
       </div>
@@ -354,17 +382,22 @@
           <div class="Section kit-text">
             <div class="Common flush">
               <p>
+                In a red or dark section (<code>invert</code>), a <code>Button</code> turns white: a
+                white outline, and white filled for <code>Button--filled</code>. In a light section
+                it stays black. A call to action keeps the template's red tile in any section, and
+                fades into a red one, so keep calls to action off red sections.
+              </p>
+              <p>
                 Use <code>&lt;button class="Button Button--filled"&gt;</code> for things that happen
                 on the page and <code>&lt;a class="Button Button--filled"&gt;</code> for things that
                 go somewhere.
               </p>
               <p>
-                A button is an action, and the main one can go wherever that action happens, such as
-                an app's sign-in or a request form in another system. A call to action goes to the
-                next step on the same site: a page on this site, or one of the site's own forms,
-                even when the form is on another service, such as a sign-up form. A link in a
-                sentence is an ordinary link in sentence case with no class, or with
-                <code>external</code> when it goes to any other site.
+                A call to action goes to the next step on the same site: a page on this site, or one
+                of the site's own forms, even when the form is on another service, such as a sign-up
+                form. A step in another system, such as an app's sign-in or a request form, is a
+                button. A link in a sentence is an ordinary link in sentence case with no class, or
+                it opens in a new tab or gets <code>external</code> when it goes to any other site.
               </p>
               <div class="cmu-Callout">
                 <p class="cmu-label">Style</p>
@@ -430,6 +463,8 @@
                 <code>link-underline</code>, <code>link-underline-show</code>,
                 <code>link-underline-swipe</code>, <code>link-cover</code>, <code>cta</code>
               </p>
+              <h3 id="link-styles-underlines">Underlines</h3>
+              <p>A link in running text, then the template's three underlines:</p>
               <!-- prettier-ignore -->
               <div class="kit-demo">
         <div class="Common flush">
@@ -497,6 +532,10 @@
                 <code>meta</code>, <code>meta--alt</code>, <code>theme-dark</code>,
                 <code>invis</code>
               </p>
+              <h3 id="text-utilities-white">On a White Section</h3>
+              <p>
+                A category tag, a heading's look on another level, a date tag and a hidden word:
+              </p>
               <!-- prettier-ignore -->
               <div class="kit-demo">
         <div class="Common flush">
@@ -506,6 +545,7 @@
           <p><a class="link-underline" href="#text-utilities">See All<span class="invis"> Heat Results</span></a></p>
         </div>
       </div>
+              <h3 id="text-utilities-dark">In a Dark Block</h3>
               <p>The same date tag and a link in <code>theme-dark</code>:</p>
               <div class="kit-variant" data-markup="drupal">
                 <!-- prettier-ignore -->
@@ -527,13 +567,12 @@
               </h2>
               <p>
                 A link in a sentence that goes to another site, such as a code repository or another
-                office's page. Give it <code>external</code>: the kit adds a small box-and-arrow
-                after the text, in the link's own color, and underlines it like the template's other
-                links in running text. The mark is decorative, so screen readers skip it; say where
-                the link goes in its words. It opens in the same tab. A link with
-                <code>external</code> and <code>target="_blank"</code> gets the same mark in place
-                of the template's new-tab icon, and screen readers still hear "Link opens in new
-                tab."
+                office's page. One that opens in a new tab (<code>target="_blank"</code>) gets the
+                template's mark, a small box-and-arrow, and its words for screen readers. One that
+                stays in the same tab gets <code>external</code>: the kit adds the same mark, in the
+                link's own color, and underlines and colors it like the template's other links in
+                running text. There the mark is decorative, so screen readers skip it; say where the
+                link goes in its words.
               </p>
               <p>
                 A button or call to action never gets <code>external</code>. One of the site's own
@@ -548,14 +587,16 @@
                 </p>
               </div>
               <p class="kit-classes"><code>external</code></p>
+              <h3 id="external-on-white">On a White Section</h3>
+              <p>A link to another site in a sentence, in the same tab:</p>
               <!-- prettier-ignore -->
               <div class="kit-demo">
         <p>Teams follow the <a class="external" href="https://www.cmu.edu/">race rules on the Sweepstakes Committee's site</a> and check in by 7 a.m. on race day.</p>
       </div>
               <h3 id="external-on-background">On a Section With a Background</h3>
               <p>
-                On a gray or dark section, the mark takes the section's text color, white on black,
-                and the link keeps its underline.
+                On black, then gray, the mark takes the section's text color and the link keeps its
+                underline:
               </p>
             </div>
           </div>
@@ -673,6 +714,8 @@
               <p class="kit-classes">
                 <code>ul</code>, <code>ul.cmu-Checks</code>, <code>ul.cmu-plain</code>
               </p>
+              <h3 id="checks-bullets">Bullets</h3>
+              <p>The template's plain list, with open circles:</p>
               <!-- prettier-ignore -->
               <div class="kit-demo">
         <ul>
@@ -680,6 +723,8 @@
           <li><strong>Missed check-ins</strong> move your team to the last heat of the day.</li>
         </ul>
       </div>
+              <h3 id="checks-check-marks">Check Marks</h3>
+              <p>A list of what something includes:</p>
               <!-- prettier-ignore -->
               <div class="kit-demo">
         <p>Every team includes:</p>
@@ -689,6 +734,8 @@
           <li><strong>Five pushers</strong> and a flagger</li>
         </ul>
       </div>
+              <h3 id="checks-plain">No Bullets</h3>
+              <p>A list whose items each start with a pill:</p>
               <!-- prettier-ignore -->
               <div class="kit-demo">
         <ul class="cmu-plain">
@@ -902,16 +949,13 @@
                 <code>figure.Image</code>, <code>figcaption</code>, <code>alignright</code>,
                 <code>alignleft</code>
               </p>
-              <p class="kit-markup-note">
-                <span class="cmu-label">Cascade Markup</span> Put <code>floatright</code> or
-                <code>floatleft</code> on a plain <code>&lt;img&gt;</code> and give it the width you
-                want (half the column reads well). On phones a floated image goes full width.
-              </p>
+              <h3 id="image-caption">With a Caption</h3>
+              <p>A captioned photo across the column:</p>
               <!-- prettier-ignore -->
               <div class="kit-demo">
         <figure class="Image">
-          <img src="https://placemellon.andrew.cmu.edu/900/600?category=campus" alt="Placeholder photo of the Carnegie Mellon campus.">
-          <figcaption>Students test a sensor array outside Hamerschlag Hall. (Photo:&nbsp;<a href="#image">Henry Clay Frick</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC&nbsp;BY&nbsp;4.0</a>, cropped)</figcaption>
+          <img src="https://placemellon.andrew.cmu.edu/900/600?category=campus" width="900" height="600" alt="Placeholder photo of the Carnegie Mellon campus.">
+          <figcaption>Students test a sensor array outside Hamerschlag Hall. (Photo:&nbsp;<a href="#image">Henry Clay Frick</a>, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC&nbsp;BY&nbsp;4.0</a>, cropped)</figcaption>
         </figure>
       </div>
               <div class="kit-variants">
@@ -920,14 +964,20 @@
                   <div class="kit-demo">
 <figure class="Image">
   <img src="https://placemellon.andrew.cmu.edu/900/600?category=campus" width="900" height="600" alt="Placeholder photo of the Carnegie Mellon campus.">
-  <figcaption>Students test a sensor array outside Hamerschlag Hall. (Photo:&nbsp;<a href="#image">Andrew Mellon</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC&nbsp;BY&nbsp;4.0</a>, cropped)</figcaption>
+  <figcaption>Students test a sensor array outside Hamerschlag Hall. (Photo:&nbsp;<a href="#image">Andrew Mellon</a>, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC&nbsp;BY&nbsp;4.0</a>, cropped)</figcaption>
 </figure>
 </div>
                 </div>
                 <div class="kit-variant" data-markup="cascade">
+                  <p class="kit-markup-note">
+                    Put <code>floatright</code> or <code>floatleft</code> on a plain
+                    <code>&lt;img&gt;</code> and give it the width you want (half the column reads
+                    well). On phones a floated image goes full width.
+                  </p>
+
                   <!-- prettier-ignore -->
                   <div class="kit-demo">
-        <img class="floatright" src="https://placemellon.andrew.cmu.edu/900/600?category=life" width="300" alt="Placeholder photo of Carnegie Mellon student life.">
+        <img class="floatright" src="https://placemellon.andrew.cmu.edu/900/600?category=life" width="300" height="200" alt="Placeholder photo of Carnegie Mellon student life.">
         <p>The page's own text goes here, beside the photo. The photo floats right at the width it's given, and the text wraps around it.</p>
       </div>
                 </div>
@@ -1054,11 +1104,11 @@
               <!-- prettier-ignore -->
               <div class="kit-demo kit-demo--row">
         <figure class="cmu-Shot">
-          <img src="images/gallery-syllabus-registry.jpg" alt="A home page with a search box over a table of course sections, with filters on the left." width="480">
+          <img src="images/gallery-syllabus-registry.jpg" alt="A home page with a search box over a table of course sections, with filters on the left." width="480" height="303">
           <figcaption>A screenshot with a border.</figcaption>
         </figure>
         <figure class="cmu-Shot cmu-Shot--browser">
-          <img src="images/gallery-syllabus-registry.jpg" alt="A home page with a search box over a table of course sections, with filters on the left." width="480">
+          <img src="images/gallery-syllabus-registry.jpg" alt="A home page with a search box over a table of course sections, with filters on the left." width="480" height="303">
           <figcaption>The same frame as a browser window.</figcaption>
         </figure>
       </div>
@@ -1174,11 +1224,11 @@
               <!-- prettier-ignore -->
               <div class="kit-demo kit-demo--row">
         <figure class="cmu-Shot cmu-Shot--browser">
-          <a href="images/hero-l1-sections.jpg" data-cmu-zoom><img src="images/hero-l1-sections.jpg" alt="These docs' Page Sections page: the Panel example in the new template's Drupal markup." width="480"></a>
+          <a href="images/hero-l1-sections.jpg" data-cmu-zoom><img src="images/hero-l1-sections.jpg" alt="These docs' Page Sections page: the Panel example in the new template's Drupal markup." width="480" height="360"></a>
           <figcaption>Select the screenshot to enlarge it.</figcaption>
         </figure>
         <figure class="Image">
-          <a href="https://placemellon.andrew.cmu.edu/1200/900?category=campus" data-cmu-zoom><img src="https://placemellon.andrew.cmu.edu/1200/900?category=campus" alt="Placeholder photo of the Carnegie Mellon campus." width="480"></a>
+          <a href="https://placemellon.andrew.cmu.edu/1200/900?category=campus" data-cmu-zoom><img src="https://placemellon.andrew.cmu.edu/1200/900?category=campus" alt="Placeholder photo of the Carnegie Mellon campus." width="480" height="360"></a>
           <figcaption>Select the photo to enlarge it.</figcaption>
         </figure>
       </div>
@@ -1230,14 +1280,18 @@
                 <code>iframe</code> in <code>Common flush</code>,
                 <code>Section Section--gray</code>, <code>Image</code>
               </p>
-              <p class="kit-markup-note">
-                <span class="cmu-label">Cascade Markup</span> Beside a few sentences, the video goes
-                in a <code>grid column2 grey</code>.
-              </p>
+              <h3 id="videos-embed">In the Page</h3>
+              <p>A YouTube embed across the column:</p>
               <!-- prettier-ignore -->
               <div class="kit-demo">
         <iframe width="1280" height="720" src="https://www.youtube-nocookie.com/embed/qq7J92y0wws" title="Carnegie Mellon University and the I'm fine. Project" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe>
       </div>
+            </div>
+          </div>
+          <div class="Section kit-text">
+            <div class="Common flush">
+              <h3 id="videos-beside">Beside a Few Sentences</h3>
+              <p>The video in a gray section, beside a heading and a sentence about it:</p>
             </div>
           </div>
           <div class="kit-variants">
@@ -1266,6 +1320,12 @@
           </div>
         </div>
       </div>
+            </div>
+          </div>
+          <div class="Section kit-text">
+            <div class="Common flush">
+              <h3 id="videos-picture">As a Linked Picture</h3>
+              <p>In the Drupal markup, a captioned picture that links to the video:</p>
             </div>
           </div>
           <div class="kit-variant" data-markup="drupal">
@@ -1466,6 +1526,12 @@
                   <strong>If automatic copying isn't available,</strong> the button selects the text
                   and tells the user to press Ctrl+C or Command+C to copy it.
                 </li>
+                <li>
+                  <strong>On a page in another language,</strong> give the button's words in
+                  <code>data-cmu-copied</code> (<code>"Copiado"</code>) and
+                  <code>data-cmu-copy-press</code> (<code>"Pulsa"</code>, which goes before the
+                  keys).
+                </li>
               </ul>
               <div class="cmu-Callout">
                 <p class="cmu-label">Style</p>
@@ -1476,6 +1542,8 @@
                 <code>cmu-Snippet</code>, <code>cmu-CopyRow</code>,
                 <code>Button Button--filled</code>
               </p>
+              <h3 id="copy-icon">Copy Icon</h3>
+              <p>A snippet with a copy button in its corner:</p>
               <!-- prettier-ignore -->
               <div class="kit-demo">
         <div class="cmu-Copyable">
@@ -1483,6 +1551,8 @@
           <button class="cmu-Copy" type="button" data-cmu-copy="#kit-copy-html" aria-label="Copy HTML" title="Copy HTML"></button>
         </div>
       </div>
+              <h3 id="copy-named">Named Button</h3>
+              <p>An address with a named copy button beside it:</p>
               <!-- prettier-ignore -->
               <div class="kit-demo">
         <div class="cmu-CopyRow">
@@ -1576,12 +1646,15 @@
                 its own. To show something once it reaches zero, such as a link to the schedule, put
                 it inside in a <code>&lt;div class="cmu-Countdown__done" hidden&gt;</code>; the
                 script shows it under the cards. Add <code>cmu-Countdown--replace</code> to the
-                countdown to have it take the cards' place instead. Try a past date. It depends on
-                <code>cmu-app.js</code>.
+                countdown to have it take the cards' place instead. Add <code>cmu-small</code> for
+                smaller cards on one line, such as in a box on a photo's corner; see
+                <a href="sections.html#research-panels-countdown">Research Panels</a>. Try a past
+                date. It depends on <code>cmu-app.js</code>.
               </p>
               <p class="kit-classes">
                 <code>cmu-Countdown</code>, <code>data-cmu-countdown</code>,
-                <code>cmu-Countdown__done</code>, <code>cmu-Countdown--replace</code>
+                <code>cmu-Countdown__done</code>, <code>cmu-Countdown--replace</code>,
+                <code>cmu-small</code>
               </p>
               <!-- prettier-ignore -->
               <div class="kit-demo">
@@ -1619,8 +1692,10 @@
                 row of cards.
                 <a href="install.html#icons">Load the icon stylesheet</a> to use them. Each is an
                 <code>&lt;i&gt;</code> with <code>bi</code> and its name from
-                <a href="https://icons.getbootstrap.com/">Bootstrap Icons</a>, such as
-                <code>bi-calendar-event</code>, and takes the size and color of the text around it.
+                <a href="https://icons.getbootstrap.com/" target="_blank" rel="noopener"
+                  >Bootstrap Icons</a
+                >, such as <code>bi-calendar-event</code>, and takes the size and color of the text
+                around it.
               </p>
               <ul class="cmu-Checks">
                 <li>
@@ -1636,10 +1711,8 @@
                 <li><strong>Never use an icon alone</strong> to tell things apart.</li>
               </ul>
               <p class="kit-classes"><code>bi</code>, <code>bi-</code>name</p>
-              <p class="kit-markup-note">
-                <span class="cmu-label">Cascade Markup</span> <code>floatright</code> on the
-                <code>&lt;i&gt;</code> puts an icon at the right of a card's heading.
-              </p>
+              <h3 id="icons-details">Beside Details</h3>
+              <p>An event's date, place and audience, each after its icon:</p>
               <!-- prettier-ignore -->
               <div class="kit-demo">
         <h3>Teaching With Generative AI</h3>
@@ -1649,6 +1722,8 @@
           <i class="bi bi-people" aria-hidden="true"></i> For faculty and graduate students
         </p>
       </div>
+              <h3 id="icons-cards">On Cards</h3>
+              <p>An icon above each card's heading:</p>
             </div>
           </div>
           <div class="kit-variants">
@@ -1678,6 +1753,11 @@
 </div>
             </div>
             <div class="kit-variant" data-markup="cascade">
+              <p class="kit-markup-note">
+                <code>floatright</code> on the <code>&lt;i&gt;</code> puts an icon at the right of a
+                card's heading.
+              </p>
+
               <!-- prettier-ignore -->
               <div class="kit-demo">
         <div class="grid column2 grey boxes">
@@ -1794,11 +1874,8 @@
                 <code>Accordion__heading</code>, <code>Accordion__toggle</code>,
                 <code>Accordion__collapse</code>, <code>Accordion__content</code>
               </p>
-              <p class="kit-markup-note">
-                <span class="cmu-label">Cascade Markup</span> A heading with
-                <code>collapsed</code> hides everything after it, up to the next collapsed heading,
-                until it's selected.
-              </p>
+              <h3 id="faq-list">One List</h3>
+              <p>A few questions, each opening its answer:</p>
               <div class="kit-variants">
                 <div class="kit-variant" data-markup="drupal">
                   <!-- prettier-ignore -->
@@ -1825,6 +1902,11 @@
                   </div>
                 </div>
                 <div class="kit-variant" data-markup="cascade">
+                  <p class="kit-markup-note">
+                    A heading with <code>collapsed</code> hides everything after it, up to the next
+                    collapsed heading, until it's selected.
+                  </p>
+
                   <!-- prettier-ignore -->
                   <div class="kit-demo">
         <h2 class="collapsed">Can I Join More Than One Queue?</h2>
@@ -1845,6 +1927,7 @@
                   </div>
                 </div>
               </div>
+              <h3 id="faq-categories">In Categories</h3>
               <p>
                 A long FAQ divides into categories. Each category is its own
                 <code>.content</code> block with an <code>id</code>, headed by an
@@ -1939,6 +2022,8 @@
                 <code>Accordion__toggle</code>, <code>Accordion__collapse</code>,
                 <code>Accordion__content</code>
               </p>
+              <h3 id="accordion-lines">With Lines</h3>
+              <p>Items with a line between each:</p>
               <!-- prettier-ignore -->
               <div class="kit-demo">
         <div class="Accordion">
@@ -2309,6 +2394,7 @@
             <div class="PreFooter theme-dark">
               <div class="Common flush">
                 <h3 class="h3">Carnegie&nbsp;Mellon Web&nbsp;Kilt</h3>
+                <p>Tailored to the CMU web template</p>
                 <p>
                   <a
                     class="link-underline external"
@@ -2317,17 +2403,6 @@
                   >
                 </p>
               </div>
-              <ul class="Router">
-                <li><a href="./">Home</a></li>
-                <li><a href="install.html">Install</a></li>
-                <li><a href="components.html">Components</a></li>
-                <li><a href="conventions.html">Conventions</a></li>
-                <li><a href="about.html">About</a></li>
-                <li><a href="gallery.html">Gallery</a></li>
-                <li>
-                  <a class="external" href="https://github.com/cmu-web/cmu-web-kilt">Source Code</a>
-                </li>
-              </ul>
             </div>
           </div>
         </div>
@@ -2362,7 +2437,51 @@
             </div>
           </div>
         </div>
-        <button class="Button Button--alt Footer__back-to-top">Back to top</button>
+        <div class="Footer__nav">
+          <div>
+            <p><a href="./">Web Kilt</a></p>
+            <ul>
+              <li><a href="install.html">Install</a></li>
+              <li><a href="layout.html">Page Layout</a></li>
+              <li><a href="conventions.html">Conventions</a></li>
+              <li><a href="quirks.html">Template Quirks</a></li>
+            </ul>
+          </div>
+          <div>
+            <p><a href="components.html">Components</a></p>
+            <ul>
+              <li><a href="tops.html">Page Tops</a></li>
+              <li><a href="sections.html">Page Sections</a></li>
+              <li><a href="content.html">Content</a></li>
+              <li><a href="sidebars.html">Sidebars</a></li>
+              <li><a href="previews.html">Link Previews</a></li>
+              <li><a href="people.html">People</a></li>
+            </ul>
+          </div>
+          <div>
+            <p>More Components</p>
+            <ul>
+              <li><a href="news.html">News and Events</a></li>
+              <li><a href="lists.html">Lists and Tables</a></li>
+              <li><a href="forms.html">Forms</a></li>
+              <li><a href="messages.html">Messages and Progress</a></li>
+              <li><a href="accounts.html">Accounts</a></li>
+            </ul>
+          </div>
+          <div>
+            <p><a href="about.html">About</a></p>
+            <ul>
+              <li><a href="gallery.html">Gallery</a></li>
+              <li><a href="partner.html">Get Help With Your Project</a></li>
+              <li>
+                <a href="https://github.com/cmu-web/cmu-web-kilt" target="_blank" rel="noopener"
+                  >Web Kilt on GitHub</a
+                >
+              </li>
+            </ul>
+            <button class="Button Button--alt Footer__back-to-top">Back to top</button>
+          </div>
+        </div>
       </div>
       <div class="Footer__legal">
         <div class="Footer__copyright"><p>Copyright © 2026 Carnegie Mellon University</p></div>

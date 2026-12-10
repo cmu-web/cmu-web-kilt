@@ -55,8 +55,11 @@
       <div class="Alert__content flush">
         <p class="Alert__heading"><span class="Alert__warning">Preview</span></p>
         <p class="Alert__text">
-          This is release line 1 of the Web Kilt, for CMU's new web template, as a release
-          candidate. Its components and markup may change before 1.0.0.
+          This version is for CMU's new web template. Its components and markup may change before
+          1.0.0.
+        </p>
+        <p class="kit-preview-line">
+          <a class="Button" href="https://webkilt.andrew.cmu.edu/0/">See the Current Version</a>
         </p>
       </div>
     </div>
@@ -95,7 +98,7 @@
               ></path></svg
           ></a>
         </div>
-        <div class="Header__college-title"><a href="./">Carnegie Mellon Web Kilt</a></div>
+        <div class="Header__college-title"><a href="./">Web Kilt</a></div>
         <div id="main-menu-nav" class="contents">
           <button
             class="Header__menu-toggle"
@@ -131,7 +134,6 @@
                       <div class="Header__group">
                         <p class="Header__heading"><span class="menu-no-wrap">Components</span></p>
                         <ul>
-                          <li><a href="components.html">All Components</a></li>
                           <li><a href="tops.html">Page Tops</a></li>
                           <li><a href="sections.html">Page Sections</a></li>
                           <li><a href="content.html">Content</a></li>
@@ -156,12 +158,12 @@
                         </div>
                         <div class="Header__cta-main">
                           <div class="Header__cta-title h4">
-                            <a class="link-cover" href="layout.html"
-                              ><span class="link-underline-swipe">Page Layout</span></a
+                            <a class="link-cover" href="components.html"
+                              ><span class="link-underline-swipe">All Components</span></a
                             >
                           </div>
                           <p>
-                            The new template's header, page types and footer, in its Drupal markup.
+                            Every component in the kit, with what it requires and where to find it.
                           </p>
                         </div>
                       </div>
@@ -175,9 +177,35 @@
                 >
               </li>
               <li class="menu-item">
-                <a class="Header__mega-link" href="about.html"
-                  ><span class="menu-no-wrap">About</span></a
+                <button
+                  class="Header__mega-toggle"
+                  aria-expanded="false"
+                  aria-controls="kit-menu-about"
                 >
+                  <span class="menu-no-wrap">About</span>
+                </button>
+                <div id="kit-menu-about" class="Header__mega">
+                  <div class="Header__collapse">
+                    <div class="Header__grid">
+                      <div class="Header__group">
+                        <p class="Header__heading"><span class="menu-no-wrap">About</span></p>
+                        <ul>
+                          <li><a href="about.html">About the Web Kilt</a></li>
+                          <li><a href="gallery.html">Gallery</a></li>
+                          <li><a href="partner.html">Get Help With Your Project</a></li>
+                          <li>
+                            <a
+                              href="https://github.com/cmu-web/cmu-web-kilt"
+                              target="_blank"
+                              rel="noopener"
+                              >Web Kilt on GitHub</a
+                            >
+                          </li>
+                        </ul>
+                      </div>
+                    </div>
+                  </div>
+                </div>
               </li>
             </ul>
           </nav>
@@ -207,6 +235,8 @@
                   <li><a href="#sidebar">Sidebar Boxes</a></li>
                   <li><a href="#button-box">Button Box</a></li>
                   <li><a href="#quick-links">Quick Links</a></li>
+                  <li><a href="#related-links">Related Links</a></li>
+                  <li><a href="#sidebar-files">Files</a></li>
                   <li><a href="#widgets">Widgets</a></li>
                   <li><a href="#on-this-page">On This Page</a></li>
                 </ul>
@@ -231,13 +261,6 @@
               <p class="kit-classes">
                 <code>ContentSidebar__sidebar</code>, <code>Widget</code>, <code>Widget--bg</code>
               </p>
-              <p class="kit-markup-note">
-                <span class="cmu-label">Cascade Markup</span> Each <code>div</code> in a
-                <code>.sidebar</code> is a box, with no background of its own: add a color class
-                with <code>invert</code>, <code>list</code> for a link list or
-                <code>left-rule</code> for a thin rule instead of a box, and <code>simple</code> for
-                none of these.
-              </p>
             </div>
           </div>
           <div class="kit-variants">
@@ -260,6 +283,13 @@
               </div>
             </div>
             <div class="kit-variant" data-markup="cascade">
+              <p class="kit-markup-note">
+                Each <code>div</code> in a <code>.sidebar</code> is a box, with no background of its
+                own: add a color class with <code>invert</code>, <code>list</code> for a link list
+                or <code>left-rule</code> for a thin rule instead of a box, and
+                <code>simple</code> for none of these.
+              </p>
+
               <!-- prettier-ignore -->
               <div class="kit-demo">
         <div class="content">
@@ -318,11 +348,8 @@
                 <code>Widget</code>, <code>Widget--bg</code>, <code>Buttons</code>,
                 <code>Button Button--filled cmu-wide</code>, <code>Button cmu-wide</code>
               </p>
-              <p class="kit-markup-note">
-                <span class="cmu-label">Cascade Markup</span> The box is a <code>div</code> in the
-                <code>.sidebar</code>: <code>red invert</code> for a brand-color box,
-                <code>simple</code> for none.
-              </p>
+              <h3 id="button-box-filled">With a Filled Button</h3>
+              <p>A box whose button is the page's one main action:</p>
             </div>
           </div>
           <div class="kit-variants">
@@ -346,6 +373,11 @@
               </div>
             </div>
             <div class="kit-variant" data-markup="cascade">
+              <p class="kit-markup-note">
+                The box is a <code>div</code> in the <code>.sidebar</code>:
+                <code>red invert</code> for a brand-color box, <code>simple</code> for none.
+              </p>
+
               <!-- prettier-ignore -->
               <div class="kit-demo">
         <div class="content">
@@ -362,7 +394,10 @@
             </div>
           </div>
           <div class="Section kit-text">
-            <div class="Common flush"></div>
+            <div class="Common flush">
+              <h3 id="button-box-outline">With an Outline Button</h3>
+              <p>A gray box with an outline button:</p>
+            </div>
           </div>
           <div class="kit-variants">
             <div class="kit-variant" data-markup="drupal">
@@ -420,12 +455,8 @@
               <p class="kit-classes">
                 <code>Widget</code>, <code>Widget--bg</code>, <code>Widget__links</code>
               </p>
-              <p class="kit-markup-note">
-                <span class="cmu-label">Cascade Markup</span> A <code>list left-rule</code> box,
-                with a rule above each link and an arrow, and a <code>darkgrey invert</code> box
-                with a <code>rule-bottom</code> heading and a <code>Button</code> for questions and
-                contacts.
-              </p>
+              <h3 id="quick-links-list">Quick Links</h3>
+              <p>A list of links at the top of the sidebar:</p>
             </div>
           </div>
           <div class="kit-variants">
@@ -454,6 +485,12 @@
               </div>
             </div>
             <div class="kit-variant" data-markup="cascade">
+              <p class="kit-markup-note">
+                A <code>list left-rule</code> box, with a rule above each link and an arrow, and a
+                <code>darkgrey invert</code> box with a <code>rule-bottom</code> heading and a
+                <code>Button</code> for questions and contacts.
+              </p>
+
               <!-- prettier-ignore -->
               <div class="kit-demo">
         <div class="content">
@@ -471,13 +508,57 @@
             </div>
             <div class="darkgrey invert">
               <h2 class="rule-bottom">Questions?</h2>
-              <p>The Sweepstakes chair answers email within one business&nbsp;day.</p>
-              <div class="Buttons Buttons--alt"><a class="Button" href="#quick-links">Email the Sweepstakes Chair</a></div>
+              <p>The Sweepstakes chair answers email within one business&nbsp;day. Email the <a href="mailto:sweepstakes-committee@andrew.cmu.edu">Sweepstakes Committee</a>.</p>
             </div>
           </div>
         </div>
       </div>
             </div>
+          </div>
+          <div class="Section kit-text">
+            <div class="Common flush">
+              <h3 id="related-links">Related Links</h3>
+              <p>
+                For one or two pages related to this one, a gray box with a heading and the links in
+                a paragraph works too:
+              </p>
+            </div>
+          </div>
+          <div class="kit-variant" data-markup="drupal">
+            <!-- prettier-ignore -->
+            <div class="kit-demo">
+<aside class="Widget Widget--bg flush">
+  <h2>Related Links</h2>
+  <p><a href="https://www.cmu.edu/" target="_blank" rel="noopener">Carnegie Mellon University</a></p>
+</aside>
+</div>
+            <div class="kit-cms" data-cms="Drupal">
+              <p class="cmu-label kit-cms-label">In Drupal</p>
+              <p>Unit sites build it with the <code>sidebar-wysiwyg</code> paragraph type.</p>
+            </div>
+          </div>
+          <div class="Section kit-text">
+            <div class="Common flush">
+              <h3 id="sidebar-files">Files</h3>
+              <p>
+                For the page's files, use the same list with a heading that says what they are, and
+                the file's type at the end of each link's words:
+              </p>
+            </div>
+          </div>
+          <div class="kit-variant" data-markup="drupal">
+            <!-- prettier-ignore -->
+            <div class="kit-demo">
+<aside class="Widget Widget--bg flush">
+  <div class="Widget__links flush">
+    <h2>Race Documents</h2>
+    <ul>
+      <li><a class="link-underline" href="#sidebar-files">Race Rules [PDF]</a></li>
+      <li><a class="link-underline" href="#sidebar-files">Buggy Safety Checklist [PDF]</a></li>
+    </ul>
+  </div>
+</aside>
+</div>
           </div>
           <div class="Section kit-text">
             <div class="Common flush">
@@ -509,6 +590,8 @@
                 <code>Widget__icon</code>, <code>Widget__email</code>, <code>Widget__links</code>,
                 <code>Buttons</code>, <code>Button</code>, <code>invis</code>
               </p>
+              <h3 id="widgets-contact">Contact and Hours</h3>
+              <p>A contact box with links, then an hours box with a call to action:</p>
             </div>
           </div>
           <div class="kit-variants">
@@ -599,9 +682,9 @@
             <div class="Common flush">
               <h3 id="widgets-red">Red Icons and Long Addresses</h3>
               <p>
-                <code>Widget__list--red</code> draws a contact list's icons in red, as in the
-                <a href="tops.html#faculty-hero">Faculty Hero</a>. <code>Widget__email</code> on a
-                long email address lets it break onto a second line; wrap the part to keep whole,
+                <code>Widget__list--red</code> for red icons, as in the
+                <a href="tops.html#faculty-hero">Faculty Hero</a>, and <code>Widget__email</code> on
+                a long email address, which breaks onto a second line with the part to keep whole,
                 such as the domain, in a <code>span</code>:
               </p>
             </div>
@@ -643,10 +726,6 @@
               <p class="kit-classes">
                 <code>Widget</code>, <code>Widget--bg</code>, <code>Widget__links</code>, links to
                 <code>#id</code>
-              </p>
-              <p class="kit-markup-note">
-                <span class="cmu-label">Cascade Markup</span> A <code>list simple</code> box with no
-                heading.
               </p>
             </div>
           </div>
@@ -709,6 +788,7 @@
             <div class="PreFooter theme-dark">
               <div class="Common flush">
                 <h3 class="h3">Carnegie&nbsp;Mellon Web&nbsp;Kilt</h3>
+                <p>Tailored to the CMU web template</p>
                 <p>
                   <a
                     class="link-underline external"
@@ -717,17 +797,6 @@
                   >
                 </p>
               </div>
-              <ul class="Router">
-                <li><a href="./">Home</a></li>
-                <li><a href="install.html">Install</a></li>
-                <li><a href="components.html">Components</a></li>
-                <li><a href="conventions.html">Conventions</a></li>
-                <li><a href="about.html">About</a></li>
-                <li><a href="gallery.html">Gallery</a></li>
-                <li>
-                  <a class="external" href="https://github.com/cmu-web/cmu-web-kilt">Source Code</a>
-                </li>
-              </ul>
             </div>
           </div>
         </div>
@@ -762,7 +831,51 @@
             </div>
           </div>
         </div>
-        <button class="Button Button--alt Footer__back-to-top">Back to top</button>
+        <div class="Footer__nav">
+          <div>
+            <p><a href="./">Web Kilt</a></p>
+            <ul>
+              <li><a href="install.html">Install</a></li>
+              <li><a href="layout.html">Page Layout</a></li>
+              <li><a href="conventions.html">Conventions</a></li>
+              <li><a href="quirks.html">Template Quirks</a></li>
+            </ul>
+          </div>
+          <div>
+            <p><a href="components.html">Components</a></p>
+            <ul>
+              <li><a href="tops.html">Page Tops</a></li>
+              <li><a href="sections.html">Page Sections</a></li>
+              <li><a href="content.html">Content</a></li>
+              <li><a href="sidebars.html">Sidebars</a></li>
+              <li><a href="previews.html">Link Previews</a></li>
+              <li><a href="people.html">People</a></li>
+            </ul>
+          </div>
+          <div>
+            <p>More Components</p>
+            <ul>
+              <li><a href="news.html">News and Events</a></li>
+              <li><a href="lists.html">Lists and Tables</a></li>
+              <li><a href="forms.html">Forms</a></li>
+              <li><a href="messages.html">Messages and Progress</a></li>
+              <li><a href="accounts.html">Accounts</a></li>
+            </ul>
+          </div>
+          <div>
+            <p><a href="about.html">About</a></p>
+            <ul>
+              <li><a href="gallery.html">Gallery</a></li>
+              <li><a href="partner.html">Get Help With Your Project</a></li>
+              <li>
+                <a href="https://github.com/cmu-web/cmu-web-kilt" target="_blank" rel="noopener"
+                  >Web Kilt on GitHub</a
+                >
+              </li>
+            </ul>
+            <button class="Button Button--alt Footer__back-to-top">Back to top</button>
+          </div>
+        </div>
       </div>
       <div class="Footer__legal">
         <div class="Footer__copyright"><p>Copyright © 2026 Carnegie Mellon University</p></div>
