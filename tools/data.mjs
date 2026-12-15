@@ -30,7 +30,7 @@ const PAGES = [
   "accounts.html",
   "layout.html",
 ];
-const SKIP = new Set(["sections", "more-template", "service-home", "colors", "color-tokens"]);
+const SKIP = new Set(["sections", "service-home", "colors", "color-tokens"]);
 const LABELS = { template: "Template", cms: "CMS", app: "App", script: "Script", icons: "Icons" };
 
 // Named entities the docs use, as plain characters, so kit.json's text reads
@@ -146,7 +146,7 @@ for (const file of PAGES) {
   const parts = html.split(/<h2 id="(?=(?!kit-)[\w-]+">)/).slice(1);
   for (const part of parts) {
     const [whole, id, heading] = part.match(/^([\w-]+)"[^>]*>(.*?)<\/h2\s*>/s);
-    const where = heading.match(/<span class="kit-where"\s*>([\s\S]*)<\/span\s*>/);
+    const where = heading.match(/<span class="kit-where cmu-Pills"\s*>([\s\S]*)<\/span\s*>/);
     if (SKIP.has(id) || !where) continue;
     const body = part.slice(whole.length);
     // The section's own text ends where its first example starts
@@ -168,7 +168,7 @@ for (const file of PAGES) {
     ];
     components.push({
       id,
-      name: text(heading.replace(/<span class="kit-where"\s*>[\s\S]*<\/span\s*>/, "")),
+      name: text(heading.replace(/<span class="kit-where cmu-Pills"\s*>[\s\S]*<\/span\s*>/, "")),
       page,
       url: `https://webkilt.andrew.cmu.edu/1/${file}#${id}`,
       labels: [...where[1].matchAll(/kit-where-(\w+)/g)].map((m) => LABELS[m[1]] ?? m[1]),
@@ -179,6 +179,11 @@ for (const file of PAGES) {
       frameworks: frameworkNotes(body),
     });
   }
+}
+// Fail when no heading matched, as when its labels' markup changed
+if (!components.length) {
+  console.error("No components found: check the labels' markup (kit-where) after each h2");
+  process.exit(1);
 }
 
 // Install: each setup's code, in page order. A choice's options (a

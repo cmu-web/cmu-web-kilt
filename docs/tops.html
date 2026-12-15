@@ -261,9 +261,14 @@
 
               <h2 id="hero">
                 Split Hero
-                <span class="kit-where"
-                  ><span class="kit-where-cms" title="Requires cmu-cms.css">CMS</span
-                  ><span class="kit-where-script" title="Requires cmu-app.js">Script</span></span
+                <span class="kit-where cmu-Pills"
+                  ><span class="kit-where-cms cmu-Pill cmu-Pill--blue" title="Requires cmu-cms.css"
+                    >CMS</span
+                  ><span
+                    class="kit-where-script cmu-Pill cmu-Pill--amber"
+                    title="Requires cmu-app.js"
+                    >Script</span
+                  ></span
                 >
               </h2>
               <p>
@@ -296,13 +301,10 @@
                 </li>
               </ul>
               <p>
-                In the new template's way of drawing a feature, there are no gradients: the words
-                sit in a plain light gray box, and the art sits on a big solid block of color behind
-                the right side, as the template's feature panels do. The block is CMU red, the right
-                color for most sites. The template's black (<code>cmu-SplitHero--black</code>) and
-                gray (<code>cmu-SplitHero--gray</code>, which turns the words' box white) work too.
-                For a CMU Web tool or a site that wants a signature color, use one of the CMU
-                tartan's threads:
+                The text sits in a light gray box beside the art. The background behind the art is
+                CMU red by default. Use <code>cmu-SplitHero--black</code> for a black background or
+                <code>cmu-SplitHero--gray</code> for a gray background with a white text box. For a
+                color from the CMU tartan, use one of these classes:
                 <code>cmu-SplitHero--blue</code>, <code>cmu-SplitHero--teal</code>,
                 <code>cmu-SplitHero--green</code> or <code>cmu-SplitHero--gold</code>. Use one color
                 across a site. Try each under the example.
@@ -332,7 +334,7 @@
               <a class="Button Button--alt" href="#hero">Browse Heats</a>
               <a class="Button" href="#hero">Get Started</a>
             </div>
-            <p class="cmu-muted">Anyone can browse; sign in to register a team.</p>
+            <p class="cmu-muted">Anyone can browse. Sign in to register a team.</p>
           </div>
           <div class="cmu-SplitHero__art">
             <img src="images/hero-buggy.jpg" width="1200" height="900" alt="A page of heats: a search box over a table of teams, drivers, heats and roll times, with status pills.">
@@ -350,17 +352,17 @@
 </fieldset>
       </div>
               <h3 id="hero-stack">A Stack of Screenshots</h3>
-              <p>Two or three screenshots, each linked to enlarge when selected:</p>
+              <p>Select a screenshot in the stack to enlarge it:</p>
               <!-- prettier-ignore -->
               <div class="kit-demo">
         <div class="cmu-SplitHero__art cmu-SplitHero__art--stack">
-          <a href="images/hero-l1-sections.jpg" data-cmu-zoom><img src="images/hero-l1-sections.jpg" width="2400" height="1800" alt="These docs' Page Sections page: the Panel example in the new template's Drupal markup."></a>
-          <a href="images/hero-l1-layout.jpg" data-cmu-zoom><img src="images/hero-l1-layout.jpg" width="2400" height="1800" alt="These docs' Page Layout page: the new template's header as an example under The Header."></a>
+          <a href="images/hero-l1-sections.jpg" data-cmu-zoom><img src="images/hero-l1-sections.jpg" width="2400" height="1800" alt="These docs' Page Sections page: the Panel example in the template's Drupal markup."></a>
+          <a href="images/hero-l1-layout.jpg" data-cmu-zoom><img src="images/hero-l1-layout.jpg" width="2400" height="1800" alt="These docs' Page Layout page: the template's header as an example under The Header."></a>
         </div>
       </div>
               <p>A photo:</p>
               <pre
-                class="kit-code"
+                class="kit-code cmu-Snippet"
               ><code>&lt;div class="cmu-SplitHero__art cmu-SplitHero__art--plain"&gt;
   &lt;img src="images/buggy-team.jpg" alt="A buggy team at the Hill 1 start, with pushers lined up behind the buggy."&gt;
 &lt;/div&gt;</code></pre>
@@ -429,9 +431,9 @@
             <div class="Common flush">
               <h2 id="photo-hero">
                 Hero
-                <span class="kit-where"
+                <span class="kit-where cmu-Pills"
                   ><span
-                    class="kit-where-template"
+                    class="kit-where-template cmu-Pill"
                     title="In the template's main stylesheet and script; nothing from the kit"
                     >Template</span
                   ></span
@@ -440,7 +442,7 @@
               <p>
                 A full-width photo at the top of a page, before the breadcrumbs, with a title over
                 it and at most one call to action, or a button when the action stays on the page. In
-                the new template's markup it's a <code>Hero</code>: the photo is an
+                the template's markup it's a <code>Hero</code>: the photo is an
                 <code>&lt;img&gt;</code> in <code>Hero__background</code>, with alt text that
                 describes it, and the title is in <code>Hero__main-content</code>.
               </p>
@@ -495,8 +497,8 @@
               <div class="kit-demo">
         <div class="hero" role="img" aria-label="Placeholder photo of the Carnegie Mellon campus." data-img="https://placemellon.andrew.cmu.edu/1400/700?category=campus" style="background-image:url(https://placemellon.andrew.cmu.edu/1400/700?category=campus)">
           <div class="text">
-            <h1>Get Help Without the Line</h1>
-            <h2>Office hours for every course, in one queue</h2>
+            <h1>Race Day Without the Wait</h1>
+            <h2>Every heat and roll time, in one place</h2>
           </div>
         </div>
       </div>
@@ -578,9 +580,9 @@
             <div class="Common flush">
               <p>
                 The previous template's hero slideshow (heroes in a
-                <code>section.js-flickityCustom</code>) isn't part of the new template; use one
-                hero, and a <a href="sections.html#image-carousel">carousel</a> lower on the page if
-                you have more photos. For a service description, the kit's
+                <code>section.js-flickityCustom</code>) isn't part of the template; use one hero,
+                and a <a href="sections.html#image-carousel">carousel</a> lower on the page if you
+                have more photos. For a service description, the kit's
                 <a href="#hero">split hero</a> with screenshots usually says more than a photo.
               </p>
             </div>
@@ -589,9 +591,9 @@
             <div class="Common flush">
               <h2 id="program-hero">
                 Program Hero
-                <span class="kit-where"
+                <span class="kit-where cmu-Pills"
                   ><span
-                    class="kit-where-template"
+                    class="kit-where-template cmu-Pill"
                     title="In the template's main stylesheet and script; nothing from the kit"
                     >Template</span
                   ></span
@@ -605,10 +607,6 @@
                 <a href="layout.html#image-ending">Ending With an Image</a> for using the tartan.
               </p>
               <p class="kit-classes"><code>Hero--program</code>, <code>Hero__program-list</code></p>
-              <p class="kit-markup-note">
-                <span class="cmu-label">Drupal Markup</span> In the Drupal stylesheet only;
-                <code>cascade.css</code> has no equivalent.
-              </p>
             </div>
           </div>
           <div class="kit-variant" data-markup="drupal">
@@ -645,9 +643,9 @@
             <div class="Common flush">
               <h2 id="video-hero">
                 Video Hero
-                <span class="kit-where"
+                <span class="kit-where cmu-Pills"
                   ><span
-                    class="kit-where-template"
+                    class="kit-where-template cmu-Pill"
                     title="In the template's main stylesheet and script; nothing from the kit"
                     >Template</span
                   ></span
@@ -662,7 +660,7 @@
                 template's scripts; a university-provided CMS site adds them itself:
               </p>
               <pre
-                class="kit-code"
+                class="kit-code cmu-Snippet"
               ><code>&lt;script src="https://www.youtube.com/iframe_api"&gt;&lt;/script&gt;
 &lt;script src="https://www.cmu.edu/common/standard-v6/js/tubular-reload.min.js"&gt;&lt;/script&gt;</code></pre>
               <p>
@@ -724,9 +722,9 @@
             <div class="Common flush">
               <h2 id="home-hero">
                 Home Page Hero
-                <span class="kit-where"
+                <span class="kit-where cmu-Pills"
                   ><span
-                    class="kit-where-template"
+                    class="kit-where-template cmu-Pill"
                     title="In the template's main stylesheet and script; nothing from the kit"
                     >Template</span
                   ></span
@@ -750,10 +748,6 @@
                 <code>Hero</code>, <code>Hero--home</code>, <code>Hero--tall</code>,
                 <code>Hero__posts</code>, <code>Hero__control</code>,
                 <code>link-underline-swipe</code>, <code>theme-dark</code>
-              </p>
-              <p class="kit-markup-note">
-                <span class="cmu-label">Drupal Markup</span> In the Drupal stylesheet only;
-                <code>cascade.css</code> has no equivalent.
               </p>
             </div>
           </div>
@@ -787,9 +781,9 @@
             <div class="Common flush">
               <h2 id="faculty-hero">
                 Faculty Hero
-                <span class="kit-where"
+                <span class="kit-where cmu-Pills"
                   ><span
-                    class="kit-where-template"
+                    class="kit-where-template cmu-Pill"
                     title="In the template's main stylesheet and script; nothing from the kit"
                     >Template</span
                   ></span
@@ -804,17 +798,14 @@
                 <code>Widget__list--red</code> for red icons; see
                 <a href="sidebars.html#widgets">Widgets</a>. Put the breadcrumbs right after the
                 hero, with <code>Breadcrumbs--light</code> so they sit on white. The rest of the bio
-                follows in a <a href="layout.html#content-sidebar">Content Sidebar</a>.
+                follows in a <a href="layout.html#content-sidebar">Content Sidebar</a>. In the
+                previous template, a bio page has its own markup; see
+                <a href="people.html#bio">Bio Page</a>.
               </p>
               <p class="kit-classes">
                 <code>Hero--faculty</code>, <code>Hero--faculty--dark</code>,
                 <code>Hero__faculty-main</code>, <code>columns</code>,
                 <code>Widget__list--red</code>, <code>Breadcrumbs--light</code>
-              </p>
-              <p class="kit-markup-note">
-                <span class="cmu-label">Drupal Markup</span> In the Drupal stylesheet only;
-                <code>cascade.css</code> has no equivalent. For the Cascade markup, see
-                <a href="people.html#bio">Bio Page</a>.
               </p>
               <h3 id="faculty-hero-gray">Gray</h3>
               <p>A full bio's hero, with contact details and programs:</p>
@@ -882,9 +873,9 @@
             <div class="Common flush">
               <h2 id="news-hero">
                 News Hero
-                <span class="kit-where"
+                <span class="kit-where cmu-Pills"
                   ><span
-                    class="kit-where-template"
+                    class="kit-where-template cmu-Pill"
                     title="In the template's main stylesheet and script; nothing from the kit"
                     >Template</span
                   ></span
@@ -898,10 +889,6 @@
               </p>
               <p class="kit-classes">
                 <code>Hero--news</code>, <code>Hero--hidden</code>, <code>invis</code>
-              </p>
-              <p class="kit-markup-note">
-                <span class="cmu-label">Drupal Markup</span> In the Drupal stylesheet only;
-                <code>cascade.css</code> has no equivalent.
               </p>
             </div>
           </div>
@@ -928,14 +915,24 @@
               <div class="Common flush">
                 <h3 class="h3">Carnegie&nbsp;Mellon Web&nbsp;Kilt</h3>
                 <p>Tailored to the CMU web template</p>
-                <p>
-                  <a
-                    class="link-underline external"
-                    href="https://github.com/cmu-web/cmu-web-kilt/issues"
+              </div>
+              <ul class="Router">
+                <li>
+                  <a class="external" href="https://github.com/cmu-web/cmu-web-kilt/issues"
                     >Ask a Question or Report a Problem</a
                   >
-                </p>
-              </div>
+                </li>
+                <li>
+                  <a class="external" href="https://github.com/cmu-web/cmu-web-kilt"
+                    >See the Code on GitHub</a
+                  >
+                </li>
+                <li>
+                  <a class="external" href="https://cmu-web.andrew.cmu.edu/"
+                    >See More CMU Web Projects</a
+                  >
+                </li>
+              </ul>
             </div>
           </div>
         </div>
@@ -990,18 +987,18 @@
             </ul>
           </div>
           <div>
-            <p><a href="content.html">Content</a></p>
+            <p>Components</p>
             <ul>
+              <li><a href="content.html">Content</a></li>
               <li><a href="people.html">People</a></li>
               <li><a href="news.html">News and Events</a></li>
-              <li><a href="gallery.html">Gallery</a></li>
+              <li><a href="lists.html">Lists and Tables</a></li>
             </ul>
           </div>
           <div>
             <p>Apps</p>
             <ul>
               <li><a href="forms.html">Forms</a></li>
-              <li><a href="lists.html">Lists and Tables</a></li>
               <li><a href="messages.html">Messages and Progress</a></li>
               <li><a href="accounts.html">Accounts</a></li>
             </ul>

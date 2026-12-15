@@ -25,7 +25,7 @@ const PAGES = [
   "layout.html",
 ];
 // Sections that explain rather than show a component
-const SKIP = new Set(["sections", "more-template", "service-home", "colors", "color-tokens"]);
+const SKIP = new Set(["sections", "service-home", "colors", "color-tokens"]);
 
 const text = (html) =>
   html
@@ -45,8 +45,8 @@ for (const file of PAGES) {
     const [, id, heading] = part.match(/^([\w-]+)"[^>]*>(.*?)<\/h2\s*>/s);
     // Where it works: the labels after the heading's name. Page Layout's own
     // sections, the template's frame, have none
-    const where = heading.match(/<span class="kit-where"\s*>([\s\S]*)<\/span\s*>/);
-    const name = heading.replace(/<span class="kit-where"\s*>[\s\S]*<\/span\s*>/, "");
+    const where = heading.match(/<span class="kit-where cmu-Pills"\s*>([\s\S]*)<\/span\s*>/);
+    const name = heading.replace(/<span class="kit-where cmu-Pills"\s*>[\s\S]*<\/span\s*>/, "");
     if (SKIP.has(id) || !where) continue;
     // Every class list in the section, such as one per variant, each class once
     const lists = [...part.matchAll(/<p class="kit-classes">(.*?)<\/p>/gs)];
@@ -58,7 +58,7 @@ for (const file of PAGES) {
       href: `${file}#${id}`,
       set: [...where[1].matchAll(/>([^<]+)<\/span/g)].map((m) => m[1].trim()).join(", "),
       // The same labels as the heading's, as pills
-      pills: `<span class="kit-where">${where[1]
+      pills: `<span class="kit-where cmu-Pills">${where[1]
         .replace(/\s+/g, " ")
         .replace(/\s*>\s*/g, ">")
         .replace(/\s*<\s*/g, "<")}</span>`,
@@ -69,6 +69,11 @@ for (const file of PAGES) {
 }
 
 const esc = (s) => s.replace(/&(?!\w+;)/g, "&amp;");
+// Fail when no heading matched, as when its labels' markup changed
+if (!rows.length) {
+  console.error("No components found: check the labels' markup (kit-where) after each h2");
+  process.exit(1);
+}
 const table = `<!-- components:start (written by tools/components.mjs) -->
       <div class="Table__stack">
       <table id="kit-components" data-kit-sortable>

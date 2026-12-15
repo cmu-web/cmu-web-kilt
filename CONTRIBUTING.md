@@ -43,7 +43,7 @@ consumers would migrate.
   checked it.
 - Include before-and-after screenshots for visual changes, and call out
   changes consumers need to make.
-- Run `npm run check` before submitting (it needs network access). The Check
+- Run `make check` before submitting (it needs network access). The Check
   Code workflow runs it again on the pull request, with the Rails package's
   tests. Passing checks supplement browser review of layout and behavior.
 

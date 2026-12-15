@@ -7,19 +7,11 @@
   display: flow-root; /* keep floated photos inside the box */
   background: #fff;
 }
-/* The template zeroes padding on a section's first and last element; code
-   samples keep theirs */
-:is(#content, #main-content) .kit-code {
-  padding: 1rem 1.25rem;
-}
-/* A code block in its copy box: the box takes the block's space below, and
-   the code keeps room on the right for the icon */
+/* Code blocks are the kit's (cmu-Snippet in cmu-Copyable), with an example's
+   space below */
+.kit-code,
 .kit-code-box {
   margin: 0 0 2.5rem;
-}
-:is(#content, #main-content) .kit-code-box > .kit-code {
-  margin: 0;
-  padding-right: 3.5rem;
 }
 /* Examples side by side, wrapping on phones */
 .kit-demo--row {
@@ -38,27 +30,12 @@
   height: auto;
 }
 /* Beside a screenshot in a browser window, a figure without one drops by
-   the window's bar (1.6rem), so the images' tops line up */
+   the window's bar (1.1rem), so the images' tops line up */
 .kit-demo--row:has(> .cmu-Shot--browser) > figure:not(.cmu-Shot--browser) {
-  margin-top: 1.6rem;
+  margin-top: 1.1rem;
 }
 .kit-demo > :last-child:not(dialog) {
   margin-bottom: 0;
-}
-.kit-code {
-  margin: 0 0 2.5rem;
-  padding: 1rem 1.25rem;
-  overflow-x: auto;
-  background: var(--cmu-tint);
-  border: 1px solid var(--cmu-line);
-  border-radius: 0;
-  font-size: 0.85rem;
-  line-height: 1.5;
-  white-space: pre;
-}
-.kit-code code {
-  font-family: Menlo, Consolas, monospace;
-  background: none;
 }
 /* An open <dialog> shown in place, as a picture of the real one */
 .kit-demo dialog[open].kit-inline {
@@ -176,55 +153,13 @@
   content: " ";
 }
 
-/* What a component needs, after its heading's name: Template (light gray),
-   CMS (cmu-cms.css, blue) or App (cmu-app.css, green), and Script (amber)
-   when it needs cmu-app.js. Square labels in the template's date badge type
-   (meta), in the pill colors */
+/* What a component needs, after its heading's name: the kit's pills
+   (cmu-Pills, cmu-Pill), with a tooltip on each */
 .kit-where {
-  display: inline-flex;
-  flex-wrap: wrap;
-  gap: 0.4rem;
   margin-left: 0.5rem;
-  vertical-align: middle;
-  font: var(--meta);
 }
-.kit-where span,
-.kit-key {
-  padding: 0.35rem 0.5rem;
-  background: var(--gray-light);
-  color: var(--black);
-  font: var(--meta);
-  white-space: nowrap;
-}
-.kit-where span {
+.kit-where > span {
   cursor: help;
-}
-/* On the Gallery: what a site is built with, a white label with a border */
-.kit-where .kit-where-stack,
-.kit-key.kit-where-stack {
-  background: var(--white);
-  box-shadow: none;
-  outline: 1px solid var(--gray-medium);
-  outline-offset: -1px;
-}
-.kit-where .kit-where-cms,
-.kit-key.kit-where-cms {
-  background: var(--cmu-blue-tint);
-  color: var(--cmu-blue);
-}
-.kit-where .kit-where-app,
-.kit-key.kit-where-app {
-  background: var(--cmu-green-tint);
-  color: var(--cmu-green);
-}
-.kit-where .kit-where-script,
-.kit-key.kit-where-script {
-  background: var(--cmu-amber-tint);
-  color: var(--cmu-amber);
-}
-/* On a table's gray stripe, the gray labels (Template, Icons) turn white */
-tbody tr:nth-child(even) .kit-where span:not(.kit-where-cms, .kit-where-app, .kit-where-script) {
-  background: var(--white);
 }
 /* In the Components table, the labels fill their cell */
 td > .kit-where {
@@ -326,10 +261,6 @@ td > .kit-where {
   display: inline;
   margin-right: 0.5rem;
 }
-/* The Drupal and Cascade tabs over an example */
-.kit-markup-tabs {
-  margin-top: 1rem;
-}
 
 /* Line 1: the docs' own text, as sections of a tertiary page */
 .ContentSidebar__content > .kit-text {
@@ -343,26 +274,6 @@ td > .kit-where {
 .ContentSidebar__content > .kit-text:not(:first-child):has(> .Common > h2[id]:first-child),
 .ContentSidebar__content > .kit-text > .Common > h2[id]:not(:first-child) {
   margin-top: var(--panel);
-}
-
-/* The docs' text again after a full-width section: the template leaves room
-   for the hanging logo over any ContentSidebar without a hero before it */
-#main-content > .Section + .ContentSidebar {
-  margin-top: var(--panel);
-}
-
-/* A section with a background in an example: the template takes the padding
-   off sections inside a ContentSidebar, so give the section room to show */
-.kit-demo > :is(.Section--black, .Section--gray) {
-  padding: var(--gutter, 2rem);
-}
-
-/* Line 1: a split hero first on the page clears the template's logo, which
-   hangs below the header on wide screens */
-@media (min-width: 64em) {
-  main > .kit-text:first-child .Common > .cmu-SplitHero:first-child {
-    margin-top: 7rem;
-  }
 }
 
 /* The Split Hero's color swap, under its example */
@@ -408,13 +319,6 @@ td > .kit-where {
   padding-top: 0;
 }
 
-/* A gray or black section among the docs' text: the template takes the
-   padding off sections inside a ContentSidebar, so give it room around its
-   text */
-.ContentSidebar__content > .kit-text:is(.Section--gray, .Section--black) {
-  padding: var(--gap-sm);
-}
-
 /* Space two pagers shown in one example */
 .kit-demo .Pagination + .Pagination {
   margin-top: 1rem;
@@ -442,9 +346,9 @@ td > .kit-where {
 
 /* An example that starts with a ContentSidebar or a page with no hero: the
    template leaves room for the hanging logo above it, which a frame without a
-   header doesn't need */
+   header doesn't need, so start it a section's space down instead */
 .kit-frame-box > main > .ContentSidebar:first-child {
-  margin-top: 0;
+  margin-top: var(--panel);
 }
 .kit-frame-box > main > .Section--no-hero:first-child {
   padding-block-start: var(--panel);
@@ -476,4 +380,14 @@ td > .kit-where {
 }
 .kit-chip-pair {
   white-space: nowrap;
+}
+
+/* Examples in a frame two to a row (data-frame-columns), one to a row when
+   the frame is narrow; with an odd count, the first spans the row */
+.kit-columns {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr));
+}
+.kit-columns > :first-child:nth-last-child(odd) {
+  grid-column: 1 / -1;
 }

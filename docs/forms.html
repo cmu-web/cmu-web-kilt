@@ -280,16 +280,18 @@
             <div class="Common flush">
               <h2 id="setup">
                 Page Setup and Forms
-                <span class="kit-where"
-                  ><span class="kit-where-app" title="Requires cmu-app.css and cmu-app on body"
+                <span class="kit-where cmu-Pills"
+                  ><span
+                    class="kit-where-app cmu-Pill cmu-Pill--green"
+                    title="Requires cmu-app.css and cmu-app on body"
                     >App</span
                   ></span
                 >
               </h2>
               <p>
-                With <code>cmu-app</code> on <code>&lt;body&gt;</code>, or
-                <code>cmu-framed</code> on a page inside another tool such as a Canvas LTI frame,
-                forms mostly take care of themselves:
+                Add <code>cmu-app</code> to <code>&lt;body&gt;</code> to apply the kit's form
+                styles. For a page inside another tool, such as a Canvas LTI frame, use
+                <code>cmu-framed</code>. Both provide these styles:
               </p>
               <ul>
                 <li>
@@ -380,9 +382,9 @@
               <span id="form-panel"></span>
               <h2 id="rfi-panel">
                 Request for Information Panel
-                <span class="kit-where"
+                <span class="kit-where cmu-Pills"
                   ><span
-                    class="kit-where-template"
+                    class="kit-where-template cmu-Pill"
                     title="In the template's main stylesheet and script; nothing from the kit"
                     >Template</span
                   ></span
@@ -399,10 +401,6 @@
                 <code>RFIPanel</code>, <code>RFIPanel--alt</code>, <code>RFIPanel__content</code>,
                 <code>RFIPanel__form</code>, <code>Form</code>, <code>form_container</code>,
                 <code>Section--bg-image</code>
-              </p>
-              <p class="kit-markup-note">
-                <span class="cmu-label">Drupal Markup</span> In the Drupal stylesheet only;
-                <code>cascade.css</code> has no equivalent.
               </p>
               <h3 id="rfi-panel-beside">Beside the Text</h3>
               <p>The heading and a sentence on the left, the form on the right:</p>
@@ -470,8 +468,10 @@
             <div class="Common flush">
               <h2 id="field-row">
                 Fields in a Row
-                <span class="kit-where"
-                  ><span class="kit-where-app" title="Requires cmu-app.css and cmu-app on body"
+                <span class="kit-where cmu-Pills"
+                  ><span
+                    class="kit-where-app cmu-Pill cmu-Pill--green"
+                    title="Requires cmu-app.css and cmu-app on body"
                     >App</span
                   ></span
                 >
@@ -524,8 +524,10 @@
 
               <h2 id="field-button">
                 Field With a Button
-                <span class="kit-where"
-                  ><span class="kit-where-app" title="Requires cmu-app.css and cmu-app on body"
+                <span class="kit-where cmu-Pills"
+                  ><span
+                    class="kit-where-app cmu-Pill cmu-Pill--green"
+                    title="Requires cmu-app.css and cmu-app on body"
                     >App</span
                   ></span
                 >
@@ -553,10 +555,16 @@
 
               <h2 id="suggest">
                 Search Suggestions
-                <span class="kit-where"
-                  ><span class="kit-where-app" title="Requires cmu-app.css and cmu-app on body"
+                <span class="kit-where cmu-Pills"
+                  ><span
+                    class="kit-where-app cmu-Pill cmu-Pill--green"
+                    title="Requires cmu-app.css and cmu-app on body"
                     >App</span
-                  ><span class="kit-where-script" title="Requires cmu-app.js">Script</span></span
+                  ><span
+                    class="kit-where-script cmu-Pill cmu-Pill--amber"
+                    title="Requires cmu-app.js"
+                    >Script</span
+                  ></span
                 >
               </h2>
               <p>
@@ -606,8 +614,10 @@
 
               <h2 id="sub-options">
                 Options Under a Choice
-                <span class="kit-where"
-                  ><span class="kit-where-app" title="Requires cmu-app.css and cmu-app on body"
+                <span class="kit-where cmu-Pills"
+                  ><span
+                    class="kit-where-app cmu-Pill cmu-Pill--green"
+                    title="Requires cmu-app.css and cmu-app on body"
                     >App</span
                   ></span
                 >
@@ -649,8 +659,10 @@
 
               <h2 id="choices">
                 Choice Rows
-                <span class="kit-where"
-                  ><span class="kit-where-app" title="Requires cmu-app.css and cmu-app on body"
+                <span class="kit-where cmu-Pills"
+                  ><span
+                    class="kit-where-app cmu-Pill cmu-Pill--green"
+                    title="Requires cmu-app.css and cmu-app on body"
                     >App</span
                   ></span
                 >
@@ -684,8 +696,10 @@
 
               <h2 id="choice-grid">
                 Choice Grid
-                <span class="kit-where"
-                  ><span class="kit-where-app" title="Requires cmu-app.css and cmu-app on body"
+                <span class="kit-where cmu-Pills"
+                  ><span
+                    class="kit-where-app cmu-Pill cmu-Pill--green"
+                    title="Requires cmu-app.css and cmu-app on body"
                     >App</span
                   ></span
                 >
@@ -721,19 +735,20 @@
 
               <h2 id="question">
                 Question Card
-                <span class="kit-where"
-                  ><span class="kit-where-app" title="Requires cmu-app.css and cmu-app on body"
+                <span class="kit-where cmu-Pills"
+                  ><span
+                    class="kit-where-app cmu-Pill cmu-Pill--green"
+                    title="Requires cmu-app.css and cmu-app on body"
                     >App</span
                   ></span
                 >
               </h2>
               <p>
-                One question at a time, such as in a training, a quiz or a poll: a white card in a
-                section with a background, with the question over a rule and its choice rows. The
-                card is
-                <code>cmu-Question</code> on the form; the section is the template's
-                <code>content wide</code> with a color, here <code>red</code>. Checking the answer,
-                and what happens next, is up to the app.
+                Use a question card to show one question at a time in a training session, quiz or
+                poll. Add <code>cmu-Question</code> to the form and place it in a
+                <code>content wide</code> section with a background color. The white card shows the
+                question above a rule and the choices below it. The app checks the answer and
+                decides what to show next.
               </p>
               <ul class="cmu-Checks">
                 <li>
@@ -836,8 +851,10 @@
             <div class="Common flush">
               <h2 id="match">
                 Matching
-                <span class="kit-where"
-                  ><span class="kit-where-app" title="Requires cmu-app.css and cmu-app on body"
+                <span class="kit-where cmu-Pills"
+                  ><span
+                    class="kit-where-app cmu-Pill cmu-Pill--green"
+                    title="Requires cmu-app.css and cmu-app on body"
                     >App</span
                   ></span
                 >
@@ -868,10 +885,16 @@
 
               <h2 id="sort">
                 Sorting
-                <span class="kit-where"
-                  ><span class="kit-where-app" title="Requires cmu-app.css and cmu-app on body"
+                <span class="kit-where cmu-Pills"
+                  ><span
+                    class="kit-where-app cmu-Pill cmu-Pill--green"
+                    title="Requires cmu-app.css and cmu-app on body"
                     >App</span
-                  ><span class="kit-where-script" title="Requires cmu-app.js">Script</span></span
+                  ><span
+                    class="kit-where-script cmu-Pill cmu-Pill--amber"
+                    title="Requires cmu-app.js"
+                    >Script</span
+                  ></span
                 >
               </h2>
               <p>
@@ -909,7 +932,9 @@
                   buttons and moves nothing; it still says where the item went and keeps focus on
                   it.
                 </p>
-                <pre class="kit-code"><code>import { useEffect, useRef, useState } from "react";
+                <pre
+                  class="kit-code cmu-Snippet"
+                ><code>import { useEffect, useRef, useState } from "react";
 
 export function Steps() {
   const [steps, setSteps] = useState(["Delete the email", "Don't click its links", "Report it"]);
@@ -953,7 +978,7 @@ export function Steps() {
                   buttons and moves nothing; it still says where the item went and keeps focus on
                   it.
                 </p>
-                <pre class="kit-code"><code>&lt;script&gt;
+                <pre class="kit-code cmu-Snippet"><code>&lt;script&gt;
   let steps = $state(["Delete the email", "Don't click its links", "Report it"]);
   let list;
 
@@ -991,7 +1016,7 @@ export function Steps() {
                   buttons and moves nothing; it still says where the item went and keeps focus on
                   it.
                 </p>
-                <pre class="kit-code"><code>&lt;script setup&gt;
+                <pre class="kit-code cmu-Snippet"><code>&lt;script setup&gt;
 import { ref } from "vue";
 const steps = ref(["Delete the email", "Don't click its links", "Report it"]);
 function move(e) {
@@ -1024,7 +1049,7 @@ function move(e) {
                   restored from its cache already has the buttons, and the kit doesn't add them
                   twice.
                 </p>
-                <pre class="kit-code"><code>&lt;ol class="cmu-Sort" data-cmu-sort&gt;
+                <pre class="kit-code cmu-Snippet"><code>&lt;ol class="cmu-Sort" data-cmu-sort&gt;
   &lt;% @steps.each do |step| %&gt;
     &lt;li&gt;&lt;%= step.title %&gt;&lt;%= hidden_field_tag "order[]", step.id %&gt;&lt;/li&gt;
   &lt;% end %&gt;
@@ -1033,8 +1058,10 @@ function move(e) {
 
               <h2 id="card-sort">
                 Card Sort
-                <span class="kit-where"
-                  ><span class="kit-where-app" title="Requires cmu-app.css and cmu-app on body"
+                <span class="kit-where cmu-Pills"
+                  ><span
+                    class="kit-where-app cmu-Pill cmu-Pill--green"
+                    title="Requires cmu-app.css and cmu-app on body"
                     >App</span
                   ></span
                 >
@@ -1121,16 +1148,22 @@ function move(e) {
             <div class="Common flush">
               <h2 id="file-picker">
                 File Drop Zone / Picker
-                <span class="kit-where"
-                  ><span class="kit-where-app" title="Requires cmu-app.css and cmu-app on body"
+                <span class="kit-where cmu-Pills"
+                  ><span
+                    class="kit-where-app cmu-Pill cmu-Pill--green"
+                    title="Requires cmu-app.css and cmu-app on body"
                     >App</span
-                  ><span class="kit-where-script" title="Requires cmu-app.js">Script</span></span
+                  ><span
+                    class="kit-where-script cmu-Pill cmu-Pill--amber"
+                    title="Requires cmu-app.js"
+                    >Script</span
+                  ></span
                 >
               </h2>
               <p>
-                For uploading a file, such as a syllabus or a roster. It's a label wrapping a file
-                input, so it works by click and keyboard as well as by dragging a file onto it, and
-                the file arrives as an ordinary form post.
+                For uploading a file, such as a safety waiver or a team roster. It's a label
+                wrapping a file input, so it works by click and keyboard as well as by dragging a
+                file onto it, and the file arrives as an ordinary form post.
               </p>
               <ul>
                 <li>
@@ -1159,7 +1192,7 @@ function move(e) {
               <div class="kit-demo">
         <form method="post" enctype="multipart/form-data">
           <label class="cmu-Drop">
-            <input type="file" name="syllabus">
+            <input type="file" name="waiver">
             <span>Drag the file here, or <span class="cmu-Drop__pick">choose a file</span></span>
             <span class="cmu-Drop__file"></span>
           </label>
@@ -1186,7 +1219,7 @@ function move(e) {
               <div class="kit-demo">
         <label class="cmu-Drop"><input type="file"><span>Drag the file here, or <span class="cmu-Drop__pick">choose a file</span></span><span class="cmu-Drop__file"></span></label>
         <label class="cmu-Drop is-over"><input type="file"><span>Drag the file here, or <span class="cmu-Drop__pick">choose a file</span></span><span class="cmu-Drop__file"></span></label>
-        <label class="cmu-Drop is-filled"><input type="file"><span>Drag a different file here, or <span class="cmu-Drop__pick">choose one</span></span><span class="cmu-Drop__file">15112-syllabus.pdf</span></label>
+        <label class="cmu-Drop is-filled"><input type="file"><span>Drag a different file here, or <span class="cmu-Drop__pick">choose one</span></span><span class="cmu-Drop__file">fringe-waiver.pdf</span></label>
       </div>
               <div class="kit-framework" data-framework="React Svelte Vue">
                 <p>
@@ -1209,10 +1242,10 @@ function move(e) {
         <p data-demo-skip><button type="button" class="Button Button--filled cmu-small" data-open-dialog="kit-drop-dialog">Open the Dialog</button></p>
         <dialog class="cmu-Dialog" id="kit-drop-dialog" aria-labelledby="kit-drop-dialog-title" data-preview>
           <form method="dialog">
-            <h2 id="kit-drop-dialog-title">Upload Syllabus</h2>
-            <p>For 15-112 A and 15-112 B.</p>
+            <h2 id="kit-drop-dialog-title">Upload a Waiver</h2>
+            <p>For Fringe and Spirit.</p>
             <label class="cmu-Drop">
-            <input type="file" name="syllabus">
+            <input type="file" name="waiver">
             <span>Drag the file here, or <span class="cmu-Drop__pick">choose a file</span></span>
             <span class="cmu-Drop__file"></span>
           </label>
@@ -1236,10 +1269,16 @@ function move(e) {
               </div>
               <h2 id="tap">
                 ID Tap / NFC
-                <span class="kit-where"
-                  ><span class="kit-where-app" title="Requires cmu-app.css and cmu-app on body"
+                <span class="kit-where cmu-Pills"
+                  ><span
+                    class="kit-where-app cmu-Pill cmu-Pill--green"
+                    title="Requires cmu-app.css and cmu-app on body"
                     >App</span
-                  ><span class="kit-where-script" title="Requires cmu-app.js">Script</span></span
+                  ><span
+                    class="kit-where-script cmu-Pill cmu-Pill--amber"
+                    title="Requires cmu-app.js"
+                    >Script</span
+                  ></span
                 >
               </h2>
               <p>
@@ -1380,14 +1419,24 @@ function move(e) {
               <div class="Common flush">
                 <h3 class="h3">Carnegie&nbsp;Mellon Web&nbsp;Kilt</h3>
                 <p>Tailored to the CMU web template</p>
-                <p>
-                  <a
-                    class="link-underline external"
-                    href="https://github.com/cmu-web/cmu-web-kilt/issues"
+              </div>
+              <ul class="Router">
+                <li>
+                  <a class="external" href="https://github.com/cmu-web/cmu-web-kilt/issues"
                     >Ask a Question or Report a Problem</a
                   >
-                </p>
-              </div>
+                </li>
+                <li>
+                  <a class="external" href="https://github.com/cmu-web/cmu-web-kilt"
+                    >See the Code on GitHub</a
+                  >
+                </li>
+                <li>
+                  <a class="external" href="https://cmu-web.andrew.cmu.edu/"
+                    >See More CMU Web Projects</a
+                  >
+                </li>
+              </ul>
             </div>
           </div>
         </div>
@@ -1442,18 +1491,18 @@ function move(e) {
             </ul>
           </div>
           <div>
-            <p><a href="content.html">Content</a></p>
+            <p>Components</p>
             <ul>
+              <li><a href="content.html">Content</a></li>
               <li><a href="people.html">People</a></li>
               <li><a href="news.html">News and Events</a></li>
-              <li><a href="gallery.html">Gallery</a></li>
+              <li><a href="lists.html">Lists and Tables</a></li>
             </ul>
           </div>
           <div>
             <p>Apps</p>
             <ul>
               <li><a href="forms.html">Forms</a></li>
-              <li><a href="lists.html">Lists and Tables</a></li>
               <li><a href="messages.html">Messages and Progress</a></li>
               <li><a href="accounts.html">Accounts</a></li>
             </ul>

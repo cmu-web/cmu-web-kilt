@@ -14,13 +14,13 @@ follows that cycle. For what belongs in the kit, start with
 Use the Node version in [`.node-version`](.node-version). From the checkout:
 
 ```bash
-npm ci
-npm run docs
+make setup
+make run
 ```
 
-Open http://127.0.0.1:8123/. Keep the server running while you edit and
+Open http://127.0.0.1:3101/. Keep the server running while you edit and
 reload the page to see changes. To use another port, run
-`npm run docs -- 9000`.
+`make run PORT=9000`. `make` lists the other targets.
 
 There is no browser asset build. The server serves `docs/` as the site root
 and supplies the kit's files under `css/` and `js/`, matching the published
@@ -90,6 +90,37 @@ JSX. The frameworks and their version labels are listed in
 `docs/js/docs.js`, `tools/data.mjs` and the MCP server; change all three
 together.
 
+### Show Drupal and Cascade Markup
+
+Under each example is one tab bar: HTML, CMS and Framework. The reader
+picks a CMS from the dropdown in the CMS tab and a framework from the
+dropdown in the Framework tab. Both choices carry to every example on every
+page. Never add a second tab bar, or Drupal and Cascade tabs, over an
+example.
+
+- **Drupal markup only:** a `div.kit-demo`, or a
+  `div.kit-variant[data-markup="drupal"]` around it.
+- **Both markups:** a `div.kit-variants` holding a
+  `div.kit-variant[data-markup="drupal"]` and a
+  `div.kit-variant[data-markup="cascade"]`. The example for the CMS chosen
+  in the dropdown shows. Each variant's CMS tab holds its own CMS's steps.
+- **Cascade markup only:** a lone `div.kit-variant[data-markup="cascade"]`.
+  Its code is in the CMS tab, under Cascade. The HTML tab, the CMS tab's
+  Drupal option and the Framework tab each say the example isn't in that
+  markup yet, or name the component given in `data-drupal="#id"`. Every
+  example keeps all three tabs, so a missing markup reads as a note, not an
+  error.
+
+Cascade examples show in a frame that loads `cascade.css`. Add
+`data-frame` to a Drupal example's `div.kit-demo` when its sections need a
+full page to lay out, such as colored sections. Add `data-frame-width` only
+for a whole-page part shown at desktop size, such as a header: the frame is
+scaled down to fit, which shrinks its text.
+
+Show the colors a component supports in one example, one section after
+another (e.g., white, black, then red), not as separate examples under a
+heading for each color.
+
 ### Refresh What the Docs Generate
 
 Run the commands that apply to the source you changed, in this order:
@@ -123,9 +154,9 @@ because of the ignore markers. Additional ignore markers are sometimes
 needed where template elements must touch without whitespace; explain
 those exceptions in a comment.
 
-The everyday check is `npm run check`: it needs `npm ci`, lychee (see
-[Check Links](#check-links)) and network access, since it fetches CMU's
-live template CSS. It runs linting, formatting, release version and
+The everyday check is `make check` (`npm run check`): it needs `make setup`,
+lychee (see [Check Links](#check-links)) and network access, since it
+fetches CMU's live template CSS. It runs linting, formatting, release version and
 integrity checks, template class collision checks, validation of generated
 docs and the docs' own links. The Check Code workflow runs the same command
 on every push and pull request, and weekly to catch template changes, and

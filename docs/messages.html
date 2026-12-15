@@ -255,7 +255,6 @@
                 <ul class="Router">
                   <li><a href="#flash">Flash Messages</a></li>
                   <li><a href="#dialog">Dialog</a></li>
-                  <li><a href="#kit-dialog-title">Remove the Syllabus?</a></li>
                   <li><a href="#errors">Error Pages</a></li>
                   <li><a href="#progress">Progress Bars</a></li>
                   <li><a href="#outline">Progress Through Steps</a></li>
@@ -264,17 +263,19 @@
 
               <h2 id="flash">
                 Flash Messages
-                <span class="kit-where"
-                  ><span class="kit-where-app" title="Requires cmu-app.css and cmu-app on body"
+                <span class="kit-where cmu-Pills"
+                  ><span
+                    class="kit-where-app cmu-Pill cmu-Pill--green"
+                    title="Requires cmu-app.css and cmu-app on body"
                     >App</span
                   ></span
                 >
               </h2>
               <p>
-                The result of what someone just did, shown once: "You're in line: 3 people ahead of
-                you," or what went wrong. It's the kit's <code>cmu-Flash</code> on both markups: a
-                light gray box with a rule down its left side, green with a check when it worked
-                (<code>--success</code>), gold with an info sign for something to know that's
+                The result of what someone just did, shown once: "Fringe is entered: heat 3, Friday
+                at 9 a.m.," or what went wrong. It's the kit's <code>cmu-Flash</code> on both
+                markups: a light gray box with a rule down its left side, green with a check when it
+                worked (<code>--success</code>), gold with an info sign for something to know that's
                 neither, such as a deadline or a change that came with it (<code>--notice</code>),
                 and red with a warning sign when it didn't (<code>--error</code>). The text stays
                 black.
@@ -313,7 +314,7 @@
               </p>
               <!-- prettier-ignore -->
               <div class="kit-demo">
-        <div class="cmu-Flash cmu-Flash--success"><strong class="cmu-label">Done</strong> You're in line: 3 people ahead of you.</div>
+        <div class="cmu-Flash cmu-Flash--success"><strong class="cmu-label">Done</strong> Fringe is entered: heat 3, Friday at 9 a.m.</div>
         <div class="cmu-Flash cmu-Flash--notice"><strong class="cmu-label">Note</strong> Registered. Check in at the Cohon Center by 8 p.m. tonight.</div>
         <div class="cmu-Flash cmu-Flash--error"><strong class="cmu-label">Error</strong> That practice roll is already booked for April 4. Choose another day.</div>
       </div>
@@ -324,15 +325,17 @@
 
               <h2 id="dialog">
                 Dialog
-                <span class="kit-where"
-                  ><span class="kit-where-app" title="Requires cmu-app.css and cmu-app on body"
+                <span class="kit-where cmu-Pills"
+                  ><span
+                    class="kit-where-app cmu-Pill cmu-Pill--green"
+                    title="Requires cmu-app.css and cmu-app on body"
                     >App</span
                   ></span
                 >
               </h2>
               <p>
-                A question that needs an answer before anything else, such as confirming something
-                that can't be undone, in a box over the page. Use the native
+                Use a modal dialog when the user must make a decision before continuing, such as
+                confirming a deletion. Use the native
                 <code>&lt;dialog&gt;</code> element with <code>showModal()</code>; the browser
                 handles focus, Escape and the backdrop. Put the buttons in a
                 <code>method="dialog"</code> form, so either one closes it and the app can read
@@ -341,7 +344,7 @@
               <ul>
                 <li>
                   <strong>Say what will happen</strong> in the heading and on the main button:
-                  Remove the Syllabus?, then Remove Syllabus, not Yes.
+                  Withdraw the Team?, then Withdraw Team, not Yes.
                 </li>
                 <li>
                   <strong>Cancel is an outline Button</strong> after the main one. In a form that
@@ -361,10 +364,10 @@
         <p data-demo-skip><button type="button" class="Button Button--filled cmu-small" data-open-dialog="kit-dialog">Open the Dialog</button></p>
         <dialog class="cmu-Dialog" id="kit-dialog" aria-labelledby="kit-dialog-title" data-preview>
           <form method="dialog">
-            <h2 id="kit-dialog-title">Remove the Syllabus?</h2>
-            <p>Students in 15-112 A won't see a syllabus until you upload a new one.</p>
+            <h2 id="kit-dialog-title">Withdraw the Team?</h2>
+            <p>Fringe gives up its heat and its practice rolls. You can enter again until entries close.</p>
             <div class="cmu-Dialog__buttons">
-              <button class="Button Button--filled" type="submit" value="remove">Remove Syllabus</button>
+              <button class="Button Button--filled" type="submit" value="withdraw">Withdraw Team</button>
               <button class="Button" type="submit" value="cancel">Cancel</button>
             </div>
           </form>
@@ -372,8 +375,10 @@
       </div>
               <h2 id="errors">
                 Error Pages
-                <span class="kit-where"
-                  ><span class="kit-where-cms" title="Requires cmu-cms.css">CMS</span></span
+                <span class="kit-where cmu-Pills"
+                  ><span class="kit-where-cms cmu-Pill cmu-Pill--blue" title="Requires cmu-cms.css"
+                    >CMS</span
+                  ></span
                 >
               </h2>
               <p>
@@ -381,7 +386,7 @@
                 forward, inside the usual header, navigation and footer. Send the real HTTP status
                 with the page, so browsers, search engines and monitoring see the error too.
               </p>
-              <ul class="cmu-Checks">
+              <ul>
                 <li>
                   <strong>404, Not Found:</strong> The address is wrong or the page moved. Offer the
                   home page and the site's search, or its main list.
@@ -416,7 +421,7 @@
             <div class="Common flush">
               <h3 id="not-found">The Template's Not Found Page</h3>
               <p>
-                The new template's own 404 is a secondary page: the heading "Page Not Found" with
+                The template's own 404 is a secondary page: the heading "Page Not Found" with
                 breadcrumbs, then Scotty beside a heading in two columns (<code>columns</code>):
                 "404: That's a ruff one. We couldn't fetch the page." Keep the pun short and put the
                 help under it: a search box, the site's main pages and a way to report the link that
@@ -519,7 +524,9 @@
             </div>
             <div class="kit-framework" data-framework="Rails">
               <p>In Rails, send the real status with the page:</p>
-              <pre class="kit-code"><code># config/application.rb: use your own pages for errors
+              <pre
+                class="kit-code cmu-Snippet"
+              ><code># config/application.rb: use your own pages for errors
 config.exceptions_app = routes
 
 # config/routes.rb
@@ -533,7 +540,7 @@ def server_error = render(status: :internal_server_error)</code></pre>
             <div class="kit-framework" data-framework="Django">
               <p>In Django, send the real status with the page:</p>
               <pre
-                class="kit-code"
+                class="kit-code cmu-Snippet"
               ><code># urls.py: Django renders templates/404.html and 500.html when DEBUG is off
 handler404 = "pages.views.not_found"
 
@@ -545,7 +552,7 @@ def not_found(request, exception):
             <div class="kit-framework" data-framework="Svelte">
               <p>In SvelteKit, send the real status with the page:</p>
               <pre
-                class="kit-code"
+                class="kit-code cmu-Snippet"
               ><code>&lt;!-- src/routes/+error.svelte: SvelteKit sends the status from error(404) --&gt;
 &lt;script&gt;
   import { page } from "$app/state";
@@ -557,7 +564,7 @@ def not_found(request, exception):
             <div class="kit-framework" data-framework="React">
               <p>In Express, send the real status with the page:</p>
               <pre
-                class="kit-code"
+                class="kit-code cmu-Snippet"
               ><code>// Express, serving a React app: unknown addresses get the page with a 404
 app.use((req, res) =&gt; {
   res.status(404).sendFile(path.join(__dirname, "404.html"));
@@ -566,7 +573,7 @@ app.use((req, res) =&gt; {
             <div class="kit-framework" data-framework="Vue">
               <p>In Nuxt, send the real status with the page:</p>
               <pre
-                class="kit-code"
+                class="kit-code cmu-Snippet"
               ><code>&lt;!-- error.vue in a Nuxt app: Nuxt sets the status from createError --&gt;
 &lt;script setup&gt;
 const props = defineProps({ error: Object });
@@ -591,7 +598,7 @@ const props = defineProps({ error: Object });
             <p>Check the address, or start again from the home page.</p>
             <div class="Buttons">
               <a class="Button Button--alt" href="#errors">Go to the Home Page</a>
-              <a class="Button" href="#errors">Search Syllabi</a>
+              <a class="Button" href="#errors">Find a Team</a>
             </div>
             <p class="cmu-muted">Error 404</p>
           </div>
@@ -608,7 +615,7 @@ const props = defineProps({ error: Object });
             <p>Check the address, or start again from the home page.</p>
             <div class="Buttons">
               <a class="Button Button--alt" href="#errors">Go to the Home Page</a>
-              <a class="Button" href="#errors">Search Syllabi</a>
+              <a class="Button" href="#errors">Find a Team</a>
             </div>
             <p class="cmu-muted">Error 404</p>
           </div>
@@ -664,11 +671,11 @@ const props = defineProps({ error: Object });
 <section class="Section">
   <div class="Common flush">
             <h1>You Don't Have Access to This Page</h1>
-            <p class="text-intro">This page is for department administrators.</p>
-            <p>If you should have access, email <a href="#no-access">the registry team</a> with your Andrew ID and your department, and we'll add you.</p>
+            <p class="text-intro">This page is for heat chairs.</p>
+            <p>If you should have access, email <a href="#no-access">the Sweepstakes committee</a> with your Andrew ID and your team, and we'll add you.</p>
             <div class="Buttons">
-              <a class="Button Button--alt" href="#no-access">Browse Syllabi</a>
-              <a class="Button" href="#no-access">Go to My Courses</a>
+              <a class="Button Button--alt" href="#no-access">See the Heat Schedule</a>
+              <a class="Button" href="#no-access">Go to My Team</a>
             </div>
             <p class="cmu-muted">Error 403</p>
           </div>
@@ -681,11 +688,11 @@ const props = defineProps({ error: Object });
         <div class="content">
           <div>
             <h1>You Don't Have Access to This Page</h1>
-            <p class="text-intro">This page is for department administrators.</p>
-            <p>If you should have access, email <a href="#no-access">the registry team</a> with your Andrew ID and your department, and we'll add you.</p>
+            <p class="text-intro">This page is for heat chairs.</p>
+            <p>If you should have access, email <a href="#no-access">the Sweepstakes committee</a> with your Andrew ID and your team, and we'll add you.</p>
             <div class="Buttons">
-              <a class="Button Button--alt" href="#no-access">Browse Syllabi</a>
-              <a class="Button" href="#no-access">Go to My Courses</a>
+              <a class="Button Button--alt" href="#no-access">See the Heat Schedule</a>
+              <a class="Button" href="#no-access">Go to My Team</a>
             </div>
             <p class="cmu-muted">Error 403</p>
           </div>
@@ -695,8 +702,10 @@ const props = defineProps({ error: Object });
               </div>
               <h2 id="progress">
                 Progress Bars
-                <span class="kit-where"
-                  ><span class="kit-where-app" title="Requires cmu-app.css and cmu-app on body"
+                <span class="kit-where cmu-Pills"
+                  ><span
+                    class="kit-where-app cmu-Pill cmu-Pill--green"
+                    title="Requires cmu-app.css and cmu-app on body"
                     >App</span
                   ></span
                 >
@@ -767,19 +776,20 @@ const props = defineProps({ error: Object });
 
               <h2 id="outline">
                 Progress Through Steps
-                <span class="kit-where"
-                  ><span class="kit-where-app" title="Requires cmu-app.css and cmu-app on body"
+                <span class="kit-where cmu-Pills"
+                  ><span
+                    class="kit-where-app cmu-Pill cmu-Pill--green"
+                    title="Requires cmu-app.css and cmu-app on body"
                     >App</span
                   ></span
                 >
               </h2>
               <p>
-                How far someone is through a training, a course or a task that takes several
-                sittings, step by step. A red box at the top of the sidebar gives the name and a
-                progress bar; under it, each step is done, current or not started, with a marker on
-                the right: a red check, a red square or a gray square. Mark the states in words too,
-                for screen readers: a hidden "Done:", "Current:" or "Not started:" before each name
-                (<code>sr-only</code>), and
+                Show the user's progress through a course or a task that spans several sessions. A
+                red box at the top of the sidebar gives the name and a progress bar; under it, each
+                step is done, current or not started, with a marker on the right: a red check, a red
+                square or a gray square. Mark the states in words too, for screen readers: a hidden
+                "Done:", "Current:" or "Not started:" before each name (<code>sr-only</code>), and
                 <code>aria-current="step"</code> on the current step's link. A step that can't be
                 opened yet is a <code>&lt;span&gt;</code> instead of a link. On phones the template
                 puts the sidebar under the content, so say where people are at the top of the
@@ -795,20 +805,20 @@ const props = defineProps({ error: Object });
         <div class="content">
           <div>
             <p class="cmu-label">Step 3 of 6</p>
-            <h2>Office Hours</h2>
+            <h2>The Course</h2>
             <p>The step's own content goes here, beside the steps.</p>
           </div><div class="sidebar">
             <div class="red invert">
-              <h1>TA Orientation</h1>
+              <h1>Driver Training</h1>
               <p class="cmu-label">2 of 6 Done</p>
-              <div class="cmu-Meter cmu-Meter--full" role="progressbar" aria-label="TA Orientation progress" aria-valuenow="33" aria-valuemin="0" aria-valuemax="100"><div style="width: 33%"></div></div>
+              <div class="cmu-Meter cmu-Meter--full" role="progressbar" aria-label="Driver Training progress" aria-valuenow="33" aria-valuemin="0" aria-valuemax="100"><div style="width: 33%"></div></div>
             </div>
             <ol class="cmu-Outline">
               <li class="is-done"><a href="#outline"><span class="sr-only">Done: </span>Welcome</a></li>
-              <li class="is-done"><a href="#outline"><span class="sr-only">Done: </span>Your Course Site</a></li>
-              <li class="is-current"><a href="#outline" aria-current="step"><span class="sr-only">Current: </span>Office Hours</a></li>
-              <li><a href="#outline"><span class="sr-only">Not started: </span>Grading</a></li>
-              <li><a href="#outline"><span class="sr-only">Not started: </span>Academic Integrity</a></li>
+              <li class="is-done"><a href="#outline"><span class="sr-only">Done: </span>Your Buggy</a></li>
+              <li class="is-current"><a href="#outline" aria-current="step"><span class="sr-only">Current: </span>The Course</a></li>
+              <li><a href="#outline"><span class="sr-only">Not started: </span>Pushing</a></li>
+              <li><a href="#outline"><span class="sr-only">Not started: </span>Safety Rules</a></li>
               <li><span><span class="sr-only">Not started: </span>Getting Help</span></li>
             </ol>
           </div>
@@ -829,14 +839,24 @@ const props = defineProps({ error: Object });
               <div class="Common flush">
                 <h3 class="h3">Carnegie&nbsp;Mellon Web&nbsp;Kilt</h3>
                 <p>Tailored to the CMU web template</p>
-                <p>
-                  <a
-                    class="link-underline external"
-                    href="https://github.com/cmu-web/cmu-web-kilt/issues"
+              </div>
+              <ul class="Router">
+                <li>
+                  <a class="external" href="https://github.com/cmu-web/cmu-web-kilt/issues"
                     >Ask a Question or Report a Problem</a
                   >
-                </p>
-              </div>
+                </li>
+                <li>
+                  <a class="external" href="https://github.com/cmu-web/cmu-web-kilt"
+                    >See the Code on GitHub</a
+                  >
+                </li>
+                <li>
+                  <a class="external" href="https://cmu-web.andrew.cmu.edu/"
+                    >See More CMU Web Projects</a
+                  >
+                </li>
+              </ul>
             </div>
           </div>
         </div>
@@ -891,18 +911,18 @@ const props = defineProps({ error: Object });
             </ul>
           </div>
           <div>
-            <p><a href="content.html">Content</a></p>
+            <p>Components</p>
             <ul>
+              <li><a href="content.html">Content</a></li>
               <li><a href="people.html">People</a></li>
               <li><a href="news.html">News and Events</a></li>
-              <li><a href="gallery.html">Gallery</a></li>
+              <li><a href="lists.html">Lists and Tables</a></li>
             </ul>
           </div>
           <div>
             <p>Apps</p>
             <ul>
               <li><a href="forms.html">Forms</a></li>
-              <li><a href="lists.html">Lists and Tables</a></li>
               <li><a href="messages.html">Messages and Progress</a></li>
               <li><a href="accounts.html">Accounts</a></li>
             </ul>

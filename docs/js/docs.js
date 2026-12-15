@@ -148,6 +148,10 @@ document.querySelectorAll(".kit-demo").forEach(function (demo) {
     var quiet = el.querySelector(":scope > .sr-only");
     if (quiet) el.textContent = quiet.textContent;
   });
+  // A profile picture's initials back to empty, since the kit writes them
+  copy.querySelectorAll(".cmu-ProfilePicture--initials").forEach(function (el) {
+    el.replaceChildren();
+  });
   // A timeline gallery's filled-in buttons, count and state
   copy.querySelectorAll("[data-flexscroll]").forEach(function (root) {
     root.removeAttribute("style");
@@ -175,7 +179,7 @@ document.querySelectorAll(".kit-demo").forEach(function (demo) {
       }),
   );
   var pre = document.createElement("pre");
-  pre.className = "kit-code";
+  pre.className = "kit-code cmu-Snippet";
   pre.setAttribute("data-kit-demo-code", "");
   var code = document.createElement("code");
   code.textContent = lines
@@ -230,7 +234,7 @@ function cmsChoice() {
   return CMSES.indexOf(saved) >= 0 ? saved : CMSES[0];
 }
 function showCms(name) {
-  document.querySelectorAll(".kit-cms-panel:not(.kit-cms-panel--one)").forEach(function (panel) {
+  document.querySelectorAll(".kit-cms-panel").forEach(function (panel) {
     panel.querySelector("select").value = name;
     panel.querySelectorAll(":scope > .kit-cms").forEach(function (b) {
       b.hidden = b.dataset.cms !== name;
@@ -239,6 +243,19 @@ function showCms(name) {
   document.querySelectorAll('.kit-options[data-kit-options="cms"]').forEach(function (set) {
     set.kitShow && set.kitShow(name);
   });
+  showMarkup(name);
+}
+// An example with both markups (.kit-variants) shows the chosen CMS's, and a
+// framed one fits itself again once it shows
+function showMarkup(name) {
+  document.querySelectorAll(".kit-variants").forEach(function (set) {
+    var variants = set.querySelectorAll(":scope > .kit-variant"),
+      mine = set.querySelector(':scope > .kit-variant[data-markup="' + name.toLowerCase() + '"]');
+    variants.forEach(function (v) {
+      v.hidden = mine ? v !== mine : v !== variants[0];
+    });
+  });
+  window.dispatchEvent(new Event("resize"));
 }
 // The docs sections: each starts with an h2 whose id doesn't start with kit-
 var sections = Array.prototype.slice.call(
@@ -264,7 +281,7 @@ function standIn(cms, section) {
     name = cms;
   var label = '<p class="cmu-label kit-cms-label">In ' + name + "</p>";
   var script = has("script")
-    ? " It also requires the kit's script, <code>cmu-app.js</code>; see " +
+    ? " Load the kit's script, <code>cmu-app.js</code>, as described in " +
       '<a href="install.html#' +
       (other ? "other-cms" : "cascade") +
       '">Install</a>.'
@@ -278,9 +295,11 @@ function standIn(cms, section) {
     block.innerHTML =
       label +
       (has("template")
-        ? "<p>Add it with the site's matching paragraph type, if it has one." + script + "</p>"
-        : "<p>Paste the HTML from the HTML tab into a text paragraph whose text format keeps " +
-          "classes; ask whoever manages the site which one." +
+        ? "<p>If the site has a paragraph type for this component, add a paragraph of that type." +
+          script +
+          "</p>"
+        : "<p>Paste the example from the HTML tab into a text paragraph. Use a text format that preserves " +
+          "CSS classes. The site administrator can tell you which format to use." +
           script +
           "</p>");
   else
@@ -293,6 +312,51 @@ function standIn(cms, section) {
       "(&lt;&gt;) and paste the HTML from the HTML tab." +
       script +
       "</p>";
+  return block;
+}
+// A link to the Drupal component a Cascade example names (data-drupal="#id"),
+// or nothing
+function drupalLink(variant) {
+  var drupal = variant.dataset.drupal && document.getElementById(variant.dataset.drupal.slice(1));
+  if (!drupal) return "";
+  var name = drupal.cloneNode(true);
+  name.querySelectorAll(".kit-where").forEach(function (el) {
+    el.remove();
+  });
+  return '<a href="' + variant.dataset.drupal + '">' + escapeHtml(name.textContent.trim()) + "</a>";
+}
+// A note for a Cascade example in a markup it doesn't have (HTML, Drupal or
+// a framework): names the equivalent component, or says there's none
+function notIn(variant, markup) {
+  var link = drupalLink(variant),
+    note = document.createElement("div");
+  note.innerHTML = link
+    ? "<p>In the " + markup + " markup, see " + link + ".</p>"
+    : '<p class="kit-unavailable">Not in the ' + markup + " markup yet.</p>";
+  return note;
+}
+// The Drupal block for a Cascade example with no Drupal markup
+function noDrupal(variant) {
+  var block = notIn(variant, "Drupal");
+  block.className = "kit-cms kit-cms--none";
+  block.setAttribute("data-cms", "Drupal");
+  block.insertAdjacentHTML("afterbegin", '<p class="cmu-label kit-cms-label">In Drupal</p>');
+  return block;
+}
+// A Cascade example's Cascade block, with the example's code in it: its own
+// steps, or how to paste the code into a page
+function cascadeCode(given, code) {
+  var block = given;
+  if (!block) {
+    block = document.createElement("div");
+    block.className = "kit-cms";
+    block.setAttribute("data-cms", "Cascade");
+    block.innerHTML =
+      '<p class="cmu-label kit-cms-label">In Cascade</p>' +
+      "<p>In a page's Content section, open the editor's source code (&lt;&gt;) " +
+      "and paste this code.</p>";
+  }
+  block.appendChild(code);
   return block;
 }
 // Frameworks: a demo can also have a Framework tab, from .kit-framework
@@ -458,18 +522,10 @@ function escapeHtml(s) {
 var frameworkPanels = 0;
 // The CMS tab: a menu of the CMSes the docs cover, over the chosen one's
 // steps; the choice carries to every CMS tab, here and on other pages
-function cmsPanel(blocks, only) {
+function cmsPanel(blocks) {
   var panel = document.createElement("div"),
     id = "kit-cms-" + ++frameworkPanels,
     choice = cmsChoice();
-  // One CMS (an example under the Drupal/Cascade switch): its steps, no menu
-  if (only) {
-    panel.className = "kit-cms-panel kit-cms-panel--one";
-    blocks.forEach(function (b) {
-      panel.appendChild(b);
-    });
-    return panel;
-  }
   panel.className = "kit-cms-panel";
   panel.innerHTML =
     '<form class="kit-pick"><label class="sr-only" for="' +
@@ -532,7 +588,7 @@ function frameworkPanel(pre) {
       (notes.length ? notes.join("") : "<p>" + frameworkText(name, section) + "</p>") +
       (bare
         ? ""
-        : '<pre class="kit-code"><code>' +
+        : '<pre class="kit-code cmu-Snippet"><code>' +
           escapeHtml(name === "React" ? toJsx(html) : html) +
           "</code></pre>");
     mine.forEach(function (b) {
@@ -665,24 +721,24 @@ document.querySelectorAll("pre.kit-code[data-kit-demo-code]").forEach(function (
     next = next.nextElementSibling;
   }
   var section = sectionOf(pre);
-  // An example under the Drupal/Cascade switch: its CMS tab covers that
-  // markup's CMS only, since the switch already picks the CMS. A Cascade
-  // example always is one (one with no Drupal markup gets a switch below)
+  // An example with both markups: its CMS tab holds its own CMS's steps, and
+  // the menu there swaps the example for the other markup's. A Cascade
+  // example with no Drupal markup holds a note for Drupal instead
+  // Mark where the tabs go, since a Cascade example's code moves into them
+  var spot = document.createComment("");
+  peekOf(pre).before(spot);
   var variant = pre.closest(".kit-variant");
-  var only =
-    variant &&
-    (variant.dataset.markup === "cascade" ||
-      variant.parentElement.classList.contains("kit-variants"))
-      ? variant.dataset.markup === "cascade"
-        ? "Cascade"
-        : "Drupal"
-      : null;
-  var blocks = (only ? [only] : CMSES)
+  var paired = variant && variant.parentElement.classList.contains("kit-variants");
+  var lone = variant && !paired && variant.dataset.markup === "cascade";
+  var blocks = (paired ? [variant.dataset.markup === "cascade" ? "Cascade" : "Drupal"] : CMSES)
     .map(function (cms) {
+      if (lone && cms === "Drupal") return noDrupal(variant);
+      if (lone) return cascadeCode(given.Cascade, peekOf(pre));
       return given[cms] || standIn(cms, section);
     })
     .filter(Boolean);
-  var framework = frameworkPanel(pre);
+  // A Cascade example keeps the HTML and Framework tabs, with a note in each
+  var framework = lone ? notIn(variant, "framework") : frameworkPanel(pre);
   if (!blocks.length && !framework) return;
   var set = document.createElement("div");
   set.className = "kit-how";
@@ -693,10 +749,11 @@ document.querySelectorAll("pre.kit-code[data-kit-demo-code]").forEach(function (
   list.setAttribute("data-cmu-tabs", "kit-how");
   // Give the row an id, for the address to move to after a link into one of its tabs
   list.id = "kit-how-" + n;
-  peekOf(pre).before(set);
+  spot.replaceWith(set);
   set.appendChild(list);
-  [{ key: "html", label: "HTML", el: peekOf(pre) }]
-    .concat(blocks.length ? [{ key: "cms", label: "CMS", el: cmsPanel(blocks, only) }] : [])
+  // A Cascade example's code is in the CMS tab, under Cascade
+  [{ key: "html", label: "HTML", el: lone ? notIn(variant, "HTML") : peekOf(pre) }]
+    .concat(blocks.length ? [{ key: "cms", label: "CMS", el: cmsPanel(blocks) }] : [])
     .concat(framework ? [{ key: "framework", label: "Framework", el: framework }] : [])
     .forEach(function (item, i) {
       var id = "kit-how-" + n + "-" + item.key;
@@ -1135,7 +1192,7 @@ document.querySelectorAll("table[data-kit-sortable]").forEach(function (table) {
   });
   function kinds(r) {
     return Array.prototype.map.call(r.querySelectorAll('[class^="kit-where-"]'), function (el) {
-      return el.className.replace("kit-where-", "");
+      return el.classList[0].replace("kit-where-", "");
     });
   }
   function saveFilters(q, on) {
@@ -1271,11 +1328,13 @@ document.querySelectorAll(".kit-where").forEach(function (where) {
 
 // Demo selection: a bulk bar with data-kit-select="table body id" counts the
 // checked rows, and shows each data-kit-bulk button with how many selected
-// rows have that data-kit-status. The header checkbox selects all.
+// rows have that data-kit-status. The header checkbox selects all. The count
+// names rows by the bar's data-kit-noun (one row's name; "item" by default).
 document.querySelectorAll("[data-kit-select]").forEach(function (bar) {
   var body = document.getElementById(bar.dataset.kitSelect),
     all = body.closest("table").querySelector("thead input[type=checkbox]"),
     count = bar.querySelector(".cmu-SelectionCount"),
+    noun = bar.dataset.kitNoun || "item",
     buttons = bar.querySelectorAll("[data-kit-bulk]"),
     labels = Array.prototype.map.call(buttons, function (b) {
       return b.textContent.replace(/ \(\d+\)$/, "");
@@ -1289,8 +1348,8 @@ document.querySelectorAll("[data-kit-select]").forEach(function (bar) {
       }),
       n = picked.length;
     count.textContent = n
-      ? n + " section" + (n === 1 ? "" : "s") + " selected"
-      : "No sections selected";
+      ? n + " " + noun + (n === 1 ? "" : "s") + " selected"
+      : "No " + noun + "s selected";
     count.classList.toggle("is-active", n > 0);
     buttons.forEach(function (b, i) {
       var k = picked.filter(function (box) {
@@ -1438,9 +1497,9 @@ document.querySelectorAll("[data-kit-suggest]").forEach(function (input) {
 // a .kit-variant with data-markup="cascade", shown in a frame that loads
 // cascade.css, the previous template's scripts and the kit, so the two
 // stylesheets never meet. Where a component has both, a .kit-variants block
-// holds a Drupal and a Cascade variant, and a switch over them shows one; the
-// choice carries to every page, like the CMS choice. A Cascade example with
-// no Drupal one says so.
+// holds a Drupal and a Cascade variant, and the CMS menu in the example's CMS
+// tab picks which one shows, on every page. A Cascade example with no Drupal
+// one says so in that tab.
 (function () {
   var V6 = "https://www.cmu.edu/common/standard-v6/js/";
   var head =
@@ -1475,13 +1534,15 @@ document.querySelectorAll("[data-kit-suggest]").forEach(function (input) {
     var frame = document.createElement("iframe");
     frame.className = "kit-frame";
     frame.title = "Example in the " + (cascade ? "Cascade" : "Drupal") + " markup";
+    // data-frame-columns: its sections two to a row
+    var columns = "frameColumns" in demo.dataset ? ' class="kit-columns"' : "";
     frame.srcdoc =
       '<!doctype html><html lang="en"><head>' +
       (cascade ? head : head.replace("dist/assets/cascade.css", "dist/assets/all.css")) +
       '</head><body class="cmu-app"><a class="Button invis skip-link" href="#content">Skip to Main Content</a>' +
       (cascade
-        ? '<div id="container"><main id="content">'
-        : '<div class="kit-frame-box"><main id="main-content">') +
+        ? '<div id="container"><main id="content"' + columns + ">"
+        : '<div class="kit-frame-box"><main id="main-content"' + columns + ">") +
       demo.innerHTML +
       // The previous template's script hangs its Back to Top button on #nav
       (cascade ? '</main><nav id="nav" hidden><ul></ul></nav></div>' : "</main></div>") +
@@ -1557,68 +1618,8 @@ document.querySelectorAll("[data-kit-suggest]").forEach(function (input) {
       frameDemo(demo, false);
     });
 
-  // The switch is a row of the kit's tabs over the variants, its panels;
-  // every row is named kit-markup, so they all switch together, and the kit
-  // remembers the choice across pages
-  var LABELS = { drupal: "Drupal", cascade: "Cascade" };
-  // A Cascade example with no Drupal markup gets the same switch, with a
-  // Drupal tab that says so, or names the Drupal component (data-drupal="#id")
-  document.querySelectorAll('.kit-variant[data-markup="cascade"]').forEach(function (v) {
-    if (v.parentElement.classList.contains("kit-variants")) return;
-    var set = document.createElement("div");
-    set.className = "kit-variants";
-    var none = document.createElement("div");
-    none.className = "kit-variant";
-    none.dataset.markup = "drupal";
-    var note = document.createElement("p");
-    note.className = "kit-markup-note";
-    note.textContent = "Not in the Drupal markup yet.";
-    var drupal = v.dataset.drupal && document.getElementById(v.dataset.drupal.slice(1));
-    if (drupal) {
-      var name = drupal.cloneNode(true);
-      name.querySelectorAll(".kit-where").forEach(function (el) {
-        el.remove();
-      });
-      note.innerHTML =
-        'In the Drupal markup, see <a href="' +
-        v.dataset.drupal +
-        '">' +
-        name.textContent.trim() +
-        "</a>.";
-    }
-    none.appendChild(note);
-    v.before(set);
-    set.append(none, v);
-  });
-  document.querySelectorAll(".kit-variants").forEach(function (set, n) {
-    var row = document.createElement("div");
-    row.className = "cmu-Tabs kit-markup-tabs";
-    row.setAttribute("role", "tablist");
-    row.setAttribute("aria-label", "Markup");
-    row.setAttribute("data-cmu-tabs", "kit-markup");
-    set.querySelectorAll(":scope > .kit-variant").forEach(function (v, i) {
-      v.id = v.id || "kit-markup-" + n + "-" + v.dataset.markup;
-      v.setAttribute("role", "tabpanel");
-      v.hidden = i > 0;
-      var tab = document.createElement("button");
-      tab.type = "button";
-      tab.id = v.id + "-tab";
-      tab.setAttribute("role", "tab");
-      tab.setAttribute("aria-controls", v.id);
-      tab.setAttribute("aria-selected", i ? "false" : "true");
-      tab.setAttribute("data-cmu-tab", v.dataset.markup);
-      tab.textContent = LABELS[v.dataset.markup];
-      v.setAttribute("aria-labelledby", tab.id);
-      row.appendChild(tab);
-    });
-    set.prepend(row);
-  });
-  // A framed example laid out while hidden has no width to fit; fit it again
-  // when its tab opens
-  document.addEventListener("click", function (e) {
-    if (e.target.closest && e.target.closest(".kit-markup-tabs [role=tab]"))
-      window.dispatchEvent(new Event("resize"));
-  });
+  // An example with both markups starts on the reader's CMS
+  showMarkup(cmsChoice());
 })();
 
 // The Split Hero's color swap: radio buttons under the example recolor its

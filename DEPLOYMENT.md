@@ -35,4 +35,4 @@ previous version and its files or hashes.
 ### Serve the Docs
 
 The docs are static. Copy `docs/` to the site's root, then add the kit's
-`css/` and `js/` beside it, as `npm run docs` serves them locally.
+`css/` and `js/` beside it, as `make run` serves them locally.

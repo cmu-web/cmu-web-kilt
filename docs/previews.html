@@ -357,9 +357,9 @@
 
               <h2 id="tags">
                 Open Graph Tags
-                <span class="kit-where"
+                <span class="kit-where cmu-Pills"
                   ><span
-                    class="kit-where-template"
+                    class="kit-where-template cmu-Pill"
                     title="In the template's main stylesheet and script; nothing from the kit"
                     >Template</span
                   ></span
@@ -371,7 +371,7 @@
                 <code>&lt;head&gt;</code>. This example is for a team registration page:
               </p>
               <pre
-                class="kit-code"
+                class="kit-code cmu-Snippet"
                 data-kit-demo-code
               ><code>&lt;meta property="og:site_name" content="Spring Carnival Sweepstakes"&gt;
 &lt;meta property="og:title" content="Register a Team - Spring Carnival Sweepstakes"&gt;
@@ -427,7 +427,7 @@
                   <code>public/images/preview.jpg</code>.
                 </p>
                 <pre
-                  class="kit-code"
+                  class="kit-code cmu-Snippet"
                 ><code>&lt;%# app/views/layouts/application.html.erb, in &lt;head&gt; %&gt;
 &lt;% site = "Spring Carnival Sweepstakes" %&gt;
 &lt;% base = Rails.configuration.x.public_url %&gt;
@@ -451,7 +451,7 @@
                   every template. The image goes in your static files.
                 </p>
                 <pre
-                  class="kit-code"
+                  class="kit-code cmu-Snippet"
                 ><code>{# templates/base.html, in &lt;head&gt;; {% load static %} at the top #}
 &lt;meta property="og:site_name" content="Spring Carnival Sweepstakes"&gt;
 &lt;meta property="og:title" content="{% if page_title %}{{ page_title }} - {% endif %}Spring Carnival Sweepstakes"&gt;
@@ -473,7 +473,7 @@
                   in its own <code>&lt;svelte:head&gt;</code>. The image goes in
                   <code>static/images</code>.
                 </p>
-                <pre class="kit-code"><code>&lt;!-- src/routes/+layout.svelte --&gt;
+                <pre class="kit-code cmu-Snippet"><code>&lt;!-- src/routes/+layout.svelte --&gt;
 &lt;script&gt;
   import { page } from "$app/state";
   const base = "https://buggy.andrew.cmu.edu";
@@ -508,7 +508,7 @@
                   writes the <code>&lt;head&gt;</code> there.
                 </p>
                 <pre
-                  class="kit-code"
+                  class="kit-code cmu-Snippet"
                 ><code>&lt;!-- index.html, in &lt;head&gt;: the same for every page --&gt;
 &lt;meta property="og:site_name" content="Spring Carnival Sweepstakes"&gt;
 &lt;meta property="og:title" content="Spring Carnival Sweepstakes"&gt;
@@ -532,7 +532,7 @@
                   <code>&lt;head&gt;</code> there.
                 </p>
                 <pre
-                  class="kit-code"
+                  class="kit-code cmu-Snippet"
                 ><code>&lt;!-- index.html, in &lt;head&gt;: the same for every page --&gt;
 &lt;meta property="og:site_name" content="Spring Carnival Sweepstakes"&gt;
 &lt;meta property="og:title" content="Spring Carnival Sweepstakes"&gt;
@@ -573,15 +573,13 @@
               </ul>
               <h3 id="in-an-app">In an App</h3>
               <p>
-                An app writes every tag itself, and its previews are only as good as its layout. Put
-                the tags in the one layout every page uses, filled in from each page, so no page
-                goes out without them.
+                Put the preview tags in the app's shared layout so every page includes them. Set the
+                title and description in each view.
               </p>
               <ul class="cmu-Checks">
                 <li>
-                  <strong>Give every page a description:</strong> Make it part of what a page must
-                  set, as a title is, and use the app's own one-sentence description as the
-                  fallback.
+                  <strong>Give every page a description:</strong> Require a description alongside
+                  the page title. Use the app's one-sentence description as a fallback.
                 </li>
                 <li>
                   <strong>Build addresses from one setting:</strong> Keep the app's public address,
@@ -623,7 +621,9 @@
                 a blog post, an announcement or a recap of an event. Give it the type, its date and
                 its author, so previews can show when it was published:
               </p>
-              <pre class="kit-code"><code>&lt;meta property="og:type" content="article"&gt;
+              <pre
+                class="kit-code cmu-Snippet"
+              ><code>&lt;meta property="og:type" content="article"&gt;
 &lt;meta property="article:published_time" content="2027-01-11T09:00:00-05:00"&gt;
 &lt;meta property="article:modified_time" content="2027-01-12T14:30:00-05:00"&gt;
 &lt;meta property="article:author" content="Margaret Morrison"&gt;
@@ -645,6 +645,7 @@
               </ul>
 
               <h2 id="check">Check a Preview</h2>
+              <p>Before you share a page, see the preview people will get:</p>
               <ul class="cmu-Checks">
                 <li>
                   <strong>Check the published page, signed out:</strong> Paste its address into a
@@ -673,14 +674,24 @@
               <div class="Common flush">
                 <h3 class="h3">Carnegie&nbsp;Mellon Web&nbsp;Kilt</h3>
                 <p>Tailored to the CMU web template</p>
-                <p>
-                  <a
-                    class="link-underline external"
-                    href="https://github.com/cmu-web/cmu-web-kilt/issues"
+              </div>
+              <ul class="Router">
+                <li>
+                  <a class="external" href="https://github.com/cmu-web/cmu-web-kilt/issues"
                     >Ask a Question or Report a Problem</a
                   >
-                </p>
-              </div>
+                </li>
+                <li>
+                  <a class="external" href="https://github.com/cmu-web/cmu-web-kilt"
+                    >See the Code on GitHub</a
+                  >
+                </li>
+                <li>
+                  <a class="external" href="https://cmu-web.andrew.cmu.edu/"
+                    >See More CMU Web Projects</a
+                  >
+                </li>
+              </ul>
             </div>
           </div>
         </div>
@@ -735,18 +746,18 @@
             </ul>
           </div>
           <div>
-            <p><a href="content.html">Content</a></p>
+            <p>Components</p>
             <ul>
+              <li><a href="content.html">Content</a></li>
               <li><a href="people.html">People</a></li>
               <li><a href="news.html">News and Events</a></li>
-              <li><a href="gallery.html">Gallery</a></li>
+              <li><a href="lists.html">Lists and Tables</a></li>
             </ul>
           </div>
           <div>
             <p>Apps</p>
             <ul>
               <li><a href="forms.html">Forms</a></li>
-              <li><a href="lists.html">Lists and Tables</a></li>
               <li><a href="messages.html">Messages and Progress</a></li>
               <li><a href="accounts.html">Accounts</a></li>
             </ul>

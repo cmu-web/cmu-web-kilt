@@ -261,6 +261,7 @@
                   <li><a href="#sections">Stacking Sections</a></li>
                   <li><a href="#rule-top">Section Headings With a Line</a></li>
                   <li><a href="#section">Section</a></li>
+                  <li><a href="#common">Text Block</a></li>
                   <li><a href="#section-colors">Section Colors</a></li>
                   <li><a href="#panel">Panel</a></li>
                   <li><a href="#paths">Path Cards</a></li>
@@ -302,9 +303,9 @@
             <div class="Common flush">
               <h2 id="sections">
                 Stacking Sections
-                <span class="kit-where"
+                <span class="kit-where cmu-Pills"
                   ><span
-                    class="kit-where-template"
+                    class="kit-where-template cmu-Pill"
                     title="In the template's main stylesheet and script; nothing from the kit"
                     >Template</span
                   ></span
@@ -317,7 +318,7 @@
                 below sit in boxes only to show them here. In Cascade, each is a content section of
                 its own (Content, Grid, Slideshow or Wide).
               </p>
-              <pre class="kit-code"><code>&lt;main id="content"&gt;
+              <pre class="kit-code cmu-Snippet"><code>&lt;main id="content"&gt;
   &lt;div class="breadcrumbs"&gt; &hellip; &lt;/div&gt;
   &lt;div class="content"&gt; &hellip; &lt;/div&gt;
   &lt;div class="grid column2 red invert"&gt; &hellip; &lt;/div&gt;
@@ -337,9 +338,9 @@
 
               <h2 id="rule-top">
                 Section Headings With a Line
-                <span class="kit-where"
+                <span class="kit-where cmu-Pills"
                   ><span
-                    class="kit-where-template"
+                    class="kit-where-template cmu-Pill"
                     title="In the template's main stylesheet and script; nothing from the kit"
                     >Template</span
                   ></span
@@ -374,16 +375,16 @@
 
               <h2 id="section">
                 Section
-                <span class="kit-where"
+                <span class="kit-where cmu-Pills"
                   ><span
-                    class="kit-where-template"
+                    class="kit-where-template cmu-Pill"
                     title="In the template's main stylesheet and script; nothing from the kit"
                     >Template</span
                   ></span
                 >
               </h2>
               <p>
-                In the new template's Drupal markup, each full-width part of a page is a
+                In the template's Drupal markup, each full-width part of a page is a
                 <code>Section</code>, straight inside <code>main</code>. It holds a
                 <code>Section__header</code> with the heading and an optional sentence, a
                 <code>Section__main</code> with the content and an optional
@@ -468,10 +469,52 @@
           </div>
           <div class="Section kit-text">
             <div class="Common flush">
+              <h2 id="common">
+                Text Block
+                <span class="kit-where cmu-Pills"
+                  ><span
+                    class="kit-where-template cmu-Pill"
+                    title="In the template's main stylesheet and script; nothing from the kit"
+                    >Template</span
+                  ></span
+                >
+              </h2>
+              <p>
+                <code>Common</code> is the template's wrapper for running text, such as a section's
+                paragraphs, a card's words or a sidebar box. Inside it, a link without a class is
+                red, bold and underlined (see <a href="content.html#link-styles">Link Styles</a>),
+                and <code>alignleft</code>, <code>alignright</code> or <code>aligncenter</code> on
+                an image sets it beside or between the paragraphs. Straight inside
+                <code>main</code>, it's a narrow column for reading. Add <code>flush</code> to drop
+                the space above its first child and below its last.
+              </p>
+              <p class="kit-classes">
+                <code>Common</code>, <code>flush</code>, <code>alignleft</code>,
+                <code>alignright</code>, <code>aligncenter</code>
+              </p>
+              <p>A section's text, with a link and a photo on the right:</p>
+            </div>
+          </div>
+          <div class="kit-variant" data-markup="drupal">
+            <!-- prettier-ignore -->
+            <div class="kit-demo">
+<section class="Section">
+  <div class="Common flush">
+    <img class="alignright" src="https://placemellon.andrew.cmu.edu/600/400?category=campus" width="600" height="400" alt="">
+    <p>Each team enters a driver and five pushers, who push the buggy up the hills in a relay. Teams register by Feb. 6.</p>
+    <p>Before you register, read the <a href="#common">race rules</a> and the safety checklist every buggy has to pass.</p>
+  </div>
+</section>
+</div>
+          </div>
+          <div class="Section kit-text">
+            <div class="Common flush">
               <h2 id="section-colors">
                 Section Colors
-                <span class="kit-where"
-                  ><span class="kit-where-cms" title="Requires cmu-cms.css">CMS</span></span
+                <span class="kit-where cmu-Pills"
+                  ><span class="kit-where-cms cmu-Pill cmu-Pill--blue" title="Requires cmu-cms.css"
+                    >CMS</span
+                  ></span
                 >
               </h2>
               <p>
@@ -480,9 +523,10 @@
                 Thread), <code>Section--blue</code> (Blue Thread) and <code>Section--red</code>
                 (Carnegie Red). The words are black on yellow and green and white on blue and red,
                 and links, buttons, the call to action, focus rings and date tags follow them. The
-                call to action's red tile turns black on yellow and green and white on blue and red.
-                The names are the template's style; its stylesheet doesn't have them yet, so the kit
-                supplies them. Use one yellow, green, blue or red section on a page at most; see
+                call to action's red tile turns black on yellow and green and white on blue and red,
+                with its arrow in the section's color. The names are the template's style; its
+                stylesheet doesn't have them yet, so the kit supplies them. Use one yellow, green,
+                blue or red section on a page at most; see
                 <a href="conventions.html#colors">Colors</a>.
               </p>
               <p class="kit-classes">
@@ -577,8 +621,10 @@
               <span id="grid"></span>
               <h2 id="panel">
                 Panel
-                <span class="kit-where"
-                  ><span class="kit-where-cms" title="Requires cmu-cms.css">CMS</span></span
+                <span class="kit-where cmu-Pills"
+                  ><span class="kit-where-cms cmu-Pill cmu-Pill--blue" title="Requires cmu-cms.css"
+                    >CMS</span
+                  ></span
                 >
               </h2>
               <p>
@@ -649,19 +695,19 @@
         <div class="grid column3 grey boxes">
           <h1>Ways to Get Started</h1>
           <div>
-            <h2>Write a Syllabus</h2>
-            <p>Communicate expectations, policies and a roadmap for the course.</p>
-            <div class="Buttons Buttons--alt"><a class="Button" href="#panel">See Syllabus Strategies</a></div>
+            <h2>Register a Team</h2>
+            <p>Any student organization can enter a team, with a driver and five pushers.</p>
+            <div class="Buttons Buttons--alt"><a class="Button" href="#panel">Register Your Team</a></div>
           </div>
           <div>
-            <h2>Design a Course</h2>
-            <p>Set learning objectives and align assessments with them.</p>
-            <div class="Buttons Buttons--alt"><a class="Button" href="#panel">See Course Design Strategies</a></div>
+            <h2>Book a Practice Roll</h2>
+            <p>Early weekend mornings on the Schenley Park course, by the hour.</p>
+            <div class="Buttons Buttons--alt"><a class="Button" href="#panel">Book a Roll</a></div>
           </div>
           <div>
-            <h2>Teach It</h2>
-            <p>Strategies for the classroom, in person and online.</p>
-            <div class="Buttons Buttons--alt"><a class="Button" href="#panel">See Strategies</a></div>
+            <h2>Learn the Course</h2>
+            <p>A map of the course, from the Hill 1 start to the finish line.</p>
+            <div class="Buttons Buttons--alt"><a class="Button" href="#panel">See the Course Map</a></div>
           </div>
         </div>
       </div>
@@ -791,8 +837,10 @@
             <div class="Common flush">
               <h2 id="paths">
                 Path Cards
-                <span class="kit-where"
-                  ><span class="kit-where-cms" title="Requires cmu-cms.css">CMS</span></span
+                <span class="kit-where cmu-Pills"
+                  ><span class="kit-where-cms cmu-Pill cmu-Pill--blue" title="Requires cmu-cms.css"
+                    >CMS</span
+                  ></span
                 >
               </h2>
               <p>
@@ -812,30 +860,32 @@
               <div class="kit-demo">
         <div class="cmu-Paths">
           <a class="cmu-Paths__item" href="#paths">
-            <span class="text-eyebrow">Students</span>
-            <strong>Find a Syllabus</strong>
-            <span>Search by course number, title or instructor.</span>
-            <span class="Button Button--alt">See How to Browse</span>
+            <span class="text-eyebrow">Spectators</span>
+            <strong>Watch the Races</strong>
+            <span>Find the heat schedule and the best spots along the course.</span>
+            <span class="Button Button--alt">See the Heat Schedule</span>
           </a>
           <a class="cmu-Paths__item" href="#paths">
-            <span class="text-eyebrow">Instructors</span>
-            <strong>Add Your Syllabus</strong>
-            <span>Upload a file on the web, or pick it from Canvas.</span>
-            <span class="Button Button--alt">Read the Instructor Guide</span>
+            <span class="text-eyebrow">Teams</span>
+            <strong>Enter Your Buggy</strong>
+            <span>Register your team and name your driver and pushers.</span>
+            <span class="Button Button--alt">Read the Team Guide</span>
           </a>
           <a class="cmu-Paths__item" href="#paths">
-            <span class="text-eyebrow">Administrators</span>
-            <strong>Track Your Department</strong>
-            <span>See what's missing and upload for many sections at once.</span>
-            <span class="Button Button--alt">Read the Quick-Start Guide</span>
+            <span class="text-eyebrow">Heat Chairs</span>
+            <strong>Run Race Day</strong>
+            <span>Check teams in, post roll times and keep the heats on schedule.</span>
+            <span class="Button Button--alt">Read the Heat Chair Guide</span>
           </a>
         </div>
       </div>
 
               <h2 id="flow">
                 How It Works
-                <span class="kit-where"
-                  ><span class="kit-where-cms" title="Requires cmu-cms.css">CMS</span></span
+                <span class="kit-where cmu-Pills"
+                  ><span class="kit-where-cms cmu-Pill cmu-Pill--blue" title="Requires cmu-cms.css"
+                    >CMS</span
+                  ></span
                 >
               </h2>
               <p>
@@ -846,17 +896,17 @@
               <!-- prettier-ignore -->
               <div class="kit-demo">
         <ol class="cmu-Flow">
-          <li><strong>Instructors add syllabi</strong>On the web or from Canvas.</li>
-          <li><strong>Departments fill the gaps</strong>Upload for many sections at once.</li>
-          <li><strong>Everyone can find them</strong>Search by course, semester or department.</li>
+          <li><strong>Teams register</strong>Name a driver and five pushers.</li>
+          <li><strong>Teams practice</strong>Book early weekend mornings on the course.</li>
+          <li><strong>Everyone races</strong>Heats run from the Hill 1 start to the finish line.</li>
         </ol>
       </div>
 
               <h2 id="i-want">
                 I Want To&hellip;
-                <span class="kit-where"
+                <span class="kit-where cmu-Pills"
                   ><span
-                    class="kit-where-template"
+                    class="kit-where-template cmu-Pill"
                     title="In the template's main stylesheet and script; nothing from the kit"
                     >Template</span
                   ></span
@@ -899,9 +949,9 @@
             <div class="Common flush">
               <h2 id="router-panel">
                 Router Panel
-                <span class="kit-where"
+                <span class="kit-where cmu-Pills"
                   ><span
-                    class="kit-where-template"
+                    class="kit-where-template cmu-Pill"
                     title="In the template's main stylesheet and script; nothing from the kit"
                     >Template</span
                   ></span
@@ -995,9 +1045,9 @@
               <span id="feature"></span>
               <h2 id="feature-panel">
                 Feature Panel
-                <span class="kit-where"
+                <span class="kit-where cmu-Pills"
                   ><span
-                    class="kit-where-template"
+                    class="kit-where-template cmu-Pill"
                     title="In the template's main stylesheet and script; nothing from the kit"
                     >Template</span
                   ></span
@@ -1010,8 +1060,8 @@
                 outline button, <code>Button</code>.
               </p>
               <p>
-                In the new template's Drupal markup it's a <code>FeaturePanel</code>: a gray text
-                box and the photo over an offset black block, which the template draws itself. Add
+                In the template's Drupal markup it's a <code>FeaturePanel</code>: a gray text box
+                and the photo over an offset black block, which the template draws itself. Add
                 <code>FeaturePanel--flip</code> to put the photo on the left, and
                 <code>FeaturePanel--alt</code> for a white text box over a light gray block on the
                 left. On phones the photo goes above the text.
@@ -1086,9 +1136,9 @@
               <span id="carousel"></span>
               <h2 id="image-carousel">
                 Image Carousel
-                <span class="kit-where"
+                <span class="kit-where cmu-Pills"
                   ><span
-                    class="kit-where-template"
+                    class="kit-where-template cmu-Pill"
                     title="In the template's main stylesheet and script; nothing from the kit"
                     >Template</span
                   ></span
@@ -1108,8 +1158,8 @@
               </p>
               <p>
                 The previous template's carousel (<code>js-flickityCustom</code> with
-                <code>grid column2</code> slides) isn't part of the new template; move its slides
-                into this one.
+                <code>grid column2</code> slides) isn't part of the template; move its slides into
+                this one.
               </p>
               <p class="kit-classes">
                 <code>ImageCarousel</code>, <code>ImageCarousel__slider</code>, <code>slider</code>,
@@ -1127,8 +1177,8 @@
             <figure class="Image">
               <img src="https://placemellon.andrew.cmu.edu/1600/900?category=classrooms" width="1600" height="900" alt="Placeholder photo of a Carnegie Mellon classroom.">
               <figcaption class="Common flush">
-                <h3 class="h4">Find a Syllabus Before You Register</h3>
-                <p>Every course section and its syllabus, from this semester back to 2015. <a href="#image-carousel">Browse syllabi</a>.</p>
+                <h3 class="h4">Every Roll Time Since 1920</h3>
+                <p>Every team's best time, year by year, in one place. <a href="#image-carousel">Browse roll times</a>.</p>
               </figcaption>
             </figure>
           </div>
@@ -1136,8 +1186,8 @@
             <figure class="Image">
               <img src="https://placemellon.andrew.cmu.edu/1600/900?category=life" width="1600" height="900" alt="Placeholder photo of Carnegie Mellon student life.">
               <figcaption class="Common flush">
-                <h3 class="h4">Office Hours Without the Line</h3>
-                <p>Join the queue from anywhere and see how many are ahead of you. <a href="#image-carousel">Join a queue</a>.</p>
+                <h3 class="h4">Practice Rolls Without the Wait</h3>
+                <p>Book a morning from anywhere and see which slots are still open. <a href="#image-carousel">Book a roll</a>.</p>
               </figcaption>
             </figure>
           </div>
@@ -1169,7 +1219,7 @@
               <div class="kit-cms" data-cms="Cascade">
                 <p class="cmu-label kit-cms-label">In Cascade</p>
                 <p>
-                  Not confirmed yet: the new template's Cascade setup for this carousel. Until it's
+                  Not confirmed yet: the template's Cascade setup for this carousel. Until it's
                   known, paste the HTML into a section's content.
                 </p>
               </div>
@@ -1177,12 +1227,16 @@
               <span id="timeline-gallery"></span>
               <h2 id="timeline-carousel">
                 Timeline Carousel
-                <span class="kit-where"
+                <span class="kit-where cmu-Pills"
                   ><span
-                    class="kit-where-template"
+                    class="kit-where-template cmu-Pill"
                     title="In the template's main stylesheet and script; nothing from the kit"
                     >Template</span
-                  ><span class="kit-where-script" title="Requires cmu-app.js">Script</span></span
+                  ><span
+                    class="kit-where-script cmu-Pill cmu-Pill--amber"
+                    title="Requires cmu-app.js"
+                    >Script</span
+                  ></span
                 >
               </h2>
               <p>
@@ -1280,9 +1334,14 @@
             <div class="Common flush">
               <h2 id="scroll-gallery">
                 Scroll Gallery
-                <span class="kit-where"
-                  ><span class="kit-where-cms" title="Requires cmu-cms.css">CMS</span
-                  ><span class="kit-where-script" title="Requires cmu-app.js">Script</span></span
+                <span class="kit-where cmu-Pills"
+                  ><span class="kit-where-cms cmu-Pill cmu-Pill--blue" title="Requires cmu-cms.css"
+                    >CMS</span
+                  ><span
+                    class="kit-where-script cmu-Pill cmu-Pill--amber"
+                    title="Requires cmu-app.js"
+                    >Script</span
+                  ></span
                 >
               </h2>
               <p>
@@ -1463,9 +1522,9 @@
             <div class="Common flush">
               <h2 id="circles">
                 Circle Photos
-                <span class="kit-where"
+                <span class="kit-where cmu-Pills"
                   ><span
-                    class="kit-where-template"
+                    class="kit-where-template cmu-Pill"
                     title="In the template's main stylesheet and script; nothing from the kit"
                     >Template</span
                   ></span
@@ -1487,8 +1546,8 @@
           <div>
             <img class="circle" src="images/scotty.png" alt="Scotty, standing in for a square photo." width="400" height="400">
           </div><div>
-            <h3>Students</h3>
-            <p>Join the queue for any of your courses, and see how many people are ahead of you.</p>
+            <h3>Teams</h3>
+            <p>Book a practice roll for your buggy, and see which mornings are still open.</p>
           </div>
         </div>
         <div class="content wide">
@@ -1498,8 +1557,8 @@
         </div>
         <div class="grid column2">
           <div>
-            <h3>Course Staff</h3>
-            <p>Open office hours, call the next student and see who's waiting.</p>
+            <h3>Heat Chairs</h3>
+            <p>Check teams in, start each heat and post the roll times.</p>
           </div><div>
             <img class="circle" src="images/scotty.png" alt="Scotty, standing in for a square photo." width="400" height="400">
           </div>
@@ -1510,12 +1569,14 @@
             <div class="Common flush">
               <h2 id="timeline">
                 Timeline Cards
-                <span class="kit-where"
+                <span class="kit-where cmu-Pills"
                   ><span
-                    class="kit-where-template"
+                    class="kit-where-template cmu-Pill"
                     title="In the template's main stylesheet and script; nothing from the kit"
                     >Template</span
-                  ><span class="kit-where-icons" title="Requires the Bootstrap Icons stylesheet"
+                  ><span
+                    class="kit-where-icons cmu-Pill"
+                    title="Requires the Bootstrap Icons stylesheet"
                     >Icons</span
                   ></span
                 >
@@ -1568,25 +1629,25 @@
             <!-- prettier-ignore -->
             <div class="kit-demo">
         <div class="grid column4 darkgrey boxes">
-          <h1>Spring 2027 Timeline</h1>
+          <h1>Sweepstakes 2027 Timeline</h1>
           <div>
             <div>
-              <i class="bi bi-flag" aria-hidden="true"></i><h2>Uploads Open</h2>
-              <p>Upload from the web or <a href="#timeline">from Canvas</a>, in any common file format, and replace it any time before classes end.</p>
+              <i class="bi bi-flag" aria-hidden="true"></i><h2>Entries Open</h2>
+              <p>Register your team <a href="#timeline">online</a>, name your driver and pushers, and change them any time before race week.</p>
             </div>
             <hr>
             <p class="aligncenter"><strong>Nov. 2, 2026</strong></p>
           </div>
           <div>
             <div>
-              <i class="bi bi-bell" aria-hidden="true"></i><h2>Reminders to Instructors</h2>
+              <i class="bi bi-bell" aria-hidden="true"></i><h2>Practice Rolls</h2>
             </div>
             <hr>
             <p class="aligncenter"><strong>Dec. 7-18, 2026</strong></p>
           </div>
           <div>
             <div>
-              <i class="bi bi-card-checklist" aria-hidden="true"></i><h2>Syllabi Due</h2>
+              <i class="bi bi-card-checklist" aria-hidden="true"></i><h2>Entries Due</h2>
               <div class="Buttons Buttons--alt"><a class="Button" href="#timeline">See What's Due</a></div>
             </div>
             <hr>
@@ -1594,7 +1655,7 @@
           </div>
           <div>
             <div>
-              <i class="bi bi-calendar-event" aria-hidden="true"></i><h2>Classes End</h2>
+              <i class="bi bi-calendar-event" aria-hidden="true"></i><h2>Race Day</h2>
             </div>
             <hr>
             <p class="aligncenter"><strong>May 7, 2027</strong></p>
@@ -1606,9 +1667,9 @@
             <div class="Common flush">
               <h2 id="photos">
                 Photo Grid
-                <span class="kit-where"
+                <span class="kit-where cmu-Pills"
                   ><span
-                    class="kit-where-template"
+                    class="kit-where-template cmu-Pill"
                     title="In the template's main stylesheet and script; nothing from the kit"
                     >Template</span
                   ></span
@@ -1691,8 +1752,10 @@
             <div class="Common flush">
               <h2 id="testimonial">
                 Testimonial
-                <span class="kit-where"
-                  ><span class="kit-where-cms" title="Requires cmu-cms.css">CMS</span></span
+                <span class="kit-where cmu-Pills"
+                  ><span class="kit-where-cms cmu-Pill cmu-Pill--blue" title="Requires cmu-cms.css"
+                    >CMS</span
+                  ></span
                 >
               </h2>
               <p>
@@ -1784,8 +1847,8 @@
           </div>
           <div class="Section kit-text">
             <div class="Common flush">
-              <h3 id="testimonial-black">On a Black Section</h3>
-              <p>A quote without a photo, in a <code>Section--black</code> section:</p>
+              <h3 id="testimonial-black">Without a Photo</h3>
+              <p>A quote without a photo, here in a <code>Section--black</code> section:</p>
             </div>
           </div>
           <div class="kit-variant" data-markup="drupal">
@@ -1813,9 +1876,9 @@
               <span id="stats"></span>
               <h2 id="stat-panel">
                 Stat Panel
-                <span class="kit-where"
+                <span class="kit-where cmu-Pills"
                   ><span
-                    class="kit-where-template"
+                    class="kit-where-template cmu-Pill"
                     title="In the template's main stylesheet and script; nothing from the kit"
                     >Template</span
                   ></span
@@ -1830,10 +1893,6 @@
               <p class="kit-classes">
                 <code>StatPanel</code>, <code>StatPanel__item</code>, <code>text-stat</code>,
                 <code>text-stat--lg</code>
-              </p>
-              <p class="kit-markup-note">
-                <span class="cmu-label">Drupal Markup</span> In the Drupal stylesheet only;
-                <code>cascade.css</code> has no equivalent.
               </p>
             </div>
           </div>
@@ -1873,12 +1932,16 @@
             <div class="Common flush">
               <h2 id="count-up">
                 Count-Up Numbers
-                <span class="kit-where"
+                <span class="kit-where cmu-Pills"
                   ><span
-                    class="kit-where-template"
+                    class="kit-where-template cmu-Pill"
                     title="In the template's main stylesheet and script; nothing from the kit"
                     >Template</span
-                  ><span class="kit-where-script" title="Requires cmu-app.js">Script</span></span
+                  ><span
+                    class="kit-where-script cmu-Pill cmu-Pill--amber"
+                    title="Requires cmu-app.js"
+                    >Script</span
+                  ></span
                 >
               </h2>
               <p>
@@ -1910,10 +1973,6 @@
               </p>
               <p class="kit-classes">
                 <code>text-stat</code>, <code>data-count</code>, <code>data-count-start</code>
-              </p>
-              <p class="kit-markup-note">
-                <span class="cmu-label">Drupal Markup</span> In the Drupal stylesheet only;
-                <code>cascade.css</code> has no equivalent.
               </p>
             </div>
           </div>
@@ -1956,9 +2015,9 @@
             <div class="Common flush">
               <h2 id="cta-panel">
                 Call-to-Action Panel
-                <span class="kit-where"
+                <span class="kit-where cmu-Pills"
                   ><span
-                    class="kit-where-template"
+                    class="kit-where-template cmu-Pill"
                     title="In the template's main stylesheet and script; nothing from the kit"
                     >Template</span
                   ></span
@@ -1971,10 +2030,6 @@
               </p>
               <p class="kit-classes">
                 <code>CTAPanel</code>, <code>CTAPanel--alt</code>, <code>theme-dark</code>
-              </p>
-              <p class="kit-markup-note">
-                <span class="cmu-label">Drupal Markup</span> In the Drupal stylesheet only;
-                <code>cascade.css</code> has no equivalent.
               </p>
               <h3 id="cta-panel-default">Box Beside the Photo</h3>
               <p>The box over one side of the photo:</p>
@@ -2023,9 +2078,9 @@
             <div class="Common flush">
               <h2 id="research-panels">
                 Research Panels
-                <span class="kit-where"
+                <span class="kit-where cmu-Pills"
                   ><span
-                    class="kit-where-template"
+                    class="kit-where-template cmu-Pill"
                     title="In the template's main stylesheet and script; nothing from the kit"
                     >Template</span
                   ></span
@@ -2043,10 +2098,6 @@
                 <code>ResearchPanel--flip</code>, <code>ResearchPanel__fact</code>,
                 <code>ResearchPanel__stat</code>, <code>text-eyebrow</code>, the kit's
                 <code>cmu-Countdown cmu-small</code> (CMS, Script)
-              </p>
-              <p class="kit-markup-note">
-                <span class="cmu-label">Drupal Markup</span> In the Drupal stylesheet only;
-                <code>cascade.css</code> has no equivalent.
               </p>
               <h3 id="research-panels-one">One Panel</h3>
               <p>One panel, its number counting up:</p>
@@ -2208,9 +2259,9 @@
             <div class="Common flush">
               <h2 id="year-cards">
                 Year Cards
-                <span class="kit-where"
+                <span class="kit-where cmu-Pills"
                   ><span
-                    class="kit-where-template"
+                    class="kit-where-template cmu-Pill"
                     title="In the template's main stylesheet and script; nothing from the kit"
                     >Template</span
                   ></span
@@ -2225,10 +2276,6 @@
               <p class="kit-classes">
                 <code>Panel</code>, <code>Panel__grid--2</code>, <code>Panel__grid--3</code>,
                 <code>Panel__item</code>, <code>Panel__heading</code>
-              </p>
-              <p class="kit-markup-note">
-                <span class="cmu-label">Drupal Markup</span> In the Drupal stylesheet only;
-                <code>cascade.css</code> has no equivalent.
               </p>
               <h3 id="year-cards-three">Three Across</h3>
               <p>Three years in a row:</p>
@@ -2310,9 +2357,9 @@
             <div class="Common flush">
               <h2 id="testimonial-stats">
                 Testimonial With Stats
-                <span class="kit-where"
+                <span class="kit-where cmu-Pills"
                   ><span
-                    class="kit-where-template"
+                    class="kit-where-template cmu-Pill"
                     title="In the template's main stylesheet and script; nothing from the kit"
                     >Template</span
                   ></span
@@ -2325,10 +2372,6 @@
               <p class="kit-classes">
                 <code>TestimonialStats</code>, <code>TestimonialStats__card</code>,
                 <code>TestimonialStats__list</code>
-              </p>
-              <p class="kit-markup-note">
-                <span class="cmu-label">Drupal Markup</span> In the Drupal stylesheet only;
-                <code>cascade.css</code> has no equivalent.
               </p>
             </div>
           </div>
@@ -2361,9 +2404,9 @@
               <span id="split-background"></span>
               <h2 id="visual-router">
                 Visual Router
-                <span class="kit-where"
+                <span class="kit-where cmu-Pills"
                   ><span
-                    class="kit-where-template"
+                    class="kit-where-template cmu-Pill"
                     title="In the template's main stylesheet and script; nothing from the kit"
                     >Template</span
                   ></span
@@ -2419,7 +2462,7 @@
         <div class="VisualRouter__image"><figure class="Image"><img src="https://placemellon.andrew.cmu.edu/768/512?category=classrooms" width="768" height="512" alt="Placeholder photo of a Carnegie Mellon classroom."></figure></div>
         <blockquote>
           <p>I book practice rolls for every team, and each one has a slot by Monday.</p>
-          <cite><strong>Andrew Carnegie</strong><br>Instructor, Heinz College</cite>
+          <cite><strong>Andrew Carnegie</strong><br>Heat Chair, Heinz College</cite>
         </blockquote>
       </div>
       <div class="VisualRouter__item">
@@ -2508,8 +2551,10 @@
             <div class="Common flush">
               <h2 id="split">
                 Text With a Screenshot
-                <span class="kit-where"
-                  ><span class="kit-where-cms" title="Requires cmu-cms.css">CMS</span></span
+                <span class="kit-where cmu-Pills"
+                  ><span class="kit-where-cms cmu-Pill cmu-Pill--blue" title="Requires cmu-cms.css"
+                    >CMS</span
+                  ></span
                 >
               </h2>
               <p>
@@ -2540,8 +2585,10 @@
 
               <h2 id="annotated">
                 Annotated Image
-                <span class="kit-where"
-                  ><span class="kit-where-cms" title="Requires cmu-cms.css">CMS</span></span
+                <span class="kit-where cmu-Pills"
+                  ><span class="kit-where-cms cmu-Pill cmu-Pill--blue" title="Requires cmu-cms.css"
+                    >CMS</span
+                  ></span
                 >
               </h2>
               <p>
@@ -2609,8 +2656,10 @@
 
               <h2 id="qa">
                 FAQ Teaser
-                <span class="kit-where"
-                  ><span class="kit-where-cms" title="Requires cmu-cms.css">CMS</span></span
+                <span class="kit-where cmu-Pills"
+                  ><span class="kit-where-cms cmu-Pill cmu-Pill--blue" title="Requires cmu-cms.css"
+                    >CMS</span
+                  ></span
                 >
               </h2>
               <p>
@@ -2623,12 +2672,12 @@
               <div class="kit-demo">
         <div class="cmu-FaqTeaser">
           <div>
-            <h3>Who Can See My Question?</h3>
-            <p>Only your course's staff. Other students see just how many are ahead of them.</p>
+            <h3>Who Can See Our Roll Time?</h3>
+            <p>Everyone, once the heat chair posts it after the heat.</p>
           </div>
           <div>
-            <h3>Can I Leave the Queue?</h3>
-            <p>Yes, at any time. Your place goes to the next person.</p>
+            <h3>Can We Cancel a Practice Roll?</h3>
+            <p>Yes, at any time. Your slot goes to the next team.</p>
           </div>
         </div>
         <div class="Buttons Buttons--alt"><a class="Button" href="#qa">See All Questions</a></div>
@@ -2639,9 +2688,9 @@
             <div class="Common flush">
               <h2 id="faq-lead-in">
                 FAQ Lead-In
-                <span class="kit-where"
+                <span class="kit-where cmu-Pills"
                   ><span
-                    class="kit-where-template"
+                    class="kit-where-template cmu-Pill"
                     title="In the template's main stylesheet and script; nothing from the kit"
                     >Template</span
                   ></span
@@ -2680,9 +2729,9 @@
             <div class="Common flush">
               <h2 id="big-buttons">
                 Big Buttons
-                <span class="kit-where"
+                <span class="kit-where cmu-Pills"
                   ><span
-                    class="kit-where-template"
+                    class="kit-where-template cmu-Pill"
                     title="In the template's main stylesheet and script; nothing from the kit"
                     >Template</span
                   ></span
@@ -2717,9 +2766,9 @@
               <div class="kit-demo">
         <div class="grid column2">
           <div>
-            <h2 class="aligncenter"><a class="Button Button--filled cmu-wide" href="#big-buttons">Have a Question? Join the Queue</a></h2>
+            <h2 class="aligncenter"><a class="Button Button--filled cmu-wide" href="#big-buttons">New to Buggy? Register a Team</a></h2>
           </div><div>
-            <h2 class="aligncenter"><a class="Button Button--filled cmu-wide" href="#big-buttons">Course Staff? Open Office Hours</a></h2>
+            <h2 class="aligncenter"><a class="Button Button--filled cmu-wide" href="#big-buttons">Heat Chair? Post Roll Times</a></h2>
           </div>
         </div>
       </div>
@@ -2729,9 +2778,9 @@
             <div class="Common flush">
               <h2 id="bar">
                 Section Bar
-                <span class="kit-where"
+                <span class="kit-where cmu-Pills"
                   ><span
-                    class="kit-where-template"
+                    class="kit-where-template cmu-Pill"
                     title="In the template's main stylesheet and script; nothing from the kit"
                     >Template</span
                   ></span
@@ -2821,9 +2870,9 @@
               <span id="announcements"></span>
               <h2 id="timely-update">
                 Timely Update
-                <span class="kit-where"
+                <span class="kit-where cmu-Pills"
                   ><span
-                    class="kit-where-template"
+                    class="kit-where-template cmu-Pill"
                     title="In the template's main stylesheet and script; nothing from the kit"
                     >Template</span
                   ></span
@@ -2900,7 +2949,7 @@
               <div class="kit-demo">
         <div class="content wide darkgrey invert">
           <div>
-            <p><strong>Students: this page is for instructors and department administrators. Syllabi are available in <a href="#timely-update">the syllabus registry</a>.</strong></p>
+            <p><strong>Spectators: this page is for teams and heat chairs. The heat schedule is on <a href="#timely-update">the race day page</a>.</strong></p>
           </div>
         </div>
       </div>
@@ -2919,7 +2968,7 @@
 <section class="Update theme-dark flush">
   <div class="Common flush">
     <h2 class="h4">Finals Week</h2>
-    <p>Office hours follow a reduced schedule from May 4 to 12.</p>
+    <p>Practice rolls follow a reduced schedule from May 4 to 12.</p>
   </div>
   <div class="Buttons Buttons--alt"><a class="Button" href="#timely-update">See the Schedule</a></div>
 </section>
@@ -2930,7 +2979,7 @@
               <div class="kit-demo">
         <div class="content wide gold">
           <div>
-            <p><strong>Finals Week:</strong> Office hours follow <a href="#timely-update">a reduced schedule</a> from May 4 to 12.</p>
+            <p><strong>Finals Week:</strong> Practice rolls follow <a href="#timely-update">a reduced schedule</a> from May 4 to 12.</p>
           </div>
         </div>
       </div>
@@ -3005,20 +3054,19 @@
             <div class="Common flush">
               <h2 id="alerts">
                 Alerts
-                <span class="kit-where"
+                <span class="kit-where cmu-Pills"
                   ><span
-                    class="kit-where-template"
+                    class="kit-where-template cmu-Pill"
                     title="In the template's main stylesheet and script; nothing from the kit"
                     >Template</span
                   ></span
                 >
               </h2>
               <p>
-                A strip across the very top of every page of a site, above the skip link and the
-                header, for something urgent: a closure, an outage, a deadline moved. An alert is
-                for the whole site, first in the <code>&lt;body&gt;</code>, and comes down when it's
-                over; for a notice on one page, under its breadcrumbs, use a
-                <a href="#timely-update">timely update</a>.
+                Use a sitewide alert for an urgent change, such as a closure, an outage or a new
+                deadline. Put it first in the <code>&lt;body&gt;</code>, above the skip link and
+                header. Remove it when the notice expires. For a notice on one page, use a
+                <a href="#timely-update">timely update</a> under the breadcrumbs.
               </p>
               <p>
                 The primary alert (<code>Alert--primary theme-dark</code>) is red, with the
@@ -3075,9 +3123,9 @@
             <div class="Common flush">
               <h2 id="link-bank">
                 Link Bank
-                <span class="kit-where"
+                <span class="kit-where cmu-Pills"
                   ><span
-                    class="kit-where-template"
+                    class="kit-where-template cmu-Pill"
                     title="In the template's main stylesheet and script; nothing from the kit"
                     >Template</span
                   ></span
@@ -3137,9 +3185,9 @@
           <div>
             <div class="nav-list">
               <ul>
-                <li><a href="#link-bank">Join a Queue</a></li>
-                <li><a href="#link-bank">For Students</a></li>
-                <li><a href="#link-bank">For Course Staff</a></li>
+                <li><a href="#link-bank">Enter a Team</a></li>
+                <li><a href="#link-bank">For Drivers</a></li>
+                <li><a href="#link-bank">For Heat Chairs</a></li>
               </ul>
             </div>
           </div>
@@ -3154,8 +3202,8 @@
           <div>
             <div class="nav-list">
               <ul>
-                <li><a href="#link-bank">Teach, Learn, Innovate</a></li>
-                <li><a href="#link-bank">Course Schedule</a></li>
+                <li><a href="#link-bank">Race Day</a></li>
+                <li><a href="#link-bank">Heat Schedule</a></li>
               </ul>
             </div>
           </div>
@@ -3169,18 +3217,18 @@
               <span id="router"></span>
               <h2 id="router-list">
                 Router List
-                <span class="kit-where"
+                <span class="kit-where cmu-Pills"
                   ><span
-                    class="kit-where-template"
+                    class="kit-where-template cmu-Pill"
                     title="In the template's main stylesheet and script; nothing from the kit"
                     >Template</span
                   ></span
                 >
               </h2>
               <p>
-                The new template's list of links that each lead somewhere bigger: a line between
-                each, with an arrow that moves on hover. Use it in a column of a grid, under a small
-                heading, for three to six places people go from this page.
+                Use a router for three to six related destinations under a short heading in a grid
+                column. The template separates the links with rules and gives each link an arrow
+                that moves on hover.
               </p>
               <p>
                 For a longer list that's the main way into a page's topics, such as a set of alerts
@@ -3214,7 +3262,7 @@
         </ul>
       </div>
       <div class="Panel__item flush">
-        <h2 class="h5">For Instructors</h2>
+        <h2 class="h5">For Heat Chairs</h2>
         <ul class="Router">
           <li><a href="#router-list">Heat Schedule</a></li>
           <li><a href="#router-list">Practice Rolls</a></li>
@@ -3255,7 +3303,7 @@
             </ul>
           </div>
           <div>
-            <h2 class="h5">For Instructors</h2>
+            <h2 class="h5">For Heat Chairs</h2>
             <ul class="Router">
               <li><a href="#router-list">Heat Schedule</a></li>
               <li><a href="#router-list">Practice Rolls</a></li>
@@ -3276,10 +3324,6 @@
             <div class="Common flush">
               <h3 id="router-list-columns">In Two Columns</h3>
               <p>One list under a section heading, two columns wide:</p>
-              <p class="kit-markup-note">
-                <span class="cmu-label">Drupal Markup</span> In the Drupal stylesheet only;
-                <code>cascade.css</code> has no equivalent.
-              </p>
             </div>
           </div>
           <div class="kit-variant" data-markup="drupal">
@@ -3310,9 +3354,9 @@
             <div class="Common flush">
               <h2 id="prefooter">
                 PreFooter
-                <span class="kit-where"
+                <span class="kit-where cmu-Pills"
                   ><span
-                    class="kit-where-template"
+                    class="kit-where-template cmu-Pill"
                     title="In the template's main stylesheet and script; nothing from the kit"
                     >Template</span
                   ></span
@@ -3405,9 +3449,9 @@
             <div class="Common flush">
               <h2 id="divider">
                 Section Divider
-                <span class="kit-where"
+                <span class="kit-where cmu-Pills"
                   ><span
-                    class="kit-where-template"
+                    class="kit-where-template cmu-Pill"
                     title="In the template's main stylesheet and script; nothing from the kit"
                     >Template</span
                   ></span
@@ -3445,8 +3489,10 @@
             <div class="Common flush">
               <h2 id="on-this-page-bank">
                 On This Page Link Bank
-                <span class="kit-where"
-                  ><span class="kit-where-cms" title="Requires cmu-cms.css">CMS</span></span
+                <span class="kit-where cmu-Pills"
+                  ><span class="kit-where-cms cmu-Pill cmu-Pill--blue" title="Requires cmu-cms.css"
+                    >CMS</span
+                  ></span
                 >
               </h2>
               <p>
@@ -3534,9 +3580,9 @@
             <div class="Common flush">
               <h2 id="backgrounds">
                 Background Patterns
-                <span class="kit-where"
+                <span class="kit-where cmu-Pills"
                   ><span
-                    class="kit-where-template"
+                    class="kit-where-template cmu-Pill"
                     title="In the template's main stylesheet and script; nothing from the kit"
                     >Template</span
                   ></span
@@ -3558,7 +3604,7 @@
               </p>
               <p class="kit-classes"><code>globe</code>, <code>plaid</code>, with a color</p>
               <pre
-                class="kit-code"
+                class="kit-code cmu-Snippet"
               ><code>&lt;div class="content wide red invert globe"&gt; &hellip; &lt;/div&gt;
 &lt;div class="grid column3 darkgrey invert plaid"&gt; &hellip; &lt;/div&gt;</code></pre>
             </div>
@@ -3575,14 +3621,24 @@
               <div class="Common flush">
                 <h3 class="h3">Carnegie&nbsp;Mellon Web&nbsp;Kilt</h3>
                 <p>Tailored to the CMU web template</p>
-                <p>
-                  <a
-                    class="link-underline external"
-                    href="https://github.com/cmu-web/cmu-web-kilt/issues"
+              </div>
+              <ul class="Router">
+                <li>
+                  <a class="external" href="https://github.com/cmu-web/cmu-web-kilt/issues"
                     >Ask a Question or Report a Problem</a
                   >
-                </p>
-              </div>
+                </li>
+                <li>
+                  <a class="external" href="https://github.com/cmu-web/cmu-web-kilt"
+                    >See the Code on GitHub</a
+                  >
+                </li>
+                <li>
+                  <a class="external" href="https://cmu-web.andrew.cmu.edu/"
+                    >See More CMU Web Projects</a
+                  >
+                </li>
+              </ul>
             </div>
           </div>
         </div>
@@ -3637,18 +3693,18 @@
             </ul>
           </div>
           <div>
-            <p><a href="content.html">Content</a></p>
+            <p>Components</p>
             <ul>
+              <li><a href="content.html">Content</a></li>
               <li><a href="people.html">People</a></li>
               <li><a href="news.html">News and Events</a></li>
-              <li><a href="gallery.html">Gallery</a></li>
+              <li><a href="lists.html">Lists and Tables</a></li>
             </ul>
           </div>
           <div>
             <p>Apps</p>
             <ul>
               <li><a href="forms.html">Forms</a></li>
-              <li><a href="lists.html">Lists and Tables</a></li>
               <li><a href="messages.html">Messages and Progress</a></li>
               <li><a href="accounts.html">Accounts</a></li>
             </ul>

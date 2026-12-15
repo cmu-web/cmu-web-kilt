@@ -16,14 +16,14 @@
     <!-- Link previews: written by tools/opengraph.mjs -->
     <meta
       name="description"
-      content="Who's who: grids of people, contact cards, stacked and short bios, a bio page, how Cascade writes them and a list of people in an app."
+      content="Introduce a team with a grid of portraits, publish contact details or give each person a bio page. In an app, use a people list."
     />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Carnegie Mellon Web Kilt" />
     <meta property="og:title" content="People - Carnegie Mellon Web Kilt" />
     <meta
       property="og:description"
-      content="Who's who: grids of people, contact cards, stacked and short bios, a bio page, how Cascade writes them and a list of people in an app."
+      content="Introduce a team with a grid of portraits, publish contact details or give each person a bio page. In an app, use a people list."
     />
     <meta property="og:url" content="https://webkilt.andrew.cmu.edu/1/people.html" />
     <meta property="og:image" content="https://webkilt.andrew.cmu.edu/1/images/preview.jpg" />
@@ -243,8 +243,8 @@
           <div class="Section kit-text">
             <div class="Common flush">
               <p class="text-intro">
-                Who's who: grids of people, contact cards, stacked and short bios, a bio page, how
-                Cascade writes them and a list of people in an app.
+                Introduce a team with a grid of portraits, publish contact details or give each
+                person a bio page. In an app, use a people list.
               </p>
               <nav class="RouterList cmu-OnThisPage" aria-labelledby="kit-on-this-page">
                 <p class="cmu-label" id="kit-on-this-page">On This Page</p>
@@ -262,8 +262,8 @@
               <div class="cmu-Callout">
                 <p class="cmu-label">Privacy</p>
                 <p>
-                  On a public page, show only people who've agreed to be listed, with only the
-                  contact details they've agreed to share.
+                  Ask each person before listing them on a public page. Include only the contact
+                  details they agree to share.
                 </p>
               </div>
             </div>
@@ -274,16 +274,16 @@
             <div class="Common flush">
               <h2 id="bio-list">
                 Bio List and Bio Card
-                <span class="kit-where"
+                <span class="kit-where cmu-Pills"
                   ><span
-                    class="kit-where-template"
+                    class="kit-where-template cmu-Pill"
                     title="In the template's main stylesheet and script; nothing from the kit"
                     >Template</span
                   ></span
                 >
               </h2>
               <p>
-                The new template's Drupal markup draws every group of people with one component: a
+                The template's Drupal markup draws every group of people with one component: a
                 <code>BioList</code> of <code>BioCard</code>s. Each card has a portrait
                 (<code>BioCard__image</code>), then <code>BioCard__details</code> with the name, the
                 title and an optional <code>BioCard__contact</code> with an email address and a
@@ -308,11 +308,7 @@
                 <code>BioCard__contact</code>, <code>BioCard__email</code>,
                 <code>BioCard__tel</code>
               </p>
-              <p class="kit-markup-note">
-                <span class="cmu-label">Drupal Markup</span> In the Drupal stylesheet only;
-                <code>cascade.css</code> has no equivalent.
-              </p>
-              <h3 id="bio-list-white">On White</h3>
+              <span id="bio-list-white"></span>
               <p>A card for each person, with a portrait, name, title and contact:</p>
             </div>
           </div>
@@ -347,7 +343,7 @@
           </div>
           <div class="Section kit-text">
             <div class="Common flush">
-              <h3 id="bio-list-colors">On Black or Gray</h3>
+              <h3 id="bio-list-colors">With a Background</h3>
               <p>
                 <code>bg-black</code> or <code>bg-gray-light</code> on a <code>BioList</code> puts
                 its white cards on black or light gray, with each portrait half on the color:
@@ -481,9 +477,9 @@
             <div class="Common flush">
               <h2 id="team">
                 Team Grid
-                <span class="kit-where"
+                <span class="kit-where cmu-Pills"
                   ><span
-                    class="kit-where-template"
+                    class="kit-where-template cmu-Pill"
                     title="In the template's main stylesheet and script; nothing from the kit"
                     >Template</span
                   ></span
@@ -609,8 +605,8 @@
                   <li>Set <strong>Style</strong> to a color, such as Blue.</li>
                 </ol>
                 <p>
-                  Initial Rows to Display holds the rest back behind a Load More button. For menus
-                  that narrow the list, see <a href="#cascade-filters">Filters</a>.
+                  Initial Rows to Display sets how many rows appear before the Load More button. For
+                  menus that narrow the list, see <a href="#cascade-filters">Filters</a>.
                 </p>
                 <figure class="cmu-Shot">
                   <img
@@ -627,9 +623,9 @@
             <div class="Common flush">
               <h2 id="leadership">
                 Leadership Grid
-                <span class="kit-where"
+                <span class="kit-where cmu-Pills"
                   ><span
-                    class="kit-where-template"
+                    class="kit-where-template cmu-Pill"
                     title="In the template's main stylesheet and script; nothing from the kit"
                     >Template</span
                   ></span
@@ -710,7 +706,7 @@
           <div class="aligncenter">
             <img src="images/scotty.png" alt="Scotty, standing in for a photo." width="320" height="320">
             <h2>Andrew Mellon</h2>
-            <h3>Associate Director, Office Hours Queue</h3>
+            <h3>Associate Director, Race Operations</h3>
           </div>
           <div class="aligncenter">
             <img src="images/scotty.png" alt="Scotty, standing in for a photo." width="320" height="320">
@@ -761,9 +757,9 @@
             <div class="Common flush">
               <h2 id="contacts">
                 Contact Cards
-                <span class="kit-where"
+                <span class="kit-where cmu-Pills"
                   ><span
-                    class="kit-where-template"
+                    class="kit-where-template cmu-Pill"
                     title="In the template's main stylesheet and script; nothing from the kit"
                     >Template</span
                   ></span
@@ -865,9 +861,9 @@
             <div class="Common flush">
               <h2 id="stacked">
                 Stacked Bios
-                <span class="kit-where"
+                <span class="kit-where cmu-Pills"
                   ><span
-                    class="kit-where-template"
+                    class="kit-where-template cmu-Pill"
                     title="In the template's main stylesheet and script; nothing from the kit"
                     >Template</span
                   ></span
@@ -977,9 +973,9 @@
             <div class="Common flush">
               <h2 id="short-bios">
                 Short Bios
-                <span class="kit-where"
+                <span class="kit-where cmu-Pills"
                   ><span
-                    class="kit-where-template"
+                    class="kit-where-template cmu-Pill"
                     title="In the template's main stylesheet and script; nothing from the kit"
                     >Template</span
                   ></span
@@ -1088,9 +1084,9 @@
             <div class="Common flush">
               <h2 id="bio">
                 Bio Page
-                <span class="kit-where"
+                <span class="kit-where cmu-Pills"
                   ><span
-                    class="kit-where-template"
+                    class="kit-where-template cmu-Pill"
                     title="In the template's main stylesheet and script; nothing from the kit"
                     >Template</span
                   ></span
@@ -1221,8 +1217,10 @@
             <div class="Common flush">
               <h2 id="people-list">
                 People List
-                <span class="kit-where"
-                  ><span class="kit-where-app" title="Requires cmu-app.css and cmu-app on body"
+                <span class="kit-where cmu-Pills"
+                  ><span
+                    class="kit-where-app cmu-Pill cmu-Pill--green"
+                    title="Requires cmu-app.css and cmu-app on body"
                     >App</span
                   ></span
                 >
@@ -1395,14 +1393,24 @@
               <div class="Common flush">
                 <h3 class="h3">Carnegie&nbsp;Mellon Web&nbsp;Kilt</h3>
                 <p>Tailored to the CMU web template</p>
-                <p>
-                  <a
-                    class="link-underline external"
-                    href="https://github.com/cmu-web/cmu-web-kilt/issues"
+              </div>
+              <ul class="Router">
+                <li>
+                  <a class="external" href="https://github.com/cmu-web/cmu-web-kilt/issues"
                     >Ask a Question or Report a Problem</a
                   >
-                </p>
-              </div>
+                </li>
+                <li>
+                  <a class="external" href="https://github.com/cmu-web/cmu-web-kilt"
+                    >See the Code on GitHub</a
+                  >
+                </li>
+                <li>
+                  <a class="external" href="https://cmu-web.andrew.cmu.edu/"
+                    >See More CMU Web Projects</a
+                  >
+                </li>
+              </ul>
             </div>
           </div>
         </div>
@@ -1457,18 +1465,18 @@
             </ul>
           </div>
           <div>
-            <p><a href="content.html">Content</a></p>
+            <p>Components</p>
             <ul>
+              <li><a href="content.html">Content</a></li>
               <li><a href="people.html">People</a></li>
               <li><a href="news.html">News and Events</a></li>
-              <li><a href="gallery.html">Gallery</a></li>
+              <li><a href="lists.html">Lists and Tables</a></li>
             </ul>
           </div>
           <div>
             <p>Apps</p>
             <ul>
               <li><a href="forms.html">Forms</a></li>
-              <li><a href="lists.html">Lists and Tables</a></li>
               <li><a href="messages.html">Messages and Progress</a></li>
               <li><a href="accounts.html">Accounts</a></li>
             </ul>

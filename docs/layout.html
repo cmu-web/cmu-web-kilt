@@ -16,14 +16,14 @@
     <!-- Link previews: written by tools/opengraph.mjs -->
     <meta
       name="description"
-      content="The template's own header, navigation, breadcrumbs, page layouts and footer, as on this page, in the new template's Drupal markup. A unit's Drupal site builds them from its settings; an app writes them itself, using this markup."
+      content="The template's own header, navigation, breadcrumbs, page layouts and footer, as on this page, in its Drupal markup. A unit's Drupal site builds them from its settings; an app writes them itself, using this markup."
     />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Carnegie Mellon Web Kilt" />
     <meta property="og:title" content="Page Layout - Carnegie Mellon Web Kilt" />
     <meta
       property="og:description"
-      content="The template's own header, navigation, breadcrumbs, page layouts and footer, as on this page, in the new template's Drupal markup. A unit's Drupal site builds them from its settings; an app writes them itself, using this markup."
+      content="The template's own header, navigation, breadcrumbs, page layouts and footer, as on this page, in its Drupal markup. A unit's Drupal site builds them from its settings; an app writes them itself, using this markup."
     />
     <meta property="og:url" content="https://webkilt.andrew.cmu.edu/1/layout.html" />
     <meta property="og:image" content="https://webkilt.andrew.cmu.edu/1/images/preview.jpg" />
@@ -243,8 +243,8 @@
             <div class="Common flush">
               <p class="text-intro">
                 The template's own header, navigation, breadcrumbs, page layouts and footer, as on
-                this page, in the new template's Drupal markup. A unit's Drupal site builds them
-                from its settings; an app writes them itself, using this markup.
+                this page, in its Drupal markup. A unit's Drupal site builds them from its settings;
+                an app writes them itself, using this markup.
               </p>
               <nav class="RouterList cmu-OnThisPage" aria-labelledby="kit-on-this-page">
                 <p class="cmu-label" id="kit-on-this-page">On This Page</p>
@@ -275,16 +275,16 @@
             <div class="Common flush">
               <h2 id="header">
                 The Header
-                <span class="kit-where"
+                <span class="kit-where cmu-Pills"
                   ><span
-                    class="kit-where-template"
+                    class="kit-where-template cmu-Pill"
                     title="In the template's main stylesheet and script; nothing from the kit"
                     >Template</span
                   ></span
                 >
               </h2>
               <p>
-                Every unit site on the new template has the same header,
+                Every unit site on the template has the same header,
                 <code>Header Header--college</code>: an optional black utility bar across the top,
                 CMU's logo in a red square that hangs below it, the site's name and its main
                 navigation on the right, and a search button at the end. With no utility bar, the
@@ -568,9 +568,9 @@
               <span id="utility-link"></span>
               <h2 id="utility-bar">
                 Utility Bar
-                <span class="kit-where"
+                <span class="kit-where cmu-Pills"
                   ><span
-                    class="kit-where-template"
+                    class="kit-where-template cmu-Pill"
                     title="In the template's main stylesheet and script; nothing from the kit"
                     >Template</span
                   ></span
@@ -829,8 +829,10 @@
               </p>
               <h2 id="language">
                 Language Switcher
-                <span class="kit-where"
-                  ><span class="kit-where-cms" title="Requires cmu-cms.css">CMS</span></span
+                <span class="kit-where cmu-Pills"
+                  ><span class="kit-where-cms cmu-Pill cmu-Pill--blue" title="Requires cmu-cms.css"
+                    >CMS</span
+                  ></span
                 >
               </h2>
               <p>
@@ -1002,9 +1004,9 @@
             <div class="Common flush">
               <h2 id="site-name">
                 Site Name
-                <span class="kit-where"
+                <span class="kit-where cmu-Pills"
                   ><span
-                    class="kit-where-template"
+                    class="kit-where-template cmu-Pill"
                     title="In the template's main stylesheet and script; nothing from the kit"
                     >Template</span
                   ></span
@@ -1019,7 +1021,7 @@
                 <code>Header__college-title</code>, <code>Header__logo</code>
               </p>
               <pre
-                class="kit-code"
+                class="kit-code cmu-Snippet"
               ><code>&lt;div class="Header__college-title"&gt;&lt;a href="/"&gt;Spring Carnival Sweepstakes&lt;/a&gt;&lt;/div&gt;</code></pre>
               <p class="kit-markup-note">
                 <span class="cmu-label">Cascade Markup</span> <code>#sitename</code> with
@@ -1030,9 +1032,9 @@
               <span id="search"></span>
               <h2 id="site-search">
                 Site Search
-                <span class="kit-where"
+                <span class="kit-where cmu-Pills"
                   ><span
-                    class="kit-where-template"
+                    class="kit-where-template cmu-Pill"
                     title="In the template's main stylesheet and script; nothing from the kit"
                     >Template</span
                   ></span
@@ -1049,7 +1051,9 @@
                 <code>Header__frequent-wrapper</code>, <code>Header__subheading</code>,
                 <code>Header__frequent</code>
               </p>
-              <pre class="kit-code"><code>&lt;div id="main-search-nav" class="contents"&gt;
+              <pre
+                class="kit-code cmu-Snippet"
+              ><code>&lt;div id="main-search-nav" class="contents"&gt;
       &lt;button class="Header__search-toggle" aria-label="Toggle search" aria-expanded="false"&gt;&lt;/button&gt;
       &lt;div class="Header__search"&gt;
         &lt;div class="Header__form-wrapper"&gt;
@@ -1072,9 +1076,9 @@
     &lt;/div&gt;</code></pre>
               <h2 id="navigation">
                 Navigation
-                <span class="kit-where"
+                <span class="kit-where cmu-Pills"
                   ><span
-                    class="kit-where-template"
+                    class="kit-where-template cmu-Pill"
                     title="In the template's main stylesheet and script; nothing from the kit"
                     >Template</span
                   ></span
@@ -1101,7 +1105,7 @@
                 <code>Header__nav</code>, <code>Header__mega-link</code>,
                 <code>Header__mega-toggle</code>, <code>Header__mega</code>, <code>menu-item</code>
               </p>
-              <pre class="kit-code"><code>&lt;li class="menu-item"&gt;
+              <pre class="kit-code cmu-Snippet"><code>&lt;li class="menu-item"&gt;
             &lt;button class="Header__mega-toggle" aria-expanded="false" aria-controls="kit-mega-teams"&gt;&lt;span&gt;Teams&lt;/span&gt;&lt;/button&gt;
             &lt;div id="kit-mega-teams" class="Header__mega"&gt;
               &lt;div class="Header__collapse"&gt;
@@ -1380,8 +1384,10 @@
               </p>
               <h2 id="tabs">
                 Tabs
-                <span class="kit-where"
-                  ><span class="kit-where-app" title="Requires cmu-app.css and cmu-app on body"
+                <span class="kit-where cmu-Pills"
+                  ><span
+                    class="kit-where-app cmu-Pill cmu-Pill--green"
+                    title="Requires cmu-app.css and cmu-app on body"
                     >App</span
                   ></span
                 >
@@ -1445,9 +1451,9 @@
       </div>
               <h2 id="breadcrumbs">
                 Breadcrumbs
-                <span class="kit-where"
+                <span class="kit-where cmu-Pills"
                   ><span
-                    class="kit-where-template"
+                    class="kit-where-template cmu-Pill"
                     title="In the template's main stylesheet and script; nothing from the kit"
                     >Template</span
                   ></span
@@ -1475,9 +1481,9 @@
               <span id="content-area"></span>
               <h2 id="content-sidebar">
                 Content Sidebar
-                <span class="kit-where"
+                <span class="kit-where cmu-Pills"
                   ><span
-                    class="kit-where-template"
+                    class="kit-where-template cmu-Pill"
                     title="In the template's main stylesheet and script; nothing from the kit"
                     >Template</span
                   ></span
@@ -1495,7 +1501,7 @@
                 <code>ContentSidebar__subnav</code>, <code>ContentSidebar__content</code>,
                 <code>ContentSidebar__sidebar</code>, <code>Section</code>
               </p>
-              <pre class="kit-code"><code>  &lt;section class="ContentSidebar"&gt;
+              <pre class="kit-code cmu-Snippet"><code>  &lt;section class="ContentSidebar"&gt;
     &lt;div class="ContentSidebar__header flush"&gt;
       &lt;h1&gt;Race Rules&lt;/h1&gt;
       &lt;nav class="Breadcrumbs" aria-label="Breadcrumbs"&gt;&lt;a href="/"&gt;Home&lt;/a&gt; / &lt;a aria-current="page"&gt;Race Rules&lt;/a&gt;&lt;/nav&gt;
@@ -1537,6 +1543,10 @@
                   stats and news.
                 </li>
               </ul>
+              <p>
+                Cascade also has bio, news and course pages, each with its own layout and an index
+                that lists them; see <a href="people.html#bio">Bio Page</a>.
+              </p>
               <p>The template's demo pages build more kinds of page from the same parts:</p>
               <ul>
                 <li>
@@ -1582,9 +1592,9 @@
               </ul>
               <h2 id="subnav">
                 Subnav
-                <span class="kit-where"
+                <span class="kit-where cmu-Pills"
                   ><span
-                    class="kit-where-template"
+                    class="kit-where-template cmu-Pill"
                     title="In the template's main stylesheet and script; nothing from the kit"
                     >Template</span
                   ></span
@@ -1676,18 +1686,18 @@
             <div class="Common flush">
               <h2 id="footer">
                 Footer
-                <span class="kit-where"
+                <span class="kit-where cmu-Pills"
                   ><span
-                    class="kit-where-template"
+                    class="kit-where-template cmu-Pill"
                     title="In the template's main stylesheet and script; nothing from the kit"
                     >Template</span
                   ></span
                 >
               </h2>
               <p>
-                Every site on the new template ends with the same footer: CMU's logo in a red
-                square, the address and phone number, four columns of links, Back to top and a legal
-                row. On a phone it's about 2,300 pixels tall. The footer's logo links to cmu.edu.
+                Every site on the template ends with the same footer: CMU's logo in a red square,
+                the address and phone number, four columns of links, Back to top and a legal row. On
+                a phone it's about 2,300 pixels tall. The footer's logo links to cmu.edu.
               </p>
               <p>
                 The four columns (<code>Footer__nav</code>) are a short site map: mostly the site's
@@ -1947,9 +1957,9 @@
             <div class="Common flush">
               <h2 id="image-ending">
                 Ending With an Image
-                <span class="kit-where"
+                <span class="kit-where cmu-Pills"
                   ><span
-                    class="kit-where-template"
+                    class="kit-where-template cmu-Pill"
                     title="In the template's main stylesheet and script; nothing from the kit"
                     >Template</span
                   ></span
@@ -2008,12 +2018,10 @@
             <div class="Common flush">
               <h2 id="service-home">Home Page for a Service Description</h2>
               <p>
-                A service description is a site that explains an app or service and sends people to
-                it, built in Cascade, another CMS or plain HTML. Nothing about its home page is
-                required, but if you're not sure where to start, this order works well for most
-                services. Use the sections your service needs. Skip path cards if everyone follows
-                the same route, and explain how it works only if people need that context. Let
-                recurring questions guide what you add.
+                A service description explains what an app or service does and links to it. You can
+                build one in Cascade, another CMS or plain HTML. Use the home page below as a
+                starting point. Include path cards when people follow different routes. Add an
+                explanation or FAQ when people regularly ask how the service works.
               </p>
               <div class="cmu-Annotated">
                 <div class="cmu-Annotated__text">
@@ -2066,8 +2074,10 @@
               <span id="panels"></span>
               <h2 id="panes">
                 Panes for Framed Pages
-                <span class="kit-where"
-                  ><span class="kit-where-app" title="Requires cmu-app.css and cmu-app on body"
+                <span class="kit-where cmu-Pills"
+                  ><span
+                    class="kit-where-app cmu-Pill cmu-Pill--green"
+                    title="Requires cmu-app.css and cmu-app on body"
                     >App</span
                   ></span
                 >
@@ -2105,7 +2115,7 @@
       </div>
               <h2 id="scripts">Scripts</h2>
               <p>
-                The new template has two scripts. <code>script.js</code> runs the header, the hero's
+                The template has two scripts. <code>script.js</code> runs the header, the hero's
                 video and popups; it's a JavaScript module that loads another file, and www.cmu.edu
                 doesn't let other sites load modules from it, so it works only on the template's own
                 Drupal sites. <code>script2.js</code> runs the side navigation, accordions, image
@@ -2119,7 +2129,7 @@
                 folded sections just stay closed.
               </p>
               <pre
-                class="kit-code"
+                class="kit-code cmu-Snippet"
               ><code>&lt;script defer src="https://www.cmu.edu/themes/custom/cmu_base/dist/assets/script2.js"&gt;&lt;/script&gt;</code></pre>
               <h2 id="skeleton">The Whole Page</h2>
               <p>
@@ -2129,7 +2139,7 @@
                 title, sentence and picture; see <a href="previews.html">Link Previews</a>.
               </p>
               <div class="cmu-Peek">
-                <pre class="kit-code"><code>&lt;!DOCTYPE html&gt;
+                <pre class="kit-code cmu-Snippet"><code>&lt;!DOCTYPE html&gt;
 &lt;html lang="en"&gt;
 &lt;head&gt;
   &lt;meta charset="utf-8"&gt;
@@ -2229,14 +2239,24 @@
               <div class="Common flush">
                 <h3 class="h3">Carnegie&nbsp;Mellon Web&nbsp;Kilt</h3>
                 <p>Tailored to the CMU web template</p>
-                <p>
-                  <a
-                    class="link-underline external"
-                    href="https://github.com/cmu-web/cmu-web-kilt/issues"
+              </div>
+              <ul class="Router">
+                <li>
+                  <a class="external" href="https://github.com/cmu-web/cmu-web-kilt/issues"
                     >Ask a Question or Report a Problem</a
                   >
-                </p>
-              </div>
+                </li>
+                <li>
+                  <a class="external" href="https://github.com/cmu-web/cmu-web-kilt"
+                    >See the Code on GitHub</a
+                  >
+                </li>
+                <li>
+                  <a class="external" href="https://cmu-web.andrew.cmu.edu/"
+                    >See More CMU Web Projects</a
+                  >
+                </li>
+              </ul>
             </div>
           </div>
         </div>
@@ -2291,18 +2311,18 @@
             </ul>
           </div>
           <div>
-            <p><a href="content.html">Content</a></p>
+            <p>Components</p>
             <ul>
+              <li><a href="content.html">Content</a></li>
               <li><a href="people.html">People</a></li>
               <li><a href="news.html">News and Events</a></li>
-              <li><a href="gallery.html">Gallery</a></li>
+              <li><a href="lists.html">Lists and Tables</a></li>
             </ul>
           </div>
           <div>
             <p>Apps</p>
             <ul>
               <li><a href="forms.html">Forms</a></li>
-              <li><a href="lists.html">Lists and Tables</a></li>
               <li><a href="messages.html">Messages and Progress</a></li>
               <li><a href="accounts.html">Accounts</a></li>
             </ul>

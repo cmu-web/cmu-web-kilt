@@ -252,7 +252,7 @@
             <nav class="RouterList cmu-OnThisPage" aria-labelledby="kit-on-this-page">
               <p class="cmu-label" id="kit-on-this-page">On This Page</p>
               <ul class="Router">
-                <li><a href="#classes">Classes</a></li>
+                <li><a href="#classes">CSS Classes</a></li>
                 <li><a href="#ap">AP Style</a></li>
                 <li><a href="#names">CMU Names and Terms</a></li>
                 <li><a href="#headings">Headings</a></li>
@@ -268,18 +268,18 @@
               </ul>
             </nav>
 
-            <h2 id="classes">Classes</h2>
+            <h2 id="classes">CSS Classes</h2>
             <p>
               The Web Kilt's classes follow the template's naming conventions. These rules decide
               which class to use and what to call a new one.
             </p>
             <ul class="cmu-Checks">
               <li>
-                <strong>The template comes first.</strong> See what it already has on the
-                <a href="components.html">Components</a> page (the ones labeled Template), and use
-                its classes as they are: <code>Button</code>, <code>Button--alt</code>,
+                <strong>The template comes first.</strong> Check the
+                <a href="components.html?requires=template">template-only components</a>, and use
+                the template's classes as they are, e.g., <code>Button</code>, <code>Button--alt</code>,
                 <code>Buttons</code>, <code>Buttons--alt</code>, <code>Table__stack</code>, <code>ContentSidebar</code>,
-                <code>Subnav</code>, <code>Widget</code>, <code>Accordion</code>. The new template
+                <code>Subnav</code>, <code>Widget</code>, <code>Accordion</code>. The template
                 names its own blocks in BEM style (<code>Block__part--variant</code>); keep them as
                 they are. The kit never copies the template's rules or values, and adds a class only
                 for what the template doesn't already do, such as <code>cmu-small</code> on a
@@ -294,7 +294,7 @@
                 <a href="quirks.html">Template Quirks</a>.
               </li>
               <li>
-                <strong>Everything in the kit starts with <code>cmu-</code></strong
+                <strong>Everything added by the kit starts with <code>cmu-</code></strong
                 >: classes, custom properties (<code>--cmu-red</code>) and JavaScript hooks
                 (<code>data-cmu-copy</code>). Components are named the template's way, in SUIT
                 CSS style: the component in PascalCase (<code>cmu-ScrollGallery</code>), a part
@@ -302,7 +302,7 @@
                 hyphens (<code>cmu-Pill--green</code>) and a state the script sets with
                 <code>is-</code> (<code>cmu-Drop is-over</code>). Utilities, which each do one
                 thing to whatever they're on, stay lowercase: <code>cmu-small</code>,
-                <code>cmu-hint</code>, <code>cmu-label</code>. Give your own classes your own
+                <code>cmu-hint</code>, <code>cmu-label</code>. Give your custom classes your own
                 prefix, never <code>cmu-</code>.
               </li>
             </ul>
@@ -314,7 +314,7 @@
               for grammar, punctuation, numbers and dates. CMU names AP style as its preferred
               standard in its
               <a href="https://brand.cmu.edu/applying-brand/writing" target="_blank" rel="noopener">Brand Standards writing guide</a>.
-              The kit's docs follow it too. The rules that come up most on web pages:
+              The rules that come up most on web pages:
             </p>
             <ul class="cmu-Checks">
               <li>
@@ -399,17 +399,21 @@
             </div>
 
             <h2 id="headings">Headings</h2>
+            <p>
+              People skim a page by its headings before they read anything else. Write each heading
+              so it works on its own:
+            </p>
             <ul class="cmu-Checks">
               <li>
                 <strong>Capitalize the principal words,</strong> as AP does for the titles of
                 works: headings, buttons, navigation and labels. That includes every word of four
-                or more letters, such as "With" and "From," and the first and last word: "Upload
-                Your Syllabus." Use sentence case for prose: "Upload your syllabus before classes
-                start."
+                or more letters, such as "With" and "From," and the first and last word: "Register
+                Your Team." Use sentence case for prose: "Register your team before entries
+                close."
               </li>
               <li>
                 <strong>A question used as a heading is a heading,</strong> as in an FAQ: &ldquo;Who
-                Can See the Syllabi?&rdquo; Its answer is prose, in sentence case.
+                Can Drive a Buggy?&rdquo; Its answer is prose, in sentence case.
               </li>
               <li>
                 <strong>Write a tagline or slogan in sentence case,</strong> like a sentence: this site's is &ldquo;Tailored to the CMU web template,&rdquo; in the pre-footer. Headings and headlines stay in Title Case, as on the university's own pages.
@@ -420,8 +424,8 @@
               </li>
               <li>
                 <strong>Put the important words first.</strong> People read the first two or three
-                words of a heading, link or list item and move on: "Syllabus Due Dates for Spring,"
-                not "Information About When Spring Syllabi Are Due."
+                words of a heading, link or list item and move on, so: "Team Entry Deadlines for Spring,"
+                not "Information About When Team Entries Are Due in Spring."
               </li>
               <li>
                 <strong>Choose heading levels by what they contain,</strong> never by how big they
@@ -437,75 +441,59 @@
             <h2 id="links">Buttons and Links</h2>
             <p>
               The template gives buttons, calls to action and ordinary links different visual
-              weight. Match that weight with words that say what happens next: start with a verb and name the task.
+              weight.
             </p>
-            <div class="cmu-Split">
-              <div>
-                <p class="cmu-label">Too Vague</p>
-                <p>"Options," "Syllabus Upload" or "Learn More" makes people guess what comes next.</p>
-              </div>
-              <div>
-                <p class="cmu-label">Ready to Use</p>
-                <p>"See the Options," "Upload Syllabus" or "Read the Instructor Guide."</p>
-              </div>
-            </div>
             <p>
               A link goes somewhere; a button does something. Use a link (<code>&lt;a&gt;</code>)
               even when it looks like a button, and a <code>&lt;button&gt;</code> for an action
-              even when it looks like a link: screen readers and keyboards treat them differently. These examples lead to real kit pages:
+              even when it looks like a link: screen readers and keyboards treat them differently. From heaviest to lightest:
             </p>
-            <div class="cmu-Split">
-              <div>
-                <p><a class="Button Button--filled" href="content.html#buttons">Sign In to Register</a></p>
-              </div>
-              <div>
-                <p>
-                  <strong>The main action, when it isn't a next step on this site:</strong> a <code>Button Button--filled</code>, in Title Case: something that happens on the page, such as Save, or a step in another system, such as the app's sign-in or a request form. Beside another button, as in a <a href="#hero">hero</a>, the main action is the call to action instead, even when it's the app's sign-in.
-                </p>
-              </div>
-            </div>
             <div class="cmu-Split">
               <div>
                 <div class="Buttons Buttons--alt"><a class="Button" href="content.html">Explore the Content Blocks</a></div>
               </div>
               <div>
                 <p>
-                  <strong>A next step:</strong> the template's call to action, in Title Case. It goes
-                  to another page on this site, or to one of the site's own forms, even when the form
-                  is on another service, such as a sign-up form. Any other site is an ordinary link.
-                  Beside a button, the call to action is the main action. A jump down the same page,
-                  such as Get Started, is a plain <code>Button</code>. Put a call to action at the end
-                  of the section, after the information that supports it.
+                  <strong>Call to Action:</strong> the next step on this site, such as Sign In, in Title Case. Put a call to action at the end of the section,
+                  after the information that supports it. See
+                  <a href="content.html#buttons">Buttons and Links</a>.
                 </p>
               </div>
             </div>
-            <pre
-              class="kit-code"
-            ><code>&lt;div class="Buttons Buttons--alt"&gt;&lt;a class="Button" href="content.html"&gt;Explore the Content Blocks&lt;/a&gt;&lt;/div&gt;</code></pre>
+            <div class="cmu-Split">
+              <div>
+                <p><button type="button" class="Button Button--filled">Save the Team</button></p>
+              </div>
+              <div>
+                <p>
+                  <strong>Filled Button:</strong> an action that happens on this page, such as Save,
+                  in Title Case. See <a href="content.html#buttons">Buttons and Links</a>.
+                </p>
+              </div>
+            </div>
+            <div class="cmu-Split">
+              <div>
+                <p><button type="button" class="Button">Save a Draft</button></p>
+              </div>
+              <div>
+                <p>
+                  <strong>Plain Button:</strong> a lighter action beside a heavier one, such as Save a
+                  Draft, or a jump down the same page, such as Get Started, in Title Case.
+                  See <a href="content.html#buttons">Buttons and Links</a>.
+                </p>
+              </div>
+            </div>
             <div class="cmu-Split">
               <div>
                 <p>The kit's code is on <a class="external" href="https://github.com/cmu-web/cmu-web-kilt">GitHub</a>.</p>
               </div>
               <div>
                 <p>
-                  <strong>A link in a sentence:</strong> an ordinary link, in sentence case. A link to another site opens in a new tab or gets <code>external</code>, and either way it has a small box-and-arrow after it; see
-                  <a href="content.html#external">Links to Other Sites</a>.
+                  <strong>Link:</strong> an ordinary link in a sentence, in sentence case. A link that opens in a new tab gets the box-and-arrow automatically; for any other link to another site, add <code>external</code>. See <a href="content.html#external">Links to Other Sites</a>.
                 </p>
               </div>
             </div>
             <ul class="cmu-Checks">
-              <li>
-                <strong>Buttons never get <code>external</code>:</strong> a button acts on the page
-                and a call to action goes somewhere on the site, including the site's own forms on
-                another service, so neither carries the mark. A link to any other site is an
-                ordinary link in a sentence.
-              </li>
-              <li>
-                <strong>Two buttons side by side</strong> go in one <code>Buttons</code> row, the
-                main one first. When one is a call to action (<code>Button Button--alt</code>), it's
-                the main one and the other is a plain <code>Button</code>, as in a
-                <a href="#hero">hero</a>.
-              </li>
               <li>
                 <strong>Buttons line up on the left</strong>, under what they act on, with the main
                 one first. The one exception is the
@@ -513,25 +501,36 @@
                 right.
               </li>
               <li>
-                <strong>A thin rule goes over buttons that finish a whole box:</strong> a
+                <strong>Put buttons that go together in one <code>Buttons</code> row,</strong> with at most one filled button and the rest plain.
+              </li>
+              <li>
+                <strong>A thin rule goes above buttons that finish a whole box:</strong> a
                 <a href="messages.html#dialog">dialog</a>, a
                 <a href="layout.html#panes">framed pane</a> or a
                 <a href="forms.html#question">question card</a>. The kit draws it. Buttons loose in a
                 page, such as a form's Submit or a row of buttons, get no rule.
               </li>
               <li>
-                <strong>Link a home page by its folder, never <code>index.html</code>:</strong> A
-                site's home is <code>./</code> from its own pages and <code>../</code> from a page
-                one folder down, and another site's is its folder's address, such as
-                <code>https://www.cmu.edu/syllabusregistry/</code>. The address stays short and
-                stays right if the site moves. Use <code>./</code>, not <code>/</code>, which
-                skips past a site that isn't at the server's root.
-              </li>
-              <li>
                 <strong>Never write "click here."</strong> A link should make sense on its own,
-                because people scan links and screen readers list them: "Read the Instructor Guide,"
+                because people scan links and screen readers list them: "Read the Driver Guide,"
                 not "Click here for the guide." Give links on the same page different words, so
                 that list doesn't read "Read More, Read More, Read More."
+              </li>
+              <li>
+                <strong>Buttons never get <code>external</code>:</strong> a button acts on the page
+                and a call to action goes somewhere on the site, so neither carries the mark. A link to any other site is an
+                ordinary link in a sentence.
+              </li>
+              <li>
+                <strong>Link to a home page by its folder.</strong> Omit <code>index.html</code> and
+                keep the trailing slash. For another site, use the full folder address, such as
+                <code>https://www.cmu.edu/news/</code>.
+              </li>
+              <li>
+                <strong>Use relative paths within the same site.</strong> Link a page in
+                the same folder by its name, such as <code>rules.html</code> from
+                <code>heats.html</code>, and a page in a neighboring folder by going up with <code>../</code>, such as <code>../teams/</code>. A
+                root-relative path such as <code>/teams/</code> starts at the server root, so it breaks when the site is published in a subfolder.
               </li>
               <li>
                 <strong>Label special destinations.</strong> End the words of a link that requires sign-in with <code>[login required]</code>, and those of a file link with its type, such as <code>[PDF]</code>, so the label is part of the link's name for screen readers. These labels tell people what to expect before they select the link.
@@ -541,6 +540,19 @@
                 it clear, as in "Sign In to See Your Courses." Use only one label: a PDF that also requires sign-in gets <code>[login required]</code> for people who aren't signed in, and <code>[PDF]</code> once they are.
               </li>
             </ul>
+            <p>
+              Write words that say what happens next. Start with a verb and name the task:
+            </p>
+            <div class="cmu-Split">
+              <div>
+                <p class="cmu-label">Too Vague</p>
+                <p>"Options," "Team Registration" or "Learn More" makes people guess what comes next.</p>
+              </div>
+              <div>
+                <p class="cmu-label">Ready to Use</p>
+                <p>"See the Options," "Register a Team" or "Read the Driver Guide."</p>
+              </div>
+            </div>
             <h2 id="site-name">Site Name</h2>
             <p>
               The header names one site: its name in <code>Header__college-title</code>, linked to
@@ -599,30 +611,30 @@
 
             <h2 id="instructions">Instructions</h2>
             <p>
-              Write to the person doing the task, in the active voice: "Upload your syllabus," not
-              "Syllabi may be uploaded by instructors." Name each control exactly as it appears on
+              Write to the person doing the task, in the active voice: "Book a practice roll," not
+              "Practice rolls may be booked by teams." Name each control exactly as it appears on
               screen, and put steps in the order people follow them, one main action in each.
             </p>
             <div class="cmu-Split">
               <div>
                 <p class="cmu-label">Hard to Follow</p>
                 <p>
-                  "Users should navigate to the appropriate course and use the queue
-                  functionality to submit a request for assistance."
+                  "Users should navigate to the appropriate team and use the booking
+                  functionality to submit a request for a practice slot."
                 </p>
               </div>
               <div>
                 <p class="cmu-label">Easy to Follow</p>
                 <ol class="cmu-Steps">
-                  <li>Sign in and select <strong>My Courses</strong>.</li>
-                  <li>Choose the course you need help with.</li>
-                  <li>Select <strong>Join the Queue</strong> and describe your question.</li>
+                  <li>Sign in and select <strong>My Team</strong>.</li>
+                  <li>Choose the morning you want to practice.</li>
+                  <li>Select <strong>Book a Roll</strong> and name your driver.</li>
                 </ol>
               </div>
             </div>
             <p>
-              Don't point by color, shape or position alone: "Select <strong>Join the
-              Queue</strong>," not "Click the red button on the right." People using a screen
+              Don't point by color, shape or position alone: "Select <strong>Book a
+              Roll</strong>," not "Click the red button on the right." People using a screen
               reader, a phone or a zoomed-in screen may not see it where you do. Say "select," not
               "click," since not everyone uses a mouse.
             </p>
@@ -634,10 +646,7 @@
 
             <h2 id="messages">Messages</h2>
             <p>
-              "An error occurred" leaves the reader stuck. An error message names the problem and
-              offers a way forward; a success message confirms what changed. Say it in words, not color alone. Each of these sample <a href="messages.html#flash">flash messages</a>
-              names its status in words, then says what happened, and reads the same without the
-              color.
+              An error message tells the user what went wrong and how to try again. A success message confirms what changed. Give each <a href="messages.html#flash">flash message</a> a text label so the user can tell its status without relying on color.
             </p>
             <div class="cmu-Flash cmu-Flash--error">
               <strong class="cmu-label">Error</strong> Your team photo wasn't uploaded. Choose a JPEG
@@ -674,7 +683,9 @@
               the kit adds the Tartan Palette's four accents, named in the template's style (see
               <a href="sections.html#section-colors">Section Colors</a>). The template sets the
               text color to match: black on gray, yellow and green, white on black, blue and red.
-              For a gray box in a sidebar, use the template's <code>Widget--bg</code>. See also the
+              For a box in a sidebar, use the template's gray <code>Widget--bg</code>, and add the
+              kit's <code>cmu-Widget--</code> color class for a color, such as
+              <code>cmu-Widget--red</code> (see <a href="sidebars.html#sidebar">Sidebars</a>). See also the
               kit's <a href="#color-tokens">color variables</a>.
             </p>
             <p class="kit-classes">
@@ -691,7 +702,7 @@
               <div class="Section--blue">Section--blue<br /><small>Blue Thread</small></div>
               <div class="Section--red">Section--red<br /><small>Carnegie Red</small></div>
             </div>
-            <pre class="kit-code"><code>&lt;section class="Section Section--blue"&gt; &hellip; &lt;/section&gt;</code></pre>
+            <pre class="kit-code cmu-Snippet"><code>&lt;section class="Section Section--blue"&gt; &hellip; &lt;/section&gt;</code></pre>
             <p class="kit-markup-note">
               <span class="cmu-label">Cascade Markup</span> The previous template's color classes
               (<code>red</code>, <code>black</code>, <code>darkgrey</code>, <code>grey</code>, <code>blue</code>,
@@ -702,19 +713,15 @@
 
             <h3 id="color-cta">Calls to Action on Colors</h3>
             <p>
-              A call to action's tile takes the section's text color on a red, blue, yellow or
-              green section, so it stands out without clashing: white with a black arrow on red and
-              blue, and black on yellow and green. On white, gray and black sections it keeps the
-              template's red. The kit sets the tile from the section; the markup stays the same.
+              A call to action on a red, blue, yellow or green section takes the section's text
+              color for its tile and the section's color for its arrow, as if cut out of the tile:
+              white with a red or blue arrow on red and blue, and black with a yellow or green arrow on
+              yellow and green. On hover the tile fills, and the words take the section's color too.
+              A colored box (<code>cmu-Widget--red</code>) works the same way. On white, gray and
+              black sections it keeps the template's red. The kit sets the tile from the section; the
+              markup stays the same. See them on every color, and hover them, in
+              <a href="content.html#buttons">Buttons and Links</a>.
             </p>
-            <figure class="cmu-Shot">
-              <img
-                src="images/conventions-cta-colors.png"
-                alt="A Register a Team call to action on each section color, at rest and on hover: a red tile on white, gray and black, filling red on hover; a white tile with a black arrow on red and blue, filling white with black words; a black tile on yellow and green, filling black."
-                width="720"
-                height="646"
-              />
-            </figure>
             <h3 id="color-tokens">Color Variables</h3>
             <p>
               Use these custom properties in your own stylesheet instead of copying the values, so
@@ -734,13 +741,12 @@
                 variables such as <code>--black</code>, <code>--gray-light</code> and
                 <code>--gray-medium</code>. Some are
                 brand colors exactly; others are a shade darker so text on them stays readable, such
-                as its green, close to Green Thread. The template's own color classes are on
-                <a href="#color-classes">the color classes</a>.
+                as its green, close to Green Thread. See <a href="#color-classes">Color Classes</a> for the template's section backgrounds.
               </li>
               <li>
                 <strong>Kit:</strong> green and amber for status, which the template doesn't have:
                 pale tints for backgrounds and dark shades for small text on them, such as the green
-                of a "Syllabus Available" pill. They aren't brand colors: no
+                of a "Cleared to Roll" pill. They aren't brand colors: no
                 brand color is pale enough for a background behind text, or dark enough for small
                 text on a tint, in every hue. Use them only for those jobs, and a brand or template
                 color for anything large, such as a section or a bar.
@@ -831,6 +837,7 @@
             </p>
 
             <h2 id="images">Images</h2>
+            <p>Some readers get an image only through its alt text and caption:</p>
             <ul class="cmu-Checks">
               <li>
                 <strong>Alt text describes what the picture shows,</strong> in a sentence or less,
@@ -839,7 +846,7 @@
               </li>
               <li>
                 <strong>A decorative image gets empty alt text</strong> (<code>alt=""</code>), so
-                screen readers skip it. A linked image's alt text says where the link goes.
+                screen readers skip it. When an image is the only content of a link, its alt text names the destination.
               </li>
               <li>
                 <strong>Captions add what alt text doesn't:</strong> who's in the photo, where and
@@ -856,8 +863,7 @@
                 resized, translated and read aloud.
               </li>
               <li>
-                <strong>Videos require checked captions</strong> and a <code>title</code> on the
-                frame. See <a href="content.html#videos">Videos</a>.
+                <strong>Check video captions for accuracy.</strong> Give the embedded player a <code>title</code> that names the video. See <a href="content.html#videos">Videos</a>.
               </li>
             </ul>
 
@@ -884,14 +890,24 @@
               <div class="Common flush">
                 <h3 class="h3">Carnegie&nbsp;Mellon Web&nbsp;Kilt</h3>
                 <p>Tailored to the CMU web template</p>
-                <p>
-                  <a
-                    class="link-underline external"
-                    href="https://github.com/cmu-web/cmu-web-kilt/issues"
+              </div>
+              <ul class="Router">
+                <li>
+                  <a class="external" href="https://github.com/cmu-web/cmu-web-kilt/issues"
                     >Ask a Question or Report a Problem</a
                   >
-                </p>
-              </div>
+                </li>
+                <li>
+                  <a class="external" href="https://github.com/cmu-web/cmu-web-kilt"
+                    >See the Code on GitHub</a
+                  >
+                </li>
+                <li>
+                  <a class="external" href="https://cmu-web.andrew.cmu.edu/"
+                    >See More CMU Web Projects</a
+                  >
+                </li>
+              </ul>
             </div>
           </div>
         </div>
@@ -946,18 +962,18 @@
             </ul>
           </div>
           <div>
-            <p><a href="content.html">Content</a></p>
+            <p>Components</p>
             <ul>
+              <li><a href="content.html">Content</a></li>
               <li><a href="people.html">People</a></li>
               <li><a href="news.html">News and Events</a></li>
-              <li><a href="gallery.html">Gallery</a></li>
+              <li><a href="lists.html">Lists and Tables</a></li>
             </ul>
           </div>
           <div>
             <p>Apps</p>
             <ul>
               <li><a href="forms.html">Forms</a></li>
-              <li><a href="lists.html">Lists and Tables</a></li>
               <li><a href="messages.html">Messages and Progress</a></li>
               <li><a href="accounts.html">Accounts</a></li>
             </ul>
