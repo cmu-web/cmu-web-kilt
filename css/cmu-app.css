@@ -233,124 +233,7 @@ body:is(.cmu-app, .cmu-framed) :is(.cmu-FieldRow, .cmu-FieldButton, .cmu-Suggest
   margin: 0.35rem 0 2rem;
 }
 
-/* Account: your name (or Sign In) beside the menu button; in the menu, name and Sign Out (or Sign In) */
-.roof .cmu-Account {
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  right: 3.4em;
-  display: flex;
-  align-items: center;
-  max-width: 45%;
-  overflow: hidden;
-  line-height: normal;
-  white-space: nowrap;
-  text-overflow: ellipsis;
-  color: var(--cmu-ink);
-}
-/* Signed out, Sign In looks like the template's header links (header li a):
-   bold gray, red on hover. Signed in, the name is plain text. */
-.roof .cmu-Account:not(.is-open) {
-  font-weight: 700;
-  color: rgba(0, 0, 0, 0.65);
-}
-.roof .cmu-Account:not(.is-open):hover {
-  color: var(--carnegie-red, #c41230);
-}
-/* On a red roof (roof red invert), white either way: dark text on red is hard to read */
-.roof.invert .cmu-Account {
-  color: #fff;
-}
-.roof.invert .cmu-Account:hover {
-  color: rgba(255, 255, 255, 0.8);
-}
-/* The name leaves the roof when the menu opens (as the menu button does);
-   the menu's account item has it instead. Below 768px the template's
-   wordmark fills the roof, so there it's only in the menu. */
-.menu-on .roof .cmu-Account {
-  display: none;
-}
-/* With the template's search as well: search, then the account, then the
-   menu button. Both join the roof's flex row instead of sitting on top of
-   each other at the right. */
-.roof > div:has(> .cmu-Account) > form.search {
-  position: relative;
-  right: auto;
-  margin-left: auto;
-  align-self: stretch;
-  height: auto;
-}
-.roof > div:has(> form.search) > .cmu-Account {
-  position: static;
-  flex: 0 0 auto;
-  max-width: 12em;
-  margin: 0 3.4em 0 1.25em;
-}
-@media (max-width: 767px) {
-  .roof .cmu-Account {
-    display: none;
-  }
-}
-/* The account block at the top of the menu: the name, then Preferences and
-   Sign Out side by side under it, the photo (if any) on the right, and a rule under it
-   that sets it apart from the menu's sections */
-nav#nav li.cmu-AccountMenu {
-  position: relative;
-  display: block;
-  padding: 0.9rem 0;
-  border-bottom: 1px solid color-mix(in srgb, currentColor 15%, transparent);
-}
-nav#nav li.cmu-AccountMenu > a {
-  display: inline-block;
-  padding-top: 0.25em;
-  padding-bottom: 0.25em;
-  padding-right: 0;
-}
-nav#nav li.cmu-AccountMenu > .cmu-AccountMenu__name {
-  display: block;
-  padding-bottom: 0.4em;
-  font-size: 1.2em;
-  font-weight: 700;
-}
-nav#nav li.cmu-AccountMenu:has(.cmu-ProfilePicture) > a {
-  max-width: calc(100% - 56px - 3rem); /* clear of the photo */
-}
-/* Preferences and Sign Out a step larger than the menu's links. The
-   template indents menu links 2em; at these larger sizes, scale it back so
-   the name and Preferences line up with the menu */
-nav#nav li.cmu-AccountMenu > .cmu-AccountMenu__name ~ a {
-  margin-right: 0.5em;
-  padding-left: 0.4em;
-  padding-right: 0.4em;
-  font-size: 1.1em;
-}
-nav#nav li.cmu-AccountMenu > .cmu-AccountMenu__name {
-  padding-left: calc(2em / 1.2);
-}
-/* A short line between Preferences and Sign Out, in the gap between them;
-   decoration, so screen readers skip it */
-nav#nav li.cmu-AccountMenu > .cmu-AccountMenu__name ~ a ~ a {
-  position: relative;
-}
-nav#nav li.cmu-AccountMenu > .cmu-AccountMenu__name ~ a ~ a::before {
-  content: "" / "";
-  position: absolute;
-  top: 30%;
-  bottom: 30%;
-  left: -0.3em;
-  border-left: 1px solid color-mix(in srgb, currentColor 45%, transparent);
-}
-/* The indent goes outside Preferences, so its pressed and focus highlight
-   sits evenly around the word, as Sign Out's does */
-nav#nav li.cmu-AccountMenu > .cmu-AccountMenu__name + a {
-  margin-left: calc(2em / 1.1 - 0.4em);
-}
-.cmu-AccountMenu__name,
-.cmu-AccountMenu__name:hover {
-  cursor: default;
-  color: inherit;
-}
-/* Account in the new template's header: last in the utility bar, on the
+/* Account in the template's header: last in the utility bar, on the
    right, after a thin rule when something comes before it. Signed out, a
    Sign In link. Signed in, the user's name opens the template's own
    dropdown (Header__mega-toggle and Header__mega) with Preferences and Sign
@@ -432,7 +315,7 @@ nav#nav li.cmu-AccountMenu > .cmu-AccountMenu__name + a {
 }
 
 /* The signed-in user's photo (cmu-ProfilePicture): small and square before
-   their name in the roof, larger on the right of the menu's account block */
+   their name in the account status */
 .cmu-ProfilePicture {
   /* Any size: set --cmu-size on the picture or a parent */
   width: var(--cmu-size, 28px);
@@ -454,17 +337,6 @@ nav#nav li.cmu-AccountMenu > .cmu-AccountMenu__name + a {
   font-style: normal;
   font-weight: 700;
   line-height: 1;
-}
-.roof .cmu-Account .cmu-ProfilePicture {
-  margin-right: 0.5em;
-}
-nav li.cmu-AccountMenu .cmu-ProfilePicture {
-  position: absolute;
-  top: 50%;
-  right: 1.5rem;
-  width: 56px;
-  height: 56px;
-  transform: translateY(-50%);
 }
 
 /* Tabs: black words over a thin rule; the one you're on has a red bar under

@@ -41,7 +41,7 @@ const FILLED_IN = [
 // Fill-ins for the Cascade markup only: all.css has these, cascade.css not yet
 const FILLED_IN_CASCADE = ["text-eyebrow"];
 const ours = new Set();
-// States the kit's script sets (is-open), which carry no cmu- prefix
+// States the kit's script sets (is-), which carry no cmu- prefix
 const states = new Set();
 for (const f of ["css/cmu-cms.css", "css/cmu-app.css"])
   for (const m of readFileSync(new URL(`../${f}`, import.meta.url), "utf8").matchAll(

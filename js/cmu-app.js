@@ -1187,7 +1187,7 @@
     attributeFilter: ["data-cmu-countdown"],
   });
 
-  // The new template's header (Drupal markup: Header__menu-toggle,
+  // The template's header (Drupal markup: Header__menu-toggle,
   // Header__search-toggle, Header__mega-toggle) is run by the template's own
   // script.js, a module that loads only on the template's own sites: other
   // hosts can't load it (no CORS). Where it isn't on the page, do what it

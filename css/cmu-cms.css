@@ -32,6 +32,7 @@
   /* CMU's Blue Thread */
   --cmu-blue: #043673;
   --cmu-blue-tint: #e9eff7;
+  --cmu-red-tint: #fbe9ec;
   --cmu-gray: var(--black, #000);
   --cmu-gray-tint: var(--gray-light, #f2f2f2);
   /* Sliders and progress bars in CMU red instead of the browser's blue */
@@ -217,12 +218,16 @@
 .Button--filled:hover::before {
   transform: translateY(100%);
 }
+/* A button as tall as a call to action, which the template holds to 45px for
+   its arrow tile, so rows of either line up: its padding takes up the rest */
+.Button:not(.cmu-small, .Button--alt, .Buttons--alt .Button) {
+  padding-block: calc((45px - 2px - 1lh) / 2);
+}
 .Button.cmu-small {
   padding: 0.35rem 0.75rem;
   font-size: 0.875rem;
 }
 .Button.cmu-wide {
-  display: block;
   width: 100%;
 }
 /* In a dark section (invert), Buttons are white: the template takes their color
@@ -292,10 +297,11 @@ button.Button {
   padding-top: 0;
 }
 /* Text boxes and menus: the template's thin gray border, with room inside.
-   Skip the template's own fields (Search__input, Header__input), and keep
-   zero specificity so any class wins. */
+   Skip the template's own fields (Search__input, Header__input). Keep an
+   element's specificity: any class wins, and the rule outranks the previous
+   template's bare select rule. */
 :where(#main-content, #content, .cmu-app, .cmu-framed)
-  :where(
+  :is(textarea, select, input):where(
     textarea:not([class*="__"]),
     select:not([class*="__"]),
     input:not(
@@ -320,10 +326,12 @@ button.Button {
   background-color: var(--white, #fff);
   font: inherit;
 }
-/* A menu draws the template's caret on the right, with room for it */
+/* A menu draws the template's caret on the right, with room for it, in the
+   words' color */
 :where(#main-content, #content, .cmu-app, .cmu-framed)
-  :where(select:not([class*="__"], [multiple], [size])) {
+  select:where(:not([class*="__"], [multiple], [size])) {
   appearance: none;
+  color: inherit;
   padding-right: 2.5rem;
   background-image: url("https://www.cmu.edu/themes/custom/cmu_base/dist/assets/caret-down.svg");
   background-position: right 1rem center;
@@ -390,7 +398,7 @@ button.Button {
 }
 
 /* Split hero (line 1): words in a plain box, the art on a big solid block
-   of color, in the new template's way of drawing its feature panels: no
+   of color, in the template's way of drawing its feature panels: no
    gradients, no rule. The block is the art's own background; side by side,
    it reaches in under the words' box. Words and art wrap to one column when
    the hero itself is narrow (under about 44rem), wherever it sits. The block
@@ -419,6 +427,13 @@ button.Button {
   align-content: center;
   padding: 2rem 1.5rem;
   background-color: var(--cmu-hero-block);
+}
+/* A split hero first on a page: below the template's logo, which hangs below
+   the header on a wide screen */
+@media (width > 64em) {
+  main > .Section:first-child > .Common > .cmu-SplitHero:first-child {
+    margin-top: 7rem;
+  }
 }
 @container (min-width: 44rem) {
   .cmu-SplitHero > :first-child {
@@ -673,6 +688,26 @@ ol.cmu-Flow > li > strong {
   }
 }
 
+/* A sidebar layout after a full-width section: the template leaves room for
+   its hanging logo above any sidebar layout without a hero before it, but the
+   section has already cleared the logo, so start a section's space down */
+:is(#content, #main-content, main) > .Section + .ContentSidebar {
+  margin-top: var(--panel);
+}
+/* A section with a background inside a sidebar layout: the template takes the
+   padding off every section there, so give it room around its text */
+.ContentSidebar
+  .Section:is(
+    .Section--gray,
+    .Section--black,
+    .Section--yellow,
+    .Section--green,
+    .Section--blue,
+    .Section--red
+  ) {
+  padding: var(--gap-sm);
+}
+
 /* Search Box, large (cmu-large on Search__form-wrapper): the field at about
    the size of the page's intro, with its button grown to match, for a page
    that does one thing, such as a directory */
@@ -794,9 +829,10 @@ img.cmu-transparent,
   margin: 0;
   padding: 0;
 }
-/* Kinds of aside, by the rule's color: green for a tip, red for a caution;
-   a warning also takes an amber box, so it stands out */
+/* Kinds of aside, by the rule's color, each on a tint of it: green for a tip,
+   gold for a warning, red for a caution */
 .cmu-Callout--green {
+  background: var(--cmu-green-tint);
   border-left-color: var(--cmu-green-fill);
 }
 .cmu-Callout--gold {
@@ -804,6 +840,7 @@ img.cmu-transparent,
   border-left-color: var(--cmu-gold);
 }
 .cmu-Callout--red {
+  background: var(--cmu-red-tint);
   border-left-color: var(--carnegie-red, #c41230);
 }
 
@@ -1107,10 +1144,11 @@ img.cmu-transparent,
   padding: 0;
   border: 0;
 }
-/* Captioned like the template's own photos (figure.Image) */
+/* A screenshot's caption in the type and spacing of the template's photo
+   captions (Image) */
 .cmu-Shot figcaption {
-  margin-top: 0.5rem;
-  font-style: italic;
+  padding-top: 1rem;
+  font: var(--text-small);
 }
 
 /* Link preview: a page as a shared link shows it, with its preview image over
@@ -1684,7 +1722,7 @@ p:not(.cmu-label):has(+ :is(.cmu-Snippet, .cmu-Copyable)) {
   min-width: round(up, 1.8em, 1px);
   height: 0.72em;
   padding: 0 0.25em;
-  background: var(--gray-dark, #222);
+  background: var(--black, #000);
   color: var(--white, #fff);
   backface-visibility: hidden;
   transform: translateZ(0);
@@ -1695,7 +1733,6 @@ p:not(.cmu-label):has(+ :is(.cmu-Snippet, .cmu-Copyable)) {
   top: 50%;
   left: 0;
   overflow: hidden;
-  border-top: 1px solid var(--black, #000);
   background: var(--black, #000);
   color: var(--white, #fff);
   pointer-events: none;
@@ -1732,10 +1769,13 @@ p:not(.cmu-label):has(+ :is(.cmu-Snippet, .cmu-Copyable)) {
     animation: none;
   }
 }
+/* A card is solid black at rest; the turning half lightens to dark gray as it
+   falls, and the rising half darkens back to black as it lands */
 @keyframes cmu-countdown-top {
   0% {
     transform: rotateX(0deg);
     z-index: 2;
+    background: var(--black, #000);
   }
   0%,
   99% {
@@ -1744,6 +1784,7 @@ p:not(.cmu-label):has(+ :is(.cmu-Snippet, .cmu-Copyable)) {
   100% {
     transform: rotateX(-90deg);
     opacity: 0;
+    background: var(--gray-dark, #222);
   }
 }
 @keyframes cmu-countdown-bottom {
@@ -1752,6 +1793,7 @@ p:not(.cmu-label):has(+ :is(.cmu-Snippet, .cmu-Copyable)) {
     z-index: -1;
     transform: rotateX(90deg);
     opacity: 0;
+    background: var(--gray-dark, #222);
   }
   51% {
     opacity: 0.99;
@@ -1760,6 +1802,7 @@ p:not(.cmu-label):has(+ :is(.cmu-Snippet, .cmu-Copyable)) {
     opacity: 0.99;
     transform: rotateX(0deg);
     z-index: 5;
+    background: var(--black, #000);
   }
 }
 
@@ -1767,6 +1810,7 @@ p:not(.cmu-label):has(+ :is(.cmu-Snippet, .cmu-Copyable)) {
    the size of a timeline card's icon image: first in a Panel item or a
    Cascade card, above the heading, or floated in a Cascade card */
 .Panel__item > .bi:first-child,
+.grid.boxes > div > .bi:first-child,
 .grid.boxes > div > div > .bi:first-child {
   display: block;
   margin-bottom: 1rem;
@@ -1784,6 +1828,7 @@ p:not(.cmu-label):has(+ :is(.cmu-Snippet, .cmu-Copyable)) {
    with its top, as if it came first (the template has every heading clear
    floats, and pads all but a first heading) */
 .grid.boxes .floatright + h2,
+.grid.boxes > div > .bi:first-child + h2,
 .grid.boxes > div > div > .bi:first-child + h2 {
   clear: none;
   padding-top: 0;
@@ -1920,6 +1965,18 @@ table.cmu-Compare {
   background: var(--white, #fff);
   color: var(--cmu-ink);
   box-shadow: inset 0 0 0 1px var(--gray-medium, #948f8f);
+}
+/* A list whose items start with a pill: space the items so the pills don't
+   touch */
+:is(ul, ol):has(> li > .cmu-Pill:first-child) > li + li {
+  margin-top: 0.5rem;
+}
+/* On a wide screen the template grays every other row of a stacked table
+   (Table__stack): a gray pill there turns white */
+@media (width > 64em) {
+  .Table__stack tr:nth-child(2n) .cmu-Pill:not([class*="cmu-Pill--"]) {
+    background: var(--white, #fff);
+  }
 }
 /* Pills beside a heading's text: kept together, wrapping as one group. The
    space before the group sets it apart, and drops away when it wraps, so a
@@ -2134,22 +2191,22 @@ table.cmu-Compare {
    Palette's Gold Thread, Green Thread, Blue Thread and Carnegie Red. Each sets
    the template's --background, --color and --accent, as its Section--black
    does: black words on yellow and green, white on blue and red. */
-:where(.Section--yellow) {
+:where(.Section--yellow, .cmu-Widget--yellow) {
   --accent: var(--black, #000);
   --background: #fdb515;
   --color: var(--black, #000);
 }
-:where(.Section--green) {
+:where(.Section--green, .cmu-Widget--green) {
   --accent: var(--black, #000);
   --background: #009647;
   --color: var(--black, #000);
 }
-:where(.Section--blue) {
+:where(.Section--blue, .cmu-Widget--blue) {
   --accent: var(--white, #fff);
   --background: #043673;
   --color: var(--white, #fff);
 }
-:where(.Section--red) {
+:where(.Section--red, .cmu-Widget--red) {
   --accent: var(--white, #fff);
   --background: var(--carnegie-red, #c41230);
   --color: var(--white, #fff);
@@ -2158,11 +2215,26 @@ table.cmu-Compare {
   background: var(--background);
   color: var(--color);
 }
+/* Box colors: cmu-Widget--yellow, --green, --blue and --red put a Widget--bg
+   box in a section color, with its words, links and calls to action */
+.Widget--bg:is(.cmu-Widget--yellow, .cmu-Widget--green, .cmu-Widget--blue, .cmu-Widget--red) {
+  background: var(--background);
+  color: var(--color);
+}
 /* Links in running text take the words' color, as on Section--black. The
    template's red link rule names every section it skips; the ID in :is()
    outranks it. */
 :is(#content, #main-content, body)
-  :where(.Section--yellow, .Section--green, .Section--blue, .Section--red)
+  :where(
+    .Section--yellow,
+    .Section--green,
+    .Section--blue,
+    .Section--red,
+    .cmu-Widget--yellow,
+    .cmu-Widget--green,
+    .cmu-Widget--blue,
+    .cmu-Widget--red
+  )
   .Common
   a:not([class]) {
   color: inherit;
@@ -2177,30 +2249,113 @@ table.cmu-Compare {
   ):not(.ContentSidebar *) {
   padding-block-start: var(--panel);
 }
-/* A call to action's tile takes the words' color: black with a white arrow
-   on yellow and green; white with a black arrow on blue and red, where the
-   hover fill is white, so the words turn black */
-:where(.Section--yellow, .Section--green) :is(.Buttons--alt .Button, .Button--alt) {
+/* A call to action on a color: the tile takes the words' color (white on blue
+   and red, black on yellow and green) and the arrow takes the section's, as a
+   cutout. The hover fill is the tile's color, so the words take the section's
+   color too. The previous template's darker green takes white, as its text
+   does (invert). */
+:where(.Section--yellow, .Section--green, .cmu-Widget--yellow, .cmu-Widget--green, .content.gold)
+  :is(.Buttons--alt .Button, .Button--alt) {
   border-color: var(--black, #000);
   background-image: linear-gradient(var(--black, #000));
 }
-:where(.Section--blue, .Section--red) :is(.Buttons--alt .Button, .Button--alt) {
+:where(
+    .Section--blue,
+    .Section--red,
+    .cmu-Widget--blue,
+    .cmu-Widget--red,
+    .content.blue,
+    .content.red,
+    .content.green
+  )
+  :is(.Buttons--alt .Button, .Button--alt) {
   border-color: var(--white, #fff);
   background-image: linear-gradient(var(--white, #fff));
 }
-:where(.Section--blue, .Section--red) :is(.Buttons--alt .Button, .Button--alt)::before {
-  background-color: var(--black, #000);
+:where(
+    .Section--yellow,
+    .Section--green,
+    .Section--blue,
+    .Section--red,
+    .cmu-Widget--yellow,
+    .cmu-Widget--green,
+    .cmu-Widget--blue,
+    .cmu-Widget--red
+  )
+  :is(.Buttons--alt .Button, .Button--alt)::before {
+  background-color: var(--background);
 }
-:where(.Section--blue, .Section--red) :is(.Buttons--alt .Button, .Button--alt):hover {
-  color: var(--black, #000);
+:where(
+    .Section--yellow,
+    .Section--green,
+    .Section--blue,
+    .Section--red,
+    .cmu-Widget--yellow,
+    .cmu-Widget--green,
+    .cmu-Widget--blue,
+    .cmu-Widget--red
+  )
+  :is(.Buttons--alt .Button, .Button--alt):hover {
+  color: var(--background);
 }
-/* The red date tag (meta) takes the words' color; meta--alt keeps its own
-   gray box */
-:where(.Section--yellow, .Section--green, .Section--blue, .Section--red) .meta:not(.meta--alt) {
+/* The previous template's stylesheet holds a call to action's bottom border
+   red */
+:where(.content.gold) :is(.Buttons--alt .Button, .Button--alt) {
+  border-bottom-color: var(--black, #000) !important;
+}
+:where(
+    .Section--blue,
+    .Section--red,
+    .cmu-Widget--blue,
+    .cmu-Widget--red,
+    .content.blue,
+    .content.red,
+    .content.green
+  )
+  :is(.Buttons--alt .Button, .Button--alt) {
+  border-bottom-color: var(--white, #fff) !important;
+}
+/* The previous template's color sections set no --background */
+:where(.content.gold) :is(.Buttons--alt .Button, .Button--alt)::before {
+  background-color: #fdb515;
+}
+:where(.content.green) :is(.Buttons--alt .Button, .Button--alt)::before {
+  background-color: #00853e;
+}
+:where(.content.gold) :is(.Buttons--alt .Button, .Button--alt):hover {
+  color: #fdb515;
+}
+:where(.content.green) :is(.Buttons--alt .Button, .Button--alt):hover {
+  color: #00853e;
+}
+:where(.content.red) :is(.Buttons--alt .Button, .Button--alt)::before {
+  background-color: var(--carnegie-red, #c41230);
+}
+:where(.content.blue) :is(.Buttons--alt .Button, .Button--alt)::before {
+  background-color: #043673;
+}
+:where(.content.red) :is(.Buttons--alt .Button, .Button--alt):hover {
+  color: var(--carnegie-red, #c41230);
+}
+:where(.content.blue) :is(.Buttons--alt .Button, .Button--alt):hover {
+  color: #043673;
+}
+/* The red category tag (meta) takes the words' color, which also keeps it
+   readable on black; meta--alt keeps its own box */
+:where(
+    .Section--yellow,
+    .Section--green,
+    .Section--blue,
+    .Section--red,
+    .Section--black,
+    .theme-dark
+  )
+  .meta:not(.meta--alt) {
   color: inherit;
 }
 /* A callout or a note keeps black words on its light gray box */
-:where(.Section--blue, .Section--red) :is(.cmu-Callout, .cmu-Note) {
+:where(.Section--blue, .Section--red, .cmu-Widget--blue, .cmu-Widget--red)
+  :is(.cmu-Callout, .cmu-Note) {
   color: var(--black, #000);
 }
 /* A testimonial keeps its light gray box, black words and red name */
@@ -2211,8 +2366,7 @@ table.cmu-Compare {
   color: var(--color);
 }
 
-/* Style guide helpers: the layout helpers on the template's style guide page,
-   with the template's spacing variables. */
+/* Layout helpers, with the template's spacing variables */
 /* Masonry: a row of pictures of different shapes at one height, filling the
    row's width; in a column narrower than 30rem, one picture to a line. Give
    each item its picture's shape as width / height in --cmu-ratio. */
@@ -2222,6 +2376,10 @@ table.cmu-Compare {
   display: flex;
   flex-wrap: wrap;
   gap: 1rem;
+}
+/* Rows in a stack: the same gap between rows as between pictures */
+.cmu-Masonry + .cmu-Masonry {
+  margin-top: 1rem;
 }
 .cmu-Masonry__item {
   aspect-ratio: var(--cmu-ratio, 1);
@@ -2303,19 +2461,4 @@ table.cmu-Compare {
   align-items: flex-end;
   justify-content: flex-start;
   padding: 1rem 1.5rem;
-}
-/* Cluster: items in a row that wraps, with a gap between them. Set
-   --cmu-cluster-gap, --cmu-cluster-align (across) and --cmu-cluster-justify
-   (along) to change them. */
-.cmu-cluster {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--cmu-cluster-gap, var(--gap-sm, 1.5rem));
-  align-items: var(--cmu-cluster-align, center);
-  justify-content: var(--cmu-cluster-justify, flex-start);
-}
-/* Flow: the same space between stacked items, 1em unless --cmu-flow-space
-   sets another */
-.cmu-flow > * + * {
-  margin-top: var(--cmu-flow-space, 1em);
 }
