@@ -37,7 +37,7 @@ jobs:
           cp js/*.js _site/0/js/
           printf '%s\n' '<!doctype html><meta charset="utf-8"><title>Carnegie Mellon Web Kilt</title><meta http-equiv="refresh" content="0; url=0/"><link rel="canonical" href="https://webkilt.andrew.cmu.edu/0/"><a href="0/">Carnegie Mellon Web Kilt</a>' > _site/index.html
       - uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
-      - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         with:
           path: _site
   deploy:
